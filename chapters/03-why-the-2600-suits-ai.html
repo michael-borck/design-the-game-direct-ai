@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Making Atari 2600 homebrew games by directing an AI model, with game theory as the language for judging and fixing them. Open worlds are the focus; the RetroVerse cartridges are the case files.">
+
+<title>3&nbsp; Why the 2600 Suits Directing a Model – Design the Game, Direct the AI</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/04-the-brief.html" rel="next">
+<link href="../chapters/02-standing-on-shoulders.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-37a0ccb6f5b9899fcb884e11bb6f7458.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../book-design.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-the-machine.html">Why the 2600</a></li><li class="breadcrumb-item"><a href="../chapters/03-why-the-2600-suits-ai.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Why the 2600 Suits Directing a Model</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Design the Game, Direct the AI</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/michael-borck/design-the-game-direct-ai" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Design the Game, Direct the AI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../copyright.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Copyright</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Why the 2600</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-the-machine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The Machine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-standing-on-shoulders.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Standing on Shoulders</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-why-the-2600-suits-ai.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Why the 2600 Suits Directing a Model</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">The loop</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-the-brief.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The Brief</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-directing-the-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Directing the Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-checking-the-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Checking the Model’s Work</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-play-and-diagnose.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Play and Diagnose</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Theory as diagnosis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-game-theory-on-the-2600.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Game Theory on the 2600</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-design-theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Design Theory That Fits in 4K</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-why-the-hits-hit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Why the Hits Hit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-why-the-misses-missed.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Why the Misses Missed</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Open worlds</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-open-is-a-feeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Open Is a Feeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-pillars-and-gates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Seven Pillars and a Gate Graph</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-illusion-toolkit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">The Illusion Toolkit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-the-retroverse-pattern.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The RetroVerse Pattern</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Case files</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-collateral-to-long-haul.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Collateral to Long Haul</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-life-as-an-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Life as an Engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-eliza-as-an-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">ELIZA as an Engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-deep-six.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Six Cartridges, One Journey</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-wake-diver.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Wake Diver</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-stellas-evolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Stella’s Evolution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-worlds-that-teach.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Worlds That Teach</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">The scene</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-a-studio-of-one.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">A Studio of One</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-after-the-awards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">After the Awards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-new-filters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">New Filters for Quality</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-genre-cards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Genre Cards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-diagnosis-table.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Diagnosis Table</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-playtest-kit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Playtest Kit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-provenance-card.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Provenance Card</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../acknowledgments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Acknowledgments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about-author.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About the Author</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#a-ladder-climbed-twice" id="toc-a-ladder-climbed-twice" class="nav-link active" data-scroll-target="#a-ladder-climbed-twice"><span class="header-section-number">3.1</span> A ladder, climbed twice</a>
+  <ul class="collapse">
+  <li><a href="#every-rung-was-called-not-real-programming" id="toc-every-rung-was-called-not-real-programming" class="nav-link" data-scroll-target="#every-rung-was-called-not-real-programming"><span class="header-section-number">3.1.1</span> Every rung was called not real programming</a></li>
+  <li><a href="#no-rung-died" id="toc-no-rung-died" class="nav-link" data-scroll-target="#no-rung-died"><span class="header-section-number">3.1.2</span> No rung died</a></li>
+  </ul></li>
+  <li><a href="#the-strongest-objection" id="toc-the-strongest-objection" class="nav-link" data-scroll-target="#the-strongest-objection"><span class="header-section-number">3.2</span> The strongest objection</a></li>
+  <li><a href="#the-answer-software-already-uses" id="toc-the-answer-software-already-uses" class="nav-link" data-scroll-target="#the-answer-software-already-uses"><span class="header-section-number">3.3</span> The answer software already uses</a></li>
+  <li><a href="#what-is-new-about-this-step" id="toc-what-is-new-about-this-step" class="nav-link" data-scroll-target="#what-is-new-about-this-step"><span class="header-section-number">3.4</span> What is new about this step</a>
+  <ul class="collapse">
+  <li><a href="#checking-replaces-trust" id="toc-checking-replaces-trust" class="nav-link" data-scroll-target="#checking-replaces-trust"><span class="header-section-number">3.4.1</span> Checking replaces trust</a></li>
+  <li><a href="#the-prompt-is-not-the-source" id="toc-the-prompt-is-not-the-source" class="nav-link" data-scroll-target="#the-prompt-is-not-the-source"><span class="header-section-number">3.4.2</span> The prompt is not the source</a></li>
+  <li><a href="#the-abstraction-is-gone-from-the-cartridge" id="toc-the-abstraction-is-gone-from-the-cartridge" class="nav-link" data-scroll-target="#the-abstraction-is-gone-from-the-cartridge"><span class="header-section-number">3.4.3</span> The abstraction is gone from the cartridge</a></li>
+  </ul></li>
+  <li><a href="#three-kinds-of-good" id="toc-three-kinds-of-good" class="nav-link" data-scroll-target="#three-kinds-of-good"><span class="header-section-number">3.5</span> Three kinds of good</a></li>
+  <li><a href="#why-the-2600-in-particular" id="toc-why-the-2600-in-particular" class="nav-link" data-scroll-target="#why-the-2600-in-particular"><span class="header-section-number">3.6</span> Why the 2600 in particular</a></li>
+  <li><a href="#a-route-with-no-code-and-no-ai" id="toc-a-route-with-no-code-and-no-ai" class="nav-link" data-scroll-target="#a-route-with-no-code-and-no-ai"><span class="header-section-number">3.7</span> A route with no code and no AI</a></li>
+  <li><a href="#into-the-loop" id="toc-into-the-loop" class="nav-link" data-scroll-target="#into-the-loop"><span class="header-section-number">3.8</span> Into the loop</a></li>
+  </ul>
+<div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://2600.retroverse.studio/"><i class="bi bi-globe2"></i>RetroVerse 2600</a></li><li><a href="https://books.borck.education"><i class="bi bi-collection"></i>All Books</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-the-machine.html">Why the 2600</a></li><li class="breadcrumb-item"><a href="../chapters/03-why-the-2600-suits-ai.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Why the 2600 Suits Directing a Model</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-why-the-2600-suits-ai" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Why the 2600 Suits Directing a Model</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>English is the next step up the ladder. What keeps it honest is the same as before: say what good looks like, then test for it.</p>
+</blockquote>
+<p>The people who wrote the first Atari 2600 games did not write them on a 2600. The console has no keyboard, no disk and 128 bytes of memory. The programmers wrote 6502 assembly on bigger computers, assembled it there, and put the result on a chip that went into a cartridge. <!-- CHECK: which development systems Atari's programmers used in 1977, and whether "cross-assembler" is the right term for each --> So even in 1977, a 2600 game was made with a tool one step up from the machine.</p>
+<p>This chapter is about that ladder of tools and the step being added to it now. It is the argument of the book. The rest of the book is the method.</p>
+<section id="a-ladder-climbed-twice" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="a-ladder-climbed-twice"><span class="header-section-number">3.1</span> A ladder, climbed twice</h2>
+<p>Computing as a whole has climbed a long ladder. The first programmers set switches on a front panel. Then came punch cards, then assembly language, where a word such as <code>LDA</code> stands for a number the processor reads. Then C, then higher-level languages, then interpreted ones such as Python and JavaScript, where you can type a line and see what it does. Each rung lets you say more with less, and each rung hands the details to a program on the rung below. In 2023 Andrej Karpathy put the newest rung in one line: “The hottest new programming language is English.” <!-- CHECK: exact wording and date of Karpathy's post (January 2023, on X/Twitter) --></p>
+<p>The 2600 has climbed its own copy of that ladder, and its steps are easier to see because the machine at the bottom has never changed.</p>
+<p>The first rung was the one above. Atari’s programmers worked in assembly on larger machines in 1977, because the console could not host its own tools.</p>
+<p>The second rung came with the hobbyists. Cartwright’s history page dates the first game made by a hobbyist to 1995, <em>Edtris 2600</em> by Ed Federmeyer, and the Stella mailing list and the Stella emulator to 1996. <!-- CHECK: Edtris 2600 as the first hobbyist 2600 game; the source is Cartwright's ACKNOWLEDGEMENTS.md --> Homebrewers settled on DASM, a free assembler first written by Matthew Dillon in the late 1980s. <!-- CHECK: DASM's first release year; disassembly headers say "(C)1988-2004" --> With DASM and an emulator, anyone with a home computer could write a cartridge and test it without burning a chip.</p>
+<p>The third rung was batari Basic. Fred “batari” Quimby released a beta in 2005 and version 1.0 in 2007. It is a BASIC-like language that compiles to 6502 assembly and comes with ready-made display routines, the kernels that draw the picture line by line. The opening of its manual, as adapted by Duane Alan Hahn (Random Terrain), says what changed: “The average person who wants to make an Atari 2600 game no longer has to spend years trying to figure out assembly language thanks to batari Basic.” Hahn adds a note of his own: people who can grasp BASIC but whose learning disabilities keep them from assembly can now make 2600 games too.</p>
+<p>The fourth rung is the visual tool. Haroldo O. Pinheiro’s VCS Game Maker makes 2600 games in a browser with no code. Cartwright, which I am building, does the same: draw two sprites, paint a screen, set some rules, and download a ROM. Its history page ends with the line “batari Basic removed the need for assembly, and Cartwright tries to remove the need for code.”</p>
+<p>The fifth rung is the one this book is about. You describe the game in English, and a model writes the assembly.</p>
+<section id="every-rung-was-called-not-real-programming" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="every-rung-was-called-not-real-programming"><span class="header-section-number">3.1.1</span> Every rung was called not real programming</h3>
+<p>Each step up drew the same complaint from the people on the step below. Assembly was not real programming to people who knew the machine codes by heart. Compiled languages were not real programming to people who counted every instruction. In the 2600 scene, batari Basic games have carried the same mark, and so have games made with visual tools. <!-- CHECK: find a citable example of batari Basic or no-code 2600 games being dismissed as not real programming, or soften to "have been described as" --> Now games made by directing a model carry it.</p>
+<p>The complaint is not foolish. Each rung does hide something, and the person on the lower rung can see exactly what was hidden. A batari Basic programmer cannot place a write to the TIA on cycle 22 of a scanline without dropping into assembly. A person using rule cards in Cartwright cannot write a kernel at all.</p>
+<p>Each step also let more people in. Assembly on a home computer let hobbyists make cartridges that only Atari and its rivals could make before. batari Basic let in people who would never have learned assembly, as its manual says plainly. Visual tools let in people who will never write a line of code. Directing a model lets in people who know what game they want and cannot yet build it any other way.</p>
+</section>
+<section id="no-rung-died" class="level3" data-number="3.1.2">
+<h3 data-number="3.1.2" class="anchored" data-anchor-id="no-rung-died"><span class="header-section-number">3.1.2</span> No rung died</h3>
+<p>The lower steps did not disappear. They became crafts. The homebrew scene is the proof. Nobody needs to hand-write 6502 in 2026. A whole community does it anyway, for love, and its games still find things the machine can do that nobody had seen. Cycle-exact kernels and tricks that put more on screen than the hardware was designed to draw are done by hand because doing them by hand is the point. <a href="02-standing-on-shoulders.html" class="quarto-xref"><span>Chapter 2</span></a> names the books that teach that craft and says when writing your own kernel is still the right choice.</p>
+<p>This book is written for the whole scene, and it takes no side against the people who write every cycle themselves. Their knowledge is what makes the checks in this book possible. Every rule in the verification gates of <a href="06-checking-the-work.html" class="quarto-xref"><span>Chapter 6</span></a>, from 262 lines a frame to where a TIA write has to land, was worked out by people who wrote the code by hand and wrote down what they found.</p>
+</section>
+</section>
+<section id="the-strongest-objection" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="the-strongest-objection"><span class="header-section-number">3.2</span> The strongest objection</h2>
+<p>The best case against programming in English was made long before there was a model to program. In “On the foolishness of ‘natural language programming’” (EWD 667, 1978), Edsger Dijkstra argued that formal notation was one of the great achievements of mathematics and of programming, and that wanting to be rid of it was a mistake. <!-- CHECK: date of EWD 667 (1978 or 1979); confirm the paraphrase against the text before quoting any of it --> His point, in paraphrase, runs like this. A formal language has a small vocabulary and strict rules, and that strictness is what makes it useful: it rules out a great deal of nonsense that a native tongue lets through without anyone noticing. Making the machine accept our own language would not remove the work of being precise. It would hide it, and the nonsense would come back. <!-- CHECK: paraphrase of Dijkstra's argument in EWD 667 --></p>
+<p>That is a fair objection, and it describes a real failure. Say “make the grub chase the digger” to a model and it will build something. It might step the grub every frame or every second. It might let the grub pass through dirt. It might chase by row first or by column first. Every one of those is a reading of your sentence, and the model will pick one without telling you it chose. English lets you feel you have said something exact when you have not.</p>
+</section>
+<section id="the-answer-software-already-uses" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="the-answer-software-already-uses"><span class="header-section-number">3.3</span> The answer software already uses</h2>
+<p>Software met this problem long before models. Customers describe what they want in English, and their English is ambiguous. Programmers answered it by defining what good means and checking for it. A specification says what the program must do. Test-driven development writes a test for each piece before the code exists: the test fails, then the code is written until it passes. A reference model is a simpler version of the system, written to be read, that the real system is compared against.</p>
+<p>All three work for the same reason. A test has a yes or no answer. It cannot be read two ways. You can write the test’s intent in English, and once it is code it settles the question for good.</p>
+<p>Here is the grub again, said so that it can be checked.</p>
+<pre><code>The grub steps one cell towards the digger every 24 frames, through
+open cells only. Add checks to the model first: a digger who digs
+straight down is never caught; a digger who stops for two seconds is.
+Then make the cartridge match the model.</code></pre>
+<p>The English is still there. It sits on top. The precision lives in the checks underneath: a number of frames, a rule about which cells, and two situations with a known result. <a href="06-checking-the-work.html" class="quarto-xref"><span>Chapter 6</span></a> tells the story of how <em>Undercut</em>, one of <em>The Deep Six</em> cartridges, settled on that number.</p>
+<p>This keeps Dijkstra’s point intact. Formal precision is still required, and it is still where the hard thinking happens. What has changed is where it lives. It has moved from the code you type to the checks you keep. A person who directs a model and keeps no checks has done exactly what Dijkstra warned against. A person who writes the checks first has done what he asked for, in a different place.</p>
+</section>
+<section id="what-is-new-about-this-step" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="what-is-new-about-this-step"><span class="header-section-number">3.4</span> What is new about this step</h2>
+<p>If English were only the next rung, nothing about the method would need to change. Three things make this step different from the ones before it, and each one shapes the loop in Part II.</p>
+<section id="checking-replaces-trust" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="checking-replaces-trust"><span class="header-section-number">3.4.1</span> Checking replaces trust</h3>
+<p>A compiler is deterministic. Give batari Basic the same program twice and it writes the same assembly twice. That is why its users could trust it without reading what it produced. The rung below was something you could rely on.</p>
+<p>A model is not deterministic. Ask for the same routine twice and you may get two different routines, both fluent, one of them wrong. <em>Undercut</em>’s first build had a routine that used an old 6502 trick to save a byte, and the trick let the grub walk into a boulder. The code looked like something an expert would write. A check found it, by playing the same inputs into the cartridge and into a Python copy of the rules and stopping on the first frame where they disagreed.</p>
+<p>So the trust you once gave the tool below now goes to the checks around it. The RetroVerse games call their method for this Lockstep: a Python model of the rules beside every cartridge, with the cartridge run in step with it and compared frame by frame. <a href="06-checking-the-work.html" class="quarto-xref"><span>Chapter 6</span></a> explains how it works.</p>
+</section>
+<section id="the-prompt-is-not-the-source" class="level3" data-number="3.4.2">
+<h3 data-number="3.4.2" class="anchored" data-anchor-id="the-prompt-is-not-the-source"><span class="header-section-number">3.4.2</span> The prompt is not the source</h3>
+<p>With a compiler, the program you wrote is the source. You keep it, you change it, and the machine code can be made again from it at any time.</p>
+<p>A prompt is not like that. The same prompt will not make the same code tomorrow, and the conversation that produced a routine is gone when the session ends. What you keep instead is the spec, the decision log and the Python model. Those are the source of truth. The model reads them at the start of each session, the cartridge is held to them, and when something changes they change first. <a href="04-the-brief.html" class="quarto-xref"><span>Chapter 4</span></a> and <a href="05-directing-the-model.html" class="quarto-xref"><span>Chapter 5</span></a> are about writing and keeping those files.</p>
+</section>
+<section id="the-abstraction-is-gone-from-the-cartridge" class="level3" data-number="3.4.3">
+<h3 data-number="3.4.3" class="anchored" data-anchor-id="the-abstraction-is-gone-from-the-cartridge"><span class="header-section-number">3.4.3</span> The abstraction is gone from the cartridge</h3>
+<p>batari Basic was a real higher level. It made games easier to write, and it cost something in the cartridge. Its kernels are general, so they spend cycles a hand-written one would not, and a game has to fit the screen layouts they offer. Cartwright’s notes record where that ends. A rule-card game with about 16 rules of six steps each already runs frames longer than 262 lines, so the time limit arrives at about the same point as the 4K space limit. The notes also record the way out that was weighed and set aside for now: writing assembly directly gives any screen layout and tighter code, at the price of writing and debugging the display code, the hardest part of the 2600.</p>
+<p>A model pays that price for you. It writes 6502 assembly directly, so nothing in the cartridge stands between the game and the hardware. <em>Wake Diver</em> draws a first-person view from 42 strips packed for a kernel of its own. The ROM can run as tight as hand-written code, because it is assembly. The higher level exists only while the game is being made, in the English and the checks, and none of it ships in the cartridge.</p>
+</section>
+</section>
+<section id="three-kinds-of-good" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="three-kinds-of-good"><span class="header-section-number">3.5</span> Three kinds of good</h2>
+<p>Tests settle whether the cartridge is correct. Every frame is 262 lines. The cartridge and the model agree on every byte. Every ending can be reached. These are questions with yes or no answers, and a script can ask them after every change.</p>
+<p>Simulation settles whether the rules are balanced. Computer players play the Python model over hundreds of seeds: a careless one that should usually lose, a careful one that should usually win, and a count of how long a game lasts. <em>Collateral</em>’s first simulation found that, with the spec’s numbers, its careful captain never paid off the loan.</p>
+<p>Neither of those can tell you whether the game is good to play. Can a first-time player tell what to do? Does a hit feel like a hit? Does the world feel open, or only large? <em>Undercut</em> passed every check before I played it, and then I played it and did not know how to play. Nothing seemed like an obstacle. That is where design theory and playtesting come in, and it is why this book exists.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kind of good</th>
+<th>How you check it</th>
+<th>Where in this book</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correct</td>
+<td>Tests: the ROM against the model, 262 lines a frame, every ending reachable</td>
+<td><a href="06-checking-the-work.html" class="quarto-xref"><span>Chapter 6</span></a></td>
+</tr>
+<tr class="even">
+<td>Balanced</td>
+<td>Simulation: computer players over many seeds</td>
+<td><a href="06-checking-the-work.html" class="quarto-xref"><span>Chapter 6</span></a></td>
+</tr>
+<tr class="odd">
+<td>Good to play</td>
+<td>Play, named with theory</td>
+<td><a href="07-play-and-diagnose.html" class="quarto-xref"><span>Chapter 7</span></a>, then Part III from <a href="08-game-theory-on-the-2600.html" class="quarto-xref"><span>Chapter 8</span></a></td>
+</tr>
+</tbody>
+</table>
+<p>A model can help with all three. It can write tests, run simulations and make the change you name after a playtest. Knowing which kind of good a build still lacks is your job.</p>
+</section>
+<section id="why-the-2600-in-particular" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="why-the-2600-in-particular"><span class="header-section-number">3.6</span> Why the 2600 in particular</h2>
+<p>All of this applies to any machine. The 2600 suits it better than most, for three reasons.</p>
+<p>The first is size. A 4K game with 128 bytes of RAM is small enough for one person to hold in their head. You can read the whole spec in one sitting, know every rule, play every room and judge all of it. On a modern game, a person directing a model would see a fraction of what was built. On the 2600 you can see everything, so you can check everything. <a href="01-the-machine.html" class="quarto-xref"><span>Chapter 1</span></a> sets out what the machine gives a designer.</p>
+<p>The second is that constraints make good specs. “Make me a game” has no wrong answer, so a model cannot fail it and you cannot check it. “4K, two sprites, one button, 262 lines every frame” has many wrong answers, and each one can be tested. The machine’s limits supply much of the brief.</p>
+<p>The third is a warning that turns out to be a reason. Models remember the 2600 roughly and get the details wrong. They can land a TIA write a few cycles late, misremember an opcode’s timing, or forget that a console starts with random memory where an emulator may start with zeros. Even the checkers are at risk: <em>The Deep Six</em>’s first test harness, itself code a model may have written, charged <code>PHA</code> two cycles when the data sheet says three. That is a reason to check, and the 2600’s details are well documented enough that checking is possible. The machine has not changed since 1977, and the people who wrote its code by hand wrote down what they learned.</p>
+</section>
+<section id="a-route-with-no-code-and-no-ai" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="a-route-with-no-code-and-no-ai"><span class="header-section-number">3.7</span> A route with no code and no AI</h2>
+<p>Not everyone who wants to make a 2600 game wants to direct a model. For readers who want neither code nor AI, Cartwright offers another way. It runs in a browser or as a desktop app. You draw sprites, paint the background and build the game from “when … then …” rule cards, with score, lives and sound. Press Play and the game runs on an emulated 2600 beside the editor. Download ROM gives you a real 4K cartridge file, or an 8K one when the game outgrows 4K. When a design will not fit, Cartwright says what ran out, cartridge space, memory or time, and what to do about it. It writes batari Basic for you, and you can open that code and carry on by hand. It is an early prototype.</p>
+<p>Its AI helper is optional, and the way it works is this chapter’s argument at small scale. You describe a game in your own words. The model never writes code. It fills in a game description, Cartwright checks it and repairs what is wrong (sprites stuck in walls, rules that do not exist), and then tells you what it changed. The model’s output is checked before it is used.</p>
+</section>
+<section id="into-the-loop" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="into-the-loop"><span class="header-section-number">3.8</span> Into the loop</h2>
+<p>English is the next rung, and checks keep it honest. Part II is the method. It follows one loop from start to finish. Write the brief, where the constraints and the definition of good are set down (<a href="04-the-brief.html" class="quarto-xref"><span>Chapter 4</span></a>). Direct the model one change at a time, with a decision log to remember what was settled (<a href="05-directing-the-model.html" class="quarto-xref"><span>Chapter 5</span></a>). Check its work with tests and simulation (<a href="06-checking-the-work.html" class="quarto-xref"><span>Chapter 6</span></a>). Then play the game, name what is wrong in the words of design, and tell the model (<a href="07-play-and-diagnose.html" class="quarto-xref"><span>Chapter 7</span></a>).</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/michael-borck\.github\.io\/design-the-game-direct-ai");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/02-standing-on-shoulders.html" class="pagination-link" aria-label="Standing on Shoulders">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Standing on Shoulders</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/04-the-brief.html" class="pagination-link" aria-label="The Brief">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The Brief</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

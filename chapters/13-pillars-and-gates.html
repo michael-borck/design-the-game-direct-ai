@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Making Atari 2600 homebrew games by directing an AI model, with game theory as the language for judging and fixing them. Open worlds are the focus; the RetroVerse cartridges are the case files.">
+
+<title>13&nbsp; Seven Pillars and a Gate Graph – Design the Game, Direct the AI</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/14-illusion-toolkit.html" rel="next">
+<link href="../chapters/12-open-is-a-feeling.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-37a0ccb6f5b9899fcb884e11bb6f7458.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../book-design.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/12-open-is-a-feeling.html">Open worlds</a></li><li class="breadcrumb-item"><a href="../chapters/13-pillars-and-gates.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Seven Pillars and a Gate Graph</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Design the Game, Direct the AI</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/michael-borck/design-the-game-direct-ai" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Design the Game, Direct the AI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../copyright.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Copyright</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Why the 2600</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-the-machine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The Machine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-standing-on-shoulders.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Standing on Shoulders</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-why-the-2600-suits-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Why the 2600 Suits Directing a Model</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">The loop</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-the-brief.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The Brief</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-directing-the-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Directing the Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-checking-the-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Checking the Model’s Work</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-play-and-diagnose.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Play and Diagnose</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Theory as diagnosis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-game-theory-on-the-2600.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Game Theory on the 2600</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-design-theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Design Theory That Fits in 4K</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-why-the-hits-hit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Why the Hits Hit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-why-the-misses-missed.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Why the Misses Missed</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Open worlds</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-open-is-a-feeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Open Is a Feeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-pillars-and-gates.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Seven Pillars and a Gate Graph</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-illusion-toolkit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">The Illusion Toolkit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-the-retroverse-pattern.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The RetroVerse Pattern</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Case files</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-collateral-to-long-haul.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Collateral to Long Haul</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-life-as-an-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Life as an Engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-eliza-as-an-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">ELIZA as an Engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-deep-six.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Six Cartridges, One Journey</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-wake-diver.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Wake Diver</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-stellas-evolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Stella’s Evolution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-worlds-that-teach.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Worlds That Teach</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">The scene</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-a-studio-of-one.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">A Studio of One</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-after-the-awards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">After the Awards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-new-filters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">New Filters for Quality</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-genre-cards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Genre Cards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-diagnosis-table.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Diagnosis Table</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-playtest-kit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Playtest Kit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-provenance-card.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Provenance Card</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../acknowledgments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Acknowledgments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about-author.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About the Author</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-seven-pillars" id="toc-the-seven-pillars" class="nav-link active" data-scroll-target="#the-seven-pillars"><span class="header-section-number">13.1</span> The seven pillars</a></li>
+  <li><a href="#the-world-as-a-graph" id="toc-the-world-as-a-graph" class="nav-link" data-scroll-target="#the-world-as-a-graph"><span class="header-section-number">13.2</span> The world as a graph</a>
+  <ul class="collapse">
+  <li><a href="#five-kinds-of-gate" id="toc-five-kinds-of-gate" class="nav-link" data-scroll-target="#five-kinds-of-gate"><span class="header-section-number">13.2.1</span> Five kinds of gate</a></li>
+  <li><a href="#rules-for-the-graph" id="toc-rules-for-the-graph" class="nav-link" data-scroll-target="#rules-for-the-graph"><span class="header-section-number">13.2.2</span> Rules for the graph</a></li>
+  <li><a href="#rules-as-patterns" id="toc-rules-as-patterns" class="nav-link" data-scroll-target="#rules-as-patterns"><span class="header-section-number">13.2.3</span> Rules as patterns</a></li>
+  </ul></li>
+  <li><a href="#ask-for-the-graph-before-the-screens" id="toc-ask-for-the-graph-before-the-screens" class="nav-link" data-scroll-target="#ask-for-the-graph-before-the-screens"><span class="header-section-number">13.3</span> Ask for the graph before the screens</a>
+  <ul class="collapse">
+  <li><a href="#what-a-good-answer-looks-like" id="toc-what-a-good-answer-looks-like" class="nav-link" data-scroll-target="#what-a-good-answer-looks-like"><span class="header-section-number">13.3.1</span> What a good answer looks like</a></li>
+  <li><a href="#settle-it-then-build-to-it" id="toc-settle-it-then-build-to-it" class="nav-link" data-scroll-target="#settle-it-then-build-to-it"><span class="header-section-number">13.3.2</span> Settle it, then build to it</a></li>
+  </ul></li>
+  <li><a href="#diagnosis" id="toc-diagnosis" class="nav-link" data-scroll-target="#diagnosis"><span class="header-section-number">13.4</span> Diagnosis</a></li>
+  </ul>
+<div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://2600.retroverse.studio/"><i class="bi bi-globe2"></i>RetroVerse 2600</a></li><li><a href="https://books.borck.education"><i class="bi bi-collection"></i>All Books</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/12-open-is-a-feeling.html">Open worlds</a></li><li class="breadcrumb-item"><a href="../chapters/13-pillars-and-gates.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Seven Pillars and a Gate Graph</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-pillars-and-gates" class="quarto-section-identifier"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Seven Pillars and a Gate Graph</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>Any open world reduces to places, routes and the conditions on routes.</p>
+</blockquote>
+<p><a href="12-open-is-a-feeling.html" class="quarto-xref"><span>Chapter 12</span></a> gave a test for whether a world feels open. This chapter gives the parts a world is built from, and a way of drawing its structure small enough to check before anything is built. The parts are seven pillars. The drawing is a gate graph. Both apply to a 4K cartridge and to a large modern production, and on the 2600 the graph has a particular advantage: it costs almost nothing to store.</p>
+<section id="the-seven-pillars" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="the-seven-pillars"><span class="header-section-number">13.1</span> The seven pillars</h2>
+<p>Every open world is built from the same seven parts. A weak pillar can be tolerated if another carries the load. A missing one is usually felt, even by a player who could not name it. The table gives each pillar with a 2600 example, a modern game for contrast, and what it costs on the console.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pillar</th>
+<th>On the 2600</th>
+<th>Modern contrast</th>
+<th>2600 cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Goals</td>
+<td><em>Adventure</em>: one sentence of story, then local goals the player finds</td>
+<td><em>Breath of the Wild</em> lets you walk to the final boss almost at once</td>
+<td>Almost free: a few bytes of win condition</td>
+</tr>
+<tr class="even">
+<td>2. Readable space</td>
+<td><em>Adventure</em>’s castles each have their own colour; its mazes have different shapes</td>
+<td><em>Skyrim</em>’s mountains are visible long before they are reachable</td>
+<td>Low: hue and playfield shape</td>
+</tr>
+<tr class="odd">
+<td>3. Gates</td>
+<td><em>Adventure</em>’s coloured keys, bridge and magnet</td>
+<td><em>Elden Ring</em>’s areas you can enter early and probably leave dead</td>
+<td>Low: a flag check per gate</td>
+</tr>
+<tr class="even">
+<td>4. Discovery and reward</td>
+<td><em>Pitfall!</em>’s tunnels skip screens, so going underground is a bet</td>
+<td><em>Outer Wilds</em> has no items; every reward is knowledge</td>
+<td>Variable: secrets are cheap in code, dear in screens</td>
+</tr>
+<tr class="odd">
+<td>5. Traversal</td>
+<td><em>Pitfall!</em> makes each screen a timing problem</td>
+<td><em>Breath of the Wild</em> lets you climb nearly anything</td>
+<td>Moderate: hazards per screen, reused across layouts</td>
+</tr>
+<tr class="even">
+<td>6. Systems</td>
+<td><em>Adventure</em>’s bat moves items; its dragons chase until the sword kills them</td>
+<td><em>Breath of the Wild</em>’s fire, wind and metal combine</td>
+<td>Small code, large effect</td>
+</tr>
+<tr class="odd">
+<td>7. Rhythm and identity</td>
+<td><em>Haunted House</em>’s darkness; <em>Enduro</em>’s day and weather</td>
+<td><em>Elden Ring</em> alternates quiet country with dense dungeons</td>
+<td>Low: one global rule</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Goals</strong> come in three layers. A horizon goal is distant and fixed. Local goals are close and short: reach that tower, open that door. Self-set goals are the ones the player invents, such as collecting every treasure or finishing fast. <em>Superman</em> has a clear horizon (catch Lex Luthor and his gang, mend the bridge, get back to the Daily Planet) and a self-set goal written into the score, since the score is your time. <em>Long Haul</em>’s horizon is the search for the cartographer’s sealed sector. Its local goals are jobs and waypoints, and its ending screen counts the player’s own goals: quadrants charted, rank reached, beacons lit. <!-- CHECK: Superman's win conditions as listed, against the manual. --></p>
+<p><strong>Readable space</strong> means a player can look at the world and form an intention. Kevin Lynch’s <em>The Image of the City</em> (1960) says people build mental maps from paths, edges, districts, nodes and landmarks. <!-- CHECK: Lynch citation and his five elements --> Disney’s park designers had a word for the tall landmark that pulls a visitor forward: a weenie. <!-- CHECK: origin of "weenie" in Disney park design --> On the 2600, the playfield and one hue per region do most of this work. <em>Last Spur</em> puts its landmarks on a colour horizon, so a red mesa or a column of smoke is visible before the player rides to it.</p>
+<p><strong>Gates</strong> get the rest of this chapter.</p>
+<p><strong>Discovery and reward</strong> keeps the player leaving the path. The payoff must match the effort, and it need not be an item: a shortcut, a view or a fact all count. Hidden rooms are cheap in code and expensive in screens, so a 2600 game does better with a few secrets worth finding than with many weak ones.</p>
+<p><strong>Traversal</strong> matters because players spend most of a game moving. <em>Pitfall!</em>’s vines and crocodiles make crossing a screen worth doing. This is the pillar <em>Collateral</em> lacked, and the reason its chart felt like a board (<a href="16-collateral-to-long-haul.html" class="quarto-xref"><span>Chapter 16</span></a>).</p>
+<p><strong>Systems</strong> are rules that collide in ways nobody scripted. <em>Adventure</em>’s bat picks up whatever it finds and drops it elsewhere, so the kingdom rearranges itself. The stories players tell afterwards come from moments like that.</p>
+<p><strong>Rhythm and identity</strong> is the world’s tempo and its one logic. <em>Haunted House</em> gets its tension from a rule about light. <em>Enduro</em> makes one road into a journey with colour alone. Both RetroVerse open worlds lean hard on this pillar with a single signature rule: in <em>Long Haul</em>, news travels at the speed of ships, and in <em>Last Spur</em>, news and law travel only as fast as a rider or an unbroken telegraph wire. <a href="15-the-retroverse-pattern.html" class="quarto-xref"><span>Chapter 15</span></a> explains how each story then breaks its own rule.</p>
+<p>The RetroVerse pattern also lists six progression tracks (a main story that waits, exploration, rank, reputation, gear as reach, and side work). Those are a different list. They describe how the player advances, and each one serves one or more of the seven pillars.</p>
+</section>
+<section id="the-world-as-a-graph" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="the-world-as-a-graph"><span class="header-section-number">13.2</span> The world as a graph</h2>
+<p>Any open world, however large, reduces to a graph. Places are nodes. Routes are edges. Gates are conditions on edges. Designing that graph is designing the game, and on the 2600 it is the cheapest design tool you have. A gate is one flag bit. A route is an entry in a table. The whole graph of an <em>Adventure</em>-sized game fits in a few bytes, while each screen it connects costs playfield data, colour tables and kernel time.</p>
+<section id="five-kinds-of-gate" class="level3" data-number="13.2.1">
+<h3 data-number="13.2.1" class="anchored" data-anchor-id="five-kinds-of-gate"><span class="header-section-number">13.2.1</span> Five kinds of gate</h3>
+<p>A gate is anything that limits where the player can go. Good gates feel like puzzles. Bad ones feel like walls.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Gate</th>
+<th>What stops the player</th>
+<th>2600 example</th>
+<th>RetroVerse example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Item</td>
+<td>A specific object</td>
+<td><em>Adventure</em>’s coloured keys</td>
+<td><em>Long Haul</em>’s torn log, whose pages the dealer sells one port at a time</td>
+</tr>
+<tr class="even">
+<td>Ability</td>
+<td>A new capability</td>
+<td><em>Adventure</em>’s bridge and magnet</td>
+<td><em>Long Haul</em>’s jump range (4, 6, then 8 quadrants); <em>Last Spur</em>’s horse and canteen for the alkali flats</td>
+</tr>
+<tr class="odd">
+<td>Power</td>
+<td>Enough skill or strength to survive</td>
+<td><em>Pitfall!</em>’s crocodile and quicksand screens</td>
+<td><em>Long Haul</em>’s first derelict, in a dangerous quadrant: shields, or nerve</td>
+</tr>
+<tr class="even">
+<td>Knowledge</td>
+<td>Understanding something</td>
+<td><em>Swordquest</em>’s clues, as a warning</td>
+<td><em>Last Spur</em>’s retired lineman, who remembers Mercer’s private Morse cipher</td>
+</tr>
+<tr class="odd">
+<td>Timing</td>
+<td>Open only at certain moments</td>
+<td><em>Pitfall!</em>’s crocodile mouths, opening and closing</td>
+<td>None named yet; <em>Last Spur</em>’s day and night clock is the obvious place for one</td>
+</tr>
+</tbody>
+</table>
+<p>On the 2600, item and ability gates cost a flag check each. Knowledge gates cost nothing in code, only a clue placed in the world. Power and timing gates reuse hazards the game already has. The trap is the knowledge gate with no fair clue. <em>Swordquest</em>’s puzzles were cryptic enough that the game leaned on outside hints, and a knowledge gate the player cannot reason through is a wall.</p>
+<p>Mixing gate kinds is cheap and makes a world feel less mechanical. A game where every gate is a key becomes a hunt for keys. <em>Adventure</em> already mixes item gates (keys) with ability gates (the bridge crosses walls, the magnet pulls items from places the player cannot reach).</p>
+</section>
+<section id="rules-for-the-graph" class="level3" data-number="13.2.2">
+<h3 data-number="13.2.2" class="anchored" data-anchor-id="rules-for-the-graph"><span class="header-section-number">13.2.2</span> Rules for the graph</h3>
+<p>Six rules keep a graph open. Each is cheap on the 2600, and each can be checked on paper.</p>
+<p><strong>Start from a hub.</strong> A central place the player keeps returning to anchors their memory. <em>Adventure</em>’s gold castle is where the game starts and where the chalice must end up. <em>Superman</em> starts and ends at the Daily Planet. <em>Last Spur</em>’s hub is Redwater, the last working rail town. <em>Long Haul</em> has a home screen, the bridge, which the player is never more than one button from, though that is a hub in the interface. Its geographic anchor is Concord space, the part of the galaxy charted at the start.</p>
+<p><strong>Keep two or more routes open at every stage.</strong> A graph with one open edge is a corridor, whatever it looks like. This is the first part of the open-world test (<a href="12-open-is-a-feeling.html" class="quarto-xref"><span>Chapter 12</span></a>) written as a property of the graph, which means you can check it without playing.</p>
+<p><strong>Make dead ends pay.</strong> A branch that leads nowhere teaches the player that detours are a waste. A dead end should hold a key, a secret or a view. <em>Adventure</em>’s hidden room, with Warren Robinett’s name in it, is the most famous paying dead end on the console. RetroVerse’s version is the one-thing rule: each of a game’s 24 written places has something that exists nowhere else, so no visit is wasted.</p>
+<p><strong>Show the lock before the key.</strong> Let the player see the gated route early. They form a goal, remember the place and come back with the answer. In <em>Adventure</em>, castle gates are seen before their keys are found. <em>Long Haul</em> puts its biggest lock on the chart from the first minute: the blind spot, which needs the longest jump range to reach. <em>Last Spur</em> draws a dotted line of dead telegraph poles running off the top of the territory map into blank country.</p>
+<p><strong>Add a one-way shortcut home.</strong> A route that joins a far node back to the hub turns a line into a loop. Loops make a world quicker to cross and easier to remember. <em>Pitfall!</em>’s tunnels and <em>Superman</em>’s subway both shorten the trip. Here the theory finds a gap in the RetroVerse specs. Neither <em>Long Haul</em> nor <em>Last Spur</em> yet names a one-way route home. <em>Long Haul</em>’s lit beacons bring news closer but do not move the ship, and <em>Last Spur</em>’s spec does not say whether its rail line can carry the player. A gate-graph review would raise this before any screen is drawn.</p>
+<p><strong>Let the order flex.</strong> If two items can be found in either order, the world has real choices at no extra cost in screens. <em>Last Spur</em> goes one better at its fifth waypoint, the Marshal’s archive or the outlaw ledger. The same lock opens with high rank in the Iron Line or with the trust of the Open Range, so the player’s choice of side is also their choice of key.</p>
+</section>
+<section id="rules-as-patterns" class="level3" data-number="13.2.3">
+<h3 data-number="13.2.3" class="anchored" data-anchor-id="rules-as-patterns"><span class="header-section-number">13.2.3</span> Rules as patterns</h3>
+<p>These rules recur so often that they are worth writing down in a form you can reuse. Christopher Alexander’s <em>A Pattern Language</em> (1977) did this for buildings: each pattern pairs a recurring problem with a solution that can be applied many times without being applied the same way twice. <!-- CHECK: Alexander 1977, 253 patterns --> Staffan Björk and Jussi Holopainen’s <em>Patterns in Game Design</em> (2004) carried the idea to games and asked that each pattern record its consequences and its relations to other patterns. <!-- CHECK: Björk and Holopainen 2004 --></p>
+<p>The notebook behind this book keeps such cards, with three 2600 fields added: the cost on the console, the cartridge tier it needs, and where it is explained. Here is one, shortened.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Lock Before Key</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mechanism</td>
+<td>Let the player see a locked route before they can open it. They form a goal, remember the place and return with the key.</td>
+</tr>
+<tr class="even">
+<td>Examples</td>
+<td><em>Adventure</em>’s castle gates; <em>Metroid</em>’s doors</td>
+</tr>
+<tr class="odd">
+<td>Consequences</td>
+<td>Needs a readable landmark so the lock can be found again. Fails if the lock is forgettable or the return trip is long.</td>
+</tr>
+<tr class="even">
+<td>2600 cost</td>
+<td>One flag bit per lock; no extra screens</td>
+</tr>
+<tr class="odd">
+<td>Minimum tier</td>
+<td>4K</td>
+</tr>
+<tr class="even">
+<td>Relations</td>
+<td>Part of the gate graph. Conflicts with revealing the whole map at the start.</td>
+</tr>
+</tbody>
+</table>
+<p>The relations line is the useful part. Lock Before Key conflicts with a full map reveal, because a lock already marked on a complete map is no longer a discovery. That is a second reason <em>Long Haul</em> starts its chart dark: it gives the blind spot room to be a lock the player found.</p>
+</section>
+</section>
+<section id="ask-for-the-graph-before-the-screens" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="ask-for-the-graph-before-the-screens"><span class="header-section-number">13.3</span> Ask for the graph before the screens</h2>
+<p>A model asked for an open-world 2600 game will usually start with what it can show you: a kernel, a title screen, a room with a sprite in it. Screens are where a 2600 game’s cost lives, and they are the hardest part to throw away. The graph is cheap, and every rule above can be checked against it. So ask for the graph first, and do not let the model draw a screen until you have settled it.</p>
+<p>Here is the request, written to follow the brief (<a href="04-the-brief.html" class="quarto-xref"><span>Chapter 4</span></a>).</p>
+<pre><code>Before any code or screens, propose the gate graph for this game.
+
+Give it as three lists:
+1. Places: a short name for each, its region, and the one trait a
+   player would know it by (hue, playfield shape, landmark).
+2. Routes: from, to, and whether the route is one-way.
+3. Gates: the route each one sits on, its kind (item, ability,
+   power, knowledge, timing), and where its key is.
+
+Then check the graph against these rules and report each one as
+pass or fail, with the place or route that fails it:
+- There is a hub.
+- At every stage, at least two routes are open.
+- Every dead end holds a key, a secret or a view.
+- Every lock can be seen before its key is found.
+- At least one one-way route leads from far away back to the hub.
+- At least two keys can be found in either order.
+
+Finally, list every order in which the gates can be opened, and any
+order that leaves the game unwinnable. Count the flag bits the gates
+need.</code></pre>
+<p>The last paragraph asks the model to do something it is good at and you are slow at: enumerate every order. A softlock, where the game can no longer be won but has not ended, almost always shows up as an order nobody tried. <em>Adventure</em> guards against one kind with its magnet, which can pull a key back from a place the player cannot reach.</p>
+<section id="what-a-good-answer-looks-like" class="level3" data-number="13.3.1">
+<h3 data-number="13.3.1" class="anchored" data-anchor-id="what-a-good-answer-looks-like"><span class="header-section-number">13.3.1</span> What a good answer looks like</h3>
+<p>For a small game, a good answer is short. Here is the shape for a world of five areas, two gates and one shortcut.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  H[Hub] --&gt; A[Area A]
+  H --&gt; B[Area B]
+  A --&gt;|bridge found here| H
+  B --&gt;|key found here| H
+  H --&gt;|needs bridge and key| G[Goal]
+  G -.-&gt;|one-way shortcut| H
+  A --&gt; D["Dead end: secret room"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>Areas A and B can be visited in either order. The goal needs the bridge from A and the key from B. The dead end off A pays a secret. The shortcut from the goal region back to the hub means the second trip is short. Two flag bits hold the gates, one more holds the secret. Checked against the six rules, it passes all of them, and it does so with five places.</p>
+<p>When the model’s answer comes back larger, check it in this order. First, look for a stage with one open route; that is the corridor, and it is the most common failure. Next, look at each lock and ask where the player first sees it. If the answer is “when they arrive with the key”, the lock comes too late. Then look at the dead ends and ask what each one holds. Then look for the loop. A model will often produce a tree, with every route leading outward and nothing coming back.</p>
+<p>Push back in the graph’s own terms. “Stage two has one open route, through the swamp. Add a second route that does not need the lantern” is something a model can act on. “Make it feel more open” is not.</p>
+</section>
+<section id="settle-it-then-build-to-it" class="level3" data-number="13.3.2">
+<h3 data-number="13.3.2" class="anchored" data-anchor-id="settle-it-then-build-to-it"><span class="header-section-number">13.3.2</span> Settle it, then build to it</h3>
+<p>When the graph passes, write it into <code>docs/decisions.md</code> as settled. From then on, every screen the model builds is checked against it. A new room either sits on the graph or it is a change to the graph. Changes to the graph are your decisions, and each one goes in the log.</p>
+<p>The RetroVerse cartridges go one step further. Before any game logic goes into the ROM, a Python model plays whole games. <em>Long Haul</em>’s spine of eight waypoints, each needing something the open world provides, was checked this way. A computer captain that follows the spine, earning and upgrading until each waypoint opens, finished from every seed tried, 500 of 500, with a median of 106 days. That result says the graph can be finished from every starting galaxy. It says nothing about whether it is fun, which is what play is for (<a href="07-play-and-diagnose.html" class="quarto-xref"><span>Chapter 7</span></a>). <a href="05-directing-the-model.html" class="quarto-xref"><span>Chapter 5</span></a> and <a href="06-checking-the-work.html" class="quarto-xref"><span>Chapter 6</span></a> cover the model and the checks in detail.</p>
+</section>
+</section>
+<section id="diagnosis" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="diagnosis"><span class="header-section-number">13.4</span> Diagnosis</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What you notice</th>
+<th>The theory behind it</th>
+<th>What to tell the model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“I was stuck and couldn’t tell what I was missing.”</td>
+<td>A stage with one open route, and its gate gives no sign of its kind</td>
+<td>List the open routes at this stage. Add a second route, and make the blocking gate show whether it needs an item, an ability or a fact.</td>
+</tr>
+<tr class="even">
+<td>“I found the key long before I knew what it was for.”</td>
+<td>Key before lock</td>
+<td>Move the key behind the lock’s sight line, or let the player see the lock first from the hub.</td>
+</tr>
+<tr class="odd">
+<td>“I had to do everything in one exact order.”</td>
+<td>No flexible order; the graph is a chain</td>
+<td>Let two keys be found in either order, or let one lock open with either of two keys.</td>
+</tr>
+<tr class="even">
+<td>“The game became impossible to win and didn’t tell me.”</td>
+<td>Softlock: an order nobody tested</td>
+<td>List every order the gates can be opened in. For each key, show how it can be recovered if dropped somewhere unreachable.</td>
+</tr>
+<tr class="odd">
+<td>“Every gate was just another key.”</td>
+<td>One gate kind used everywhere</td>
+<td>Change two item gates to other kinds: one ability, one knowledge gate with its clue placed earlier.</td>
+</tr>
+<tr class="even">
+<td>“I never needed to go to that region.”</td>
+<td>An orphan node: a place with no key, secret or route that matters</td>
+<td>Give the region a key another region needs, or cut it and spend its screens elsewhere.</td>
+</tr>
+<tr class="odd">
+<td>“I couldn’t work out the puzzle without looking it up.”</td>
+<td>A knowledge gate with no fair clue (<em>Swordquest</em>)</td>
+<td>Name the clue for this gate and the screen where the player sees it before reaching the lock.</td>
+</tr>
+<tr class="even">
+<td>“The model keeps adding rooms I didn’t ask for.”</td>
+<td>Screens built before the graph was settled</td>
+<td>Stop. Draw the current graph from the code, compare it with <code>docs/decisions.md</code>, and list every place or route that differs.</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/michael-borck\.github\.io\/design-the-game-direct-ai");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/12-open-is-a-feeling.html" class="pagination-link" aria-label="Open Is a Feeling">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Open Is a Feeling</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/14-illusion-toolkit.html" class="pagination-link" aria-label="The Illusion Toolkit">
+        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">The Illusion Toolkit</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

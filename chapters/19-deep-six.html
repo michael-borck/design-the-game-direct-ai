@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Making Atari 2600 homebrew games by directing an AI model, with game theory as the language for judging and fixing them. Open worlds are the focus; the RetroVerse cartridges are the case files.">
+
+<title>19&nbsp; Six Cartridges, One Journey – Design the Game, Direct the AI</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/20-wake-diver.html" rel="next">
+<link href="../chapters/18-eliza-as-an-engine.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-37a0ccb6f5b9899fcb884e11bb6f7458.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../book-design.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/16-collateral-to-long-haul.html">Case files</a></li><li class="breadcrumb-item"><a href="../chapters/19-deep-six.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Six Cartridges, One Journey</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Design the Game, Direct the AI</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/michael-borck/design-the-game-direct-ai" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Design the Game, Direct the AI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../copyright.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Copyright</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Why the 2600</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-the-machine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The Machine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-standing-on-shoulders.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Standing on Shoulders</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-why-the-2600-suits-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Why the 2600 Suits Directing a Model</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">The loop</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-the-brief.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The Brief</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-directing-the-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Directing the Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-checking-the-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Checking the Model’s Work</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-play-and-diagnose.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Play and Diagnose</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Theory as diagnosis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-game-theory-on-the-2600.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Game Theory on the 2600</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-design-theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Design Theory That Fits in 4K</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-why-the-hits-hit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Why the Hits Hit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-why-the-misses-missed.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Why the Misses Missed</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Open worlds</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-open-is-a-feeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Open Is a Feeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-pillars-and-gates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Seven Pillars and a Gate Graph</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-illusion-toolkit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">The Illusion Toolkit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-the-retroverse-pattern.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The RetroVerse Pattern</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Case files</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-collateral-to-long-haul.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Collateral to Long Haul</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-life-as-an-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Life as an Engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-eliza-as-an-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">ELIZA as an Engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-deep-six.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Six Cartridges, One Journey</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-wake-diver.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Wake Diver</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-stellas-evolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Stella’s Evolution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-worlds-that-teach.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Worlds That Teach</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">The scene</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-a-studio-of-one.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">A Studio of One</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-after-the-awards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">After the Awards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-new-filters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">New Filters for Quality</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-genre-cards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Genre Cards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-diagnosis-table.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Diagnosis Table</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-playtest-kit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Playtest Kit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-provenance-card.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Provenance Card</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../acknowledgments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Acknowledgments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about-author.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About the Author</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#what-was-asked-for" id="toc-what-was-asked-for" class="nav-link active" data-scroll-target="#what-was-asked-for"><span class="header-section-number">19.1</span> What was asked for</a></li>
+  <li><a href="#what-the-model-built" id="toc-what-the-model-built" class="nav-link" data-scroll-target="#what-the-model-built"><span class="header-section-number">19.2</span> What the model built</a></li>
+  <li><a href="#what-the-theory-said-was-wrong" id="toc-what-the-theory-said-was-wrong" class="nav-link" data-scroll-target="#what-the-theory-said-was-wrong"><span class="header-section-number">19.3</span> What the theory said was wrong</a>
+  <ul class="collapse">
+  <li><a href="#the-carry-asked-too-much-of-the-games" id="toc-the-carry-asked-too-much-of-the-games" class="nav-link" data-scroll-target="#the-carry-asked-too-much-of-the-games"><span class="header-section-number">19.3.1</span> The carry asked too much of the games</a></li>
+  <li><a href="#rules-for-feel-that-nobody-checked" id="toc-rules-for-feel-that-nobody-checked" class="nav-link" data-scroll-target="#rules-for-feel-that-nobody-checked"><span class="header-section-number">19.3.2</span> Rules for feel that nobody checked</a></li>
+  <li><a href="#four-kilobytes-one-verb-and-the-price-of-a-family" id="toc-four-kilobytes-one-verb-and-the-price-of-a-family" class="nav-link" data-scroll-target="#four-kilobytes-one-verb-and-the-price-of-a-family"><span class="header-section-number">19.3.3</span> Four kilobytes, one verb, and the price of a family</a></li>
+  <li><a href="#a-claim-the-build-had-not-earned" id="toc-a-claim-the-build-had-not-earned" class="nav-link" data-scroll-target="#a-claim-the-build-had-not-earned"><span class="header-section-number">19.3.4</span> A claim the build had not earned</a></li>
+  </ul></li>
+  <li><a href="#what-changed" id="toc-what-changed" class="nav-link" data-scroll-target="#what-changed"><span class="header-section-number">19.4</span> What changed</a>
+  <ul class="collapse">
+  <li><a href="#what-joins-six-cartridges-with-no-shared-memory" id="toc-what-joins-six-cartridges-with-no-shared-memory" class="nav-link" data-scroll-target="#what-joins-six-cartridges-with-no-shared-memory"><span class="header-section-number">19.4.1</span> What joins six cartridges with no shared memory</a></li>
+  <li><a href="#the-collection" id="toc-the-collection" class="nav-link" data-scroll-target="#the-collection"><span class="header-section-number">19.4.2</span> The collection</a></li>
+  <li><a href="#where-it-stands" id="toc-where-it-stands" class="nav-link" data-scroll-target="#where-it-stands"><span class="header-section-number">19.4.3</span> Where it stands</a></li>
+  </ul></li>
+  <li><a href="#what-to-carry-forward" id="toc-what-to-carry-forward" class="nav-link" data-scroll-target="#what-to-carry-forward"><span class="header-section-number">19.5</span> What to carry forward</a></li>
+  <li><a href="#diagnosis" id="toc-diagnosis" class="nav-link" data-scroll-target="#diagnosis"><span class="header-section-number">19.6</span> Diagnosis</a></li>
+  </ul>
+<div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://2600.retroverse.studio/"><i class="bi bi-globe2"></i>RetroVerse 2600</a></li><li><a href="https://books.borck.education"><i class="bi bi-collection"></i>All Books</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/16-collateral-to-long-haul.html">Case files</a></li><li class="breadcrumb-item"><a href="../chapters/19-deep-six.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Six Cartridges, One Journey</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-deep-six" class="quarto-section-identifier"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Six Cartridges, One Journey</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>Six plain 4K carts that play alone and add up to one trip through the Earth.</p>
+</blockquote>
+<p><em>The Deep Six</em> is six Atari 2600 games, each a plain 4K cartridge: 4,096 bytes of ROM, the console’s 128 bytes of RAM, no bankswitching and no extra chip. Together they make one trip through the world. <em>Soundings</em> takes a submarine down a trench. <em>Downclimb</em> goes down a shaft on ropes, <em>Undercut</em> digs through the rock, and <em>Piton</em> swings round a ring of chambers at the centre on a rope, with no jump button. <em>Rail Ghost</em> rides a mine cart outward, and <em>Cloudbase</em> climbs into the far-side sky under a canopy.</p>
+<p>Earlier chapters have used some of the series’ decisions: <em>Undercut</em>’s playtests in <a href="07-play-and-diagnose.html" class="quarto-xref"><span>Chapter 7</span></a> and <a href="08-game-theory-on-the-2600.html" class="quarto-xref"><span>Chapter 8</span></a>, <em>Rail Ghost</em>’s lamp in <a href="07-play-and-diagnose.html" class="quarto-xref"><span>Chapter 7</span></a>, and the build gates in <a href="06-checking-the-work.html" class="quarto-xref"><span>Chapter 6</span></a>. This case file takes the series as one design problem: six cartridges that can pass nothing to one another, meant to feel like one work. As in <a href="16-collateral-to-long-haul.html" class="quarto-xref"><span>Chapter 16</span></a>, decisions are quoted by number and credited to Michael where the log does.</p>
+<section id="what-was-asked-for" class="level2" data-number="19.1">
+<h2 data-number="19.1" class="anchored" data-anchor-id="what-was-asked-for"><span class="header-section-number">19.1</span> What was asked for</h2>
+<p>The series began on 2026-11-27 as a concept note by Michael: six game ideas that fit 4K, and one shared kernel scaffold for all of them. Its design rule came from <em>River Raid</em> and <em>Pitfall!</em>: “never store a level” (<a href="04-the-brief.html" class="quarto-xref"><span>Chapter 4</span></a>). Each idea came with one trick that would make it fit, such as trench walls seen only after a sonar ping, or 255 rooms stepped through with <em>Pitfall!</em>’s reversible counter. The six had working titles, Undertow, Undermine, Tether, Terminal Velocity, Rail Ghost and Long Fall, and nothing linked them.</p>
+<p>Two more asks came the same day. Decision 3 records that Michael chose “a continuous story across the manuals, a web hub with a map and browser play, and a result in each cart that sets the start of the next.” Decision 13 records the goal behind it. He “wants a player to feel that each cart is part of a bigger world, and wants the games polished to feel modern.”</p>
+<p>So the brief had three parts that pull against each other. Each game must fit in 4K on its own. The six must feel like one work. And each must play like a game made now.</p>
+</section>
+<section id="what-the-model-built" class="level2" data-number="19.2">
+<h2 data-number="19.2" class="anchored" data-anchor-id="what-the-model-built"><span class="header-section-number">19.2</span> What the model built</h2>
+<p>The first thing the model produced was a feasibility review, before any code. It searched for prior art game by game and found that two of the ideas already existed in 4K. <em>Ping</em>, a 2013 homebrew, revealed an invisible cave with a sonar ping, and <em>Dwarf</em> (2022) dug downward with no boulders. Four of the six working titles collided with existing games. The review also measured the concept’s scaffold. It did not assemble as written. It came to 551 bytes where the note said 450 to 500, drew sprite 1 a line late on the left of the screen, and could show two moving things where five of the six games needed more. Decision 6 replaced it with three kernels, called Band, Cave and Grid (<a href="06-checking-the-work.html" class="quarto-xref"><span>Chapter 6</span></a> has the harness that measured it).</p>
+<p>The review’s line on claims is worth keeping beside any 4K brief. The honest pitch, it said, is “closer to ‘the versions people said would fit but nobody built, with proof that they work’ than to ‘what nobody thought possible’.” It also advised releasing one game at a time, finished properly (<a href="24-after-the-awards.html" class="quarto-xref"><span>Chapter 24</span></a>).</p>
+<p>Then came a series bible, engine and verification specs, six game specs and a handoff brief. The bible wrote decision 3’s link as a carry. Each cart would grade a finished run with a mark of one to four pips, and each manual would tell the player to start the next cart on the game number that matched their mark. Two RAM addresses, <code>$80</code> for the mark and <code>$81</code> for the game number, would be the same in all six. The build started at the centre with <em>Piton</em>, because no grapple game with momentum turned up on the 2600 at any size, and its kernel was the least risky (decision 4).</p>
+<p>By the README and the log in early December 2026, four of the six could be played from start to finish.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>No.</th>
+<th>Cartridge</th>
+<th>What you do</th>
+<th>Kernel</th>
+<th>Status</th>
+<th>ROM free of 4,064</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Soundings</td>
+<td>Dive a trench you can only see by sonar</td>
+<td>Band</td>
+<td>Plays from title to the hatch, with sound, a manual and a page</td>
+<td>416</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Downclimb</td>
+<td>Climb down 16 levels for a shovel, then climb back out</td>
+<td>Cave</td>
+<td>Plays from title to the shovel and out of the hatch, with a manual and a page</td>
+<td>202</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Undercut</td>
+<td>Dig through dirt that remembers, dropping boulders on what follows</td>
+<td>Grid</td>
+<td>Plays to the breakthrough, after two rounds of Michael’s play</td>
+<td>239</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Piton</td>
+<td>Cross a ring of 255 chambers on a rope, with no jump</td>
+<td>Cave</td>
+<td>M0 to M6 done and gates 1 to 8 pass; a real console and Michael’s tuning are left</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Rail Ghost</td>
+<td>Ride a mine cart over three rails by lamplight, beside the ghost of your last run</td>
+<td>Band</td>
+<td>Can be ridden to daylight; the ghost, title card, ending and most sound are still to come</td>
+<td>450</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Cloudbase</td>
+<td>Climb 11,900 feet on rising air you cannot see</td>
+<td>Band</td>
+<td>Spec only</td>
+<td>none built</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="what-the-theory-said-was-wrong" class="level2" data-number="19.3">
+<h2 data-number="19.3" class="anchored" data-anchor-id="what-the-theory-said-was-wrong"><span class="header-section-number">19.3</span> What the theory said was wrong</h2>
+<p>Four problems came out of the logs: the series’ shape, the rules for feel, the budget and one claim.</p>
+<section id="the-carry-asked-too-much-of-the-games" class="level3" data-number="19.3.1">
+<h3 data-number="19.3.1" class="anchored" data-anchor-id="the-carry-asked-too-much-of-the-games"><span class="header-section-number">19.3.1</span> The carry asked too much of the games</h3>
+<p>Later the same day, Michael asked whether linking all six was “trying too hard”. The log names two strains that had shown up while the specs were written: “Low Pull is in the set mainly to give the story a top, and Piton runs sideways, so it needed an invented reason to sit at the bottom of a descent.” It also noted that Low Pull’s skydiving “feels done before”, as <em>Sky Diver</em> and <em>Parachute</em> had shown.</p>
+<p>In design terms, the series’ link had started to dictate the games. A story of six descents kept a mechanic done twice before, to give it a top, and needed an excuse for <em>Piton</em>, whose gap in the 2600’s library was the cleanest of the six. The carry added a second cost. It made each cart’s start depend on another cart, on a console that, as decision 30 later put it, “runs one cartridge at a time, so nothing on the console can pass from one game to the next.” Anyone who started anywhere but cart one would begin with a question.</p>
+<p>The fix came from Michael as decision 12: “dig all the way through the world and come out the other side”. The new shape fitted the games already designed. At the centre of the world there is nowhere deeper to go, so <em>Piton</em>’s ring of chambers belongs in the middle. The series ends in daylight on the far side, and the sky comes last, as a climb. Low Pull was cut, and Cloudbase is “Low Pull turned over”: it keeps the canopy and the wind and drops the free fall and the ripcord.</p>
+<p>Decision 13 then said what the link was for: “one person, one world and one trip. It is not saved data.” The carry went on hold, and the bible gives the reason: “The author then asked whether linking the carts that tightly was trying too hard, and it probably was.” One game bent the other way. <em>Downclimb</em> is built round climbing back out, so Michael kept its return trip and the story gave it a reason (decision 14, in <a href="09-design-theory.html" class="quarto-xref"><span>Chapter 9</span></a>).</p>
+<p>When a series’ shape strains its games, give the model the strain and ask for shapes before changes:</p>
+<pre><code>Here are the six games and the one thing each does. The story makes
+two of them fit badly: [say which and why]. Propose three shapes for
+the trip where every game's verb suits its place. For each, say which
+game changes, what it loses, and what the manuals would have to say.
+Don't change any game yet.</code></pre>
+</section>
+<section id="rules-for-feel-that-nobody-checked" class="level3" data-number="19.3.2">
+<h3 data-number="19.3.2" class="anchored" data-anchor-id="rules-for-feel-that-nobody-checked"><span class="header-section-number">19.3.2</span> Rules for feel that nobody checked</h3>
+<p>Decision 13 turned “feel modern” into ten rules, from one figure in one colour to presses that count a few frames early, no flicker to forgive, and a first part of every world that teaches. <a href="09-design-theory.html" class="quarto-xref"><span>Chapter 9</span></a> and <a href="10-why-the-hits-hit.html" class="quarto-xref"><span>Chapter 10</span></a> read them as flow and as habits of the hits. The log’s status line shows what happened to them: “The rules under it are proposed. No game spec has been checked against them yet.” It also says “Each rule costs tens of bytes, not hundreds. None has been costed game by game.”</p>
+<p>Four games were built with the rules in that state, and Michael’s play found them broken one at a time. In <em>Piton</em> he lost a life and could not tell why (decision 28). The physics model showed two deaths with no visible cause: rock knocked loose by your own throw, and a landing too hard. His ruling was that any landing is safe, because “it is too hard to see coming.” By the next game the log treated that as a rule of its own: “Decision 28 says nothing may cost the player that they could not see coming” (decision 45). <em>Downclimb</em>’s cave was laid out again so that the player sees a drop before taking it. <em>Undercut</em>’s first play, in <a href="07-play-and-diagnose.html" class="quarto-xref"><span>Chapter 7</span></a>, found a hit with no visible penalty.</p>
+<p>Playing <em>Rail Ghost</em>, Michael said “it currently feels like I’m sitting on a stationary shelf, not a track” (decision 67). The sleepers now slide under the cart, and left and right nudge it forward and back “with weight, as decision 13 asks”. The cart’s speed builds a little each frame up to three quarters of a pixel while the stick is held, and drifts back to rest when it is let go.</p>
+<p>Each was a rule already on the list, found broken by play. The first spec to be checked against the list was <em>Rail Ghost</em>’s, in its revision pass: “Decision 13’s rules, applied for the first time to an older spec” (decision 63). That pass moved the ghost from player 1 to player 0, because sharing player 1 “would have made gaps and beams flicker, against decision 13.” It gave the line a teaching opening: plain rail to segment 7, gaps from 8, beams from 24, the first junction alone at 40 and barricades from 56 (decision 65), and let a press count a few frames early. Only <em>Cloudbase</em>’s spec was written with the rules in mind from the start.</p>
+<p>A rule list given to a model is worth as much as the check that goes with it. Ask for the audit by name:</p>
+<pre><code>Check this spec against decision 13, one rule at a time. For each rule
+say met, not met or exempt, and quote the line of the spec that shows
+it. For each one not met, give the cheapest fix and its cost in bytes
+of ROM and RAM. Don't change the spec until I've chosen.</code></pre>
+</section>
+<section id="four-kilobytes-one-verb-and-the-price-of-a-family" class="level3" data-number="19.3.3">
+<h3 data-number="19.3.3" class="anchored" data-anchor-id="four-kilobytes-one-verb-and-the-price-of-a-family"><span class="header-section-number">19.3.3</span> Four kilobytes, one verb, and the price of a family</h3>
+<p>4K forces a game down to one verb, and the four play pages on the series site are headed with theirs: dive, climb, dig and swing. The specs cut further than the concept had. Undertow was sketched as a vertical shooter, and <em>Soundings</em> has “no shooting and no lives. Oxygen is the only meter” (decision 11). <em>Piton</em> has no jump. <em>Undercut</em> moves by whole cells and allows one thing per row. <a href="10-why-the-hits-hit.html" class="quarto-xref"><span>Chapter 10</span></a> shows why one verb is good design as well as cheap code.</p>
+<p>The budget was still tighter than the specs believed. <em>Rail Ghost</em>’s revision pass looked back over the four built games: “Every game so far used 1.8 to 2.0 times its spec’s estimate.” The concept had promised about 3.5K free above its scaffold. <em>Piton</em>’s physics alone took about 1,700 bytes where its spec budgeted 900 (decision 23).</p>
+<p>Here the series cost the games something. The joins between carts are code, and every cart pays for its own copy. On 2026-12-01 Michael asked for all six title screens in one style “so it feels like a family” (decision 60). He chose rainbow stripes, a nod to Activision’s, then found the first card “consistent, strong but a little bland” and asked for the figure and each game’s relic on it (decision 61). The card’s code grew from 75 bytes to 180. The ledgers show what the family look cost each built cart, in bytes.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cartridge</th>
+<th>The title card and name</th>
+<th>The figure and relic on the card</th>
+<th>The relic on the ending</th>
+<th>ROM free after</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Soundings</td>
+<td>114</td>
+<td>115</td>
+<td>already built</td>
+<td>416</td>
+</tr>
+<tr class="even">
+<td>Downclimb</td>
+<td>175</td>
+<td>105</td>
+<td>already built</td>
+<td>202</td>
+</tr>
+<tr class="odd">
+<td>Undercut</td>
+<td>120</td>
+<td>115</td>
+<td>36</td>
+<td>239</td>
+</tr>
+<tr class="even">
+<td>Piton</td>
+<td>137, and 33 for the rolling rainbow</td>
+<td>84 with the lantern on the ending</td>
+<td>in the 84</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p><em>Piton</em> could afford its share only after two shrinking passes, of 151 bytes and 80, each run beside the old ROM frame by frame to prove that nothing a player can see, hear or do had changed. <em>Rail Ghost</em> has 450 bytes free and needs about 530 for the ghost, the card, the ending and the last sounds. Decision 70 sets the order. A shrinking pass comes first. If it finds too little, the stepped pool of lamplight goes, about 170 bytes, and only after asking Michael. “The ghost goes last: it is the game’s name.”</p>
+</section>
+<section id="a-claim-the-build-had-not-earned" class="level3" data-number="19.3.4">
+<h3 data-number="19.3.4" class="anchored" data-anchor-id="a-claim-the-build-had-not-earned"><span class="header-section-number">19.3.4</span> A claim the build had not earned</h3>
+<p><em>Soundings</em>’ spec claims a dive that can be played by ear. Decision 42 tested it with a scripted listener given only the sound registers, which reached the floor in 137 seconds. Decision 43 then moved the eels’ timing by one frame, and none of six listeners reached the hatch. The log says so plainly: “The dive cannot yet be made by ear, and decision 42 said it could. That one listener reached the floor was luck.”</p>
+<p>The test now asks only that all six reach 4,000 fathoms. The spec’s claim stands as not earned, and what would earn it (cheaper eels, fewer of them or a smaller claim) is Michael’s to choose. <em>Rail Ghost</em>’s listener, by contrast, rides to daylight on all four lines with the lamp out (decision 70).</p>
+</section>
+</section>
+<section id="what-changed" class="level2" data-number="19.4">
+<h2 data-number="19.4" class="anchored" data-anchor-id="what-changed"><span class="header-section-number">19.4</span> What changed</h2>
+<section id="what-joins-six-cartridges-with-no-shared-memory" class="level3" data-number="19.4.1">
+<h3 data-number="19.4.1" class="anchored" data-anchor-id="what-joins-six-cartridges-with-no-shared-memory"><span class="header-section-number">19.4.1</span> What joins six cartridges with no shared memory</h3>
+<p>With the carry on hold, everything that makes the six one work has to live in each cart, or in the player.</p>
+<p><strong>One figure.</strong> The same small figure, ten rows tall, is the climber in <em>Downclimb</em> and <em>Piton</em> and the digger in <em>Undercut</em>, and stands on each finished title card. He is never named. Off the screen, decision 58 fixes his look as “a yellow suit and a full yellow helmet with a dark visor”, with the face never seen. Holding that rule with an image model was harder than holding it in code. Asked for a “digger”, the image model painted digging machines; asked for an “explorer”, it showed his face (decision 56). <em>Downclimb</em>’s first box showed the face through the visor and was painted again. Decision 58 records the lesson: “Asking the model for no face is not enough on its own.”</p>
+<p><strong>One sound.</strong> The bible makes the two-note ping from <em>Soundings</em> the series’ sound: it opens every title screen, and it carries one meaning from cart to cart. In <em>Piton</em> the pitch register was too coarse to tell distance well, so the ping gained an answer: two notes when you came in heading the shorter way, one when you did not (decision 27). <em>Downclimb</em>’s ping leads to the shovel the same way: “Two notes mean nearer than the last ping, one note further or the same, as in Piton” (decision 47). In <em>Soundings</em>, below 5,900 fathoms, a ping is answered from below. <em>Cloudbase</em>’s spec ends the series on the ping, answered. The cartridges share no memory, so the player carries the convention from one cart to the next.</p>
+<p><strong>The relics.</strong> Decision 13 asked that the last screen of one cart be the first of the next. Decision 57 made that concrete with an object. Michael asked whether each game could end on the thing the next one needs, with <em>Cloudbase</em> handing back to <em>Soundings</em> so that the six make a circle. He chose the lantern and the sounding lead himself on 2026-12-01.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cartridge</th>
+<th>Ends on</th>
+<th>Next</th>
+<th>On the ending screen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Soundings</td>
+<td>The hatch in the trench floor at 6,000 fathoms</td>
+<td>Downclimb</td>
+<td>Built: the submarine rests on it</td>
+</tr>
+<tr class="even">
+<td>Downclimb</td>
+<td>The diggers’ shovel</td>
+<td>Undercut</td>
+<td>Built: you carry it out of the hatch</td>
+</tr>
+<tr class="odd">
+<td>Undercut</td>
+<td>A rope tied to a piton, caught as the floor gives way</td>
+<td>Piton</td>
+<td>Built: he hangs from it</td>
+</tr>
+<tr class="even">
+<td>Piton</td>
+<td>A lantern at the end of a rail in the roof</td>
+<td>Rail Ghost</td>
+<td>Built: he holds it</td>
+</tr>
+<tr class="odd">
+<td>Rail Ghost</td>
+<td>A canopy folded at the mine mouth</td>
+<td>Cloudbase</td>
+<td>Planned in its spec</td>
+</tr>
+<tr class="even">
+<td>Cloudbase</td>
+<td>A sounding lead let down through the cloud</td>
+<td>Soundings</td>
+<td>In the bible; <em>Cloudbase</em>’s spec, written earlier, does not yet mention it</td>
+</tr>
+</tbody>
+</table>
+<p>Nothing is carried in the cartridge. The relic is on the last screen and in the manual, and the next game starts with it the same way every time, so each game still stands alone and can be played in any order. An object is a cheap way to keep the rule: <em>Undercut</em>’s piton cost 36 bytes. <em>Piton</em>, built before the relics were chosen, still opens with the climber on a ledge in its first chamber, and the bible has him arrive hanging from a rope. <em>Rail Ghost</em>’s spec is the first to plan a literal match. Its first screen is to be <em>Piton</em>’s rail end with the lantern hanging from it, and the cart waiting underneath.</p>
+<p>Under the chain runs a question the series leaves open: the pick in <em>Undercut</em>’s cavern and the cut stones in <em>Piton</em> say that someone came this way first.</p>
+<p><strong>Shared habits.</strong> Every cart uses SELECT for the game number and the left difficulty switch in the same way (decision 70). Every manual and game page has a section called “Where this cartridge fits”, with the six in order and what comes before and after (decision 34). Every cart keeps the mark at <code>$80</code> and the game number at <code>$81</code>. In the bible’s words, those addresses “cost nothing and would let a hub read a result later.”</p>
+<p>Michael’s own view of what holds it together is in decision 45. The log records him saying that none of the six games is unlike everything else, and that the story running through them is what makes them. He also likes the one figure being reused.</p>
+</section>
+<section id="the-collection" class="level3" data-number="19.4.2">
+<h3 data-number="19.4.2" class="anchored" data-anchor-id="the-collection"><span class="header-section-number">19.4.2</span> The collection</h3>
+<p>Decision 50 lifted the hold on the carry for one thing. Michael wanted all six behind a menu where a game stays greyed out until the one before it is finished, within a limit: “Each game still has to push plain 4K on its own. A collection holds the games and does not change what they are.”</p>
+<p>First comes a page on the site that reads the mark at <code>$80</code> and opens the next game once a run ends with a mark of 1 or more. Later comes a 32K cartridge: each game in a 4K bank of its own, byte for byte its single cartridge except for a few bytes that hand back to the menu. A cartridge keeps nothing once the console is off, so a finished game shows a short password, kept in the menu’s bank. Decision 50 keeps the line it drew: “Nothing a player carries in one game changes how the next one starts.”</p>
+</section>
+<section id="where-it-stands" class="level3" data-number="19.4.3">
+<h3 data-number="19.4.3" class="anchored" data-anchor-id="where-it-stands"><span class="header-section-number">19.4.3</span> Where it stands</h3>
+<p>The table near the start gives each game’s state, with two things to add. <em>Rail Ghost</em>’s latest build, decision 70, is recorded as not yet played by Michael. <em>Cloudbase</em>’s model review is set to ask “whether turning back and forth through a column you cannot see is fun, or only fiddly.”</p>
+<p>The log records no run on a real console yet. <em>Undercut</em>’s kernel depends on a store that must land on cycle 48 exactly, which has been checked in two emulators and not on hardware (decision 35). No outside player has reported on any of the six through the kit in <a href="../appendices/c-playtest-kit.html" class="quarto-xref"><span>Appendix C</span></a>.</p>
+</section>
+</section>
+<section id="what-to-carry-forward" class="level2" data-number="19.5">
+<h2 data-number="19.5" class="anchored" data-anchor-id="what-to-carry-forward"><span class="header-section-number">19.5</span> What to carry forward</h2>
+<p>When a series’ story makes a game fit badly, change the story before the game. Decision 12 turned a descent into a trip through the world, and cut the one game that was there only to give the story a top.</p>
+<p>Join a series through what the player sees and hears. A figure, a sound with one meaning, an object on the last screen and a manual section need no save and leave each cart standing alone. On the 2600 nothing else can pass between cartridges.</p>
+<p>Budget the joins from the first spec. The family look cost <em>Soundings</em>, <em>Downclimb</em> and <em>Undercut</em> between 229 and 280 bytes each, and <em>Piton</em> had to be squeezed twice to afford it. In a series where every game ran to about twice its estimate, those bytes are better planned than found.</p>
+<p>Write rules for feel as checks. Decision 13’s list was sound, and four games were built before any spec was held to it.</p>
+<p>Say when a claim is not earned. One listener reaching the floor looked like proof until a one-frame change showed it was luck, and the log kept both entries.</p>
+</section>
+<section id="diagnosis" class="level2" data-number="19.6">
+<h2 data-number="19.6" class="anchored" data-anchor-id="diagnosis"><span class="header-section-number">19.6</span> Diagnosis</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What you notice</th>
+<th>The theory behind it</th>
+<th>What to tell the model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“Each cart feels like it came from a different studio.”</td>
+<td>A series with no shared signs</td>
+<td>Give every cart the same figure in one colour, the same opening sound and one title card. Put their bytes in each ROM budget before the stretch list.</td>
+</tr>
+<tr class="even">
+<td>“The story makes this game do something it doesn’t want to.”</td>
+<td>The series’ shape dictates a mechanic (Low Pull at the top, a sideways <em>Piton</em>)</td>
+<td>Propose shapes of the trip in which every game’s verb suits its place, before changing any game.</td>
+</tr>
+<tr class="odd">
+<td>“I finished the first cart and the second doesn’t know.”</td>
+<td>A link built on saved state the console cannot carry</td>
+<td>Hand over through the last screen, an object and the manual. Keep the result at a fixed RAM address in case a collection reads it later.</td>
+</tr>
+<tr class="even">
+<td>“We wrote rules for feel, and play keeps finding them broken.”</td>
+<td>A rule list never checked against the specs (decision 13)</td>
+<td>Audit each spec against the rules one at a time, with the cheapest fix and its cost in bytes, before the next milestone.</td>
+</tr>
+<tr class="odd">
+<td>“It feels like sitting on a shelf, not riding.”</td>
+<td>Travel with no motion under the player and no weight in the controls</td>
+<td>Move something under the player at the speed of travel. Give free movement a fraction byte that builds and decays.</td>
+</tr>
+<tr class="even">
+<td>“The same sound means something different in each cart.”</td>
+<td>A series convention that is not held</td>
+<td>Give one sound one meaning everywhere: two notes for nearer, one for further.</td>
+</tr>
+<tr class="odd">
+<td>“Half the game is still to build and the bytes are gone.”</td>
+<td>Spec estimates that run 1.8 to 2 times low</td>
+<td>Double the spec’s byte estimates. List in order what goes first if it does not fit, and name what goes last.</td>
+</tr>
+<tr class="even">
+<td>“The manual says it can be played by ear, and I can’t.”</td>
+<td>A claim earned once, by luck</td>
+<td>Run the claim’s test with several players and small timing changes. Call it not earned until all of them pass.</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/michael-borck\.github\.io\/design-the-game-direct-ai");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/18-eliza-as-an-engine.html" class="pagination-link" aria-label="ELIZA as an Engine">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">ELIZA as an Engine</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/20-wake-diver.html" class="pagination-link" aria-label="Wake Diver">
+        <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Wake Diver</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

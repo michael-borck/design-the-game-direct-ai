@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Making Atari 2600 homebrew games by directing an AI model, with game theory as the language for judging and fixing them. Open worlds are the focus; the RetroVerse cartridges are the case files.">
+
+<title>17&nbsp; Life as an Engine – Design the Game, Direct the AI</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/18-eliza-as-an-engine.html" rel="next">
+<link href="../chapters/16-collateral-to-long-haul.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-37a0ccb6f5b9899fcb884e11bb6f7458.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../book-design.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/16-collateral-to-long-haul.html">Case files</a></li><li class="breadcrumb-item"><a href="../chapters/17-life-as-an-engine.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Life as an Engine</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Design the Game, Direct the AI</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/michael-borck/design-the-game-direct-ai" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Design the Game, Direct the AI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../copyright.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Copyright</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Why the 2600</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-the-machine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The Machine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-standing-on-shoulders.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Standing on Shoulders</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-why-the-2600-suits-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Why the 2600 Suits Directing a Model</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">The loop</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-the-brief.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The Brief</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-directing-the-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Directing the Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-checking-the-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Checking the Model’s Work</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-play-and-diagnose.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Play and Diagnose</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Theory as diagnosis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-game-theory-on-the-2600.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Game Theory on the 2600</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-design-theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Design Theory That Fits in 4K</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-why-the-hits-hit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Why the Hits Hit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-why-the-misses-missed.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Why the Misses Missed</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Open worlds</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-open-is-a-feeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Open Is a Feeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-pillars-and-gates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Seven Pillars and a Gate Graph</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-illusion-toolkit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">The Illusion Toolkit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-the-retroverse-pattern.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The RetroVerse Pattern</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Case files</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-collateral-to-long-haul.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Collateral to Long Haul</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-life-as-an-engine.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Life as an Engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-eliza-as-an-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">ELIZA as an Engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-deep-six.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Six Cartridges, One Journey</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-wake-diver.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Wake Diver</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-stellas-evolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Stella’s Evolution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-worlds-that-teach.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Worlds That Teach</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">The scene</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-a-studio-of-one.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">A Studio of One</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-after-the-awards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">After the Awards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-new-filters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">New Filters for Quality</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-genre-cards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Genre Cards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-diagnosis-table.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Diagnosis Table</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-playtest-kit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Playtest Kit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-provenance-card.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Provenance Card</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../acknowledgments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Acknowledgments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about-author.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About the Author</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#where-b3s23-started" id="toc-where-b3s23-started" class="nav-link active" data-scroll-target="#where-b3s23-started"><span class="header-section-number">17.1</span> Where B3/S23 started</a></li>
+  <li><a href="#what-was-asked-for" id="toc-what-was-asked-for" class="nav-link" data-scroll-target="#what-was-asked-for"><span class="header-section-number">17.2</span> What was asked for</a></li>
+  <li><a href="#what-the-model-built" id="toc-what-the-model-built" class="nav-link" data-scroll-target="#what-the-model-built"><span class="header-section-number">17.3</span> What the model built</a></li>
+  <li><a href="#what-the-theory-said-was-wrong" id="toc-what-the-theory-said-was-wrong" class="nav-link" data-scroll-target="#what-the-theory-said-was-wrong"><span class="header-section-number">17.4</span> What the theory said was wrong</a>
+  <ul class="collapse">
+  <li><a href="#a-rule-with-nothing-at-stake-is-a-toy" id="toc-a-rule-with-nothing-at-stake-is-a-toy" class="nav-link" data-scroll-target="#a-rule-with-nothing-at-stake-is-a-toy"><span class="header-section-number">17.4.1</span> A rule with nothing at stake is a toy</a></li>
+  <li><a href="#balance-you-cannot-hand-tune" id="toc-balance-you-cannot-hand-tune" class="nav-link" data-scroll-target="#balance-you-cannot-hand-tune"><span class="header-section-number">17.4.2</span> Balance you cannot hand-tune</a></li>
+  <li><a href="#what-a-grid-costs-to-see" id="toc-what-a-grid-costs-to-see" class="nav-link" data-scroll-target="#what-a-grid-costs-to-see"><span class="header-section-number">17.4.3</span> What a grid costs to see</a></li>
+  </ul></li>
+  <li><a href="#what-changed" id="toc-what-changed" class="nav-link" data-scroll-target="#what-changed"><span class="header-section-number">17.5</span> What changed</a></li>
+  <li><a href="#what-to-carry-forward" id="toc-what-to-carry-forward" class="nav-link" data-scroll-target="#what-to-carry-forward"><span class="header-section-number">17.6</span> What to carry forward</a></li>
+  <li><a href="#diagnosis" id="toc-diagnosis" class="nav-link" data-scroll-target="#diagnosis"><span class="header-section-number">17.7</span> Diagnosis</a></li>
+  </ul>
+<div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://2600.retroverse.studio/"><i class="bi bi-globe2"></i>RetroVerse 2600</a></li><li><a href="https://books.borck.education"><i class="bi bi-collection"></i>All Books</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/16-collateral-to-long-haul.html">Case files</a></li><li class="breadcrumb-item"><a href="../chapters/17-life-as-an-engine.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Life as an Engine</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-life-as-an-engine" class="quarto-section-identifier"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Life as an Engine</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>Conway’s four rules can run a toy, a falling-block game and a pet in a jar.</p>
+</blockquote>
+<p>John Conway’s Game of Life, from 1970, fits in one line. An empty cell with exactly three live neighbours is born, a live cell with two or three survives, and every other live cell dies. Hobbyists write it as B3/S23. Three RetroVerse cartridges run on that line. <em>B3/S23</em> is Life itself, with two-player and four-colour games added. <em>Still Life</em> is a falling-block game in which every landed piece comes alive. <em>Agar</em> began as a pet in a jar and is becoming a game of breeding strains and setting them to fight.</p>
+<p>The case-file shape is the one from <a href="16-collateral-to-long-haul.html" class="quarto-xref"><span>Chapter 16</span></a>. The question running through all three is what an engine borrowed from mathematics gives a designer, and what it costs. Decisions are quoted by number and credited to Michael where the logs credit him.</p>
+<section id="where-b3s23-started" class="level2" data-number="17.1">
+<h2 data-number="17.1" class="anchored" data-anchor-id="where-b3s23-started"><span class="header-section-number">17.1</span> Where B3/S23 started</h2>
+<p>The folder Michael handed the model held one program: a Life for the 2600 written in 2013, 32 by 16 cells, on a 4K cartridge with a Superchip. Its header is an unfilled template, “PROGRAMMED BY (insert name here)”. Michael recalls receiving it from its author by private message on the AtariAge forum, with permission to use it. The message has not been found, so that permission rests on his memory. The author is very probably RevEng, who described a program like it on AtariAge in 2015: a 32 by 16 world that wraps at the edges, an editor, and start-up patterns of gliders colliding. The program matches each point. It is not yet confirmed with him, and the public README says “very probably” for that reason.</p>
+<p>Michael had tried the idea before. In December 2019 he disassembled CommaVid’s <em>Video Life</em>, the first Life on the console. In August 2022 he sketched a Life in batari Basic, an 8bitworkshop playfield sample with nine lines added, whose generation step only flipped every pixel.</p>
+<p>The log turns that history into rules. Permission to use a program is not permission to publish it, so the 2013 code stays out of the public repository (decision 12). Michael put the test for crediting it as the inspiration simply: “If we share no code then we are safe” (decision 9). A file removed in a later commit stays readable in the earlier ones, so the public repository was started fresh and the 2013 files are in none of its commits (decision 8). They live in a private repository with a log of where each thing came from. The history file credits two ideas learned from reading the program: two colours on alternate scanlines, and sound made from the grid.</p>
+<p>One claim was withdrawn. An early draft of the feasibility review said the new engine ran “ten times” faster than the 2013 code. The figure came from reading the source, and nobody had timed it. Once a name was attached, the docs stopped claiming any speed advantage (decision 9). That is the habit the provenance card asks for (<a href="../appendices/d-provenance-card.html" class="quarto-xref"><span>Appendix D</span></a>): say what you built on, and claim only what someone else can check.</p>
+</section>
+<section id="what-was-asked-for" class="level2" data-number="17.2">
+<h2 data-number="17.2" class="anchored" data-anchor-id="what-was-asked-for"><span class="header-section-number">17.2</span> What was asked for</h2>
+<p><strong>B3/S23.</strong> Michael’s first message, on 2026-11-28, was a wish list: resolutions to choose from, cells to seed by hand, starting patterns, a red-versus-blue game for two, perhaps a cartridge for each era from 2K to ARM, and sound drawn from the pattern itself. It ended “Wow me.” It said a great deal about what the machine should do and nothing about what a player would be trying to do.</p>
+<p><strong>Still Life.</strong> Picked from an ideas list on 2026-11-29. The brief’s section “Why it is not another Tetris” names the hook: “This one has no lines to clear. Life does the clearing, and it punishes what those games reward.”</p>
+<p><strong>Agar.</strong> “A pet for the Atari 2600 that is a living pattern, not a cartoon animal.” A moss grows in a jar by Life’s rule, and the player gives it light and water and trims it. The first plan kept the moss between sessions on a SaveKey.</p>
+<p>All three asked the rule to carry the game. One asked the player to watch it, one to play against it, and one to look after it.</p>
+</section>
+<section id="what-the-model-built" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="what-the-model-built"><span class="header-section-number">17.3</span> What the model built</h2>
+<p><strong>B3/S23.</strong> The model wrote a feasibility review before any game code, and its first finding changed the project. RAM limits Life on a 2600. ROM does not. The console’s 128 bytes hold a 32 by 18 grid, and a bigger ROM only adds patterns. So the ladder of cartridge sizes went (decision 2), and Michael agreed to a plain 4K cartridge first: “4k is the right call” (decision 1). The ladder that matters is RAM: 576 cells in 128 bytes, 1,520 in 256, and 7,680 in 2K (decision 29).</p>
+<p>Four cartridges followed in two days. Michael wanted one “wow” binary at the highest resolution the hardware allows, and ranked an ARM chip last, as “cheating a bit” (decision 23). <em>Video Life</em> had drawn 96 by 80 with 1K of RAM in its cartridge, so the one binary moved to M-Network’s E7 format: 16K of ROM, 2K of RAM, no processor (decision 26). It has a title whose logo is made of live cells, Life at 96 by 80 and at 40 by 38, Red v Blue, a four-colour game, and a settings screen worked by joystick or paddle. The log reports its misses honestly, under the heading “What is not as I told Michael before building it.” The four-colour game was promised at 3.5 to 4 generations a second and runs at 2.7.</p>
+<p><strong>Still Life.</strong> A Python version came before any spec, and <a href="06-checking-the-work.html" class="quarto-xref"><span>Chapter 6</span></a> tells how it settled the loss and the score. That model became the rule book, compared with the 32K cartridge after every frame. A two-player duel followed on 2026-11-30.</p>
+<p><strong>Agar.</strong> Michael chose a jar of 48 by 64 cells drawn whole each frame (decision 3), cells born only in light (decision 5), spores that leave only through the mouth (decision 6), and health measured as cells changed per generation (decision 7). The cartridge has a shelf of cultures, five tools and a time-lapse mode. Then the design turned. Decision 34 made Agar “a bench of experiments, not a pet”, each over in 15 to 20 minutes, with no SaveKey. In Michael’s view the pet idea has been done often, and a pet kept between sessions does not suit a console that forgets everything when switched off. Decision 35 set the new game, which he likened to Robot Wars: breed a strain from wild samples, then send it into an arena. A strain has four traits, spread, bite, armour and life, which always add up to 12, and a five-character code brings it back.</p>
+</section>
+<section id="what-the-theory-said-was-wrong" class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="what-the-theory-said-was-wrong"><span class="header-section-number">17.4</span> What the theory said was wrong</h2>
+<section id="a-rule-with-nothing-at-stake-is-a-toy" class="level3" data-number="17.4.1">
+<h3 data-number="17.4.1" class="anchored" data-anchor-id="a-rule-with-nothing-at-stake-is-a-toy"><span class="header-section-number">17.4.1</span> A rule with nothing at stake is a toy</h3>
+<p>The feasibility review put it plainly: “Life has no goal, and a cartridge with no goal is a toy.” Agar’s brief named both ends of the danger: “A jar that looks after itself is a screen saver. A jar that dies whatever the player does is a chore.”</p>
+<p>MDA explains why (<a href="09-design-theory.html" class="quarto-xref"><span>Chapter 9</span></a>). A designer sets mechanics and watches the dynamics they produce. With a borrowed engine the central mechanic is fixed. What a glider does is settled, so the design lives in what surrounds the rule: what the player may add, what counts, and what pushes back.</p>
+<p>Left alone, Life settles into still shapes and blinkers. Agar’s keeper simulation measured what that means for a pet. With nobody playing, a Life moss was asleep 66% of the time, and 86% of jars were still alive after 1,500 generations. That is the screen saver. Still Life met the same settling from the other side, since a careful player who killed every piece never lost, and the score had to pay for what lives.</p>
+<p>Each cartridge found its stakes in a different place. B3/S23 found them in other players. Red v Blue is a contest, and the console plays any colour nobody set up (decisions 39 and 45). The review’s idea for a solo score is still listed under “Not yet decided”, so the solo Life game is still a toy. Still Life found its stakes in greed: every point comes from a shape that could end the game. Agar found them in the light. With the light following the moss, the keeper released 0.1 spores a run. With the light held at the jar’s neck it released 3.1, and only 60% of jars lived, because the moss lower down starved. The brief: “the score lives at the top, the moss’s safety in the middle. It may be the game.”</p>
+<p>The engine gives a lot in return. Life is a set of patterns a player can learn, and Still Life teaches them by naming each shape as it settles (<a href="09-design-theory.html" class="quarto-xref"><span>Chapter 9</span></a>). The emergent stories cost nothing. Nobody writes the glider that wrecks a garden. Replay has a limit, though. Life is a fixed rule, so the same start gives the same result. A draft of B3/S23’s landing page, written in the loud style of a 1981 box, said the game never happens the same way twice, and decision 43 struck the line as false. Variety comes from what players put in: the cells they place, the drops they time, the game number they choose.</p>
+</section>
+<section id="balance-you-cannot-hand-tune" class="level3" data-number="17.4.2">
+<h3 data-number="17.4.2" class="anchored" data-anchor-id="balance-you-cannot-hand-tune"><span class="header-section-number">17.4.2</span> Balance you cannot hand-tune</h3>
+<p>When a rule plays badly, a designer usually changes a number in it. Life has no number to change. The designer tunes everything around it and measures the result, because nobody can predict a cellular automaton by reading it.</p>
+<p>Agar’s arena tables were chosen from eight sets, each played with all 170 strains against random others (decision 36). With the chosen set, no trait level is worth much more than another, and the best strains win about four matches in five, each beaten by 20 to 35 others. Open item R adds the catch: the tables were balanced with random strains, and players who breed will find the strongest.</p>
+<p>The lamp was a dominant strategy in the sense of <a href="08-game-theory-on-the-2600.html" class="quarto-xref"><span>Chapter 8</span></a>. As first built, a strain grew only in its own lamp’s light. The best play was to leave the lamp over home and never fight, and a lamp sent to the front lost 48 of 60 matches. Decision 42 made the lamp a boost instead, and a lamp sent to the front then won 50 of 60. Open item V records what simulation could not settle: with the console playing tools for both sides, mites beat cells 428 to 282. Tuning waits for people, “since the console’s play may be the cause.”</p>
+<p>Still Life’s duel reached that limit sooner. Michael chose gliders as the attack: “I feel the immediacy of a glider showing up is better.” The model ran its computer player against itself, and at 40 points a glider, half the duels ended within ten seconds of an attack. The plan’s verdict: “This says less than hoped.” The computer player topped out in about 30 pieces whatever it did. “So the next step is people playing it, not more experiments.” Building the cartridge then found an exploit the simulation had missed: a player who dropped every piece at once could dodge every glider, so the glider’s wait gained a second condition.</p>
+<p>B3/S23 took another route. The duel’s numbers of cells and drops were guesses, “waiting for players” (decision 21). Decision 42 put them on sliders, “and a slider lets players settle them.” When the rule makes balance hard to predict, handing the dials to players is honest and cheap.</p>
+<p>To have the model look for a dominant strategy before players do, name it and give it the seats:</p>
+<pre><code>In the arena model, give the console three lamp habits: stay over
+home, follow the front, and chase the rival's biggest patch. Play
+each against each 60 times with equal strains. Report the wins in a
+table. If one habit beats the others most of the time, say why, and
+propose one change to the lamp that would give the others a chance.
+Do not change the Life rule.</code></pre>
+</section>
+<section id="what-a-grid-costs-to-see" class="level3" data-number="17.4.3">
+<h3 data-number="17.4.3" class="anchored" data-anchor-id="what-a-grid-costs-to-see"><span class="header-section-number">17.4.3</span> What a grid costs to see</h3>
+<p>A Life grid is the whole picture, so its readability is the game’s readability.</p>
+<p>At 96 by 80, B3/S23 draws half its columns on one frame and half on the next, as <em>Video Life</em> did, so every cell flickers at 30 Hz. Michael accepted that (decision 6), and the browser player hides much of it because Stellerator blends frames (decision 36). Agar’s brief names the catch: emulators that blend frames hide most of the flicker, and a real television does not. This is the Pac-Man lesson of <a href="11-why-the-misses-missed.html" class="quarto-xref"><span>Chapter 11</span></a>, flicker on the thing the player watches most. B3/S23’s answer was to build a steady 40 by 38 game beside the fine one, and its manual says: “We built both and left the choice to you.”</p>
+<p>Agar chose the steady picture from the start: 48 by 64 drawn whole, over 96 by 64 with flicker. A cell is one colour clock wide and two lines tall, which makes the jar about three wide to four high, the shape of a jar. The cost moved elsewhere. The words under the jar still flicker (open item G), and with one colour a line, a second kind of culture is drawn half a cell high (decision 25). Whether that thin dash shows on a real television is open item L.</p>
+<p>Still Life uses cells of 4 dots, each holding a 3 by 3 pattern: solid for a shape that holds, hollow for a cell still changing, dotted for the falling piece. When two wells had to fit side by side, the plan asked, “Do we lose detail?” and answered, “No.&nbsp;We lose room.” A 3-dot cell would leave a 2 by 2 pattern, too small to tell holding from changing, so each well shrank to 10 by 16 and the player can still read what scores.</p>
+</section>
+</section>
+<section id="what-changed" class="level2" data-number="17.5">
+<h2 data-number="17.5" class="anchored" data-anchor-id="what-changed"><span class="header-section-number">17.5</span> What changed</h2>
+<p><strong>B3/S23</strong> grew from a toy into several games around one rule, with the console in the empty seats. Michael’s play shaped it. He asked for a menu “like a modern game” (decision 30). In the browser he found he could pause but had “trouble resuming the game”, so fire held still for 40 frames now runs it (decision 37). He kept something the spec had called a flaw: “I actually like the striped version of the red v blue blocks” (decision 33).</p>
+<p><strong>Still Life</strong> kept the loss from Tetris and turned the score around. Its duel turns score into attacks, runs on the clock so both wells move together, and makes the first player to top out the loser.</p>
+<p><strong>Agar</strong> changed most. A Life moss looks after itself, and a pet has to be kept on a console that forgets. Breed and battle answers both. The player’s stake is a strain they bred, which the log contrasts with Red v Blue, where players place cells. During a match a lamp and three tools give the player something to do (decision 41).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>B3/S23</th>
+<th>Still Life</th>
+<th>Agar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cartridge</td>
+<td>E7, 16K with 2K of RAM; a plain 4K build too</td>
+<td>3E, 32K</td>
+<td>3E, 32K</td>
+</tr>
+<tr class="even">
+<td>Grid</td>
+<td>96 by 80 with flicker, or 40 by 38 steady</td>
+<td>A well of 12 by 18 cells</td>
+<td>A jar of 48 by 64, steady</td>
+</tr>
+<tr class="odd">
+<td>Where the stakes are</td>
+<td>Other players and the console</td>
+<td>Greed: what lives scores</td>
+<td>The light, then a bred strain</td>
+</tr>
+<tr class="even">
+<td>Status</td>
+<td>Version 1.0 out; 1.1 release candidate 6 newest</td>
+<td>Version 1.1 release candidate 1, one or two players</td>
+<td>An early cartridge; arena and lab under way</td>
+</tr>
+<tr class="odd">
+<td>Played</td>
+<td>Michael, in Stella and the browser</td>
+<td>Michael, the Python version only</td>
+<td>Only in emulators with no window</td>
+</tr>
+</tbody>
+</table>
+<p>As the READMEs and logs stood in early December 2026, none of the three had run on a real console. Nobody has played B3/S23’s four-colour game or its five other rules, and Red v Blue has not been played as a contest between two people. Still Life has a score and no win condition. Agar’s breed-and-battle prototype runs in a browser and has not been played. None has been through the playtest kit (<a href="../appendices/c-playtest-kit.html" class="quarto-xref"><span>Appendix C</span></a>). The testing so far is simulation and Michael’s own play.</p>
+</section>
+<section id="what-to-carry-forward" class="level2" data-number="17.6">
+<h2 data-number="17.6" class="anchored" data-anchor-id="what-to-carry-forward"><span class="header-section-number">17.6</span> What to carry forward</h2>
+<p>Decide what the player is trying to do before you admire what the rule does. A borrowed engine gives you behaviour for nothing and no goal at all. B3/S23 took its stakes from opponents, Still Life from a score that pays for risk, and Agar from a choice about where to put the light.</p>
+<p>Tune around the rule and measure every change. A simulation will find a dominant strategy like Agar’s lamp left at home. It will also reach a point where its players are too weak to tell you more, and Still Life’s plan stopped there and asked for people. Sliders can hand the rest of the settling to players.</p>
+<p>Choose the grid for what a television shows, and judge flicker with frame blending off. When space runs short, give up room before you give up the detail that tells the player what scores.</p>
+<p>Write the provenance down on the first day. B3/S23’s log records where the 2013 code came from, who very probably wrote it, what Michael may do with it, and that none of it is in the new engines. It also withdrew a claim nobody else could check.</p>
+</section>
+<section id="diagnosis" class="level2" data-number="17.7">
+<h2 data-number="17.7" class="anchored" data-anchor-id="diagnosis"><span class="header-section-number">17.7</span> Diagnosis</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What you notice</th>
+<th>The theory behind it</th>
+<th>What to tell the model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“It’s lovely to watch, and I put the controller down after a minute.”</td>
+<td>A rule with nothing at stake is a toy (B3/S23’s feasibility review)</td>
+<td>Give the player one thing to win or lose: an opponent, a score for what lives, or a length that makes a run an experiment.</td>
+</tr>
+<tr class="even">
+<td>“If I leave it alone, it does fine.”</td>
+<td>Life settles on its own (Agar’s keeper: asleep 66% of the time, 86% alive)</td>
+<td>Run a player who does nothing beside one who plays. If the idle player does as well, add a pressure only the player can answer.</td>
+</tr>
+<tr class="odd">
+<td>“Everyone leaves the lamp at home.”</td>
+<td>A dominant strategy in the tools around the rule (Agar decision 42)</td>
+<td>Have the console play each habit against the others 60 times. Give the passive habit a cost or the active one a boost. Leave the rule alone.</td>
+</tr>
+<tr class="even">
+<td>“The model says it’s balanced, but its players are hopeless.”</td>
+<td>Simulated players weaker than people (Still Life’s duel)</td>
+<td>Report how well the model’s player plays before its results. If it loses whatever it does, stop and ask for a playtest.</td>
+</tr>
+<tr class="odd">
+<td>“The big grid is tiring to look at.”</td>
+<td>30 Hz flicker, hidden by emulators that blend frames</td>
+<td>Offer a steady coarse grid beside the fine one. Check it with frame blending off.</td>
+</tr>
+<tr class="even">
+<td>“I can’t tell which cells are holding.”</td>
+<td>State that cannot be read at the cell size chosen</td>
+<td>Keep each state’s pattern legible. Shrink the play area before the cells (Still Life’s duel).</td>
+</tr>
+<tr class="odd">
+<td>“Nobody knows the right number of drops.”</td>
+<td>Balance that cannot be predicted from the rule</td>
+<td>Put the guessed numbers on sliders and note which settings players choose.</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/michael-borck\.github\.io\/design-the-game-direct-ai");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/16-collateral-to-long-haul.html" class="pagination-link" aria-label="Collateral to Long Haul">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Collateral to Long Haul</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/18-eliza-as-an-engine.html" class="pagination-link" aria-label="ELIZA as an Engine">
+        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">ELIZA as an Engine</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

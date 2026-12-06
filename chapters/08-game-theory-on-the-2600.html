@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Making Atari 2600 homebrew games by directing an AI model, with game theory as the language for judging and fixing them. Open worlds are the focus; the RetroVerse cartridges are the case files.">
+
+<title>8&nbsp; Game Theory on the 2600 – Design the Game, Direct the AI</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/09-design-theory.html" rel="next">
+<link href="../chapters/07-play-and-diagnose.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-37a0ccb6f5b9899fcb884e11bb6f7458.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../book-design.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-game-theory-on-the-2600.html">Theory as diagnosis</a></li><li class="breadcrumb-item"><a href="../chapters/08-game-theory-on-the-2600.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Game Theory on the 2600</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Design the Game, Direct the AI</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/michael-borck/design-the-game-direct-ai" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Design the Game, Direct the AI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../copyright.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Copyright</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Why the 2600</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-the-machine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The Machine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-standing-on-shoulders.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Standing on Shoulders</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-why-the-2600-suits-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Why the 2600 Suits Directing a Model</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">The loop</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-the-brief.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The Brief</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-directing-the-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Directing the Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-checking-the-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Checking the Model’s Work</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-play-and-diagnose.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Play and Diagnose</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Theory as diagnosis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-game-theory-on-the-2600.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Game Theory on the 2600</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-design-theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Design Theory That Fits in 4K</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-why-the-hits-hit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Why the Hits Hit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-why-the-misses-missed.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Why the Misses Missed</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Open worlds</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-open-is-a-feeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Open Is a Feeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-pillars-and-gates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Seven Pillars and a Gate Graph</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-illusion-toolkit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">The Illusion Toolkit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-the-retroverse-pattern.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The RetroVerse Pattern</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Case files</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-collateral-to-long-haul.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Collateral to Long Haul</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-life-as-an-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Life as an Engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-eliza-as-an-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">ELIZA as an Engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-deep-six.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Six Cartridges, One Journey</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-wake-diver.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Wake Diver</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-stellas-evolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Stella’s Evolution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-worlds-that-teach.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Worlds That Teach</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">The scene</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-a-studio-of-one.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">A Studio of One</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-after-the-awards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">After the Awards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-new-filters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">New Filters for Quality</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-genre-cards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Genre Cards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-diagnosis-table.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Diagnosis Table</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-playtest-kit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Playtest Kit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-provenance-card.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Provenance Card</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../acknowledgments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Acknowledgments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about-author.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About the Author</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#duels-one-players-gain-is-the-others-loss" id="toc-duels-one-players-gain-is-the-others-loss" class="nav-link active" data-scroll-target="#duels-one-players-gain-is-the-others-loss"><span class="header-section-number">8.1</span> Duels: one player’s gain is the other’s loss</a>
+  <ul class="collapse">
+  <li><a href="#tables-that-show-a-choice" id="toc-tables-that-show-a-choice" class="nav-link" data-scroll-target="#tables-that-show-a-choice"><span class="header-section-number">8.1.1</span> Tables that show a choice</a></li>
+  <li><a href="#when-one-row-always-wins" id="toc-when-one-row-always-wins" class="nav-link" data-scroll-target="#when-one-row-always-wins"><span class="header-section-number">8.1.2</span> When one row always wins</a></li>
+  <li><a href="#commitment-and-the-six-shooter" id="toc-commitment-and-the-six-shooter" class="nav-link" data-scroll-target="#commitment-and-the-six-shooter"><span class="header-section-number">8.1.3</span> Commitment and the six-shooter</a></li>
+  <li><a href="#asking-the-model" id="toc-asking-the-model" class="nav-link" data-scroll-target="#asking-the-model"><span class="header-section-number">8.1.4</span> Asking the model</a></li>
+  </ul></li>
+  <li><a href="#hidden-information-and-signals" id="toc-hidden-information-and-signals" class="nav-link" data-scroll-target="#hidden-information-and-signals"><span class="header-section-number">8.2</span> Hidden information and signals</a>
+  <ul class="collapse">
+  <li><a href="#the-tank-that-shows-itself-by-firing" id="toc-the-tank-that-shows-itself-by-firing" class="nav-link" data-scroll-target="#the-tank-that-shows-itself-by-firing"><span class="header-section-number">8.2.1</span> The tank that shows itself by firing</a></li>
+  <li><a href="#tells-and-bluffs" id="toc-tells-and-bluffs" class="nav-link" data-scroll-target="#tells-and-bluffs"><span class="header-section-number">8.2.2</span> Tells and bluffs</a></li>
+  <li><a href="#cards-against-a-machine" id="toc-cards-against-a-machine" class="nav-link" data-scroll-target="#cards-against-a-machine"><span class="header-section-number">8.2.3</span> Cards against a machine</a></li>
+  </ul></li>
+  <li><a href="#more-than-two-players-coalitions-and-kingmaking" id="toc-more-than-two-players-coalitions-and-kingmaking" class="nav-link" data-scroll-target="#more-than-two-players-coalitions-and-kingmaking"><span class="header-section-number">8.3</span> More than two players: coalitions and kingmaking</a></li>
+  <li><a href="#playing-against-the-world-river-raids-fuel" id="toc-playing-against-the-world-river-raids-fuel" class="nav-link" data-scroll-target="#playing-against-the-world-river-raids-fuel"><span class="header-section-number">8.4</span> Playing against the world: River Raid’s fuel</a></li>
+  <li><a href="#what-the-model-can-and-cannot-settle" id="toc-what-the-model-can-and-cannot-settle" class="nav-link" data-scroll-target="#what-the-model-can-and-cannot-settle"><span class="header-section-number">8.5</span> What the model can and cannot settle</a></li>
+  <li><a href="#diagnosis" id="toc-diagnosis" class="nav-link" data-scroll-target="#diagnosis"><span class="header-section-number">8.6</span> Diagnosis</a></li>
+  </ul>
+<div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://2600.retroverse.studio/"><i class="bi bi-globe2"></i>RetroVerse 2600</a></li><li><a href="https://books.borck.education"><i class="bi bi-collection"></i>All Books</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-game-theory-on-the-2600.html">Theory as diagnosis</a></li><li class="breadcrumb-item"><a href="../chapters/08-game-theory-on-the-2600.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Game Theory on the 2600</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-game-theory-on-the-2600" class="quarto-section-identifier"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Game Theory on the 2600</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>Strip a game to one screen and two players and the strategy is all that is left.</p>
+</blockquote>
+<p><em>Combat</em> came in the box with the console in 1977. Two tanks, a playfield, a score for each player and a clock. There is no story and no level to reach. What keeps two people at it is the question each of them asks every second: what is the other one about to do?</p>
+<p>Game theory is the study of that question. It looks at decisions where what you get depends on what someone else chooses, and asks what a sensible player should do. The full subject has plenty of hard maths. The parts a 2600 designer needs fit in a few small tables, and the console’s own cartridges show each one clearly.</p>
+<p>This chapter covers four ideas: duels where one player’s gain is the other’s loss, games where some information is hidden, games with more than two players, and games where the player’s opponent is the world itself. Design theory, which asks why a game feels good to play, is the next chapter (<a href="09-design-theory.html" class="quarto-xref"><span>Chapter 9</span></a>). The two are kept apart on purpose. Game theory tells you whether a choice is a real choice. Design theory tells you whether the player enjoys making it.</p>
+<section id="duels-one-players-gain-is-the-others-loss" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="duels-one-players-gain-is-the-others-loss"><span class="header-section-number">8.1</span> Duels: one player’s gain is the other’s loss</h2>
+<p>In <em>Combat</em>, a hit scores a point for one tank and nothing for the other. Game theorists call this a <strong>zero-sum</strong> game: add the two players’ results together and the total never changes, so the only question is how it is split.</p>
+<p>A careful player in a zero-sum game can ask “what is the worst that can happen to me if I do this?” and pick the move whose worst case is least bad. This is called <strong>minimax</strong>. In <em>Combat</em> it looks like a player who never parks in the open. The game makes this fair by giving both players the same ground. The playfield on the 2600 is drawn from 20 bits of pattern, repeated or mirrored across the screen, so a symmetric arena is the cheapest thing the hardware can draw. Neither tank starts with the better side.</p>
+<section id="tables-that-show-a-choice" class="level3" data-number="8.1.1">
+<h3 data-number="8.1.1" class="anchored" data-anchor-id="tables-that-show-a-choice"><span class="header-section-number">8.1.1</span> Tables that show a choice</h3>
+<p>Game theory writes a duel as a <strong>payoff table</strong>. One player’s options run down the side, the other’s across the top, and each cell says what happens. Take a moment from <em>Combat</em>’s Tank-Pong games, where shells bounce off walls. The shooter can fire straight or bank a shot off a wall. The target can guard against the straight line or against the angle.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>Target guards the straight line</th>
+<th>Target guards the angle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Shooter fires straight</strong></td>
+<td>Miss</td>
+<td>Hit</td>
+</tr>
+<tr class="even">
+<td><strong>Shooter banks off a wall</strong></td>
+<td>Hit</td>
+<td>Miss</td>
+</tr>
+</tbody>
+</table>
+<p>Look for a cell where both players are content to stay put, so that neither would change their move if they could see the other’s. There is none. If the shooter always fires straight, the target learns to guard the line. If the target always guards the line, the shooter learns to bank. Whoever becomes predictable loses.</p>
+<p>The answer theory gives is a <strong>mixed strategy</strong>: choose among your options unpredictably, in the right proportions. Here the proportions are even, because the table is even. Change one number and they shift. Suppose a bank shot only lands six times in ten, even when the target guards the wrong thing. Work the table through and the target should guard the straight line about five times in eight. The shooter, knowing that, should bank about five times in eight as well, even though banking is the harder shot. Making an option harder changed the mix without removing the option.</p>
+<p>You do not need to do this arithmetic yourself. A duel stays interesting as long as no row of its table wins in every column. <em>Combat</em>’s 27 variations are, in these terms, 27 different tables. Guided missiles let a shooter steer a shell after firing, which widens the target’s set of bad cells. Billiard Hit, where a shell must bounce before it can score, deletes the “fire straight” row altogether. The console’s difficulty switches change the table again, handicapping one player so that two people of different skill can still have a close game. <!-- CHECK: what each difficulty switch does in Combat's tank and plane games (the source says shorter range or slower flight for the player on A); the disassembly confirms the switch is read but not the exact effect in each mode. --></p>
+</section>
+<section id="when-one-row-always-wins" class="level3" data-number="8.1.2">
+<h3 data-number="8.1.2" class="anchored" data-anchor-id="when-one-row-always-wins"><span class="header-section-number">8.1.2</span> When one row always wins</h3>
+<p>The failure this table warns you about has a name. A <strong>dominant strategy</strong> is an option that is best whatever the other side does. When a game has one, a sensible player takes it every time, and the game stops asking them anything.</p>
+<p>RetroVerse met this in <em>Undercut</em>, one of the Deep Six games. After a second play, the author “found the game repetitive, with no strategy beyond digging down and taking the odd gem” (decision 55, quoted in <a href="05-directing-the-model.html" class="quarto-xref"><span>Chapter 5</span></a>). Gems paid only points. Written as a table, the problem is plain:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Before decision 55</th>
+<th>After decision 55</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Dig straight down</strong></td>
+<td>Fastest and safest. Best in every case</td>
+<td>Every cell costs stamina. A digger taking no gems wears out at row 219</td>
+</tr>
+<tr class="even">
+<td><strong>Detour for a gem</strong></td>
+<td>Some points, more time near hazards</td>
+<td>A gem gives back 24 stamina or more</td>
+</tr>
+</tbody>
+</table>
+<p>Before the change, the top row won outright. The stamina bar gave the detour something the straight dig could not get, and the model checked it. Its careful digger, allowed to go up to three columns aside for a gem, broke through on its own stamina. The same digger taking no gems ran dry. That test is the dominant-strategy check written as code, and it is worth asking for whenever you add a cost.</p>
+</section>
+<section id="commitment-and-the-six-shooter" class="level3" data-number="8.1.3">
+<h3 data-number="8.1.3" class="anchored" data-anchor-id="commitment-and-the-six-shooter"><span class="header-section-number">8.1.3</span> Commitment and the six-shooter</h3>
+<p>David Crane’s <em>Outlaw</em> (1978) adds time to the duel. Two gunfighters face each other across a screen of cacti, stagecoaches or walls. In the Six-Shooter games, each gun holds six bullets, and the bullets left are drawn on screen. A gun reloads only when both guns are empty and no shot is still in the air. Manuel Polik’s reverse-engineered source shows the rule in a few lines.</p>
+<p>That rule turns each shot into a commitment. A player who empties the gun early has handed the next few seconds to the other player, who can walk up and choose the moment. Because the bullet counts are on screen, both players know exactly who holds the advantage. Game theorists call this a <strong>sequential</strong> game: moves happen in order, and a sensible player looks ahead to what each move allows the other to do next. Six bullets and a shared reload make a duel where patience is a skill.</p>
+<p><em>Last Spur</em>, a RetroVerse Western still at the spec stage, plans its showdown in this family. “Draw before the opponent twitches and you lose honour (or draw early against a bluff); wait too long and you take lead.” That is a timing duel with a tell, and the next section is about tells.</p>
+</section>
+<section id="asking-the-model" class="level3" data-number="8.1.4">
+<h3 data-number="8.1.4" class="anchored" data-anchor-id="asking-the-model"><span class="header-section-number">8.1.4</span> Asking the model</h3>
+<p>A model can draw a payoff table for your design before any code exists, and it is good at finding the row that always wins. Ask for both, and keep the options to things a player can do with one stick and one button.</p>
+<pre><code>Here is the duel in docs/brief.md. Before any code, write it as a
+payoff table: each player's two or three main options down the side
+and across the top, and who comes out ahead in each cell.
+
+Then tell me:
+1. Is any option best whatever the other player does? If so, name it.
+   That is a dominant strategy and the duel will collapse into it.
+2. Is there a cell where neither player would want to switch?
+3. Which console switch or game variation could change one cell?</code></pre>
+<p>Treat the table as a sketch. It leaves out timing and most of the options, and its job is to catch the obvious failure before you build.</p>
+</section>
+</section>
+<section id="hidden-information-and-signals" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="hidden-information-and-signals"><span class="header-section-number">8.2</span> Hidden information and signals</h2>
+<p>When each player can see everything, the game has <strong>perfect information</strong>. Chess is the standard example. Hide something and the game changes character, because now each player must guess, and every action may give something away.</p>
+<section id="the-tank-that-shows-itself-by-firing" class="level3" data-number="8.2.1">
+<h3 data-number="8.2.1" class="anchored" data-anchor-id="the-tank-that-shows-itself-by-firing"><span class="header-section-number">8.2.1</span> The tank that shows itself by firing</h3>
+<p><em>Combat</em>’s Invisible Tank games (10 to 14) hide both tanks against the background. In the commented disassembly, the routine that hides a tank also puts its colour back while its shell is in flight. So the moment you fire, you appear. The game also shows a tank when it bumps a wall or takes a hit. <!-- CHECK: that invisible tanks also flash into view on hitting a wall or being hit; confirm against the manual or by play. --></p>
+<p>Every shot is now what game theory calls a <strong>signal</strong>: an action that tells the other player something. This one is a <strong>costly signal</strong>, because it gives away your position whether or not you hit. Firing on a guess is a bad trade. The skill of these variations is moving without touching walls, holding fire until you have a good idea where the other tank is, and sometimes firing a shot you expect to miss, to make the other player fire back and show themselves.</p>
+<p>Hiding information creates play only if revealing it has a price and a reason. With nothing to reveal the tanks, the game is two players shooting at random.</p>
+</section>
+<section id="tells-and-bluffs" class="level3" data-number="8.2.2">
+<h3 data-number="8.2.2" class="anchored" data-anchor-id="tells-and-bluffs"><span class="header-section-number">8.2.2</span> Tells and bluffs</h3>
+<p><em>Last Spur</em>’s twitch works the same way from the other side. The opponent’s twitch is a signal the player reads, and the spec allows it to be a bluff. How often it bluffs decides what kind of game the showdown is.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>The twitch is a bluff…</th>
+<th>What a sensible player does</th>
+<th>What the showdown becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Never</td>
+<td>Draws the instant it twitches</td>
+<td>A reaction test</td>
+</tr>
+<tr class="even">
+<td>Sometimes</td>
+<td>Weighs the twitch against the opponent’s habits</td>
+<td>A reading game</td>
+</tr>
+<tr class="odd">
+<td>Usually</td>
+<td>Ignores the twitch</td>
+<td>A reaction test with a distraction</td>
+</tr>
+</tbody>
+</table>
+<p>Only the middle row asks the player to read the opponent, and “sometimes” covers a range. That makes the bluff rate a number to tune, and a model can measure it once the game has a Python model. A prompt for that stage, whose last line stops the model from moving something you did not ask it to touch:</p>
+<pre><code>In the showdown model, make the bluff rate one constant, BLUFF_PCT.
+Run two computer players at rates of 0, 10, 25 and 50 percent: one
+who draws on the first twitch, one who waits for a second twitch.
+Play 2,000 duels at each rate and report who wins. I am looking for
+the rate where neither habit wins outright. Do not change the timing
+windows to get there.</code></pre>
+</section>
+<section id="cards-against-a-machine" class="level3" data-number="8.2.3">
+<h3 data-number="8.2.3" class="anchored" data-anchor-id="cards-against-a-machine"><span class="header-section-number">8.2.3</span> Cards against a machine</h3>
+<p>Atari’s <em>Casino</em> brought blackjack and poker to the console for paddle players. <!-- CHECK: Casino's release year, the card games it includes, and whether poker is played against the computer or only between players. --> Poker is the classic hidden-information game, and on the 2600 it ran into a problem the tables do not show. Rob Fulop later observed that poker against the console felt wrong to players, because the same chip that deals the hidden cards also plays against you. Players suspect it peeks. <!-- CHECK: find and quote Fulop's remark directly, from the Digital Press or Atari Compendium interview. --></p>
+<p>Against a person on the couch, hidden cards are fair because neither of you can see them. Against the machine, the player has to take the fairness on trust, and the game fails if they believe the dealer cheats.</p>
+<p>RetroVerse built the answer into <em>Collateral</em> from its first day. The rival captain, Ferro Sable, makes its moves through the player’s own code, so Sable cannot cheat (decision 2, <a href="16-collateral-to-long-haul.html" class="quarto-xref"><span>Chapter 16</span></a>). That is a rule you can tell players, and it gives them a reason to believe the computer plays fair. If your game hides information from the player and gives a computer opponent the same kind of hand, ask the model how the player will know the opponent obeys the same rules, and put the answer on screen or in the manual.</p>
+</section>
+</section>
+<section id="more-than-two-players-coalitions-and-kingmaking" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="more-than-two-players-coalitions-and-kingmaking"><span class="header-section-number">8.3</span> More than two players: coalitions and kingmaking</h2>
+<p>With two players, one person’s loss is the other’s gain. Add a third and that stops being true. Two players can gang up on the third, and each must decide who is the real threat. Game theory calls a group acting together a <strong>coalition</strong>.</p>
+<p><em>Warlords</em> (Atari, 1981) puts four castles in the corners of the screen, each defended by a paddle-controlled shield, with a fireball bouncing between them. <!-- CHECK: the 2600 conversion's programmer (the source names Carla Meninsky) and its sales figure (the source says 1.79 million). --> The last castle standing wins. A player can catch the fireball on the shield and release it at a chosen rival, so every throw shows intent. <!-- CHECK: how catching works on the 2600 version (fire button, and whether it is a game variation). --></p>
+<p>Four players and one winner produce a pattern every living room discovers. Whoever looks strongest gets hit by everyone. The weaker players cooperate without saying so, until the leader falls, and then the alliance ends at once. Nothing in the code asks for any of this. It comes from the payoff: with one winner, the player most likely to win is everyone else’s problem.</p>
+<p>There is a darker side, called <strong>kingmaking</strong>. A player who can no longer win can still decide which of the others does, by choosing whom to hit. In a five-minute party game, this is part of the fun and part of the arguing. In a long game it can feel unfair, because the winner was chosen by someone with nothing at stake.</p>
+<p>A designer has levers. A shorter game means nobody waits long out of contention. Removing a player who loses, as <em>Warlords</em> does when a castle falls, takes one possible kingmaker off the board. Points for each castle broken give a trailing player something of their own to aim for.</p>
+<p>Single-player games inherit this logic when they have factions. <em>Long Haul</em> tracks the player’s standing with two powers, the Concord and the Drift, separately, and its spec says what follows: “Help one and the other may close its ports or send raiders.” That is a three-sided game with the player as one corner. Ask whether siding with one power ever costs too little to be a choice, or too much to be worth trying.</p>
+<p>A model can play four seats far faster than four friends, so ask it to.</p>
+<pre><code>Four-player castle game, last castle standing wins. In the model, give
+each computer lord one habit: aim at the leader, aim at the weakest,
+aim at a random rival, or aim back at whoever hit you last. Play 2,000
+games with the habits in shuffled seats.
+
+Report how often each habit wins, how long games last, and how often
+the last two castles were decided by a shot from a player already out
+of contention. If one habit wins far more often than the rest, say so.</code></pre>
+<p>That last count measures kingmaking. It cannot say whether your players will enjoy it, only how often it happens.</p>
+</section>
+<section id="playing-against-the-world-river-raids-fuel" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="playing-against-the-world-river-raids-fuel"><span class="header-section-number">8.4</span> Playing against the world: River Raid’s fuel</h2>
+<p>Most 2600 games are played alone. With no second player, strictly speaking there is no game theory, because nobody else is choosing. What remains is <strong>decision theory</strong>: one decision-maker, a world that is uncertain or hard to read, and choices that trade one good thing against another. Theorists sometimes call the other side “Nature”, an opponent with no plan.</p>
+<p>Carol Shaw’s <em>River Raid</em> (Activision, 1982) is the clearest case on the console. A jet flies up a river that never ends. The fuel gauge falls all the time. Fuel depots float on the river. Fly over one and the tank fills. Shoot one and you score points, and that depot is gone.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Fuel high</th>
+<th>Fuel low</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Shoot the depot</strong></td>
+<td>Points, at little risk</td>
+<td>Points now, and a bet that another depot comes in time</td>
+</tr>
+<tr class="even">
+<td><strong>Fly over it</strong></td>
+<td>Fuel you did not need, and no points</td>
+<td>Safety</td>
+</tr>
+</tbody>
+</table>
+<p>Neither row wins in both columns, so the depot is a real choice. What decides it is risk: how likely is the next depot to come before the gauge runs out? A player who shoots depots on a low gauge is taking a gamble, and the game makes the gamble harder as it goes, because depots grow scarcer further up the river. <!-- CHECK: that depots grow scarcer with distance, and the points a depot is worth (often given as 80). --></p>
+<p>There is a second layer. The river is the same every game, because it comes from a fixed seed rather than a stored map. <!-- CHECK: confirm the river repeats exactly from game to game. --> A new player faces risk: they do not know where the next depot is. An experienced player has learned the river and faces a plan: they know, and the only question is whether they can fly it. It helps to keep two kinds of not knowing apart: chance that no amount of play removes, and gaps that memory fills. <em>River Raid</em>’s depots are the second kind. The game is a gamble for a beginner and a plan for an expert, which is one reason people keep playing it. <em>Pitfall!</em>’s tunnels, where one screen underground covers three above (<a href="13-pillars-and-gates.html" class="quarto-xref"><span>Chapter 13</span></a>), work the same way.</p>
+<p>When you build a resource like this, the model can test it by playing simple habits against each other.</p>
+<pre><code>Add three computer pilots to the model of our river game. One shoots
+every depot. One flies over every depot. One shoots a depot only when
+the gauge is above half. Run 1,000 games each.
+
+Report average distance, average score, and where each pilot runs dry.
+If one pilot beats both others on distance and on score, tell me: that
+means the depot is not a choice, and I want to know before I play it.</code></pre>
+<p>If the “shoot everything” pilot travels as far as the careful one, fuel is too plentiful and the gauge is decoration. If the “fly over everything” pilot scores as well as the others, depots are worth too little. Both answers are a dominant strategy in another form, and both come back as numbers.</p>
+</section>
+<section id="what-the-model-can-and-cannot-settle" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="what-the-model-can-and-cannot-settle"><span class="header-section-number">8.5</span> What the model can and cannot settle</h2>
+<p>A model will draw these tables on request and run computer players through thousands of games, which no playtest group can match. Ask it for counts, and treat a bare “this is balanced” as an empty claim until it has numbers beside it.</p>
+<p>Most of the limits come from the theory itself. Game theory assumes sensible players who want to win, and real players are tired, curious or playing with a younger sibling. Its tables leave out timing, which is half of what makes a 2600 duel exciting. A model’s computer players are habits, and a good human player beats all of them, as the careful captain in <a href="16-collateral-to-long-haul.html" class="quarto-xref"><span>Chapter 16</span></a> showed. Use the theory to find a dead choice or a dominant move before you build. Then play the game, and let people tell you the rest (<a href="07-play-and-diagnose.html" class="quarto-xref"><span>Chapter 7</span></a>).</p>
+</section>
+<section id="diagnosis" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="diagnosis"><span class="header-section-number">8.6</span> Diagnosis</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What you notice</th>
+<th>The theory behind it</th>
+<th>What to tell the model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“We both just do the same move every round.”</td>
+<td>A dominant strategy in the duel</td>
+<td>Write the duel as a payoff table and name any row that wins in every column. Give that move a counter or a cost.</td>
+</tr>
+<tr class="even">
+<td>“Once I learned what my friend does, I won every time.”</td>
+<td>A pure strategy that can be read; the table has no reason to mix</td>
+<td>Add a second option that beats the first one’s counter, so each choice is sometimes right.</td>
+</tr>
+<tr class="odd">
+<td>“Nobody ever bothers with that option.”</td>
+<td>A dominated option: always worse than another</td>
+<td>Run computer players who always take it and who never do. If they score the same, raise its payoff or cut it.</td>
+</tr>
+<tr class="even">
+<td>“Hiding the tanks just made it random.”</td>
+<td>Hidden information with no costly signal</td>
+<td>Make one action reveal the player for a moment, and make that action worth taking.</td>
+</tr>
+<tr class="odd">
+<td>“The tell gives it away every time.”</td>
+<td>A signal that never bluffs, so there is nothing to read</td>
+<td>Make the bluff rate one constant. Test four rates with two computer habits and pick the one where neither wins outright.</td>
+</tr>
+<tr class="even">
+<td>“I’m sure the computer cheats.”</td>
+<td>Hidden information against a machine with no visible fairness</td>
+<td>Make the computer use the player’s own rules and code, and say so on screen or in the manual.</td>
+</tr>
+<tr class="odd">
+<td>“Everyone piles on the leader, then it’s random.”</td>
+<td>Coalitions against the leader, then kingmaking</td>
+<td>Remove players as they lose, shorten the game, or score each castle broken. Count kingmaker endings in the model.</td>
+</tr>
+<tr class="even">
+<td>“I never have to think about fuel.”</td>
+<td>A resource with no risk: one choice is always safe and free</td>
+<td>Run pilots who always take the risky option and who never do. If they last as long, make the resource scarcer with distance.</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/michael-borck\.github\.io\/design-the-game-direct-ai");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/07-play-and-diagnose.html" class="pagination-link" aria-label="Play and Diagnose">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Play and Diagnose</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/09-design-theory.html" class="pagination-link" aria-label="Design Theory That Fits in 4K">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Design Theory That Fits in 4K</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
