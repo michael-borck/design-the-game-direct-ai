@@ -1,0 +1,160 @@
+# Seven Pillars and a Gate Graph {#sec-pillars-and-gates}
+
+> Any open world reduces to places, routes and the conditions on routes.
+
+@sec-open-is-a-feeling gave a test for whether a world feels open. This chapter gives the parts a world is built from, and a way of drawing its structure small enough to check before anything is built. The parts are seven pillars. The drawing is a gate graph. Both apply to a 4K cartridge and to a large modern production, and on the 2600 the graph has a particular advantage: it costs almost nothing to store.
+
+## The seven pillars
+
+Every open world is built from the same seven parts. A weak pillar can be tolerated if another carries the load. A missing one is usually felt, even by a player who could not name it. The table gives each pillar with a 2600 example, a modern game for contrast, and what it costs on the console.
+
+| Pillar | On the 2600 | Modern contrast | 2600 cost |
+|---|---|---|---|
+| 1. Goals | *Adventure*: one sentence of story, then local goals the player finds | *Breath of the Wild* lets you walk to the final boss almost at once | Almost free: a few bytes of win condition |
+| 2. Readable space | *Adventure*'s castles each have their own colour; its mazes have different shapes | *Skyrim*'s mountains are visible long before they are reachable | Low: hue and playfield shape |
+| 3. Gates | *Adventure*'s coloured keys, bridge and magnet | *Elden Ring*'s areas you can enter early and probably leave dead | Low: a flag check per gate |
+| 4. Discovery and reward | *Pitfall!*'s tunnels skip screens, so going underground is a bet | *Outer Wilds* has no items; every reward is knowledge | Variable: secrets are cheap in code, dear in screens |
+| 5. Traversal | *Pitfall!* makes each screen a timing problem | *Breath of the Wild* lets you climb nearly anything | Moderate: hazards per screen, reused across layouts |
+| 6. Systems | *Adventure*'s bat moves items; its dragons chase until the sword kills them | *Breath of the Wild*'s fire, wind and metal combine | Small code, large effect |
+| 7. Rhythm and identity | *Haunted House*'s darkness; *Enduro*'s day and weather | *Elden Ring* alternates quiet country with dense dungeons | Low: one global rule |
+
+**Goals** come in three layers. A horizon goal is distant and fixed. Local goals are close and short: reach that tower, open that door. Self-set goals are the ones the player invents, such as collecting every treasure or finishing fast. *Superman* has a clear horizon (catch Lex Luthor and his gang, mend the bridge, get back to the Daily Planet) and a self-set goal written into the score, since the score is your time. *Long Haul*'s horizon is the search for the cartographer's sealed sector. Its local goals are jobs and waypoints, and its ending screen counts the player's own goals: quadrants charted, rank reached, beacons lit. <!-- CHECK: Superman's win conditions as listed, against the manual. -->
+
+**Readable space** means a player can look at the world and form an intention. Kevin Lynch's *The Image of the City* (1960) says people build mental maps from paths, edges, districts, nodes and landmarks. <!-- CHECK: Lynch citation and his five elements --> Disney's park designers had a word for the tall landmark that pulls a visitor forward: a weenie. <!-- CHECK: origin of "weenie" in Disney park design --> On the 2600, the playfield and one hue per region do most of this work. *Last Spur* puts its landmarks on a colour horizon, so a red mesa or a column of smoke is visible before the player rides to it.
+
+**Gates** get the rest of this chapter.
+
+**Discovery and reward** keeps the player leaving the path. The payoff must match the effort, and it need not be an item: a shortcut, a view or a fact all count. Hidden rooms are cheap in code and expensive in screens, so a 2600 game does better with a few secrets worth finding than with many weak ones.
+
+**Traversal** matters because players spend most of a game moving. *Pitfall!*'s vines and crocodiles make crossing a screen worth doing. This is the pillar *Collateral* lacked, and the reason its chart felt like a board (@sec-collateral-to-long-haul).
+
+**Systems** are rules that collide in ways nobody scripted. *Adventure*'s bat picks up whatever it finds and drops it elsewhere, so the kingdom rearranges itself. The stories players tell afterwards come from moments like that.
+
+**Rhythm and identity** is the world's tempo and its one logic. *Haunted House* gets its tension from a rule about light. *Enduro* makes one road into a journey with colour alone. Both RetroVerse open worlds lean hard on this pillar with a single signature rule: in *Long Haul*, news travels at the speed of ships, and in *Last Spur*, news and law travel only as fast as a rider or an unbroken telegraph wire. @sec-the-retroverse-pattern explains how each story then breaks its own rule.
+
+The RetroVerse pattern also lists six progression tracks (a main story that waits, exploration, rank, reputation, gear as reach, and side work). Those are a different list. They describe how the player advances, and each one serves one or more of the seven pillars.
+
+## The world as a graph
+
+Any open world, however large, reduces to a graph. Places are nodes. Routes are edges. Gates are conditions on edges. Designing that graph is designing the game, and on the 2600 it is the cheapest design tool you have. A gate is one flag bit. A route is an entry in a table. The whole graph of an *Adventure*-sized game fits in a few bytes, while each screen it connects costs playfield data, colour tables and kernel time.
+
+### Five kinds of gate
+
+A gate is anything that limits where the player can go. Good gates feel like puzzles. Bad ones feel like walls.
+
+| Gate | What stops the player | 2600 example | RetroVerse example |
+|---|---|---|---|
+| Item | A specific object | *Adventure*'s coloured keys | *Long Haul*'s torn log, whose pages the dealer sells one port at a time |
+| Ability | A new capability | *Adventure*'s bridge and magnet | *Long Haul*'s jump range (4, 6, then 8 quadrants); *Last Spur*'s horse and canteen for the alkali flats |
+| Power | Enough skill or strength to survive | *Pitfall!*'s crocodile and quicksand screens | *Long Haul*'s first derelict, in a dangerous quadrant: shields, or nerve |
+| Knowledge | Understanding something | *Swordquest*'s clues, as a warning | *Last Spur*'s retired lineman, who remembers Mercer's private Morse cipher |
+| Timing | Open only at certain moments | *Pitfall!*'s crocodile mouths, opening and closing | None named yet; *Last Spur*'s day and night clock is the obvious place for one |
+
+On the 2600, item and ability gates cost a flag check each. Knowledge gates cost nothing in code, only a clue placed in the world. Power and timing gates reuse hazards the game already has. The trap is the knowledge gate with no fair clue. *Swordquest*'s puzzles were cryptic enough that the game leaned on outside hints, and a knowledge gate the player cannot reason through is a wall.
+
+Mixing gate kinds is cheap and makes a world feel less mechanical. A game where every gate is a key becomes a hunt for keys. *Adventure* already mixes item gates (keys) with ability gates (the bridge crosses walls, the magnet pulls items from places the player cannot reach).
+
+### Rules for the graph
+
+Six rules keep a graph open. Each is cheap on the 2600, and each can be checked on paper.
+
+**Start from a hub.** A central place the player keeps returning to anchors their memory. *Adventure*'s gold castle is where the game starts and where the chalice must end up. *Superman* starts and ends at the Daily Planet. *Last Spur*'s hub is Redwater, the last working rail town. *Long Haul* has a home screen, the bridge, which the player is never more than one button from, though that is a hub in the interface. Its geographic anchor is Concord space, the part of the galaxy charted at the start.
+
+**Keep two or more routes open at every stage.** A graph with one open edge is a corridor, whatever it looks like. This is the first part of the open-world test (@sec-open-is-a-feeling) written as a property of the graph, which means you can check it without playing.
+
+**Make dead ends pay.** A branch that leads nowhere teaches the player that detours are a waste. A dead end should hold a key, a secret or a view. *Adventure*'s hidden room, with Warren Robinett's name in it, is the most famous paying dead end on the console. RetroVerse's version is the one-thing rule: each of a game's 24 written places has something that exists nowhere else, so no visit is wasted.
+
+**Show the lock before the key.** Let the player see the gated route early. They form a goal, remember the place and come back with the answer. In *Adventure*, castle gates are seen before their keys are found. *Long Haul* puts its biggest lock on the chart from the first minute: the blind spot, which needs the longest jump range to reach. *Last Spur* draws a dotted line of dead telegraph poles running off the top of the territory map into blank country.
+
+**Add a one-way shortcut home.** A route that joins a far node back to the hub turns a line into a loop. Loops make a world quicker to cross and easier to remember. *Pitfall!*'s tunnels and *Superman*'s subway both shorten the trip. Here the theory finds a gap in the RetroVerse specs. Neither *Long Haul* nor *Last Spur* yet names a one-way route home. *Long Haul*'s lit beacons bring news closer but do not move the ship, and *Last Spur*'s spec does not say whether its rail line can carry the player. A gate-graph review would raise this before any screen is drawn.
+
+**Let the order flex.** If two items can be found in either order, the world has real choices at no extra cost in screens. *Last Spur* goes one better at its fifth waypoint, the Marshal's archive or the outlaw ledger. The same lock opens with high rank in the Iron Line or with the trust of the Open Range, so the player's choice of side is also their choice of key.
+
+### Rules as patterns
+
+These rules recur so often that they are worth writing down in a form you can reuse. Christopher Alexander's *A Pattern Language* (1977) did this for buildings: each pattern pairs a recurring problem with a solution that can be applied many times without being applied the same way twice. <!-- CHECK: Alexander 1977, 253 patterns --> Staffan Björk and Jussi Holopainen's *Patterns in Game Design* (2004) carried the idea to games and asked that each pattern record its consequences and its relations to other patterns. <!-- CHECK: Björk and Holopainen 2004 -->
+
+The notebook behind this book keeps such cards, with three 2600 fields added: the cost on the console, the cartridge tier it needs, and where it is explained. Here is one, shortened.
+
+| Field | Lock Before Key |
+|---|---|
+| Mechanism | Let the player see a locked route before they can open it. They form a goal, remember the place and return with the key. |
+| Examples | *Adventure*'s castle gates; *Metroid*'s doors |
+| Consequences | Needs a readable landmark so the lock can be found again. Fails if the lock is forgettable or the return trip is long. |
+| 2600 cost | One flag bit per lock; no extra screens |
+| Minimum tier | 4K |
+| Relations | Part of the gate graph. Conflicts with revealing the whole map at the start. |
+
+The relations line is the useful part. Lock Before Key conflicts with a full map reveal, because a lock already marked on a complete map is no longer a discovery. That is a second reason *Long Haul* starts its chart dark: it gives the blind spot room to be a lock the player found.
+
+## Ask for the graph before the screens
+
+A model asked for an open-world 2600 game will usually start with what it can show you: a kernel, a title screen, a room with a sprite in it. Screens are where a 2600 game's cost lives, and they are the hardest part to throw away. The graph is cheap, and every rule above can be checked against it. So ask for the graph first, and do not let the model draw a screen until you have settled it.
+
+Here is the request, written to follow the brief (@sec-the-brief).
+
+```
+Before any code or screens, propose the gate graph for this game.
+
+Give it as three lists:
+1. Places: a short name for each, its region, and the one trait a
+   player would know it by (hue, playfield shape, landmark).
+2. Routes: from, to, and whether the route is one-way.
+3. Gates: the route each one sits on, its kind (item, ability,
+   power, knowledge, timing), and where its key is.
+
+Then check the graph against these rules and report each one as
+pass or fail, with the place or route that fails it:
+- There is a hub.
+- At every stage, at least two routes are open.
+- Every dead end holds a key, a secret or a view.
+- Every lock can be seen before its key is found.
+- At least one one-way route leads from far away back to the hub.
+- At least two keys can be found in either order.
+
+Finally, list every order in which the gates can be opened, and any
+order that leaves the game unwinnable. Count the flag bits the gates
+need.
+```
+
+The last paragraph asks the model to do something it is good at and you are slow at: enumerate every order. A softlock, where the game can no longer be won but has not ended, almost always shows up as an order nobody tried. *Adventure* guards against one kind with its magnet, which can pull a key back from a place the player cannot reach.
+
+### What a good answer looks like
+
+For a small game, a good answer is short. Here is the shape for a world of five areas, two gates and one shortcut.
+
+```{mermaid}
+flowchart LR
+  H[Hub] --> A[Area A]
+  H --> B[Area B]
+  A -->|bridge found here| H
+  B -->|key found here| H
+  H -->|needs bridge and key| G[Goal]
+  G -.->|one-way shortcut| H
+  A --> D["Dead end: secret room"]
+```
+
+Areas A and B can be visited in either order. The goal needs the bridge from A and the key from B. The dead end off A pays a secret. The shortcut from the goal region back to the hub means the second trip is short. Two flag bits hold the gates, one more holds the secret. Checked against the six rules, it passes all of them, and it does so with five places.
+
+When the model's answer comes back larger, check it in this order. First, look for a stage with one open route; that is the corridor, and it is the most common failure. Next, look at each lock and ask where the player first sees it. If the answer is "when they arrive with the key", the lock comes too late. Then look at the dead ends and ask what each one holds. Then look for the loop. A model will often produce a tree, with every route leading outward and nothing coming back.
+
+Push back in the graph's own terms. "Stage two has one open route, through the swamp. Add a second route that does not need the lantern" is something a model can act on. "Make it feel more open" is not.
+
+### Settle it, then build to it
+
+When the graph passes, write it into `docs/decisions.md` as settled. From then on, every screen the model builds is checked against it. A new room either sits on the graph or it is a change to the graph. Changes to the graph are your decisions, and each one goes in the log.
+
+The RetroVerse cartridges go one step further. Before any game logic goes into the ROM, a Python model plays whole games. *Long Haul*'s spine of eight waypoints, each needing something the open world provides, was checked this way. A computer captain that follows the spine, earning and upgrading until each waypoint opens, finished from every seed tried, 500 of 500, with a median of 106 days. That result says the graph can be finished from every starting galaxy. It says nothing about whether it is fun, which is what play is for (@sec-play-and-diagnose). @sec-directing-the-model and @sec-checking-the-work cover the model and the checks in detail.
+
+## Diagnosis
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "I was stuck and couldn't tell what I was missing." | A stage with one open route, and its gate gives no sign of its kind | List the open routes at this stage. Add a second route, and make the blocking gate show whether it needs an item, an ability or a fact. |
+| "I found the key long before I knew what it was for." | Key before lock | Move the key behind the lock's sight line, or let the player see the lock first from the hub. |
+| "I had to do everything in one exact order." | No flexible order; the graph is a chain | Let two keys be found in either order, or let one lock open with either of two keys. |
+| "The game became impossible to win and didn't tell me." | Softlock: an order nobody tested | List every order the gates can be opened in. For each key, show how it can be recovered if dropped somewhere unreachable. |
+| "Every gate was just another key." | One gate kind used everywhere | Change two item gates to other kinds: one ability, one knowledge gate with its clue placed earlier. |
+| "I never needed to go to that region." | An orphan node: a place with no key, secret or route that matters | Give the region a key another region needs, or cut it and spend its screens elsewhere. |
+| "I couldn't work out the puzzle without looking it up." | A knowledge gate with no fair clue (*Swordquest*) | Name the clue for this gate and the screen where the player sees it before reaching the lock. |
+| "The model keeps adding rooms I didn't ask for." | Screens built before the graph was settled | Stop. Draw the current graph from the code, compare it with `docs/decisions.md`, and list every place or route that differs. |

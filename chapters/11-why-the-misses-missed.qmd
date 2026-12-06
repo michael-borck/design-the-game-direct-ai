@@ -1,0 +1,157 @@
+# Why the Misses Missed {#sec-why-the-misses-missed}
+
+> Bad patterns teach faster than good ones, because you can name the moment it went wrong.
+
+Ask a 2600 player what is wrong with *E.T.* and the answer is usually specific: "you fall in the pits when you're nowhere near them". That precision makes a famous miss useful. The hits in @sec-why-the-hits-hit share habits that are easy to admire and hard to pin down. A miss usually goes wrong at a moment you can point to, and a moment you can point to is a moment you can describe to a model.
+
+This chapter looks at three classic misses and one of RetroVerse's own. Each section says what the player met, names the theory behind it, and gives the fix with a prompt that asks for it.
+
+A word on fairness first. None of these games was made carelessly. They were made by skilled programmers under deadlines, cartridge sizes and company rules they did not choose, and most of them sold very well. Every anti-pattern below began as a reasonable decision about something other than the player. That is the part worth learning, because a model makes reasonable decisions about something other than the player all day long.
+
+## E.T.: the pit that catches your head
+
+Howard Scott Warshaw had already made *Yars' Revenge* and *Raiders of the Lost Ark* when Atari gave him *E.T. the Extra-Terrestrial* in the summer of 1982. Dennis Debro's notes in his commented disassembly say the game "was conceived and developed in roughly 5 weeks", because the licence was settled in late July and the game had to be finished by 1 September for Christmas. <!-- CHECK: the five-week schedule and the July 25 and September 1 dates, against Warshaw's own interviews. --> In that time Warshaw built a multi-screen adventure with a goal, hidden items and two kinds of human chasing the player. It was an ambitious design for any schedule.
+
+The player guides E.T. across a set of screens to find three pieces of a telephone, hidden in pits, then call the mothership and reach the landing zone in time. The disassembly confirms the structure: three phone pieces, and a set of "power zones" that decide what E.T. can do on each part of a screen, such as find a phone piece, call the ship or call Elliott.
+
+### What the player met
+
+Two things went wrong at the level of a single moment.
+
+The first is the pits. E.T. is drawn from a three-quarter view, so his head sits higher on the screen than his feet. The 2600's collision hardware reports any overlap between two objects, pixel by pixel, at no cost to the program. The pit test used that report. So when E.T.'s head brushed the top edge of a pit while his feet stood on solid ground, he fell in. A fan patch later showed how small the fix could be: clear the collision latches just before E.T.'s feet are drawn, so only the feet can trigger a fall. <!-- CHECK: the fan fix (neocomputer.org, "Fixing E.T.") and its method of strobing CXCLR a line or two before the feet. --> Good 2600 design reshapes what the silicon reports to match what a person expects to see.
+
+The second is the gates. To use a power, the player stands in the right zone and presses the button, and an icon on screen shows which zone E.T. is in. The icons are small and abstract, and nothing in the world says why a phone piece is in one pit and not another. A player without the manual cannot read the map of what opens what. Getting out of a pit means levitating, slowly, and a fall that seemed unfair is followed by a climb that takes a while. The two problems feed each other.
+
+### The theory
+
+Both failures break rules the book has already set out. Appendix B says to show every hazard a moment before it can hurt (@sec-diagnosis-table), and the open-world genre card says to show the lock before the key (@sec-genre-cards). A hazard is fair when the player's picture of the game agrees with the game's picture of itself. In *E.T.*, the player sees feet on grass and the game sees a head over a hole. Once those disagree, every fall feels like the game's fault, and the player stops trusting what they see. Trust is the third part of the open-world test in @sec-open-is-a-feeling: a player who does not trust the screen will not explore it.
+
+### The fix, and the prompt
+
+The general fix is a hit box: a smaller, deliberate area used for collision, separate from the sprite the player sees. On the 2600 that can mean ignoring the hardware report for part of the sprite, or checking the position in code. It costs a few bytes and some cycles. A model will usually reach for the hardware collision first, because it is free and the references describe it well. Ask for the other behaviour by name.
+
+```
+E.T.-style pits: the player is drawn in three-quarter view, so the
+head is above the feet. A fall must happen only when the feet are
+over the pit, never when the head overlaps it.
+
+Do not use the hardware collision latch for the pit test. Use a
+software check on a feet box: the bottom 3 lines of the sprite, 4
+pixels narrower than the sprite on each side. Tell me the cycle cost
+and where it runs. Then add a model test that walks the player along
+every pit edge and fails if a fall happens with the feet outside.
+```
+
+For the gates, ask the model to walk the gate graph from the player's side: for each lock, what on screen tells a player that the lock exists, and what tells them where its key is. If the honest answer is "the manual", put a clue in the world.
+
+## Pac-Man: flicker the player has to forgive
+
+Tod Frye's *Pac-Man* (1982) was the best-selling cartridge on the console. <!-- CHECK: sales figure (the source gives 8.10 million from Atari's records). --> It is also the standard example of a port that did not suit its machine.
+
+The arcade game shows a player and four ghosts at once, each ghost with its own colour and its own way of hunting. The 2600 has two player sprites. Frye used one for Pac-Man and shared the other among the four ghosts, drawing each ghost on one frame in four. On a 60 Hz screen, each ghost was lit about fifteen times a second, and the result was a heavy flicker. All four ghosts shared one colour, and their separate hunting habits gave way to simpler movement. The cartridge was 4K. <!-- CHECK: the 4K size, one frame in four, the single ghost colour and the simplified ghost movement; the source attributes these to Frye's biography and to technical write-ups. --> The maze turned sideways and the dots became small bars, which the game called video wafers. <!-- CHECK: the sideways maze and the "video wafers" name, against the manual. -->
+
+Much of this came from decisions above Frye. The cartridge size and the promise of the arcade game were set by Atari. A year later, *Ms. Pac-Man* on an 8K cartridge cut the flicker sharply and was much better received. <!-- CHECK: Ms. Pac-Man's 8K size and the reduction in flicker. --> More ROM bought a better schedule of who gets drawn when.
+
+### The theory
+
+Every game asks the player to forgive something. A blocky sprite, a beep where music would be, a rule the manual has to explain. Players forgive a lot on the 2600, and they forgive most readily when the thing they are forgiving happens once, or rarely, or off to the side. Flicker on the ghosts happens every frame, on the objects the player must watch most closely. It is a cost the player pays for the whole game.
+
+The deeper problem is a **design mismatch**: a game built around one machine's strengths, ported to a machine with different ones. The arcade *Pac-Man* is a game about reading four hunters at once. The 2600 is good at a few objects, spread down the screen in bands. The two pull in opposite directions, and no amount of skill in the kernel fully closes the gap.
+
+Warshaw's own career has the counterexample. He started *Yars' Revenge* as a port of the arcade game *Star Castle*, found it would not fit the machine, and made a new game around what the machine did well. <!-- CHECK: confirm the Star Castle origin of Yars' Revenge. --> The fixed shooters that thrived on the console did the same thing in a different way: enemies in horizontal bands, so the same two sprites could be reused down the screen without flicker.
+
+RetroVerse treats flicker as a cost to declare. The house lab kit draws its 96 by 80 picture by default with half its strips on each frame, so it flickers at 30 Hz. The pattern notes say to default to the scanline mode instead, where every dot is lit every frame with a dark line under each row, offer flicker as a choice on a console switch, and document the behaviour honestly. *Last Spur*'s spec promises "60fps zero-flicker" colour kernels for riding, town streets and duels, and a promise in writing is one a playtest can check.
+
+### The fix, and the prompt
+
+The fix starts before code, with the concept. Count how many moving things the player must watch on the same band of the screen, and compare that with what the machine draws cleanly. If the count is higher, change the design so the objects sit in different bands, or so fewer of them matter at once. Flicker what matters least, such as a pickup or an effect, and keep the player and the most dangerous enemy solid.
+
+```
+Before writing the kernel, list every moving object in each screen
+of docs/brief.md, and which screen lines each can occupy. Mark any
+line where more than two sprites can appear at once.
+
+For each marked line, propose a fix in this order: move objects into
+separate bands; reduce how many can share a line; flicker only the
+least important object. Never flicker the player. Report the frame
+rate each flickering object would be drawn at.
+```
+
+When the model says "we can multiplex the enemies", ask the follow-up question every time: at what frame rate will each one be drawn, and can a player read it at that rate on a real television?
+
+## Raiders of the Lost Ark: the puzzle nobody could guess
+
+Warshaw's *Raiders of the Lost Ark* (1982) is an adventure with an inventory, several areas to explore and a real quest. It sold about a million copies. It is also remembered as a game that was very hard to work out without the manual. <!-- CHECK: sales figure, from the "Why the Hits Hit" notes. -->
+
+### What the player met
+
+*Raiders* uses both joystick ports. One stick moves Indiana Jones. The other moves through the items carried along the bottom of the screen and uses the one selected. <!-- CHECK: which port moves Indy and which runs the inventory, and what each fire button does. --> It is a clever way round the 2600's single button, and @sec-illusion-toolkit lists it as a way to add verbs. It also means one player holds two controllers, and the second one does nothing a newcomer would guess.
+
+The puzzles asked for the same leap. Items had uses that only made sense once you knew them, and some steps depended on being in a particular place at a particular moment with a particular item in hand. The best-known example is the Map Room, where the player must use the right items in the right spot to learn where the Ark is buried. <!-- CHECK: the Map Room sequence (staff, headpiece, the time of day) against the manual before describing it in detail. -->
+
+It is fair to remember the period. Manuals were part of the game in 1982, and many players read them before they played. *Raiders* was not unusual in expecting that. What makes it a useful anti-pattern now is how far it went.
+
+### The theory
+
+Both problems are knowledge gates without clues. @sec-pillars-and-gates defines the knowledge gate as one that opens when the player understands something, and warns that a knowledge gate needs a fair, findable clue or it becomes a wall. *Swordquest* is the usual warning. *Raiders* shows the same failure at the scale of a single item. The two-controller scheme is a knowledge gate too, placed at the very start: before the player can solve anything, they have to learn an input nobody else on the console used.
+
+There is a design lesson in the input itself. On the 2600, players arrive with one expectation: one stick, one button. Everything beyond that has to be taught, in the game, early.
+
+### The fix, and the prompt
+
+Put the clue before the lock, in the world. If an item opens something, show the player the item and the thing it opens in a way that suggests the link, even crudely: a key shape on a door, a picture on a wall, a character who says it. Prefer verbs that work by touch and context, as *Adventure*'s do: carry the key to the gate and the gate opens. If you need an inventory, put it on one controller: hold the button to open it, push to choose, release to use. Then test whether a player who has never seen the manual can find the first use within a few minutes.
+
+```
+For every item in docs/brief.md, list: what it does, the first lock
+it opens, and the screen where the player first sees a clue that
+links the two. Mark any item whose only clue is in the manual.
+
+Keep all controls on one joystick and one button. Propose how the
+player selects and uses an item with that, and how the first screen
+teaches it without text longer than one line.
+```
+
+## The house anti-pattern: board-game travel
+
+RetroVerse has its own entry. *Collateral*, the turn-based trader, played well and felt like a board game. @sec-collateral-to-long-haul tells the full story, and the open-world reading is in @sec-open-is-a-feeling. Here it needs only a short note on why it belongs beside the classics.
+
+Its root is the same as theirs. A sound engineering choice settled how the game would feel before anyone asked how it should feel. *Collateral*'s brief chose a game where nothing on screen moves by itself, because that suited the lab kit's picture. That choice made every trip a cursor move and a press. *Pac-Man*'s 4K cap and *E.T.*'s five weeks played the same role: a limit set for one reason that later cost the player something nobody had decided to spend.
+
+The fix in Appendix B (@sec-diagnosis-table) is to make the crossing a small skill or timing problem, or at least to give the trip its own screen with something that can happen on the way. *Long Haul* took the second road. To ask a model for it, start from the pillar:
+
+```
+Moving between places in this game is a cursor and a press, and it
+feels like moving a counter on a board. Using the traversal pillar,
+list three ways the trip itself could hold a decision or a skill,
+cheapest first, with the ROM, RAM and frame-time cost of each. Say
+which ones keep our signature rule.
+```
+
+## The pattern behind the misses
+
+Set the four side by side and one habit stands out. Each miss started with a limit that was decided for a reason unrelated to play: a deadline, a cartridge size, a controller count, a display mode. Each limit was reasonable. Each then cost the player something, and nobody wrote down what.
+
+A model works the same way. Tell it to fit in 4K and it will fit in 4K, and spend player experience to get there without saying so. It will use the free collision report, share a sprite among four enemies, or add a second controller for verbs. So when you set a limit, ask what it costs the player, in the same breath.
+
+```
+Here are the limits we have set in docs/brief.md. For each one, tell
+me what it will cost the player, if anything: something they must
+forgive, learn from the manual, or put up with every frame. Do not
+suggest lifting any limit. I want the costs written down in
+docs/decisions.md so we can judge them in play.
+```
+
+That list is a pre-mortem. Many of its costs will be fine. Look hardest at any cost that lands every frame on the thing the player watches most, as *Pac-Man*'s flicker did.
+
+## Diagnosis
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "I fell in, but my feet were nowhere near it." | Collision that disagrees with what the player sees (*E.T.*'s pits) | Test hazards against a feet box in code, not the hardware latch. Add a model test along every edge. |
+| "I didn't know I could do that here." | A gate or power the screen never shows (*E.T.*'s zones) | For every lock, name what on screen shows it exists and where its key is. Move any manual-only clue into the world. |
+| "My eyes hurt after five minutes." | A cost the player must forgive every frame (*Pac-Man*'s ghosts) | List objects per screen band. Separate them into bands first; flicker only the least important; never the player. |
+| "It's the arcade game, only worse." | Design mismatch: a concept built for other hardware | Name the arcade game's core skill. If the 2600 cannot show it cleanly, change the concept, as *Yars' Revenge* did with *Star Castle*. |
+| "I had the item and no idea what it was for." | A knowledge gate with no clue (*Raiders*) | For each item, give the screen where its first clue appears, before its first lock. |
+| "Why do I need the second joystick?" | Input that cannot be guessed; the one-stick, one-button expectation broken | Keep all controls on one stick and button. Use hold, push and release for menus, and teach it on the first screen. |
+| "I'm moving a counter, not travelling." | An engineering choice that set the feel of travel (*Collateral*) | Give the trip its own short screen with one thing that can happen on the way. See @sec-collateral-to-long-haul. |
+| "Nobody chose this, it just happened." | A limit set for a non-play reason, with its cost unrecorded | For each limit in the brief, record what it costs the player before building. |

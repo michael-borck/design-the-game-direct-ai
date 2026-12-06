@@ -1,0 +1,61 @@
+# Playtest Kit {#sec-playtest-kit}
+
+> The designer cannot play their own game for the first time. Someone else has to.
+
+Adapted from the *Incident Zero* playtest kit for a cartridge. One session is one player, one build and about twenty minutes.
+
+## Before
+
+1. Note the build: game, version and ROM date.
+2. Note where it runs: Stella, Gopher2600, a browser player, or real hardware with which cartridge (Harmony, UnoCart, PlusCart).
+3. Note the controller: joystick, paddles, keypad, or keyboard in an emulator.
+4. Decide whether the player gets the manual. For a first session, don't give it. A 2600 game should make sense in a minute or two.
+
+## During
+
+Watch and say nothing. Write down:
+
+- **The first 90 seconds.** What did they try first? When did they understand the goal?
+- **Every "what do I do?"** Spoken or not. Long pauses count.
+- **Where they got lost.** Which screen, and what they expected to find.
+- **What they said out loud.** Exact words are the most useful data you will get.
+- **When they stopped,** and why: finished, stuck, bored, or out of time.
+
+## After
+
+Ask these, in order, before you explain anything:
+
+1. What was the game about?
+2. What were you trying to do just before you stopped?
+3. What would you do next if you kept playing?
+4. Draw the map as you remember it. (Open-world games only.)
+5. What was the best moment, and the worst?
+6. Would you play it again? Why or why not?
+
+## The form
+
+```
+Game / build:            Date:
+Runs on:                 Controller:
+Manual given:  yes / no  Player's 2600 experience: none / some / lots
+Minutes played:          How it ended: finished / stuck / bored / time
+
+First 90 seconds:
+Goal understood at (minute):
+"What do I do?" moments:
+Got lost at:
+Quotes:
+Map drawn (attach photo):
+Best moment:
+Worst moment:
+Play again?  yes / maybe / no
+
+Top three things to fix:
+1.
+2.
+3.
+```
+
+## Filing it
+
+Open an issue on the game's repository titled `Playtest: <game> <build> <date>` and paste the form. Then add a line to the game's `docs/decisions.md` for anything the playtest changes, marked "from playtest, <date>". *Please Go On* does this already (its decisions 20, 21, 26 and 29).

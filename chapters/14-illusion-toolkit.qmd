@@ -1,0 +1,186 @@
+# The Illusion Toolkit {#sec-illusion-toolkit}
+
+> The craft of a small open world is raising perceived space faster than real space.
+
+*Adventure* has about thirty screens. People who played it as children remember a kingdom. *Pitfall!* fits 255 jungle screens into a 4K cartridge, and nobody who crossed them thinks of the jungle as a table of bytes. Both games are bigger in the head than on the chip. This chapter is about how that happens, and how to ask a model for it.
+
+A rule of thumb helps. It is a way of thinking, not a measurement. Perceived size grows with the product of three things: how many distinct places there are, how many routes link them, and how many states each place can be in. Adding screens raises only the first number, and on a 2600 screens are the dearest thing you can add. Routes and states are cheap. A door flag is one bit. A bat that moves things around is a few bytes and one rule. So the techniques in this chapter mostly raise routes and states, and leave the screen count alone.
+
+Ask a model to make a world bigger and the obvious answer is more rooms. That is the expensive answer. Your job, when you direct it, is to point it at the cheap ones.
+
+## Eight techniques
+
+The core toolkit has eight techniques. Each one has a classic cartridge that proves it works on the machine.
+
+| Technique | How it works | 2600 example | What it costs |
+|---|---|---|---|
+| Reuse with variation | One layout repeated with a different colour, contents or hazard, so each reads as a new place | *Pitfall!* builds every screen from a small set of parts | A colour byte and a table index |
+| Seeded generation | A short algorithm makes the world, so the cartridge stores a rule instead of a map | *Pitfall!*'s 255 screens | A few dozen bytes of code |
+| Layers | A second layer sits over the first and is reached by different routes | *Pitfall!*'s tunnels, where one screen underground covers three above | A second kernel or palette |
+| Changing state | The same place looks or plays differently depending on what happened | *Adventure*'s bat carries items, so rooms are rarely the same twice | A byte per movable thing |
+| Backtracking with new meaning | A new ability makes an old place useful again | *Adventure*'s bridge crosses walls you already passed | One flag and one check |
+| Moving agents | A roaming object makes empty space feel lived in | *Adventure*'s dragons and bat | About four bytes and one rule each |
+| Implied beyond | Exits and hints point at places the player has not seen | *Adventure*'s many unexplored exits | Nothing but layout |
+| Secrets | A hidden element says the surface is not everything | *Adventure*'s hidden room, the first widely known Easter egg | A few bytes and a trigger |
+
+Modern games use the same eight. Skyrim reuses dungeon kits; Minecraft builds worlds from a seed; Outer Wilds changes its places across a loop. The 2600 versions are older and smaller, and they make the point more clearly because there is nothing else on screen to hide behind.
+
+Three of the eight come from *Adventure* and three from *Pitfall!*, because the two games take opposite routes to the same feeling. *Adventure* is a hand-built graph of about thirty rooms with agents that change its state. *Pitfall!* is a rule that produces a strip of rooms, each one a small timing test. Between them they cover both ways of making a 4K world feel large.
+
+### Pitfall!'s world is a rule
+
+*Pitfall!* is the clearest case of a world stored as a rule. It is worth looking at closely, because the same idea carries every RetroVerse open world (@sec-the-retroverse-pattern).
+
+Each screen is described by one byte. Only the current screen's byte lives in RAM. Thomas Jentzsch's commented disassembly of the game sets out what the bits mean. The low three bits choose the objects on the ground: logs, fire, a cobra, a treasure. The next three choose the kind of scene: holes, pits, crocodiles and so on. The top two choose the tree pattern, and the top bit also decides which side the underground wall sits on. One byte, three small lookup tables, and the screen is drawn.
+
+To get the next screen, the game runs a linear feedback shift register, or LFSR. David Crane called it a polynomial counter. It shifts the byte one place and fills the empty bit with an exclusive-or of chosen bits. Moving right, the disassembly shifts left and feeds in bits 3, 4, 5 and 7. Moving left, it runs the same sum backwards, so walking left gives back the screen you came from. That reversibility is what lets the jungle be a place you can walk both ways instead of a stream that only goes forward.
+
+An 8-bit LFSR with the right taps visits all 255 non-zero values before it repeats. Zero is left out, because zero shifted and fed back stays zero. The game starts at the byte `$C4`. Underground, one screen of travel steps the generator three times, which is why the tunnels are a shortcut: each screen below skips three above. The generator itself is tiny. One analysis counts it at 31 bytes of code. <!-- CHECK: 31 bytes, attributed to Trenholme in Volume I; confirm against his write-up -->
+
+The design lesson sits on top of the code. Every *Pitfall!* screen is a small skill test with a vine, a log or a crocodile, and the choice of going above or below ground is the open-world decision. The generator supplies the scale. The kernel and the hazards supply the play. The player has 20 minutes and 32 treasures to find, so the size of the jungle turns into a route problem.
+
+### Your own 4K world on the same plan
+
+You do not need *Pitfall!*'s exact layout. The bit fields below are an example to adapt. What carries over is the method.
+
+Design the room byte first. Two bits might choose the background, three the terrain and three the contents, and each field indexes a small table. Run the LFSR forward for one direction and backward for the other.
+
+Make regions from position, not from random bits. Random bits give salt and pepper: every screen differs from the last, and no stretch of the world has a character of its own. Derive the region from how far the player is from the start, so caves, forest and ruins come in runs with their own palette. A player can then say "I'm in the red caves", which is the readable-space pillar from @sec-pillars-and-gates.
+
+For a grid instead of a strip, step one generator for left and right and another for up and down, and combine the two bytes, for example with an exclusive-or. Then override a few rooms by hand. Compare the room byte against a short list of special values and draw an authored room instead. These become the hub, the landmarks and the gate rooms, which filler cannot provide.
+
+Keep persistence small. One bit per room for 255 rooms is 32 bytes, a quarter of the console's RAM. Store state only for the authored rooms and leave the generated ones stateless. That also tells you where the gates go: generated screens carry traversal and danger, and authored rooms carry keys, locks and secrets. The LFSR gives you scale and the authored rooms give you the gate graph.
+
+Here is how that sounds as an instruction to a model:
+
+```
+Build the world as an 8-bit LFSR strip, Pitfall-style, reversible so
+walking left returns the previous screen. Room byte: bits 0-2 contents,
+3-5 terrain, 6-7 background. Region comes from a distance counter, not
+from the room byte, so each region is a run of at least 8 screens with
+its own palette. Six authored rooms override the generator at fixed
+byte values: hub, two landmarks, three gate rooms. Only authored rooms
+keep state, one bit each. Show me the room byte table and the RAM map
+before writing the kernel.
+```
+
+## How to combine them
+
+Two or three techniques done well beat all eight done weakly. A reliable recipe for a small world has four parts: a modest set of distinct screens, each with a look of its own; a gate graph with at least one loop and one dead end that pays; one moving agent that can change the state of the world; and one secret.
+
+That recipe is close to a description of *Adventure*. The castles are three colours. The bridge and keys make a gate graph with loops. The bat is the agent, and it carries the keys, the sword and the chalice to places you did not leave them, so the map you remember is never quite the map you return to. The hidden room is the secret. The game is more than four decades old and still reads as an open world, with very little in it.
+
+When a build feels small, run through the recipe before you ask for more screens. Most of the time one of the four parts is missing. The most common gap is the agent. A world where nothing moves unless the player moves it feels like a diorama, however many rooms it has.
+
+## More from the 2600 catalogue
+
+The eight core techniques are not the whole list. The 2600 library holds others, and each costs little and raises routes or states rather than screens.
+
+Some techniques put a price on movement. *Superman* scores you by time, so knowing the city's shortcuts is the skill, and every detour costs something. A clock turns a map into a route-planning problem. *Pitfall!*'s 20 minutes do the same job. *Pitfall II* goes the other way and returns you to the last checkpoint when you die, which makes a large hand-built cave fair to explore without a save.
+
+Some techniques show the world at two scales. *Solaris* has a galactic sector map, and *Venture* a room overview, each opening onto an action screen. An overview of nodes makes the world feel connected for very few bytes. The general form is two zoom levels: the same space shown coarse for travel and fine for play. Long Haul uses three, from galaxy to quadrant to orbit (@sec-collateral-to-long-haul).
+
+Some techniques use a different sense or a different body. *Mountain King* lets you find a hidden goal by ear, as music grows louder near it. That is wayfinding that costs no screen space. *Fathom* switches the player between a dolphin and a seagull, so sea and sky become two layers of one map.
+
+Some techniques make the world itself differently. *Entombed* builds an endless maze from a small rule table that looks at each new section's neighbours, which gives more local structure than an LFSR. <!-- CHECK: Entombed (US Games, 1982) rule-table maze; Volume I cites a 2019 academic paper, confirm authors before naming them --> *Escape from the Mindmaster* draws its maze from inside, in first person, so a small maze feels large because you never see all of it at once.
+
+One technique gives the player more verbs. *Raiders of the Lost Ark* uses a second joystick for the inventory, which frees the first for movement. It gets round the one-button limit at the cost of awkward hands.
+
+Volume I notes that its facts on this wider catalogue come from general knowledge. Check a detail before you quote it as history. <!-- CHECK: release details for Superman, Solaris, Venture, Mountain King, Fathom, Escape from the Mindmaster and Raiders before print -->
+
+## The budget: state is cheap, pictures are dear
+
+On the 2600 a world's state costs little and its pictures cost a lot. 128 bytes of RAM is enough to remember every change in a whole world if you store only flags and item locations. The display is where the limits bite.
+
+| Resource | Limit | What it means for an open world |
+|---|---|---|
+| RAM | 128 bytes, shared with the stack | World state must be bits and bytes. No memory per tile |
+| ROM | 4K unbanked; much more with bank switching | Store rules and templates, not rooms |
+| Display | No frame buffer; the program draws each line as the beam passes, about 192 visible lines | Every screen is budgeted by hand. Detail costs time on each line |
+| Objects | Two players, two missiles, a ball and the playfield | Few things per screen. Reusing or flickering sprites trades clarity for count |
+| Colour | 128 colours on NTSC | Hue is free identity. A colour change costs almost nothing |
+| Input | One joystick, one button | One button, one verb. Touch and context do the rest |
+| Saving | None built in | Short sessions, a password, or a SaveKey for homebrew |
+
+*Adventure* shows the one-button rule at work. Touching an object picks it up and the button drops it. There is no menu, and the player still manages an inventory.
+
+### An illustrative RAM budget
+
+The table below is a planning example for a small game in the class of *Adventure*. It is not a measurement of any real cartridge. Its use is to show where the bytes go.
+
+| Use | Bytes | Note |
+|---|---|---|
+| Player: room, x, y, state | 4 | The core of position |
+| Carried item | 1 | One at a time, as in *Adventure* |
+| Item locations: 8 items, one room each | 8 | The world's movable inventory |
+| Gate and door flags: 16 bits | 2 | Locks open or closed |
+| Roaming agents: 3, each with room, x, y, state | 12 | Dragons, a thief or a bat |
+| Secret and event flags | 2 | One-off story beats |
+| Timers and random seed | 4 | Cycles, respawns, variety |
+| Display kernel variables | about 40 | Sprite pointers, colours, line counters |
+| Stack | about 16 | Reserved; the processor needs it |
+| Free | about 39 | Margin for what you add later |
+
+Look at the proportions. The whole changeable world fits in about 33 bytes. The display takes more than that on its own. State is rarely what runs out first. Display time and ROM are.
+
+From the budget come a handful of working rules. Spend ROM on rules and templates and RAM on flags, and never store state per tile. Give places identity through colour and shape first, because it is the cheapest distinction there is. Use touch as the main verb, and keep the button for one action that depends on context. Decide how many objects a screen may hold before you design any screens, then design to that number. Plan for resets: with no save, a world that is good for twenty minutes beats one that needs five hours.
+
+A RAM budget is also one of the best things to ask a model for before it writes code. It forces the model to say what the world remembers, and it shows you at once if it plans to store something it could compute.
+
+```
+Before any code, give me a RAM budget as a table: use, bytes, note.
+Include the stack and the kernel's variables. Store no per-room
+state for generated rooms. If anything does not fit in 128 bytes,
+say so and propose what to compute instead of storing.
+```
+
+## What the 2600 cannot do, and the closest fake
+
+Many features that define modern open worlds are out of reach. Each of them exists to serve one of the seven pillars (@sec-pillars-and-gates). Serve the same pillar with a cheaper tool and most of the feeling survives.
+
+| Modern feature | Pillar it serves | Closest 2600 fake |
+|---|---|---|
+| A seamless world with long sight lines | Readable space | Flip-screen rooms with consistent edges; colour bands that say which region you are in |
+| Distant landmarks in view | Readable space | Region colour and shape, and exits that hint at what lies beyond |
+| Saves and long campaigns | Goals | Checkpoints, as in *Pitfall II*; short sessions; passwords; a SaveKey |
+| Dialogue, people and quest logs | Goals, identity | Objects, colour and behaviour: a guarded room means something matters there |
+| Physics and chemistry | Systems | One or two contact rules, such as a magnet that pulls or a bat that carries |
+| Crowds and towns | Systems, identity | One or two agents with distinct habits, and a population the player infers |
+| An in-game map | Readable space | An overview layer, as in *Solaris* and *Venture*; visited-room bits; or a world small enough to memorise |
+| Height and climbing | Traversal | Layers above and below ground; form switching, as in *Fathom*; first person, as in *Escape from the Mindmaster* |
+| Layered music | Rhythm, identity | A sound for each region or event; sound that guides, as in *Mountain King* |
+| Shared online worlds | Discovery | Secrets worth telling a friend about |
+
+In the early 1980s the playground was the online layer. A secret like *Adventure*'s hidden room travelled from player to player because it was worth telling, and that is still the cheapest multiplayer feature a 2600 game can have.
+
+Two more fakes are worth knowing. Day and night are partly possible, because palette changes are cheap. *Enduro* moves through day, dusk, night and fog with colour and visibility alone, and its one straight road feels like a long journey because of it. The manual and the box are part of the world too. Manuals of the era carried the story, the maps and the lore the cartridge could not hold, and *Swordquest* shipped with comic books. A homebrew can do the same with a printed or PDF manual, which costs no ROM at all. Use it for what a reader would enjoy, though. *Swordquest*'s clues depended so much on outside help that the game became a wall for players without it.
+
+## Which cartridge buys what
+
+Cartridge size decides which pillars you can afford, though ROM is rarely the first limit. ROM buys variety. RAM buys memory of change. An ARM coprocessor buys processor time for systems and display. An open world usually runs out of RAM first, then display time, and only then ROM.
+
+| Size | Common schemes | Extra RAM | Open-world approach |
+|---|---|---|---|
+| 4K | Stock | None | A generated world, as in *Pitfall!*, or a hand-built graph of about thirty rooms, as in *Adventure*. Pick one |
+| 8K | F8, or F8SC with the Superchip | 128 bytes with the Superchip | A generated world plus hand-placed landmark rooms |
+| 16K | F6 or F6SC; E7 | Up to 2K with E7 | A kernel per kind of region: overworld, caves, water |
+| 32K | F4 or F4SC; CDFJ | 8K with CDFJ | Classic: a full *Adventure* and more. CDFJ: per-room state and simulated agents |
+| 64K and up | 3E, 3E+, CDFJ+ | Up to 32K | Large authored maps, text, many kernels, persistent change |
+
+<!-- CHECK: scheme sizes and RAM figures carried from Volume I (AtariAge sources); confirm before print -->
+
+Check your target cartridge's own support before you commit, because a scheme's maximum is not the same as where a game can be played. The larger the cartridge, the fewer the devices that run it. E7 is worth knowing for that reason: it gives 2K of RAM and 16K of ROM, and it runs on both kinds of Harmony cartridge and on the UnoCart and PlusCart. <!-- CHECK: E7 support claim from Volume I's comparison matrix --> It is the safe choice for a world that needs memory and must run everywhere.
+
+The biggest caution at the large end has nothing to do with hardware. 256K is far more than one person can fill with hand-made screens, and a model can fill it with filler faster than you can play it. Budget for making content, not for ROM. Build the core world small first, get it past the playtest checklist (@sec-playtest-kit), then grow it region by region. The RetroVerse house standard, 3E at 256K with no ARM, and the reasons for it, come in @sec-the-retroverse-pattern.
+
+## Diagnosis
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "The world is big but every screen feels the same." | Places grew; routes and states did not | Stop adding rooms. Add one loop, one agent that moves items, and a colour per region. |
+| "The generated screens are a jumble." | Region drawn from random bits, so there are no districts | Derive the region from distance or position, so each region is a run of screens with its own palette. |
+| "I can't find anything that matters among the filler." | No authored overrides in a generated world | Override a handful of room values with hand-built hub, landmark and gate rooms. |
+| "Walking back is just the same screens again." | No layer or shortcut; the strip only has one route | Add a second layer that covers ground faster, as *Pitfall!*'s tunnels do. |
+| "There is nothing to aim for on this screen." | Implied beyond is missing; the screen shows only itself | Hint at the next region at the screen edges: its colour, an exit, a sound. |
+| "The RAM ran out before the world was finished." | State stored that could be computed | Keep generated rooms stateless. Store flags only for authored rooms, one bit each. |
+| "The detour cost me nothing, so I never chose." | No price on movement | Add a clock, fuel or a checkpoint distance, so the long way trades against something. |

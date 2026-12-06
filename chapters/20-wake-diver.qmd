@@ -1,0 +1,135 @@
+# Wake Diver {#sec-wake-diver}
+
+> Cut a first-person shooter's gun down to a spare harpoon and what is left is salvage and a mystery.
+
+*Wake Diver* is a first-person maze on a grid. You board six sunken wrecks with a lamp and a tank of air, find what you were sent for and bring it back to the hatch, listening all the way for what lives aboard. This case file has the same four parts as @sec-collateral-to-long-haul. One thing sets it apart from Collateral and Please Go On. Wake Diver has a brief, a decision log and a play test cartridge that grew into the whole game, and no spec. The README says so in two words: "No spec."
+
+## What was asked for
+
+The idea began on 2026-11-29 in a concept note that described three games. The second was called "simplified Doom", and the note described a shooter: a grid maze with step movement and quarter turns, "Enemies as a sprite in three or four sizes by distance, with a crosshair and a hit flash," and "A minimap or compass strip at the bottom, plus health and ammo." Its 2600 ancestors were *Tunnel Runner*, *Escape from the Mindmaster*, *Crypts of Chaos* and the homebrew *Skeleton+*.
+
+The brief, written the same day, kept the maze and dropped the name. Its section headed "It is not Doom" is discussed in @sec-the-brief, along with its first settled row: "Step movement and quarter turns | Smooth turning needs an ARM chip." Michael also settled the lab kit's 96 by 80 picture in one colour, because "He prefers detail to colour", with walls shaded by patterns of lit and unlit dots. The game itself was one line: "You walk a grid of corridors one step at a time, turn in quarter turns, and meet things that hunt you."
+
+The brief offered four ideas to lift the game past the old ones. The first was to hear before you see: give one of the two sound channels to the nearest enemy, so "A player learns to stop and listen at a junction." The others were a map that draws itself, mazes proved by a solver at build time, and enemies that move on the player's step.
+
+A second file, `setting-ideas.md`, pulled harder against the shooter. It put the game in Collateral's world, boarding dead ships in a drifting field called the Wake, and set the tone in two sentences: "The wrecks are dark and you are not a soldier. You listen, you hide, and you run." Nothing aboard was "a monster with a gun". The diver would carry "Tools, not weapons. Each is one button press and needs no aiming, which suits step movement." And it named the idea it would build the game on, the lamp: its power would set how many squares deep the view is drawn, so "It turns the shading into a rule."
+
+The brief left five questions open. Two mattered most later: "Does the player fight, or only run and hide?" and "How many wrecks, and how long is a sitting?" Its next step was to write `docs/01-spec.md` once Collateral's spec had found out what the kit could do, and it gave the reason for a full spec: "Another model may write the code, so the spec has to stand alone." That spec was never written.
+
+## What the model built
+
+On 2026-11-30 the model built a play test, described in `look-test.md` as "A small cartridge to play before there is a spec." It had one wreck, a jellyfish, an eel, a shark, a harpoon and a chest. Michael played it and agreed eight decisions the same day. The underwater theme "adds a good dimension" (decision 1). Creatures block the way, "each in its own manner" (decision 2). A tap of fire waits a turn, or shoots with a harpoon aboard (decision 3). Held fire shows a map of where you have been (decision 4). Each wreck has a goal, then a hatch you can see (decision 5).
+
+From then on the play test was the game. Every later wreck was added to it, and the decision log carried what a spec would have held. Its section "Chosen while building", headed "Nobody has agreed these. Change any of them.", is where the game's numbers live: the 255 air, the cost of a step, how far the shark sees on each level (@sec-directing-the-model). `look-test.md` keeps the measures. A turn takes 11 to 14 frames from push to picture, every frame is 262 lines, and the cartridge's pictures match the Python model's dot for dot.
+
+The cartridge grew from 32K to 128K over three wrecks. On 2026-12-02 Michael said size no longer mattered "now that there is a world of wrecks": it could grow to 256K, still 3E with no ARM chip (decision 13). The log names the real limits as "the console's 128 bytes of RAM and the time in each frame." By the end of 2026-12-02 there were six wrecks, each teaching one thing (decision 22).
+
+| Wreck | Depth | What it teaches | What lies aboard |
+|---|---|---|---|
+| Kittiwake | 30 m | The basics: jellyfish, eel, shark | A harpoon |
+| Wick | 60 m | Light: its hunter sees your lamp | A spare tank |
+| Plenty | 40 m | Weed that blocks the way and moves in a current | A knife |
+| Evensong | 55 m | Sound: her song covers the creatures | A harpoon |
+| Dulcie May | 25 m | Quiet: noise wakes the sea lions | A knife |
+| No name | 50 to 80 m, new each dive | Direction: doorways that lead elsewhere | A knife, and Calder's trail |
+
+Decision 23 groups three of them as wrecks about the senses. "In the Wick they see you." "In the Evensong you cannot hear them." "In the Dulcie May they hear you." The last wreck "takes away your sense of direction."
+
+## What the theory said was wrong
+
+### A shooter's verbs on a grid
+
+The trouble with the concept note's shooter is in the movement the brief settled. On a grid with quarter turns, the player always faces straight down a corridor, and a creature is either in line or it is not. Aiming has nothing to do. With creatures moving only on the player's step, a fight is a menu choice: shoot or not. The setting file saw this when it asked for tools that need "no aiming, which suits step movement."
+
+@sec-design-theory gives a second reason. A game's rules should say what its story says. A diver with a tank of air who empties a gun into everything aboard is a soldier in a wetsuit, and the setting file's diver is "not a soldier."
+
+The game did not drop shooting completely. Decision 6 answered the brief's open question with a harpoon, found in the wreck, "with very few spears": three on Easy and Normal, two on Hard. It hits straight ahead and works on sharks and eels, not jellyfish. The shot became a resource with a budget, and the manual treats it that way: "When the spears are gone, they are gone. To wait without spending one, turn away first." That line exists because one button does both jobs. A tap of fire facing a target shoots, and facing anything else it waits.
+
+The solver then measured how much the harpoon matters. It wins the Kittiwake unhurt in 115 to 119 pushes and the Wick in 119, and "The harpoon is not needed in either." Of the six wrecks, two have a harpoon. The Wick's hunter, which also lives in the dark holds of the Evensong and the last wreck, "cannot be fought, only hidden from with the lamp" (decision 20). The Dulcie May's sea lions cannot be fought either. So the shooting shrank from the centre of the game to an optional tool in two wrecks.
+
+When a model hands you a weapon you did not plan on, the solver can tell you how much it matters before you decide:
+
+```
+The solver wins without the harpoon. Run it three ways on every level:
+harpoon forbidden, harpoon allowed, harpoon required. Report pushes
+and air to spare for each. If allowed and forbidden are the same,
+tell me whether to keep it, move it, or give it fewer spears.
+```
+
+### A maze needs a reason and a second way round
+
+The brief's maze had things that hunt you and nothing to go in for. Decisions 2 and 5, from the first play, fixed both halves. The goal is salvage: find it, then get back to a hatch you can see. Michael added decision 14 after playing the two-deck Kittiwake: "No going home empty-handed. The hatch takes you aboard only with the salvage." That is the horizon goal from @sec-pillars-and-gates, stated in one sentence.
+
+Decision 2 also turned the creatures from enemies into obstacles, each a small pattern to read. The jellyfish moves every second turn. The eel keeps a three-turn beat: its hole is quiet, then eyes show, then it is out. The shark circles its own water and comes for you only down a straight line. These are timing problems on a turn clock, the kind of pattern @sec-design-theory says players enjoy learning. Each needs a way round, so the log asks for "mazes with loops" (decision 2) and, for the Plenty, a maze "that has loops, so there is always a second way round" (decision 25).
+
+### One world or six
+
+Wake Diver is a set of separate wrecks chosen on the title screen. An open sea that joined them would seem to suit a game about a whole chart of the world. The sources never discuss joining them, but they show three reasons it would be hard.
+
+The first is time. What the player can see is worked out in the blank time after each picture. Of the 52 timer ticks that spell has, 46 may be used, and the wrecks' worst cases run from 39.2 to 43.3. "Looking round only just fits its time, so the rules never look a wreck's numbers up." Each wreck gets its own copy of the rules, built by a script with its squares as constants, in a 2K slice of its own. The rules never ask which wreck they are in. A sea that joined the wrecks would have to.
+
+The second is RAM. Every wreck reuses the same few bytes for different things. The Plenty's weed lives "in the bytes the shark and the jellyfish use elsewhere." The Evensong's second shark lives in the jellyfish's bytes. The Dulcie May's herd and kelp live there too. In the last wreck those three bytes hold the kelp, the doorway wiring and the depth, and Michael had to choose: "there was RAM for the hunter or a sea lion that gets up, not both with the kelp, and Michael chose to drop the sea lions" (decision 33). A wreck is a different program sharing one small box of memory, and two wrecks could not use those bytes at once.
+
+The third is teaching. Decision 22's rule, one new thing per wreck, is easy to keep when each wreck is its own level and hard in a sea the player can cross in any order.
+
+So the world is open in the small and chosen in the large. Inside a wreck there are two decks, a ladder, loops and a map, and the player chooses routes. Across wrecks, Calder's chart sets the frame (decisions 12 and 21). Held fire on the title shows the world in dots with six marks, the chosen wreck blinking. All six are open from the start. The order is suggested by the story, "Start where she started. The first mark is the easy one," and nothing enforces it. On the spectrum in @sec-open-is-a-feeling, each wreck is a small connected world, and the chart gives the feel of a large one for the cost of a picture.
+
+## What changed
+
+Take the shooting out and something has to supply the pressure, the choices and the reason to keep going. Wake Diver found them in three places.
+
+### One number under pressure
+
+@sec-why-the-hits-hit uses Wake Diver's air as its example of one resource under pressure and gives the costs. Turning is free, so looking costs nothing and moving costs air. The later wrecks show that every new rule was priced in the same number. Decision 18 tied air to depth: at d metres the tank lasts 40 / (d + 10) as long as at the Kittiwake's 30. So the Wick, at 60 metres, drains in four sevenths of the time, and its one thing aboard is a spare tank. The knife's cut costs 3, 4 or 6 air by level. In the Evensong a step against the current costs one more. In the Dulcie May a woken sea lion's barge costs a bite of air and turns you to face a random way. The last wreck's depth is new each dive, so the player does not know at the start how fast the tank will drain. After the Kittiwake, no wreck added a new gauge. Each new danger is a new way to spend the air the player already watches.
+
+The manual's hints read like sums. "In the Wick, leave the spare tank for the way home. It cannot fill you past a full tank, so taking it early wastes it." The solver leaves 122 to 126 air to spare in the Kittiwake, and `look-test.md` adds the caveat: "The solver knows where everything is. A player will need more air than it does, and nobody has yet found out how much."
+
+### The console as the diver's kit
+
+The setting file's lamp had power levels and a drain. What was built is simpler. In the Wick the lamp is the console's Colour/B&W switch (decision 17): colour is on, B&W is off. The switch was there for owners of black-and-white televisions. Here it becomes the diver's own equipment, a diegetic control that exists in the story as well as on the console, and the player works it with their own hand. @sec-design-theory explains why the mapping teaches itself and quotes the words that confirm it.
+
+The cost model changed with it. The lamp does not drain. Turning it off or on is not a turn, so it costs no air. Its price is blindness. With the lamp off you see nothing, and the hunter, which carries a light of its own, cannot see you. The look test reports that with the lamp out, "the Wick's hunter never once saw the diver over 500 pushes spent going after it." The cartridge stores the switch "as last seen" and acts when it changes, as @sec-the-retroverse-pattern recommends, and it waits while the map is up or a climb is shown.
+
+The left difficulty switch is the Plenty's current (decision 25). At B the water is still and the weed stays as it grew when the dive began. The manual puts it as "Read it once and plan." At A the current runs, and every few turns one square of weed may grow or wither, so a blocked way can open if you wait and an open one can close behind you. The switch chooses between two kinds of puzzle in the same maze, a fixed one to plan and a moving one to wait on. The level, chosen on the title, sets how often the weed moves. The right difficulty switch does nothing.
+
+### Listening
+
+The brief's first idea was to hear before you see, and sound carries much of the game. The diver's breathing quickens in danger and on low air, while the air bar turns red and flashes. The jellyfish has "a soft pulse that grows louder as you near," and the shark "a low, quick beat, deeper than the jellyfish's." Nothing is heard through the deck, so a creature on the other deck is silent. The manual's last hint is one word: "Listen."
+
+Three wrecks then use sound as a rule. The Evensong takes it away. While the current flows, her song covers every creature's pulse, and only in the lulls does the shark's beat come through (decisions 23 and 26). The Dulcie May turns it round, so the creatures hear the player. Near a sleeping sea lion, a bump, a cut or two steps in a row is noise, and "One wakes, they all wake" (decision 29). Quiet turns settle them again, so "a mistake costs time and air but does not end the dive." The log calls the Dulcie May "the Wick's stealth again, with sound for light."
+
+Decision 28 adds a backup. In the Evensong "The current is seen as well as heard": the silt streams while the current flows and falls straight in a lull, "so the Evensong can be played with the sound low."
+
+### What it has not answered yet
+
+Wake Diver has no score (@sec-why-the-hits-hit). A dive ends with "ABOARD! PRESS FIRE" and the title screen. Two wrecks vary from dive to dive. The Plenty grows a random set of weed each dive. The last wreck rewires its doorways and changes its depth, "so neither Calder's notes nor your memory of the last dive can be trusted." The rest play the same each time. Calder's trail and the three endings are a first draft "for Michael to rewrite", and the lost diver to bring home from decision 5 is not built.
+
+The look test lists what nobody has checked: how the 30 Hz picture looks on a television, a real console and PAL, and "Whether it is fun, whether the three levels feel different, and whether the shark and the eel can be read without this page." It also lists sound, because "The emulator shows only what is sent to the sound chip." So the tests cannot check the sense the game leans on most. As of the README and logs in early December 2026, all six wrecks play in Stella and in the browser, the only play the logs record is Michael's own, and no outside player has been through the kit in @sec-playtest-kit.
+
+The missing spec had a cost and a benefit. Without one, the decisions were made by playing, and the first eight came within a day of the brief. The cost is that the game's rules are spread across the log's "Chosen while building" section, `look-test.md` and the manual, and the brief says "Where it differs from this brief, it is newer." A new session, or another model, has three files to reconcile before it knows what the game is.
+
+## What to carry forward
+
+Check whether a verb fits the movement before you keep it. Step movement and quarter turns leave aiming nothing to do, so the shooter's crosshair had no work. The harpoon survived as a counted tool, and the solver showed it was optional.
+
+Price every new rule in the resource the player already watches. Wake Diver added weed, currents, sleepers and depth without adding a gauge. Each one is a new way to spend air.
+
+Let a hardware limit choose the shape of the world, and then dress it. Frame time and 128 bytes of RAM made each wreck its own program, and Calder's chart turned six levels into one map.
+
+Use a console switch when the mapping is physical. Make changing it free, say in words what changed, and react to the change rather than the position.
+
+Build a sense into the rules, and give it a backup. The Evensong takes sound away, and its silt shows the current to anyone playing with the sound low.
+
+If you build from a play test and skip the spec, say which file is the truth. Wake Diver's brief does, in one line.
+
+## Diagnosis
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "Shooting here is just pressing fire when it's in front of me." | A verb with no skill on a grid; aiming has nothing to do | Make the weapon a counted resource, or replace it with a tool that changes a route. Run the solver with and without it. |
+| "I can always shoot my way out, so I never think." | A strong move with no cost (@sec-game-theory-on-the-2600) | Give the weapon very few uses, and leave it out of the levels where the danger is meant to be avoided. |
+| "This new hazard has its own bar to watch." | A second resource where one would do | Price the hazard in the existing resource: a cost in air, time or steps. |
+| "I can't tell which switch does what." | A console switch with no physical match | Use a switch only where it stands for a switch in the world, say so in words when it changes, and make changing it free. |
+| "I played it with the sound off and couldn't hear the shark." | A rule carried by one sense only | Show the same state twice: a pulse and a picture, such as silt that streams while the current runs. |
+| "Every dive in this wreck is the same." | No variation within a level | Seed one thing per dive from the console's random number, such as weed or wiring, and have the solver prove every seed winnable. |
+| "The next wreck needs more memory than there is." | Several systems competing for 128 bytes | Have the model list the bytes each creature and rule uses, and which can share. Choose what to drop before it writes code. |

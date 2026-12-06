@@ -1,0 +1,124 @@
+# Life as an Engine {#sec-life-as-an-engine}
+
+> Conway's four rules can run a toy, a falling-block game and a pet in a jar.
+
+John Conway's Game of Life, from 1970, fits in one line. An empty cell with exactly three live neighbours is born, a live cell with two or three survives, and every other live cell dies. Hobbyists write it as B3/S23. Three RetroVerse cartridges run on that line. *B3/S23* is Life itself, with two-player and four-colour games added. *Still Life* is a falling-block game in which every landed piece comes alive. *Agar* began as a pet in a jar and is becoming a game of breeding strains and setting them to fight.
+
+The case-file shape is the one from @sec-collateral-to-long-haul. The question running through all three is what an engine borrowed from mathematics gives a designer, and what it costs. Decisions are quoted by number and credited to Michael where the logs credit him.
+
+## Where B3/S23 started
+
+The folder Michael handed the model held one program: a Life for the 2600 written in 2013, 32 by 16 cells, on a 4K cartridge with a Superchip. Its header is an unfilled template, "PROGRAMMED BY (insert name here)". Michael recalls receiving it from its author by private message on the AtariAge forum, with permission to use it. The message has not been found, so that permission rests on his memory. The author is very probably RevEng, who described a program like it on AtariAge in 2015: a 32 by 16 world that wraps at the edges, an editor, and start-up patterns of gliders colliding. The program matches each point. It is not yet confirmed with him, and the public README says "very probably" for that reason.
+
+Michael had tried the idea before. In December 2019 he disassembled CommaVid's *Video Life*, the first Life on the console. In August 2022 he sketched a Life in batari Basic, an 8bitworkshop playfield sample with nine lines added, whose generation step only flipped every pixel.
+
+The log turns that history into rules. Permission to use a program is not permission to publish it, so the 2013 code stays out of the public repository (decision 12). Michael put the test for crediting it as the inspiration simply: "If we share no code then we are safe" (decision 9). A file removed in a later commit stays readable in the earlier ones, so the public repository was started fresh and the 2013 files are in none of its commits (decision 8). They live in a private repository with a log of where each thing came from. The history file credits two ideas learned from reading the program: two colours on alternate scanlines, and sound made from the grid.
+
+One claim was withdrawn. An early draft of the feasibility review said the new engine ran "ten times" faster than the 2013 code. The figure came from reading the source, and nobody had timed it. Once a name was attached, the docs stopped claiming any speed advantage (decision 9). That is the habit the provenance card asks for (@sec-provenance-card): say what you built on, and claim only what someone else can check.
+
+## What was asked for
+
+**B3/S23.** Michael's first message, on 2026-11-28, was a wish list: resolutions to choose from, cells to seed by hand, starting patterns, a red-versus-blue game for two, perhaps a cartridge for each era from 2K to ARM, and sound drawn from the pattern itself. It ended "Wow me." It said a great deal about what the machine should do and nothing about what a player would be trying to do.
+
+**Still Life.** Picked from an ideas list on 2026-11-29. The brief's section "Why it is not another Tetris" names the hook: "This one has no lines to clear. Life does the clearing, and it punishes what those games reward."
+
+**Agar.** "A pet for the Atari 2600 that is a living pattern, not a cartoon animal." A moss grows in a jar by Life's rule, and the player gives it light and water and trims it. The first plan kept the moss between sessions on a SaveKey.
+
+All three asked the rule to carry the game. One asked the player to watch it, one to play against it, and one to look after it.
+
+## What the model built
+
+**B3/S23.** The model wrote a feasibility review before any game code, and its first finding changed the project. RAM limits Life on a 2600. ROM does not. The console's 128 bytes hold a 32 by 18 grid, and a bigger ROM only adds patterns. So the ladder of cartridge sizes went (decision 2), and Michael agreed to a plain 4K cartridge first: "4k is the right call" (decision 1). The ladder that matters is RAM: 576 cells in 128 bytes, 1,520 in 256, and 7,680 in 2K (decision 29).
+
+Four cartridges followed in two days. Michael wanted one "wow" binary at the highest resolution the hardware allows, and ranked an ARM chip last, as "cheating a bit" (decision 23). *Video Life* had drawn 96 by 80 with 1K of RAM in its cartridge, so the one binary moved to M-Network's E7 format: 16K of ROM, 2K of RAM, no processor (decision 26). It has a title whose logo is made of live cells, Life at 96 by 80 and at 40 by 38, Red v Blue, a four-colour game, and a settings screen worked by joystick or paddle. The log reports its misses honestly, under the heading "What is not as I told Michael before building it." The four-colour game was promised at 3.5 to 4 generations a second and runs at 2.7.
+
+**Still Life.** A Python version came before any spec, and @sec-checking-the-work tells how it settled the loss and the score. That model became the rule book, compared with the 32K cartridge after every frame. A two-player duel followed on 2026-11-30.
+
+**Agar.** Michael chose a jar of 48 by 64 cells drawn whole each frame (decision 3), cells born only in light (decision 5), spores that leave only through the mouth (decision 6), and health measured as cells changed per generation (decision 7). The cartridge has a shelf of cultures, five tools and a time-lapse mode. Then the design turned. Decision 34 made Agar "a bench of experiments, not a pet", each over in 15 to 20 minutes, with no SaveKey. In Michael's view the pet idea has been done often, and a pet kept between sessions does not suit a console that forgets everything when switched off. Decision 35 set the new game, which he likened to Robot Wars: breed a strain from wild samples, then send it into an arena. A strain has four traits, spread, bite, armour and life, which always add up to 12, and a five-character code brings it back.
+
+## What the theory said was wrong
+
+### A rule with nothing at stake is a toy
+
+The feasibility review put it plainly: "Life has no goal, and a cartridge with no goal is a toy." Agar's brief named both ends of the danger: "A jar that looks after itself is a screen saver. A jar that dies whatever the player does is a chore."
+
+MDA explains why (@sec-design-theory). A designer sets mechanics and watches the dynamics they produce. With a borrowed engine the central mechanic is fixed. What a glider does is settled, so the design lives in what surrounds the rule: what the player may add, what counts, and what pushes back.
+
+Left alone, Life settles into still shapes and blinkers. Agar's keeper simulation measured what that means for a pet. With nobody playing, a Life moss was asleep 66% of the time, and 86% of jars were still alive after 1,500 generations. That is the screen saver. Still Life met the same settling from the other side, since a careful player who killed every piece never lost, and the score had to pay for what lives.
+
+Each cartridge found its stakes in a different place. B3/S23 found them in other players. Red v Blue is a contest, and the console plays any colour nobody set up (decisions 39 and 45). The review's idea for a solo score is still listed under "Not yet decided", so the solo Life game is still a toy. Still Life found its stakes in greed: every point comes from a shape that could end the game. Agar found them in the light. With the light following the moss, the keeper released 0.1 spores a run. With the light held at the jar's neck it released 3.1, and only 60% of jars lived, because the moss lower down starved. The brief: "the score lives at the top, the moss's safety in the middle. It may be the game."
+
+The engine gives a lot in return. Life is a set of patterns a player can learn, and Still Life teaches them by naming each shape as it settles (@sec-design-theory). The emergent stories cost nothing. Nobody writes the glider that wrecks a garden. Replay has a limit, though. Life is a fixed rule, so the same start gives the same result. A draft of B3/S23's landing page, written in the loud style of a 1981 box, said the game never happens the same way twice, and decision 43 struck the line as false. Variety comes from what players put in: the cells they place, the drops they time, the game number they choose.
+
+### Balance you cannot hand-tune
+
+When a rule plays badly, a designer usually changes a number in it. Life has no number to change. The designer tunes everything around it and measures the result, because nobody can predict a cellular automaton by reading it.
+
+Agar's arena tables were chosen from eight sets, each played with all 170 strains against random others (decision 36). With the chosen set, no trait level is worth much more than another, and the best strains win about four matches in five, each beaten by 20 to 35 others. Open item R adds the catch: the tables were balanced with random strains, and players who breed will find the strongest.
+
+The lamp was a dominant strategy in the sense of @sec-game-theory-on-the-2600. As first built, a strain grew only in its own lamp's light. The best play was to leave the lamp over home and never fight, and a lamp sent to the front lost 48 of 60 matches. Decision 42 made the lamp a boost instead, and a lamp sent to the front then won 50 of 60. Open item V records what simulation could not settle: with the console playing tools for both sides, mites beat cells 428 to 282. Tuning waits for people, "since the console's play may be the cause."
+
+Still Life's duel reached that limit sooner. Michael chose gliders as the attack: "I feel the immediacy of a glider showing up is better." The model ran its computer player against itself, and at 40 points a glider, half the duels ended within ten seconds of an attack. The plan's verdict: "This says less than hoped." The computer player topped out in about 30 pieces whatever it did. "So the next step is people playing it, not more experiments." Building the cartridge then found an exploit the simulation had missed: a player who dropped every piece at once could dodge every glider, so the glider's wait gained a second condition.
+
+B3/S23 took another route. The duel's numbers of cells and drops were guesses, "waiting for players" (decision 21). Decision 42 put them on sliders, "and a slider lets players settle them." When the rule makes balance hard to predict, handing the dials to players is honest and cheap.
+
+To have the model look for a dominant strategy before players do, name it and give it the seats:
+
+```
+In the arena model, give the console three lamp habits: stay over
+home, follow the front, and chase the rival's biggest patch. Play
+each against each 60 times with equal strains. Report the wins in a
+table. If one habit beats the others most of the time, say why, and
+propose one change to the lamp that would give the others a chance.
+Do not change the Life rule.
+```
+
+### What a grid costs to see
+
+A Life grid is the whole picture, so its readability is the game's readability.
+
+At 96 by 80, B3/S23 draws half its columns on one frame and half on the next, as *Video Life* did, so every cell flickers at 30 Hz. Michael accepted that (decision 6), and the browser player hides much of it because Stellerator blends frames (decision 36). Agar's brief names the catch: emulators that blend frames hide most of the flicker, and a real television does not. This is the Pac-Man lesson of @sec-why-the-misses-missed, flicker on the thing the player watches most. B3/S23's answer was to build a steady 40 by 38 game beside the fine one, and its manual says: "We built both and left the choice to you."
+
+Agar chose the steady picture from the start: 48 by 64 drawn whole, over 96 by 64 with flicker. A cell is one colour clock wide and two lines tall, which makes the jar about three wide to four high, the shape of a jar. The cost moved elsewhere. The words under the jar still flicker (open item G), and with one colour a line, a second kind of culture is drawn half a cell high (decision 25). Whether that thin dash shows on a real television is open item L.
+
+Still Life uses cells of 4 dots, each holding a 3 by 3 pattern: solid for a shape that holds, hollow for a cell still changing, dotted for the falling piece. When two wells had to fit side by side, the plan asked, "Do we lose detail?" and answered, "No. We lose room." A 3-dot cell would leave a 2 by 2 pattern, too small to tell holding from changing, so each well shrank to 10 by 16 and the player can still read what scores.
+
+## What changed
+
+**B3/S23** grew from a toy into several games around one rule, with the console in the empty seats. Michael's play shaped it. He asked for a menu "like a modern game" (decision 30). In the browser he found he could pause but had "trouble resuming the game", so fire held still for 40 frames now runs it (decision 37). He kept something the spec had called a flaw: "I actually like the striped version of the red v blue blocks" (decision 33).
+
+**Still Life** kept the loss from Tetris and turned the score around. Its duel turns score into attacks, runs on the clock so both wells move together, and makes the first player to top out the loser.
+
+**Agar** changed most. A Life moss looks after itself, and a pet has to be kept on a console that forgets. Breed and battle answers both. The player's stake is a strain they bred, which the log contrasts with Red v Blue, where players place cells. During a match a lamp and three tools give the player something to do (decision 41).
+
+| | B3/S23 | Still Life | Agar |
+|---|---|---|---|
+| Cartridge | E7, 16K with 2K of RAM; a plain 4K build too | 3E, 32K | 3E, 32K |
+| Grid | 96 by 80 with flicker, or 40 by 38 steady | A well of 12 by 18 cells | A jar of 48 by 64, steady |
+| Where the stakes are | Other players and the console | Greed: what lives scores | The light, then a bred strain |
+| Status | Version 1.0 out; 1.1 release candidate 6 newest | Version 1.1 release candidate 1, one or two players | An early cartridge; arena and lab under way |
+| Played | Michael, in Stella and the browser | Michael, the Python version only | Only in emulators with no window |
+
+As the READMEs and logs stood in early December 2026, none of the three had run on a real console. Nobody has played B3/S23's four-colour game or its five other rules, and Red v Blue has not been played as a contest between two people. Still Life has a score and no win condition. Agar's breed-and-battle prototype runs in a browser and has not been played. None has been through the playtest kit (@sec-playtest-kit). The testing so far is simulation and Michael's own play.
+
+## What to carry forward
+
+Decide what the player is trying to do before you admire what the rule does. A borrowed engine gives you behaviour for nothing and no goal at all. B3/S23 took its stakes from opponents, Still Life from a score that pays for risk, and Agar from a choice about where to put the light.
+
+Tune around the rule and measure every change. A simulation will find a dominant strategy like Agar's lamp left at home. It will also reach a point where its players are too weak to tell you more, and Still Life's plan stopped there and asked for people. Sliders can hand the rest of the settling to players.
+
+Choose the grid for what a television shows, and judge flicker with frame blending off. When space runs short, give up room before you give up the detail that tells the player what scores.
+
+Write the provenance down on the first day. B3/S23's log records where the 2013 code came from, who very probably wrote it, what Michael may do with it, and that none of it is in the new engines. It also withdrew a claim nobody else could check.
+
+## Diagnosis
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "It's lovely to watch, and I put the controller down after a minute." | A rule with nothing at stake is a toy (B3/S23's feasibility review) | Give the player one thing to win or lose: an opponent, a score for what lives, or a length that makes a run an experiment. |
+| "If I leave it alone, it does fine." | Life settles on its own (Agar's keeper: asleep 66% of the time, 86% alive) | Run a player who does nothing beside one who plays. If the idle player does as well, add a pressure only the player can answer. |
+| "Everyone leaves the lamp at home." | A dominant strategy in the tools around the rule (Agar decision 42) | Have the console play each habit against the others 60 times. Give the passive habit a cost or the active one a boost. Leave the rule alone. |
+| "The model says it's balanced, but its players are hopeless." | Simulated players weaker than people (Still Life's duel) | Report how well the model's player plays before its results. If it loses whatever it does, stop and ask for a playtest. |
+| "The big grid is tiring to look at." | 30 Hz flicker, hidden by emulators that blend frames | Offer a steady coarse grid beside the fine one. Check it with frame blending off. |
+| "I can't tell which cells are holding." | State that cannot be read at the cell size chosen | Keep each state's pattern legible. Shrink the play area before the cells (Still Life's duel). |
+| "Nobody knows the right number of drops." | Balance that cannot be predicted from the rule | Put the guessed numbers on sliders and note which settings players choose. |

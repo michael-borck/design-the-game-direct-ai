@@ -1,0 +1,42 @@
+# Diagnosis Table {#sec-diagnosis-table}
+
+> Name what feels wrong, find the theory behind it, then tell the model.
+
+When you play a build, write down what you feel in plain words. Then find the closest row. The middle column names the problem, so you can read more in the chapter it comes from. The right column is a starting point for what to ask the model. Each theory chapter adds its own rows, and this table collects them all.
+
+## Purpose and goals
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "I don't know what I'm meant to do." | No horizon goal (@sec-pillars-and-gates) | State the goal on the title screen or the first screen, in one line or one picture. |
+| "I did the main thing and stopped." | No local or self-set goals | Add three small aims visible early, and count self-set goals on the ending screen. |
+| "It's the same all the way through." | Flat difficulty curve; no flow (@sec-design-theory) | Raise one variable at a time: speed, then count, then a new hazard. |
+| "There's never a hard choice." | Choice without cost (@sec-why-the-hits-hit) | Put one resource under pressure, such as fuel, air or time, so speed trades against safety. |
+
+## Space and navigation
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "I'm lost and nothing looks different." | Weak regional identity; Lynch's districts | Give each region its own hue and playfield shape. |
+| "I don't know where to go." | No landmark | Put one tall landmark in view from the hub before the player can reach it. |
+| "There was only one way to go." | A corridor; one open edge in the gate graph (@sec-pillars-and-gates) | Keep two routes open at every stage. Let two items be found in either order. |
+| "Exploring is a waste of time." | Dead ends that don't pay | Put a key, a secret, a shortcut or a view at every dead end. |
+| "Walking back takes forever." | No loops | Add a one-way shortcut from a far place back to the hub. |
+| "I'm moving a counter, not going anywhere." | Traversal with no texture (Collateral, @sec-collateral-to-long-haul) | Make the crossing itself a small timing or skill problem. |
+
+## Feel and fairness
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "I died and don't know why." | Unreadable hazard (E.T.'s pits, @sec-why-the-misses-missed) | Show every hazard a moment before it can hurt. Make the cause visible after a death. |
+| "I pressed it and nothing happened." | Input too strict | Accept presses a few frames early or late. Keep movement weighty but responsive. |
+| "The flicker is tiring." | A cost the player must forgive (Pac-Man) | Cut objects per line, or move flicker to things that matter less. |
+| "I couldn't guess what to do with this item." | Knowledge gate with no clue (Raiders) | Put the clue in the world before the lock. |
+
+## Systems and replay
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "Nothing happens unless I do it." | No systemic agent | Add one wandering agent with one rule that changes the world. |
+| "Once was enough." | No variation | Add game variations on the console switches, or seed the world differently each game. |
+| "The winner is always the same." | Dominant strategy (@sec-game-theory-on-the-2600) | Give the strong move a counter, or a cost that grows each time it is used. |

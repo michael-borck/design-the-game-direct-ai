@@ -1,0 +1,154 @@
+# Directing the Model {#sec-directing-the-model}
+
+> Talk to the model in the language of design, and keep a record of what you decided.
+
+A model forgets. Close the session and everything you agreed in it is gone, unless it was written down. The next session will propose the same ideas you turned down yesterday, with the same confidence, and if you are tired you may accept them. Over a few weeks a game made this way drifts. Nobody chose the drift, and nobody can say when it happened.
+
+The RetroVerse repos deal with this through one file in every game's `docs` folder: `decisions.md`. This chapter is about that file and about the habits of talking to a model that it makes possible. Ask for one change at a time. Ask for options before you choose. Say what you want in the words of design.
+
+## The decision log
+
+Open Collateral's log and the first lines tell you how to use it:
+
+> Settled choices and open questions. Add to this file as things are decided. Start a session by reading it and `01-spec.md`.
+
+Please Go On's and Cartographer's open with nearly the same lines. Below them come two lists.
+
+**Settled** items are numbered and never renumbered. Each starts with a short bold title that states the decision as a fact, then who decided and when, then the reason. Two from Please Go On:
+
+> **15. Build one book completely before a second.** 2026-12-01. The library, the librarian and one book, finished and proved solvable, before any other book is written.
+>
+> **25. The cartridge before the playtest.** Michael, 2026-12-01: the terminal did not give the feel. [...]
+
+**Open** items are lettered, A, B, C, so they can never be confused with settled ones. An open item holds what is known so far. Collateral's item B, on how long the loan should be, carries the model's figures from each run with their dates until the question is closed.
+
+A third section appears when the game changes direction. Please Go On first had a setting it shared with Collateral. When that was dropped, the log kept a "Superseded" section that names what was replaced, by which decisions, and where the old text now lives.
+
+The Deep Six's log states the rule that keeps all this trustworthy in one line: "Add to it. Do not rewrite history in it." When a decision changes, the old entry stays and a dated note is added under it. Its decision 1 lists the six titles as first chosen, then says "**Changed by decision 12**" and gives the new list beneath. Collateral's decision 12, on flicker, grows two dated paragraphs as test ROMs report back. A reader can see what was believed on each day and why it changed.
+
+That is what makes the log a memory. It tells the next session what is true now, and also what was tried, what was turned down, and what reason would have to change before the question is worth reopening.
+
+## Start every session by reading it
+
+The instruction in the log's header is the most useful habit in this book, and the cheapest. Begin each session by asking the model to read the log and the spec, then say back what it found.
+
+```
+Read docs/decisions.md and docs/01-spec.md. Then tell me, in a few
+lines: the milestone we are on, the open items, and anything in the
+spec that the decisions have since changed. Do not write code yet.
+```
+
+The reply is a check. If the model says the loan is 1,500 credits and decision 22 says the level sets it, you have caught a stale spec before it became stale code. If it lists open items you thought were closed, the log is behind, and you fix the log first.
+
+The same habit works at the end of a session. Ask the model to add what was decided today to the log, with the date and the reason, and read what it wrote before you close the session. A decision that only exists in the chat is lost.
+
+## Settled and open
+
+The line between settled and open is the main tool in the log. A settled item tells the model to stop proposing. An open item tells it where proposals are welcome.
+
+Open items are where most of the work happens, and they move. Collateral's item K shows a full life. It starts on 2026-11-30 as a finding from the Python model: if ports hear each other's news at the same speed a ship flies, news the ship carries is never fresher than what the buyer has, so carrying news never pays. The model's workaround was to slow the ports' news to half speed. On 2026-12-02 the entry gains measurements: news as cargo earns a careful captain about 300 credits a game and wins no more games. The same day, Michael left it out of the cartridge "to revisit", with a reason worth keeping: "a weak option still asks the player to judge what matters." Later that day it was settled and dropped, because "it asked for no decision the goods did not already ask."
+
+The question took four entries over three days to close. Without the log, the next session would have rediscovered news as cargo and suggested it again.
+
+Some open items carry the model's lean. The Collateral brief's open questions include "I would start with the loan, the war that ended, and the rival." A lean is useful. It is still not a decision until someone with the right to decide says yes.
+
+## Who decides
+
+The logs are careful about who made each choice. This matters more with a model than with a human collaborator, because a model will make choices without asking if nothing tells it not to, and it will make them sound settled.
+
+Wake Diver's log splits its settled items into two sections. The first is headed "Agreed", with each group of entries introduced by who agreed them and when: "Michael agreed these on 2026-11-30, after playing the first test cartridge." The second is headed "Chosen while building", and it opens with:
+
+> Nobody has agreed these. Change any of them.
+
+Under it sit the numbers the model picked to make the game run: 255 air, a step costing 1, the shark seeing 3, 6 or 6 squares by level. They are real decisions, and the game plays on them. The heading makes sure nobody mistakes them for the designer's.
+
+The Deep Six's log does the same work through a status line on every entry. "Accepted" means the author chose it. "Proposed" means the specs assume it and the author has not yet said yes. Later entries add "Proposed by the implementer", "Built by the implementer" and "Asked for by the author". Some say exactly which parts of a build are whose. Its decision 42, on sound, says: "Three things here are mine, and a player will hear them, so they are the author's to keep or drop."
+
+The handoff brief for the same series draws the line in one rule: "Ask the author about anything the player would notice: feel, difficulty, rules, story, names, sound." That is a workable split. Byte layouts, which routine goes in which bank and how a kernel saves a cycle are the model's to propose and the tests' to judge. Anything a player sees, hears or feels is the designer's.
+
+The designer can also hand a choice back on purpose. Collateral's item L, on where the four lamps should stand, closes with "Michael left it to the recommendation." That is still a decision, and the log records it as one. And the designer can overrule the plan. Please Go On's decision 18 said to play the story on a desktop model before building any cartridge. Decision 25, the same day, reversed it: "the terminal did not give the feel." The log kept both, with the reason.
+
+## One change at a time
+
+Ask for one change, then play or measure it, then ask for the next. When three changes go in together and the game gets better or worse, you cannot tell which one did it.
+
+The Python model makes this cheap to see. Collateral's decision 15 let one port visit do several things for a single turn, where before each action cost a turn. The entry records the effect over 2,000 games: the careful captain paid off the loan in 86% of them, up from 80%, and the median game finished on turn 25 instead of 30. One change, one before-and-after.
+
+The same habit can show that a change did nothing. Decision 29 built the rival, Sable, as the spec first had it, taking jobs only. The measure: the careful captain paid in 76.8% of games with Sable and 77% without. Sable was in the game and changed nothing. That finding is what led to the rival who races you and trades.
+
+Sometimes a playtest finds several problems at once. After his first play of *Undercut* in Stella, the author of The Deep Six said he did not know how to play, nothing seemed like an obstacle, a roof hit showed no penalty he could see, and digging did not look like digging. He approved seven changes together (decision 54). Even then, each change is its own numbered point in the entry: a faster roof, a grub that gains on you, a boulder you can push, sound, the shovel swung, a visible life lost, a diamond that looks like a prize. Each could be judged or undone alone.
+
+One change at a time also means one change per request. A prompt like this keeps the model on a short lead:
+
+```
+One change only. Rock in Soundings is now solid: the submarine stops
+at it and cannot be steered into it. Touching rock costs no oxygen;
+the time spent steering round is the cost. Change the Python model
+first and show me what the dive check says. Then the ROM.
+Record it in decisions.md with today's date.
+```
+
+That example follows Deep Six decision 40, whose log entry quotes the author's own words: "I think rock should be solid, no oxygen as have time penalty to steer around." The designer's sentence was short and plain. The model's job was to turn it into a rule, check it, and say what it cost. The entry ends with the cost: 1,446 bytes of ROM free and 92 of 128 bytes of RAM used.
+
+## Ask for options before you choose
+
+A model asked for a solution gives you one, and it will be the most likely one. Asked for three, it has to show you the space. You then choose by eye, by play or by measure, and the log records what was turned down and why.
+
+The logs are full of choices made this way. Collateral's decision 7 chose "layout A of `mocks/layouts.png`" and says why the others lost: a scrolling close view "hides the stale news, which is the game's main rule", and four panels of 48 by 40 could not hold an event card. Please Go On's decision 31 settled the look of its word list "of three designs". Agar's jar size was chosen "from three": 96 by 64 with flicker, 48 by 64 solid, or a smaller grid. The Deep Six's decision 12 put the series' new running order as a table with two columns, A and B, and the author chose A.
+
+Options can also end with none of them. In The Deep Six's decision 55, three ways to draw dirt as separate blocks were mocked up. None worked, because a gap between blocks would halve every cell, and "the author chose to keep today's rows". The log records that as a decision too, so nobody mocks them up again.
+
+Stella's Evolution, whose log starts in July 2026, months before the others quoted here, used a fuller format for this. Each entry is a question, lettered options, considerations, a recommendation and a status. Its decision 9 asked whether bank switching should be a puzzle mechanic, with three options. The recommendation was not to choose yet: "Design 3 bank-switching puzzles on paper [...] before committing." When it was decided, the answer was option B, showcase levels only, because play showed that swapping the whole screen "reads as 'teleport to a different place,' not 'same place rearranged'". The options framed the question, and play settled it.
+
+A request for options can be as short as this:
+
+```
+The middle of the game has no hard choice: once the trade route is
+found, every turn is the same. Give me three ways to add one, each in
+a sentence, with what it costs in RAM and ROM and which decision it
+touches. Do not build any of them yet.
+```
+
+That is close to how Collateral got its upgrades. Decision 17 took "proposal 1" from a list in the repo's `prior-art.md`, and decisions 18 to 20 took proposals 2 to 7. The list came first. The choices came from it, one entry each.
+
+## Say it in design terms
+
+The last habit is the one the rest of this book exists to support. When you tell the model what is wrong, use the words of design. "Make the grub faster" gets you a faster grub. "There is no reason to do anything but dig straight down" gets you a model that has to think about why.
+
+The logs show what this sounds like. Collateral's upgrades (decision 17) are justified in one sentence: "Credit spent on them is credit not paid to the bank, which is the choice the middle of the game was missing." That names the problem as a missing choice under pressure, which is a design idea a model can work with. Decision 30 starts from the designer's own words, "want the world to feel like decisions have consequences", and turns them into three effects a card can have on the world, each one something the player sees later.
+
+The Deep Six's decision 55 shows the step from a feeling to a fix. After a second play of *Undercut*, the author "found the game repetitive, with no strategy beyond digging down and taking the odd gem, and gems and diamonds with no purpose but points." In design terms that is a dominant strategy and a reward with no use. Among other changes, he proposed a stamina bar in place of lives. Digging costs stamina, and a gem gives it back. The stamina bar alone turned gems into a resource under pressure, and a route that passes a gem now competes with the straight way down. @sec-game-theory-on-the-2600 has the theory behind both problems.
+
+The same vocabulary works in the other direction, as rules the model should hold to. The Deep Six's decision 13 sets one for all six games: "The first part of every world teaches. Each rule appears once, alone, before it is combined with another." Wake Diver's decision 22 applies it across wrecks: "Each wreck teaches one new thing, and the later ones mix in the earlier." Its decision 25 asks for a maze "that has loops, so there is always a second way round." These are instructions a model can follow and a playtest can check.
+
+Here is what the difference looks like in practice:
+
+```
+Weak:   The second wreck is boring. Add more enemies.
+
+Better: In the second wreck the player stops making decisions after
+        the first minute. There is one route, nothing pulls them off
+        it, and air never runs short. Keep one route to the salvage
+        but add a loop, so there is a second way round past the eel.
+        Put the spare tank at the end of a dead end, so the detour
+        pays. Show me the new map from the solver before the ROM.
+```
+
+The second version names three problems: a corridor, a dead end that does not pay, and a resource that is never under pressure. Each has a fix the model knows how to build, and each fix can be checked. The vocabulary for this (gates, landmarks, loops, one resource under pressure) is built up through Parts III and IV. @sec-play-and-diagnose covers how to get from a feeling at the controls to the right term, and Appendix B (@sec-diagnosis-table) collects them with a line to give the model for each.
+
+A note on the example exchanges in this chapter: they are written for this book to show the shape of a good request. The decisions they lead to, and every quotation from a log, come from the RetroVerse repos.
+
+## Checklist
+
+For every session with the model:
+
+- [ ] Start by having the model read `docs/decisions.md` and the spec, and say back the milestone and the open items.
+- [ ] Fix the log before the code if the model's summary shows the log is behind.
+- [ ] Settled items are numbered, dated, and say who decided and why.
+- [ ] Open items are lettered and carry what is known so far.
+- [ ] Changes are added under the old entry, never written over it.
+- [ ] Anything the player sees, hears or feels is the designer's to decide. The log says which choices are still only the model's.
+- [ ] One change per request, measured or played before the next.
+- [ ] For any choice that shapes the game, ask for options first, and record the ones turned down.
+- [ ] Say what is wrong in design terms, and say what to protect.
+- [ ] End by having the model add today's decisions to the log, and read what it wrote.

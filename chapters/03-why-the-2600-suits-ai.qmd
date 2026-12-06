@@ -1,0 +1,122 @@
+# Why the 2600 Suits Directing a Model {#sec-why-the-2600-suits-ai}
+
+> English is the next step up the ladder. What keeps it honest is the same as before: say what good looks like, then test for it.
+
+The people who wrote the first Atari 2600 games did not write them on a 2600. The console has no keyboard, no disk and 128 bytes of memory. The programmers wrote 6502 assembly on bigger computers, assembled it there, and put the result on a chip that went into a cartridge. <!-- CHECK: which development systems Atari's programmers used in 1977, and whether "cross-assembler" is the right term for each --> So even in 1977, a 2600 game was made with a tool one step up from the machine.
+
+This chapter is about that ladder of tools and the step being added to it now. It is the argument of the book. The rest of the book is the method.
+
+## A ladder, climbed twice
+
+Computing as a whole has climbed a long ladder. The first programmers set switches on a front panel. Then came punch cards, then assembly language, where a word such as `LDA` stands for a number the processor reads. Then C, then higher-level languages, then interpreted ones such as Python and JavaScript, where you can type a line and see what it does. Each rung lets you say more with less, and each rung hands the details to a program on the rung below. In 2023 Andrej Karpathy put the newest rung in one line: "The hottest new programming language is English." <!-- CHECK: exact wording and date of Karpathy's post (January 2023, on X/Twitter) -->
+
+The 2600 has climbed its own copy of that ladder, and its steps are easier to see because the machine at the bottom has never changed.
+
+The first rung was the one above. Atari's programmers worked in assembly on larger machines in 1977, because the console could not host its own tools.
+
+The second rung came with the hobbyists. Cartwright's history page dates the first game made by a hobbyist to 1995, *Edtris 2600* by Ed Federmeyer, and the Stella mailing list and the Stella emulator to 1996. <!-- CHECK: Edtris 2600 as the first hobbyist 2600 game; the source is Cartwright's ACKNOWLEDGEMENTS.md --> Homebrewers settled on DASM, a free assembler first written by Matthew Dillon in the late 1980s. <!-- CHECK: DASM's first release year; disassembly headers say "(C)1988-2004" --> With DASM and an emulator, anyone with a home computer could write a cartridge and test it without burning a chip.
+
+The third rung was batari Basic. Fred "batari" Quimby released a beta in 2005 and version 1.0 in 2007. It is a BASIC-like language that compiles to 6502 assembly and comes with ready-made display routines, the kernels that draw the picture line by line. The opening of its manual, as adapted by Duane Alan Hahn (Random Terrain), says what changed: "The average person who wants to make an Atari 2600 game no longer has to spend years trying to figure out assembly language thanks to batari Basic." Hahn adds a note of his own: people who can grasp BASIC but whose learning disabilities keep them from assembly can now make 2600 games too.
+
+The fourth rung is the visual tool. Haroldo O. Pinheiro's VCS Game Maker makes 2600 games in a browser with no code. Cartwright, which I am building, does the same: draw two sprites, paint a screen, set some rules, and download a ROM. Its history page ends with the line "batari Basic removed the need for assembly, and Cartwright tries to remove the need for code."
+
+The fifth rung is the one this book is about. You describe the game in English, and a model writes the assembly.
+
+### Every rung was called not real programming
+
+Each step up drew the same complaint from the people on the step below. Assembly was not real programming to people who knew the machine codes by heart. Compiled languages were not real programming to people who counted every instruction. In the 2600 scene, batari Basic games have carried the same mark, and so have games made with visual tools. <!-- CHECK: find a citable example of batari Basic or no-code 2600 games being dismissed as not real programming, or soften to "have been described as" --> Now games made by directing a model carry it.
+
+The complaint is not foolish. Each rung does hide something, and the person on the lower rung can see exactly what was hidden. A batari Basic programmer cannot place a write to the TIA on cycle 22 of a scanline without dropping into assembly. A person using rule cards in Cartwright cannot write a kernel at all.
+
+Each step also let more people in. Assembly on a home computer let hobbyists make cartridges that only Atari and its rivals could make before. batari Basic let in people who would never have learned assembly, as its manual says plainly. Visual tools let in people who will never write a line of code. Directing a model lets in people who know what game they want and cannot yet build it any other way.
+
+### No rung died
+
+The lower steps did not disappear. They became crafts. The homebrew scene is the proof. Nobody needs to hand-write 6502 in 2026. A whole community does it anyway, for love, and its games still find things the machine can do that nobody had seen. Cycle-exact kernels and tricks that put more on screen than the hardware was designed to draw are done by hand because doing them by hand is the point. @sec-standing-on-shoulders names the books that teach that craft and says when writing your own kernel is still the right choice.
+
+This book is written for the whole scene, and it takes no side against the people who write every cycle themselves. Their knowledge is what makes the checks in this book possible. Every rule in the verification gates of @sec-checking-the-work, from 262 lines a frame to where a TIA write has to land, was worked out by people who wrote the code by hand and wrote down what they found.
+
+## The strongest objection
+
+The best case against programming in English was made long before there was a model to program. In "On the foolishness of 'natural language programming'" (EWD 667, 1978), Edsger Dijkstra argued that formal notation was one of the great achievements of mathematics and of programming, and that wanting to be rid of it was a mistake. <!-- CHECK: date of EWD 667 (1978 or 1979); confirm the paraphrase against the text before quoting any of it --> His point, in paraphrase, runs like this. A formal language has a small vocabulary and strict rules, and that strictness is what makes it useful: it rules out a great deal of nonsense that a native tongue lets through without anyone noticing. Making the machine accept our own language would not remove the work of being precise. It would hide it, and the nonsense would come back. <!-- CHECK: paraphrase of Dijkstra's argument in EWD 667 -->
+
+That is a fair objection, and it describes a real failure. Say "make the grub chase the digger" to a model and it will build something. It might step the grub every frame or every second. It might let the grub pass through dirt. It might chase by row first or by column first. Every one of those is a reading of your sentence, and the model will pick one without telling you it chose. English lets you feel you have said something exact when you have not.
+
+## The answer software already uses
+
+Software met this problem long before models. Customers describe what they want in English, and their English is ambiguous. Programmers answered it by defining what good means and checking for it. A specification says what the program must do. Test-driven development writes a test for each piece before the code exists: the test fails, then the code is written until it passes. A reference model is a simpler version of the system, written to be read, that the real system is compared against.
+
+All three work for the same reason. A test has a yes or no answer. It cannot be read two ways. You can write the test's intent in English, and once it is code it settles the question for good.
+
+Here is the grub again, said so that it can be checked.
+
+```
+The grub steps one cell towards the digger every 24 frames, through
+open cells only. Add checks to the model first: a digger who digs
+straight down is never caught; a digger who stops for two seconds is.
+Then make the cartridge match the model.
+```
+
+The English is still there. It sits on top. The precision lives in the checks underneath: a number of frames, a rule about which cells, and two situations with a known result. @sec-checking-the-work tells the story of how *Undercut*, one of *The Deep Six* cartridges, settled on that number.
+
+This keeps Dijkstra's point intact. Formal precision is still required, and it is still where the hard thinking happens. What has changed is where it lives. It has moved from the code you type to the checks you keep. A person who directs a model and keeps no checks has done exactly what Dijkstra warned against. A person who writes the checks first has done what he asked for, in a different place.
+
+## What is new about this step
+
+If English were only the next rung, nothing about the method would need to change. Three things make this step different from the ones before it, and each one shapes the loop in Part II.
+
+### Checking replaces trust
+
+A compiler is deterministic. Give batari Basic the same program twice and it writes the same assembly twice. That is why its users could trust it without reading what it produced. The rung below was something you could rely on.
+
+A model is not deterministic. Ask for the same routine twice and you may get two different routines, both fluent, one of them wrong. *Undercut*'s first build had a routine that used an old 6502 trick to save a byte, and the trick let the grub walk into a boulder. The code looked like something an expert would write. A check found it, by playing the same inputs into the cartridge and into a Python copy of the rules and stopping on the first frame where they disagreed.
+
+So the trust you once gave the tool below now goes to the checks around it. The RetroVerse games call their method for this Lockstep: a Python model of the rules beside every cartridge, with the cartridge run in step with it and compared frame by frame. @sec-checking-the-work explains how it works.
+
+### The prompt is not the source
+
+With a compiler, the program you wrote is the source. You keep it, you change it, and the machine code can be made again from it at any time.
+
+A prompt is not like that. The same prompt will not make the same code tomorrow, and the conversation that produced a routine is gone when the session ends. What you keep instead is the spec, the decision log and the Python model. Those are the source of truth. The model reads them at the start of each session, the cartridge is held to them, and when something changes they change first. @sec-the-brief and @sec-directing-the-model are about writing and keeping those files.
+
+### The abstraction is gone from the cartridge
+
+batari Basic was a real higher level. It made games easier to write, and it cost something in the cartridge. Its kernels are general, so they spend cycles a hand-written one would not, and a game has to fit the screen layouts they offer. Cartwright's notes record where that ends. A rule-card game with about 16 rules of six steps each already runs frames longer than 262 lines, so the time limit arrives at about the same point as the 4K space limit. The notes also record the way out that was weighed and set aside for now: writing assembly directly gives any screen layout and tighter code, at the price of writing and debugging the display code, the hardest part of the 2600.
+
+A model pays that price for you. It writes 6502 assembly directly, so nothing in the cartridge stands between the game and the hardware. *Wake Diver* draws a first-person view from 42 strips packed for a kernel of its own. The ROM can run as tight as hand-written code, because it is assembly. The higher level exists only while the game is being made, in the English and the checks, and none of it ships in the cartridge.
+
+## Three kinds of good
+
+Tests settle whether the cartridge is correct. Every frame is 262 lines. The cartridge and the model agree on every byte. Every ending can be reached. These are questions with yes or no answers, and a script can ask them after every change.
+
+Simulation settles whether the rules are balanced. Computer players play the Python model over hundreds of seeds: a careless one that should usually lose, a careful one that should usually win, and a count of how long a game lasts. *Collateral*'s first simulation found that, with the spec's numbers, its careful captain never paid off the loan.
+
+Neither of those can tell you whether the game is good to play. Can a first-time player tell what to do? Does a hit feel like a hit? Does the world feel open, or only large? *Undercut* passed every check before I played it, and then I played it and did not know how to play. Nothing seemed like an obstacle. That is where design theory and playtesting come in, and it is why this book exists.
+
+| Kind of good | How you check it | Where in this book |
+|---|---|---|
+| Correct | Tests: the ROM against the model, 262 lines a frame, every ending reachable | @sec-checking-the-work |
+| Balanced | Simulation: computer players over many seeds | @sec-checking-the-work |
+| Good to play | Play, named with theory | @sec-play-and-diagnose, then Part III from @sec-game-theory-on-the-2600 |
+
+A model can help with all three. It can write tests, run simulations and make the change you name after a playtest. Knowing which kind of good a build still lacks is your job.
+
+## Why the 2600 in particular
+
+All of this applies to any machine. The 2600 suits it better than most, for three reasons.
+
+The first is size. A 4K game with 128 bytes of RAM is small enough for one person to hold in their head. You can read the whole spec in one sitting, know every rule, play every room and judge all of it. On a modern game, a person directing a model would see a fraction of what was built. On the 2600 you can see everything, so you can check everything. @sec-the-machine sets out what the machine gives a designer.
+
+The second is that constraints make good specs. "Make me a game" has no wrong answer, so a model cannot fail it and you cannot check it. "4K, two sprites, one button, 262 lines every frame" has many wrong answers, and each one can be tested. The machine's limits supply much of the brief.
+
+The third is a warning that turns out to be a reason. Models remember the 2600 roughly and get the details wrong. They can land a TIA write a few cycles late, misremember an opcode's timing, or forget that a console starts with random memory where an emulator may start with zeros. Even the checkers are at risk: *The Deep Six*'s first test harness, itself code a model may have written, charged `PHA` two cycles when the data sheet says three. That is a reason to check, and the 2600's details are well documented enough that checking is possible. The machine has not changed since 1977, and the people who wrote its code by hand wrote down what they learned.
+
+## A route with no code and no AI
+
+Not everyone who wants to make a 2600 game wants to direct a model. For readers who want neither code nor AI, Cartwright offers another way. It runs in a browser or as a desktop app. You draw sprites, paint the background and build the game from "when ... then ..." rule cards, with score, lives and sound. Press Play and the game runs on an emulated 2600 beside the editor. Download ROM gives you a real 4K cartridge file, or an 8K one when the game outgrows 4K. When a design will not fit, Cartwright says what ran out, cartridge space, memory or time, and what to do about it. It writes batari Basic for you, and you can open that code and carry on by hand. It is an early prototype.
+
+Its AI helper is optional, and the way it works is this chapter's argument at small scale. You describe a game in your own words. The model never writes code. It fills in a game description, Cartwright checks it and repairs what is wrong (sprites stuck in walls, rules that do not exist), and then tells you what it changed. The model's output is checked before it is used.
+
+## Into the loop
+
+English is the next rung, and checks keep it honest. Part II is the method. It follows one loop from start to finish. Write the brief, where the constraints and the definition of good are set down (@sec-the-brief). Direct the model one change at a time, with a decision log to remember what was settled (@sec-directing-the-model). Check its work with tests and simulation (@sec-checking-the-work). Then play the game, name what is wrong in the words of design, and tell the model (@sec-play-and-diagnose).

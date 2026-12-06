@@ -1,0 +1,128 @@
+# Open Is a Feeling {#sec-open-is-a-feeling}
+
+> A game feels open when the player holds several credible next moves, can tell them apart, and expects each to pay off.
+
+Ask someone who played *Adventure* as a child to describe it. They will talk about a kingdom: three castles, a maze, a dragon guarding the way, a bat that stole the sword at the worst moment. The cartridge holds about thirty screens, and almost nobody remembers it that way.
+
+An open world is a game where the player decides what to do next and where to go, and the game honours the decision. Size is a side effect of that decision. A thirty-screen map can feel open. A huge map with one forced route does not. This chapter turns that feeling into a test you can run on a build, and a set of words you can give a model when the test fails.
+
+## Three parts of one feeling
+
+The thesis above has three parts, and each can be checked separately.
+
+The first is **several credible next moves**. At any moment the player has more than one thing they could reasonably do. A single path is a corridor, however wide it is and however many screens it crosses. "Credible" matters here. A move the player cannot yet make, or has no reason to make, does not count. In *Adventure*, a player leaving the gold castle might head for a maze, try a locked castle gate, or go back for an item they passed two screens ago. All three make sense.
+
+The second is **distinguishable**. The player can tell the options apart. The black castle looks different from the white one, and the mazes have different shapes. If every exit leads to a screen that looks like the last one, the player is choosing at random, and a random choice does not feel like a choice at all.
+
+The third is **expected to pay off**. The player believes that going somewhere will give them something: an item, a view, a shortcut, a fact. This belief is built by the game. Each detour that paid teaches the player that the next one probably will. Each detour that paid nothing teaches the opposite, and the player stops leaving the path.
+
+Fail any one of the three and the world feels like a corridor, whatever the map says. Fail the first and there is nothing to choose. Fail the second and the choice is blind. Fail the third and the choice is not worth making. This is why "make the world bigger" so rarely fixes a game that feels closed. Size touches none of the three parts directly.
+
+## Real space and perceived space
+
+A designer controls two quantities that are only loosely linked. Real space is what the cartridge stores: screens, rooms, tables of playfield graphics. Perceived space is what the player believes exists, and how many distinct places they can recall afterwards.
+
+The craft of a small open world is raising perceived space faster than real space. *Adventure* manages it because every screen is distinct and every route is a decision. The player can name places, and naming is what memory needs. "The room before the black castle" is a place. "Room 17" is not.
+
+*Pitfall!* goes at the problem from the other end. David Crane's jungle has 255 screens in a 4K cartridge, built by a short generator, so the cartridge holds a rule instead of a map. The real space is large and nearly free. What makes it feel like a jungle and not a list of screens is that each screen is a small timing problem (vines, logs, crocodiles, tar pits) and that the player can choose to drop underground, where one screen of tunnel covers three above. The surface and the tunnels are two readable layers, and the choice between them is the open-world decision in the game.
+
+*Haunted House* shows that perceived space can be raised with a rule. The mansion is dark. The player sees a small lit circle when they strike a match, and otherwise only their own eyes. Rooms the player has crossed many times still feel uncertain, because they have never seen one whole. The mansion feels larger than it is because the player never gets to look at all of it.
+
+A RetroVerse cartridge went the wrong way first. *Collateral* has an 8 by 8 chart of sectors at the edge of settled space, and the player moves a ship one sector a turn. It played well. It also felt like a board game, and the reasons are easy to state in this chapter's terms. The whole chart was in view, every square looked like a square, and moving between them was a menu choice. Perceived space was exactly real space: 64 squares, all visible, none of them a place you crossed. @sec-collateral-to-long-haul tells that story in full.
+
+*Long Haul* is what the fix looks like. Its galaxy is 16 by 16 quadrants made from a seed, with 24 worlds written by hand. The chart starts with only the quadrants the Concord has charted, and the rest fills in as the player jumps, lights beacons or hears of a place on a card. In the middle of everything sits the blind spot, a dark patch the chart can never fill. The player sees it in the first minute and cannot reach it for hours. Between quadrants, the stars stream past and each day of travel may draw a card: a hail, a distress call, a drive fault, raiders. The chart now holds more than the player can see, and the trip between two points has things in it.
+
+@sec-illusion-toolkit lists the techniques that raise perceived space, with their cost on the 2600. For now the point is the measure. When a build feels small, count how many places a player can name after twenty minutes. The number of screens in the ROM tells you much less.
+
+## A spectrum, not a switch
+
+Most 2600 games are not open worlds, and that is fine. It still helps to say what they are, because "make it more open" means something different for each kind. Run the three-part test and four kinds appear.
+
+| Kind | What the player chooses | 2600 examples | Passes the test? |
+|---|---|---|---|
+| Arena | How to act within one screen | *Combat*, *Outlaw* | No: one place, no routes |
+| Endless | How to survive one route that keeps going | *Enduro*, *River Raid*, *Entombed* | No: the route chooses for you |
+| Long route | Which way to go along a mostly linear world | *Pitfall!*, *Stampede* | Partly: direction and layer, few destinations |
+| Connected world | Where to go next, and in what order | *Adventure*, *Superman*, *Pitfall II*, *Dragonstomper* | Yes |
+
+The six cartridges this book leans on sit at different points along it, and each passes or fails the test in an instructive way.
+
+| Game | Several credible moves | Distinguishable | Expected to pay off |
+|---|---|---|---|
+| *Adventure* | Yes: castles, mazes and items can be visited in many orders | Yes: each castle has its own colour, each maze its own shape | Yes: keys, the bridge, the magnet, and a hidden room |
+| *Pitfall!* | Partly: left or right, above or below | Weakly: screens are built from a small kit of parts | Yes: treasures, and tunnels that save time |
+| *Pitfall II* | Yes: a large cavern connected up and down as well as across | Yes: hand-built caverns with their own hazards | Yes: treasures and rescues, with checkpoints that make exploring safe |
+| *Superman* | Yes: the city, the bridge and the subway can be crossed in any order | Yes: Metropolis has streets, a bridge and the Daily Planet | Yes: every criminal caught and every shortcut learned cuts the time |
+| *Haunted House* | Yes: rooms and floors connected by stairs | Weakly, on purpose: darkness hides the differences | Yes: the pieces of the urn and the items that help |
+| *Enduro* | No: one road | Yes: day, dusk, night, snow and fog | Only survival: the day's quota of cars |
+
+<!-- CHECK: confirm Haunted House's goal (pieces of an urn) and that its rooms span several floors linked by stairs, against the manual. -->
+<!-- CHECK: confirm Superman's city layout (bridge, subway, Daily Planet) against the manual. -->
+
+Two rows deserve a closer look. *Superman*, which John Dunn built on code from *Adventure*, scores the player by time. That one rule turns an open city into a route-planning problem. Every detour now costs something, so knowing the subway is a skill. *Haunted House* weakens the second part of the test deliberately. Its darkness makes rooms hard to tell apart, which would sink most open worlds. Here it is the source of the game's tension, and the stairs and doors are still distinct enough that the player can build a map in their head. A designer can break one part of the test on purpose if another part carries the load and the break serves the game's one rule.
+
+## Opening an endless game
+
+*Enduro* is the clearest endless case. There is one road, and the only decision is how to pass the next car. It fails the test at the first part. Yet it does one thing better than almost any open world on the console. Its day passes through dusk, night, snow and fog, using colour and visibility alone, so one straight road feels like a long journey. That is the pillar this book calls rhythm and identity (@sec-pillars-and-gates), and it costs almost nothing.
+
+An endless game can be opened with three additions.
+
+**Forks** give the player a choice of route at intervals, each with a different hazard or reward. *River Raid* has the start of this: the river splits around islands, and the player picks a channel. But the channels rejoin a moment later and lead to the same river. A fork only counts toward openness if the branches differ in what they cost and what they lead to.
+
+**Destinations** are places worth reaching, such as a town, a garage or a finish line, instead of an infinite road. A destination gives the player something to aim at and a reason to choose one fork over another.
+
+**Persistence** is something that changes and stays changed, such as a repaired car or an unlocked route. Without it, the player is playing the same stretch of road again, however many forks it has.
+
+A racing game with forks, towns, and upgrades bought between them would be an open world built on *Enduro*'s road and weather.
+
+*Last Spur* is that idea in a Western. Its main screen, the Ride, is in *Enduro*'s line: a forward view across a colour horizon, with the sky shifting from dawn through noon and dusk to night. Left alone, it would be an endless game. The spec opens it with all three additions. The forks are landmarks on the horizon (a mesa, a water tower, a thin column of camp smoke) and the player can steer toward any of them, so seeing smoke off the trail and veering toward it turns riding into exploring. The destinations are the 24 written places of the Cinder Basin, from rail towns to dry wells and outlaw canyons. Persistence is the telegraph: a wire the player cuts stays cut until linemen repair it, and a pole the player mends restores a town's circuit and shifts who trusts them. The day and night cycle stays, doing for *Last Spur* what it did for *Enduro*.
+
+When a model hands you an endless game and you wanted an open one, these three words are the brief. Ask for one of them at a time and play each before adding the next.
+
+## Testing a design before you play it
+
+The three-part test works on paper too, which makes it useful before any code exists. Give the model the design and ask it to walk the test at fixed moments.
+
+```
+Here is the design in docs/brief.md. Walk the open-world test at
+three moments: one minute in, ten minutes in, and just after the
+first gate opens.
+
+At each moment, list:
+1. Every move the player could credibly make next.
+2. How the player tells those moves apart on screen (colour,
+   playfield shape, a landmark, a sound).
+3. What the player has reason to expect from each, and what has
+   taught them to expect it.
+
+Flag any moment with fewer than two credible moves, any two moves
+that look the same, and any move with no expected payoff. Do not
+write code. Do not propose fixes yet.
+```
+
+The last two lines matter. A model asked to check a design will often start improving it in the same breath, and then you cannot tell which problems it found from which ones it solved without saying so. Keep the finding and the fixing in separate turns.
+
+Read the answer against the cartridge's limits. A model may claim the player tells two regions apart "by their architecture", which on a 2600 means nothing unless the regions have different playfield tables or hues. Push back with what the machine has: colour, playfield shape, a sprite, a sound. @sec-checking-the-work covers the habit of reading model output this way.
+
+The same walk works on a build. Play to each of the three moments, write down your own lists, and compare them with what the model predicted. Where they differ, the design and the game have drifted apart, and you need to know which one to trust.
+
+## Trust is built early
+
+The third part of the test has a history inside each game. The player expects a detour to pay because earlier detours did. That makes the opening matter more than its length suggests.
+
+*Adventure* builds this into its game select. Game 1 is a smaller version of the map, so the first things a player finds are close together and each one pays. Game 3 scatters the objects at random, so a player who already trusts the kingdom has to explore it again. *Pitfall II* protects trust another way. When the player dies, they go back to the last checkpoint instead of losing the game, so a risky detour costs a walk back and some points. The game never punishes the player for looking.
+
+The RetroVerse specs plan for the same thing. In *Long Haul*, the story's first waypoint, a dealer with the cartographer's torn log, sits where the game starts or near it. *Last Spur* starts in Redwater, where the depot clerk hands the player a strip of paper from a dead northern line. In both, the first thing the player is offered pays off at once, in information if nothing else. Ask yourself, and ask the model, what the player has learned to expect by the end of the first five minutes. If the answer is "nothing in particular", the third part of the test is already at risk.
+
+## Diagnosis
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "The map is huge but I can't remember any of it." | Real space has grown and perceived space has not | Cut screens until each one left has one trait a player could name. Report how many named places remain. |
+| "I could see the whole world from the start and it felt small." | Perceived space equals real space; nothing implied beyond the edge (*Collateral*) | Start the map mostly dark and chart places as they are visited. Put one place on the map from the first minute that cannot be reached yet. |
+| "Every exit looked the same, so I just picked one." | Moves that are not distinguishable | Give each exit a hint of what lies past it: the next region's hue at the screen edge, or a different sound. |
+| "I had choices, but none seemed worth taking." | No expected payoff; trust never built in the opening | Make the first two detours in the opening pay something visible within a minute each. |
+| "It's just a road." | An endless game: one route, no destinations | Add forks that differ in hazard and reward. Then add one destination worth reaching. Build and play after each. |
+| "The forks all came back to the same place." | Forks without destinations (*River Raid*'s channels) | Make each branch lead somewhere the other does not, or cost something the other does not. |
+| "Nothing I did stuck." | No persistence | Store one change the player makes, such as a mended pole or a lit beacon, and show it when they return. |
+| "The darkness made every room feel the same." | A deliberate break of the second part with nothing carrying the load (*Haunted House* done badly) | Keep the one rule, but give each room a door layout or sound the player can learn without seeing it. |

@@ -1,0 +1,142 @@
+# A Studio of One {#sec-a-studio-of-one}
+
+> With art cut to two sprites and a playfield, a small studio can run like a large one.
+
+The industry calls its biggest-budget games "AAA". The label is about money: hundreds of people, years of work, a marketing budget. Budget is not what this chapter compares. A large studio is also a way of dividing work, and that division is worth copying. Someone holds the vision. Someone writes the rules. Someone builds the engine and the tools. Someone tries to break the game before players do. Someone paints it, and someone puts it in a box and gets it onto shelves.
+
+On the 2600 two of those departments shrink to almost nothing. The art is two sprites, two missiles, a ball and a playfield. The code, once the slowest part, is now written by a model and checked by tests. What remains is the other roles, and they still have to be filled. RetroVerse Studios fills them with files. This chapter goes through the files and tools the repos hold, says which role each one plays, and then says plainly which roles one person cannot fill.
+
+## The roles, and who fills them
+
+Here is the split as a large studio would draw it, set against what does the same job in a RetroVerse repo.
+
+| Role | In a large studio | In a RetroVerse repo |
+|---|---|---|
+| Direction | A creative director who holds the vision and settles arguments | `BRIEF.md`, and the designer's name on each settled decision |
+| Design | Designers who write the rules, levels and numbers | `docs/01-spec.md`, `docs/decisions.md`, the Python model |
+| Engineering | Programmers, and a tools team that serves them | The model, the shared lab kit, `kit/CHANGES.md` |
+| Quality assurance | Testers, a hardware lab, a bug database | Headless 6507 tests, simulations over many seeds, the playtest kit |
+| Art and audio | Artists, animators, composers | Two sprites and a playfield; box paintings with their prompts logged |
+| Production | Producers who keep the schedule and the milestones | The M0 to M7 build order and the dated status line |
+| Publishing | Box, manual, store page, press | `MANUAL.md`, print files, a landing page, the 2600 hub |
+
+The lab kit's README states the split between people and machine in two sentences: "Michael Borck sets the direction and decides. The code and documents were written with Claude, an AI model made by Anthropic, working in Claude Code, and are checked by the tests beside them." Hands-on AI Lab, its sister labs and *Many Worlds* carry the same credit. Direction and decision stay with a person. Engineering goes to the model. QA goes to the tests, and to play.
+
+## Every repo has the same shape
+
+Open any RetroVerse game and the same files tend to be there.
+
+The `README.md` opens with a paragraph a stranger can picture the game from, then a status line with a date. These lines are blunt about where things stand. Cartographer's says "**Status, 2026-11-30:** a spec and nothing else. No code." Hands-on Security Lab's says its five rooms "have been seen in emulators and not yet on a console." A status line is a producer's report written for the next session, which may be a model with no memory of the last one.
+
+Then come the design papers. `docs/00-original-concept.md` is the first note, often covering several games at once. `BRIEF.md` picks one game out of it and settles what shapes it (@sec-the-brief). `docs/01-spec.md` is written to stand alone, for a reader who was not there. `docs/decisions.md` is the memory: numbered, dated, never rewritten (@sec-directing-the-model). `MANUAL.md` is the player's booklet. A file of sources says where ideas came from. Long Haul's `PRIOR-ART.md` names the 2600 games it borrows from, among them *Stellar Track*, *Star Raiders* and *Starmaster*, says what it takes from each, and states the rule: "Ideas and mechanics, credited here. No code, names, text, art or maps from these games."
+
+The shape is a habit more than a law. Wake Diver's status line says "No spec": it went from brief to test cartridge and kept its decisions in the log. Long Haul and Last Spur keep `SPEC.md` and `PRIOR-ART.md` at the top of the repo. The labs keep `docs/sources.md`. What stays the same is the job each file does, so a fresh session can find the vision, the rules, the history and the status without asking.
+
+In a large studio these would be a wiki, a design bible and a meeting schedule. Here they are markdown files a model reads at the start of every session.
+
+## The tools team: the lab kit
+
+A large studio has an engine team. It builds what every game needs, takes requests from the game teams, and promises not to break their builds. The atari-lab-kit does that job.
+
+The kit was lifted out of Hands-on AI Lab on 2026-11-29, at that cartridge's build 0.4. It gives a 3E cartridge a picture of 96 by 80 dots, text, a cursor, the joystick, a clock that keeps every frame at 262 lines, and a way to test against a Python model. Each cartridge keeps its own copy. `tools/vendor.py` copies the kit into a cartridge's `kit/` folder and writes `kit/VERSION`, which records the commit, the date and a digest of the files. Wake Diver's copy reads `commit: 37875e4`, `date: 2026-11-30`. Run with `--check`, the same script fails if anyone has edited `kit/` in place. Wake Diver's `make test` runs that check before its own tests. So a cartridge's copy cannot drift from the kit unnoticed.
+
+The kit's manual says how it changes. Change it in the kit's own repository, never in a cartridge's copy. One change at a time, `make test`, commit at once. Then add a line to `CHANGES.md`: "what changed, and what a cartridge must do when it copies the new kit in."
+
+Read `CHANGES.md` and it looks like a tools team's request queue. Nearly every entry names the game that asked:
+
+| Kit feature | Asked for by | Why |
+|---|---|---|
+| `KIT_SCANLINES` | *Phosphor Deep* | Its text screen flickered |
+| `KIT_DISPLAY_SWITCH` | *Phosphor Deep* | An options page to choose scanlines or flicker |
+| `ROOMTAB_SLICE` | Hands-on AI Lab | 16 bytes left in the fixed slice and about 20 rooms still to build |
+| `KIT_MAP` | Hands-on Algorithms Lab | To open on a map of islands, built first in Hands-on AI Lab |
+| `KIT_KEEP_SELECT` | *Collateral* | Its spec has SELECT step through the chart's colourings |
+| `KIT_NO_DOTS`, `KIT_NO_HELP` | *Please Go On* | 160 bytes of the fixed slice for a font of 96 characters |
+
+: Six of the sixteen `CHANGES.md` entries between 2026-11-29 and 2026-12-02.
+
+Almost every entry ends with the same promise: without the new flag, "the kit builds byte for byte as before." That is the engine team's contract. One game's request cannot break another game.
+
+The kit also keeps a section called "Things that have bitten already". It is the bug wiki a lead programmer would keep. "Reading `INTIM` after the timer runs out clears `TIMINT`'s flag." "`lda #0 / bne` is not a branch." Each line is a mistake a model made once. Every cartridge copies in the manual, so no cartridge has to make that mistake again.
+
+## Production: the build order
+
+The milestones are in @sec-checking-the-work and @sec-the-retroverse-pattern, so they are not repeated here. Seen as production, each one hands work to a different role. M0, two or three tiny test ROMs, is art direction and an engineering spike in one: Long Haul's first test ROM was where the look of the warp was chosen. M1, the Python model played over hundreds of seeds, is design proved by simulated QA before any 6502 exists. M2 to M6 are engineering, with the headless tests as QA on every push. M7 is publishing: sound, the password, the printed manual, the site and browser player, and a real console.
+
+The status line reports progress against this order. *The Deep Six*'s README says that Piton's "M0 to M6 are done", and that the gates pass. Its list of what is left includes "a real console through a flash cart, and an Atari 2600+, before any release." A producer would recognise that as a release checklist.
+
+## Publishing: from ROM to shelf
+
+A large studio's publishing team makes the box, the manual and the store page. Here, most of that is generated from the cartridge.
+
+**The browser player.** The kit ships a `templates/play/` folder: Stellerator, from 6502.ts by Christian Speckner, and a page with the keys and the console's switches in a panel beside the picture. That layout was Wake Diver's first. Hands-on AI Lab adopted it, and the kit's manual then made it a rule of design. A cartridge copies the folder in as `play/` and changes the lines marked CHANGE: its title, its ROM, and what the keys do.
+
+**The page check.** `check_page.py` serves the cartridge's folder locally, opens `play/index.html` in headless Chrome, powers the console on, waits six seconds and looks at a screenshot. The first screen must be there. It proves the emulator was given the 3E type, which a browser player cannot guess from the file. It finds the picture as the box of black pixels, so the page around it must stay off pure black. *Collateral*, *Please Go On* and Hands-on AI Lab all list it in their READMEs. Its docstring is honest about what it is: "a check a person runs, not part of `make`."
+
+**A landing page per game.** Most games with a browser player have an address of their own under retroverse.studio: `collateral.retroverse.studio`, `please-go-on.retroverse.studio`, `wake-diver.retroverse.studio` and others. The page tells the story, plays the cartridge and offers downloads.
+
+**The hub.** `2600.retroverse.studio` gathers them. Its README sets the rules a publisher would. A game gets a card "only when the game plays in a browser at its own address"; until then it sits under Coming soon. Every card shows a frame from the game itself, cropped to 640 by 424, so the cards match. "When a tool's status changes, change its status line here too." The hub's status for Hey Stella reads: "Nobody has built the board yet, and nothing has run on a real console."
+
+**The box, the manual and the shelf.** Wake Diver goes furthest. `MANUAL.md` is the booklet, and `make manual` takes its pictures from the cartridge running in 6502.ts, so the manual cannot show a screen the game no longer has. `make print` makes the downloads in `site/print`: the box and the cartridge's labels as PDFs in A4 and Letter, Calder's chart as an A3 poster with Natural Earth's coastlines, and 3D-printable STLs of each of the six ships as she was and as a wreck, on a plinth with her name, plus a deck plan of each wreck. The landing page offers all twelve ship models, six whole and six wrecked, in one zip.
+
+The box painting is the one piece of art that is bigger than the screen. Wake Diver's `art/README.md` logs how each painting was made: a generative image model run on the author's own machine, the model's name, every seed and every prompt. It also records where the paintings miss: "The model left out the Plenty's octopus, the Dulcie May's sea lions and the No name's strange hull." That log is the art department's paper trail. It is also most of a provenance card's "Art, sound, text" line, already written (@sec-provenance-card).
+
+## Tools beside the games
+
+A large studio's tools team builds for its own designers. RetroVerse puts its tools on the hub's workbench for anyone to use. The hub's README notes that the tools "meet at the ROM file."
+
+**Cartwright** is a workshop for making 2600 games in the browser or as a desktop app. You can draw sprites and set "when ... then ..." rule cards without writing code, or write batari Basic or assembly yourself. Its tests "play the game": they run real ROMs in a headless emulator and check that walls stop sprites, rules fire and every frame takes 262 scanlines. Its status is "early prototype", and the desktop app "has been tried on a Mac only."
+
+**Hey Stella** is a voice controller for the joystick port. Say "left" and the console sees the stick pushed left. A game profile maps spoken words to joystick actions, one small text file per game. Its README has a status table with a row per part, and most rows say what has not happened yet. The dongle firmware "compiles and passes its tests on a computer. Never run on a board."
+
+**Cartographer** is the planned QA tool. It would play any ROM by itself, thousands of times, saving and reloading the machine's state, and map every room it can reach, every place a player gets stuck, the fastest route, and any frame that is not 262 lines (@sec-checking-the-work). It grew out of *Stella's Evolution*, whose solver could not do everything Game 3 needed. Its spec also links the tools to each other: a voice input model would allow only the words in a Hey Stella profile, delivered half a second late, to ask whether a room can be finished by voice. It is still a spec with no code.
+
+Each of the three began with a game that needed it.
+
+## Where the time goes
+
+With art cut to the 2600's sprites and code handed to a model, the time goes to two things: design and play.
+
+Design means writing and ruling. The brief, the spec and the log are where the game is made, and they take hours. Ruling on an open item can take days. *Collateral*'s item K, on whether news should be a cargo, took four entries over three days to close (@sec-directing-the-model). No amount of fast code shortens that, because the question was whether the idea was worth having.
+
+Play means sitting with the cartridge after every change. Wake Diver's log opens its first agreed decisions with "Michael agreed these on 2026-11-30, after playing the first test cartridge." The order matters: play first, then agree. @sec-play-and-diagnose is about that loop.
+
+Content is the third cost, and it grows with the cartridge. One of the research notes behind this book warns that "256K is far more than a solo developer can fill with hand-made screens. Budget content production, not ROM." That is a large studio's problem too, at a different scale. The RetroVerse pattern answers it by seeding the sea and hand-writing only the islands (@sec-the-retroverse-pattern).
+
+A new repo can start with all of this in place. One way to open the first session:
+
+```
+This is a new RetroVerse game. Make the house layout: README.md with
+a dated status line, BRIEF.md from the genre card I paste below,
+docs/00-original-concept.md with my note as written, an empty
+docs/decisions.md with Settled and Open sections, and PRIOR-ART.md.
+Copy the lab kit in with vendor.py. Do not write the spec or any code
+until I have settled the brief.
+```
+
+## What one person cannot do
+
+The roles in the table can be filled by files and a model. Three things cannot.
+
+**Outside playtesting.** The playtest kit's opening line says it: "The designer cannot play their own game for the first time." A large studio can bring in strangers to play every build. A studio of one has its own play, which goes stale after a few sessions, and whoever it can sit down in front of the game. @sec-play-and-diagnose records how little outside play the RetroVerse cartridges have had so far. Simulation can show that every ending is reachable. It cannot show that a stranger will find the way in. *Please Go On*'s first playtest found four problems its solver could not.
+
+**Real hardware at scale.** A large studio can keep a room of consoles and televisions. The status lines show what one person has instead. Hands-on Security Lab: "not yet on a console." Hey Stella: "Nothing has touched a real console yet." *The Deep Six* plans one real console through a flash cartridge and one Atari 2600+, and the 2600+ runs the cartridge in Stella, so it counts as another emulator run (@sec-checking-the-work). The table of where a 3E cartridge runs in @sec-the-retroverse-pattern carries a note to check every row against current firmware, because no one person owns every flash cartridge and every firmware version.
+
+**A second pair of eyes.** A model reviews code well, but it reviews inside the same session, with the same brief and the same blind spots. When it writes the checker too, the checker can be wrong in step with the code. *The Deep Six*'s first harness miscounted the cycles of five instructions. The decision logs help by marking what nobody has agreed: Wake Diver's "Chosen while building" section opens "Nobody has agreed these. Change any of them." The heading shows where review is missing, and someone still has to do the review.
+
+The book's appendices are partial answers. The playtest kit (@sec-playtest-kit) makes outside play cheap to run and easy to file: one player, twenty minutes, a form, an issue on the repo and a line in the log. The provenance card (@sec-provenance-card) asks for outside playtests and real hardware by name and accepts "not yet" as an answer. Neither replaces a QA department. Both make it plain to a player what has and has not been done. A published repo lets anyone be the second pair of eyes. Hey Stella's README links a `CONTRIBUTING.md` for exactly that.
+
+## Setting up your own
+
+A short list for a studio of one, in the order the RetroVerse repos grew:
+
+1. **One repo per game, one shape for all.** README with a dated status line, a brief, an idea note, a spec, a decision log, a manual and a file of prior art.
+2. **A log that records who decided.** Mark the designer's choices apart from the numbers the model picked to make it run.
+3. **A shared kit, copied in and checked.** Version it, make a change log that says what each game must do, and fail the build if the copy was edited in place.
+4. **A build order with a gate at each step.** Test ROMs for the look, a model for the rules, then the cartridge in lockstep with the model.
+5. **A browser player and a check that it boots.** Then a landing page with the ROM to download.
+6. **A manual generated from the cartridge,** so its pictures match the game.
+7. **Print files if you want a shelf:** a box, labels, a poster.
+8. **An art log** with every prompt and seed, and where the result missed.
+9. **A tool only when a game asks for one.**
+10. **A playtest kit and a provenance card from day one,** filled in with real numbers, zeros included.

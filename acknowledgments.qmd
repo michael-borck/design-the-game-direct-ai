@@ -1,0 +1,12 @@
+# Acknowledgments {.unnumbered}
+
+This book stands on the work of people who learned the 2600 the hard way and wrote it down.
+
+- Nick Montfort and Ian Bogost, for *Racing the Beam*.
+- Steve Wright, for the *Stella Programmer's Guide*.
+- Steven Hugg, for *Making Games for the Atari 2600* and the 8bitworkshop IDE.
+- Andrew Davie, for *Atari 2600 Programming for Newbies* and the forum tutorials behind it.
+- Christopher Lampton, for *6502 Assembly-Language Programming*.
+- The Stella and Gopher2600 emulator teams, and the makers of batari Basic, DASM, Harmony, Melody, UnoCart and PlusCart.
+- AtariAge and its forums, and ZeroPage Homebrew for streaming new games and running the Atari Homebrew Awards for most of a decade.
+- Warren Robinett, David Crane and the other original designers whose games are the examples in every chapter.

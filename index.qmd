@@ -1,0 +1,31 @@
+# Design the Game, Direct the AI {.unnumbered}
+
+> A model will build whatever you ask for. This book is about what to ask for, and how to tell if it is any good.
+
+## Why this book
+
+You can now describe an Atari 2600 game in plain words and get back a ROM that runs. People call it vibe coding. It has filled the homebrew scene with new games, and with arguments about them.
+
+Getting a game to run is no longer the hard part. The hard part is judgment: knowing what to ask for, noticing what is wrong when you play it, and saying what to change. Game theory and design theory give you the words for that. "It feels aimless" is a vibe. "No region looks different and no dead end pays off" is a problem a model can fix.
+
+So this book puts theory to work. Each idea is tied to a step in making a game: writing the brief, directing the model, checking its work, and playing and diagnosing what you get. It spends most of its time on one question: how do you make a world feel open on a machine with 128 bytes of RAM?
+
+## Why the 2600
+
+The 2600 gives a designer two sprites, two missiles, a ball, a playfield and one button. With art cut that far back, what is left to judge is the game itself, and one person can judge all of it. The limits also make good prompts. The machine has not changed since 1977. Only the ways of getting a game onto it have.
+
+## What this book is not
+
+This book does not teach assembly. Others already do it well. The *Stella Programmer's Guide* is the original reference. Steven Hugg's *Making Games for the Atari 2600* and Andrew Davie's *Atari 2600 Programming for Newbies* teach the kernel step by step. *Racing the Beam* explains what the hardware made possible. This book sits beside them (@sec-standing-on-shoulders).
+
+It is not a defence of unreviewed output either. Vibe coding in its first sense meant not reading the code. This book keeps the speed and adds a discipline: a brief, a decision log, a model to check against, and play. The last part of the book takes the scene's concerns seriously. It asks what new filters for quality could look like now that a polished-looking cartridge no longer proves anyone cared (@sec-new-filters).
+
+## The case files
+
+Part V draws on the RetroVerse Studios cartridges: open-world traders, Game of Life engines, an ELIZA detective game, six 4K games that make one journey, and more. Each one was made by directing a model, and each has a decision log. The case files set what was asked for against what the theory says, and show what changed. Most of these games have been played by few people so far. They will change as playtests come in (@sec-playtest-kit).
+
+## Who this is for
+
+Atari 2600 homebrew developers, whether you write every cycle by hand, use a visual tool or direct a model, and anyone in the scene who wants to talk about why a game works.
+
+The book belongs to a series with a trunk: *Conversation, Not Delegation* for method and *The Human Edge* for professional judgement. This book is the branch for making games. It applies the same habits of briefing, checking and keeping a person in the loop to a 2600 cartridge. You do not need the trunk books to read it.

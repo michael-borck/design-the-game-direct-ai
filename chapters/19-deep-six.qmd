@@ -1,0 +1,166 @@
+# Six Cartridges, One Journey {#sec-deep-six}
+
+> Six plain 4K carts that play alone and add up to one trip through the Earth.
+
+*The Deep Six* is six Atari 2600 games, each a plain 4K cartridge: 4,096 bytes of ROM, the console's 128 bytes of RAM, no bankswitching and no extra chip. Together they make one trip through the world. *Soundings* takes a submarine down a trench. *Downclimb* goes down a shaft on ropes, *Undercut* digs through the rock, and *Piton* swings round a ring of chambers at the centre on a rope, with no jump button. *Rail Ghost* rides a mine cart outward, and *Cloudbase* climbs into the far-side sky under a canopy.
+
+Earlier chapters have used some of the series' decisions: *Undercut*'s playtests in @sec-play-and-diagnose and @sec-game-theory-on-the-2600, *Rail Ghost*'s lamp in @sec-play-and-diagnose, and the build gates in @sec-checking-the-work. This case file takes the series as one design problem: six cartridges that can pass nothing to one another, meant to feel like one work. As in @sec-collateral-to-long-haul, decisions are quoted by number and credited to Michael where the log does.
+
+## What was asked for
+
+The series began on 2026-11-27 as a concept note by Michael: six game ideas that fit 4K, and one shared kernel scaffold for all of them. Its design rule came from *River Raid* and *Pitfall!*: "never store a level" (@sec-the-brief). Each idea came with one trick that would make it fit, such as trench walls seen only after a sonar ping, or 255 rooms stepped through with *Pitfall!*'s reversible counter. The six had working titles, Undertow, Undermine, Tether, Terminal Velocity, Rail Ghost and Long Fall, and nothing linked them.
+
+Two more asks came the same day. Decision 3 records that Michael chose "a continuous story across the manuals, a web hub with a map and browser play, and a result in each cart that sets the start of the next." Decision 13 records the goal behind it. He "wants a player to feel that each cart is part of a bigger world, and wants the games polished to feel modern."
+
+So the brief had three parts that pull against each other. Each game must fit in 4K on its own. The six must feel like one work. And each must play like a game made now.
+
+## What the model built
+
+The first thing the model produced was a feasibility review, before any code. It searched for prior art game by game and found that two of the ideas already existed in 4K. *Ping*, a 2013 homebrew, revealed an invisible cave with a sonar ping, and *Dwarf* (2022) dug downward with no boulders. Four of the six working titles collided with existing games. The review also measured the concept's scaffold. It did not assemble as written. It came to 551 bytes where the note said 450 to 500, drew sprite 1 a line late on the left of the screen, and could show two moving things where five of the six games needed more. Decision 6 replaced it with three kernels, called Band, Cave and Grid (@sec-checking-the-work has the harness that measured it).
+
+The review's line on claims is worth keeping beside any 4K brief. The honest pitch, it said, is "closer to 'the versions people said would fit but nobody built, with proof that they work' than to 'what nobody thought possible'." It also advised releasing one game at a time, finished properly (@sec-after-the-awards).
+
+Then came a series bible, engine and verification specs, six game specs and a handoff brief. The bible wrote decision 3's link as a carry. Each cart would grade a finished run with a mark of one to four pips, and each manual would tell the player to start the next cart on the game number that matched their mark. Two RAM addresses, `$80` for the mark and `$81` for the game number, would be the same in all six. The build started at the centre with *Piton*, because no grapple game with momentum turned up on the 2600 at any size, and its kernel was the least risky (decision 4).
+
+By the README and the log in early December 2026, four of the six could be played from start to finish.
+
+| No. | Cartridge | What you do | Kernel | Status | ROM free of 4,064 |
+|---|---|---|---|---|---|
+| 1 | Soundings | Dive a trench you can only see by sonar | Band | Plays from title to the hatch, with sound, a manual and a page | 416 |
+| 2 | Downclimb | Climb down 16 levels for a shovel, then climb back out | Cave | Plays from title to the shovel and out of the hatch, with a manual and a page | 202 |
+| 3 | Undercut | Dig through dirt that remembers, dropping boulders on what follows | Grid | Plays to the breakthrough, after two rounds of Michael's play | 239 |
+| 4 | Piton | Cross a ring of 255 chambers on a rope, with no jump | Cave | M0 to M6 done and gates 1 to 8 pass; a real console and Michael's tuning are left | 3 |
+| 5 | Rail Ghost | Ride a mine cart over three rails by lamplight, beside the ghost of your last run | Band | Can be ridden to daylight; the ghost, title card, ending and most sound are still to come | 450 |
+| 6 | Cloudbase | Climb 11,900 feet on rising air you cannot see | Band | Spec only | none built |
+
+## What the theory said was wrong
+
+Four problems came out of the logs: the series' shape, the rules for feel, the budget and one claim.
+
+### The carry asked too much of the games
+
+Later the same day, Michael asked whether linking all six was "trying too hard". The log names two strains that had shown up while the specs were written: "Low Pull is in the set mainly to give the story a top, and Piton runs sideways, so it needed an invented reason to sit at the bottom of a descent." It also noted that Low Pull's skydiving "feels done before", as *Sky Diver* and *Parachute* had shown.
+
+In design terms, the series' link had started to dictate the games. A story of six descents kept a mechanic done twice before, to give it a top, and needed an excuse for *Piton*, whose gap in the 2600's library was the cleanest of the six. The carry added a second cost. It made each cart's start depend on another cart, on a console that, as decision 30 later put it, "runs one cartridge at a time, so nothing on the console can pass from one game to the next." Anyone who started anywhere but cart one would begin with a question.
+
+The fix came from Michael as decision 12: "dig all the way through the world and come out the other side". The new shape fitted the games already designed. At the centre of the world there is nowhere deeper to go, so *Piton*'s ring of chambers belongs in the middle. The series ends in daylight on the far side, and the sky comes last, as a climb. Low Pull was cut, and Cloudbase is "Low Pull turned over": it keeps the canopy and the wind and drops the free fall and the ripcord.
+
+Decision 13 then said what the link was for: "one person, one world and one trip. It is not saved data." The carry went on hold, and the bible gives the reason: "The author then asked whether linking the carts that tightly was trying too hard, and it probably was." One game bent the other way. *Downclimb* is built round climbing back out, so Michael kept its return trip and the story gave it a reason (decision 14, in @sec-design-theory).
+
+When a series' shape strains its games, give the model the strain and ask for shapes before changes:
+
+```
+Here are the six games and the one thing each does. The story makes
+two of them fit badly: [say which and why]. Propose three shapes for
+the trip where every game's verb suits its place. For each, say which
+game changes, what it loses, and what the manuals would have to say.
+Don't change any game yet.
+```
+
+### Rules for feel that nobody checked
+
+Decision 13 turned "feel modern" into ten rules, from one figure in one colour to presses that count a few frames early, no flicker to forgive, and a first part of every world that teaches. @sec-design-theory and @sec-why-the-hits-hit read them as flow and as habits of the hits. The log's status line shows what happened to them: "The rules under it are proposed. No game spec has been checked against them yet." It also says "Each rule costs tens of bytes, not hundreds. None has been costed game by game."
+
+Four games were built with the rules in that state, and Michael's play found them broken one at a time. In *Piton* he lost a life and could not tell why (decision 28). The physics model showed two deaths with no visible cause: rock knocked loose by your own throw, and a landing too hard. His ruling was that any landing is safe, because "it is too hard to see coming." By the next game the log treated that as a rule of its own: "Decision 28 says nothing may cost the player that they could not see coming" (decision 45). *Downclimb*'s cave was laid out again so that the player sees a drop before taking it. *Undercut*'s first play, in @sec-play-and-diagnose, found a hit with no visible penalty.
+
+Playing *Rail Ghost*, Michael said "it currently feels like I'm sitting on a stationary shelf, not a track" (decision 67). The sleepers now slide under the cart, and left and right nudge it forward and back "with weight, as decision 13 asks". The cart's speed builds a little each frame up to three quarters of a pixel while the stick is held, and drifts back to rest when it is let go.
+
+Each was a rule already on the list, found broken by play. The first spec to be checked against the list was *Rail Ghost*'s, in its revision pass: "Decision 13's rules, applied for the first time to an older spec" (decision 63). That pass moved the ghost from player 1 to player 0, because sharing player 1 "would have made gaps and beams flicker, against decision 13." It gave the line a teaching opening: plain rail to segment 7, gaps from 8, beams from 24, the first junction alone at 40 and barricades from 56 (decision 65), and let a press count a few frames early. Only *Cloudbase*'s spec was written with the rules in mind from the start.
+
+A rule list given to a model is worth as much as the check that goes with it. Ask for the audit by name:
+
+```
+Check this spec against decision 13, one rule at a time. For each rule
+say met, not met or exempt, and quote the line of the spec that shows
+it. For each one not met, give the cheapest fix and its cost in bytes
+of ROM and RAM. Don't change the spec until I've chosen.
+```
+
+### Four kilobytes, one verb, and the price of a family
+
+4K forces a game down to one verb, and the four play pages on the series site are headed with theirs: dive, climb, dig and swing. The specs cut further than the concept had. Undertow was sketched as a vertical shooter, and *Soundings* has "no shooting and no lives. Oxygen is the only meter" (decision 11). *Piton* has no jump. *Undercut* moves by whole cells and allows one thing per row. @sec-why-the-hits-hit shows why one verb is good design as well as cheap code.
+
+The budget was still tighter than the specs believed. *Rail Ghost*'s revision pass looked back over the four built games: "Every game so far used 1.8 to 2.0 times its spec's estimate." The concept had promised about 3.5K free above its scaffold. *Piton*'s physics alone took about 1,700 bytes where its spec budgeted 900 (decision 23).
+
+Here the series cost the games something. The joins between carts are code, and every cart pays for its own copy. On 2026-12-01 Michael asked for all six title screens in one style "so it feels like a family" (decision 60). He chose rainbow stripes, a nod to Activision's, then found the first card "consistent, strong but a little bland" and asked for the figure and each game's relic on it (decision 61). The card's code grew from 75 bytes to 180. The ledgers show what the family look cost each built cart, in bytes.
+
+| Cartridge | The title card and name | The figure and relic on the card | The relic on the ending | ROM free after |
+|---|---|---|---|---|
+| Soundings | 114 | 115 | already built | 416 |
+| Downclimb | 175 | 105 | already built | 202 |
+| Undercut | 120 | 115 | 36 | 239 |
+| Piton | 137, and 33 for the rolling rainbow | 84 with the lantern on the ending | in the 84 | 3 |
+
+*Piton* could afford its share only after two shrinking passes, of 151 bytes and 80, each run beside the old ROM frame by frame to prove that nothing a player can see, hear or do had changed. *Rail Ghost* has 450 bytes free and needs about 530 for the ghost, the card, the ending and the last sounds. Decision 70 sets the order. A shrinking pass comes first. If it finds too little, the stepped pool of lamplight goes, about 170 bytes, and only after asking Michael. "The ghost goes last: it is the game's name."
+
+### A claim the build had not earned
+
+*Soundings*' spec claims a dive that can be played by ear. Decision 42 tested it with a scripted listener given only the sound registers, which reached the floor in 137 seconds. Decision 43 then moved the eels' timing by one frame, and none of six listeners reached the hatch. The log says so plainly: "The dive cannot yet be made by ear, and decision 42 said it could. That one listener reached the floor was luck."
+
+The test now asks only that all six reach 4,000 fathoms. The spec's claim stands as not earned, and what would earn it (cheaper eels, fewer of them or a smaller claim) is Michael's to choose. *Rail Ghost*'s listener, by contrast, rides to daylight on all four lines with the lamp out (decision 70).
+
+## What changed
+
+### What joins six cartridges with no shared memory
+
+With the carry on hold, everything that makes the six one work has to live in each cart, or in the player.
+
+**One figure.** The same small figure, ten rows tall, is the climber in *Downclimb* and *Piton* and the digger in *Undercut*, and stands on each finished title card. He is never named. Off the screen, decision 58 fixes his look as "a yellow suit and a full yellow helmet with a dark visor", with the face never seen. Holding that rule with an image model was harder than holding it in code. Asked for a "digger", the image model painted digging machines; asked for an "explorer", it showed his face (decision 56). *Downclimb*'s first box showed the face through the visor and was painted again. Decision 58 records the lesson: "Asking the model for no face is not enough on its own."
+
+**One sound.** The bible makes the two-note ping from *Soundings* the series' sound: it opens every title screen, and it carries one meaning from cart to cart. In *Piton* the pitch register was too coarse to tell distance well, so the ping gained an answer: two notes when you came in heading the shorter way, one when you did not (decision 27). *Downclimb*'s ping leads to the shovel the same way: "Two notes mean nearer than the last ping, one note further or the same, as in Piton" (decision 47). In *Soundings*, below 5,900 fathoms, a ping is answered from below. *Cloudbase*'s spec ends the series on the ping, answered. The cartridges share no memory, so the player carries the convention from one cart to the next.
+
+**The relics.** Decision 13 asked that the last screen of one cart be the first of the next. Decision 57 made that concrete with an object. Michael asked whether each game could end on the thing the next one needs, with *Cloudbase* handing back to *Soundings* so that the six make a circle. He chose the lantern and the sounding lead himself on 2026-12-01.
+
+| Cartridge | Ends on | Next | On the ending screen |
+|---|---|---|---|
+| Soundings | The hatch in the trench floor at 6,000 fathoms | Downclimb | Built: the submarine rests on it |
+| Downclimb | The diggers' shovel | Undercut | Built: you carry it out of the hatch |
+| Undercut | A rope tied to a piton, caught as the floor gives way | Piton | Built: he hangs from it |
+| Piton | A lantern at the end of a rail in the roof | Rail Ghost | Built: he holds it |
+| Rail Ghost | A canopy folded at the mine mouth | Cloudbase | Planned in its spec |
+| Cloudbase | A sounding lead let down through the cloud | Soundings | In the bible; *Cloudbase*'s spec, written earlier, does not yet mention it |
+
+Nothing is carried in the cartridge. The relic is on the last screen and in the manual, and the next game starts with it the same way every time, so each game still stands alone and can be played in any order. An object is a cheap way to keep the rule: *Undercut*'s piton cost 36 bytes. *Piton*, built before the relics were chosen, still opens with the climber on a ledge in its first chamber, and the bible has him arrive hanging from a rope. *Rail Ghost*'s spec is the first to plan a literal match. Its first screen is to be *Piton*'s rail end with the lantern hanging from it, and the cart waiting underneath.
+
+Under the chain runs a question the series leaves open: the pick in *Undercut*'s cavern and the cut stones in *Piton* say that someone came this way first.
+
+**Shared habits.** Every cart uses SELECT for the game number and the left difficulty switch in the same way (decision 70). Every manual and game page has a section called "Where this cartridge fits", with the six in order and what comes before and after (decision 34). Every cart keeps the mark at `$80` and the game number at `$81`. In the bible's words, those addresses "cost nothing and would let a hub read a result later."
+
+Michael's own view of what holds it together is in decision 45. The log records him saying that none of the six games is unlike everything else, and that the story running through them is what makes them. He also likes the one figure being reused.
+
+### The collection
+
+Decision 50 lifted the hold on the carry for one thing. Michael wanted all six behind a menu where a game stays greyed out until the one before it is finished, within a limit: "Each game still has to push plain 4K on its own. A collection holds the games and does not change what they are."
+
+First comes a page on the site that reads the mark at `$80` and opens the next game once a run ends with a mark of 1 or more. Later comes a 32K cartridge: each game in a 4K bank of its own, byte for byte its single cartridge except for a few bytes that hand back to the menu. A cartridge keeps nothing once the console is off, so a finished game shows a short password, kept in the menu's bank. Decision 50 keeps the line it drew: "Nothing a player carries in one game changes how the next one starts."
+
+### Where it stands
+
+The table near the start gives each game's state, with two things to add. *Rail Ghost*'s latest build, decision 70, is recorded as not yet played by Michael. *Cloudbase*'s model review is set to ask "whether turning back and forth through a column you cannot see is fun, or only fiddly."
+
+The log records no run on a real console yet. *Undercut*'s kernel depends on a store that must land on cycle 48 exactly, which has been checked in two emulators and not on hardware (decision 35). No outside player has reported on any of the six through the kit in @sec-playtest-kit.
+
+## What to carry forward
+
+When a series' story makes a game fit badly, change the story before the game. Decision 12 turned a descent into a trip through the world, and cut the one game that was there only to give the story a top.
+
+Join a series through what the player sees and hears. A figure, a sound with one meaning, an object on the last screen and a manual section need no save and leave each cart standing alone. On the 2600 nothing else can pass between cartridges.
+
+Budget the joins from the first spec. The family look cost *Soundings*, *Downclimb* and *Undercut* between 229 and 280 bytes each, and *Piton* had to be squeezed twice to afford it. In a series where every game ran to about twice its estimate, those bytes are better planned than found.
+
+Write rules for feel as checks. Decision 13's list was sound, and four games were built before any spec was held to it.
+
+Say when a claim is not earned. One listener reaching the floor looked like proof until a one-frame change showed it was luck, and the log kept both entries.
+
+## Diagnosis
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "Each cart feels like it came from a different studio." | A series with no shared signs | Give every cart the same figure in one colour, the same opening sound and one title card. Put their bytes in each ROM budget before the stretch list. |
+| "The story makes this game do something it doesn't want to." | The series' shape dictates a mechanic (Low Pull at the top, a sideways *Piton*) | Propose shapes of the trip in which every game's verb suits its place, before changing any game. |
+| "I finished the first cart and the second doesn't know." | A link built on saved state the console cannot carry | Hand over through the last screen, an object and the manual. Keep the result at a fixed RAM address in case a collection reads it later. |
+| "We wrote rules for feel, and play keeps finding them broken." | A rule list never checked against the specs (decision 13) | Audit each spec against the rules one at a time, with the cheapest fix and its cost in bytes, before the next milestone. |
+| "It feels like sitting on a shelf, not riding." | Travel with no motion under the player and no weight in the controls | Move something under the player at the speed of travel. Give free movement a fraction byte that builds and decays. |
+| "The same sound means something different in each cart." | A series convention that is not held | Give one sound one meaning everywhere: two notes for nearer, one for further. |
+| "Half the game is still to build and the bytes are gone." | Spec estimates that run 1.8 to 2 times low | Double the spec's byte estimates. List in order what goes first if it does not fit, and name what goes last. |
+| "The manual says it can be played by ear, and I can't." | A claim earned once, by luck | Run the claim's test with several players and small timing changes. Call it not earned until all of them pass. |

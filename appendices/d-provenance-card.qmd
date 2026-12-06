@@ -1,0 +1,33 @@
+# Provenance Card {#sec-provenance-card}
+
+> When polish is cheap, show how the game was made.
+
+The 2026 Atari Homebrew Awards were suspended because the organisers could find no fair rule for which games should qualify (@sec-after-the-awards). A provenance card does not settle that argument. It gives a judge, a reviewer or a player the facts to decide for themselves. It goes in the game's README and on its landing page.
+
+Most of it can be filled in from the game's decision log.
+
+```
+Game:                         Version:
+Format:                       (4K, F8, 3E 256K, CDFJ...)
+
+Design
+  Designer:
+  Decisions recorded:         (count, link to decisions.md)
+  Built on:                   (engines, earlier code, permissions)
+
+Code
+  Written by hand:            (parts, or "none")
+  Written with a visual tool: (tool, parts)
+  Written by an AI model:     (model, parts)
+  Checked by:                 (tests, Python model, cycle counts)
+
+Art, sound, text
+  Who or what made each:
+
+Play
+  Played by the designer:     yes / no
+  Outside playtests:          (count, link)
+  Run on real hardware:       (which cartridge and console, or "not yet")
+```
+
+Leave a line blank rather than guess. A card that says "not yet" is more useful than one that overstates.

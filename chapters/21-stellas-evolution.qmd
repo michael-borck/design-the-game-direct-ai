@@ -1,0 +1,172 @@
+# Stella's Evolution {#sec-stellas-evolution}
+
+> Four games where the hardware grows with the story, from 4K to ARM.
+
+This case file follows a series. *Stella's Evolution* is four puzzle-platformers for the 2600, each on a bigger kind of cartridge than the last, with a story that grows as the cartridge does. Its decision log begins in July 2026, months before the other case files' logs, and has more than a hundred entries. As in @sec-collateral-to-long-haul, decisions are quoted by number. The log calls Michael "the author", and this chapter credits him by name where it does.
+
+The series is an homage to Mike Bithell's *Thomas Was Alone*, in which coloured rectangles with personalities solve platform puzzles together. That game is the spark and nothing more. The README credits it by name, and every character, line and room in the series is original.
+
+## What was asked for
+
+The creative brief sets out four games on four tiers of hardware:
+
+| Game | Planned cartridge | Theme in the brief |
+|---|---|---|
+| *Stella Was Alone* | 4K, no bankswitching | Existence and isolation |
+| *Stella Was Together* | 8K, F8 bankswitching | Connection and difference |
+| *Stella's Journey* | 16K | Purpose and entropy |
+| *Stella Was Aware* | ARM coprocessor | Meta-awareness and transcendence |
+
+Its founding sentence is the series' thesis: "As the hardware capabilities expand, so does the characters' awareness of their world and their place within it." The name belongs to the idea. "Stella" was the Atari 2600's codename during development.
+
+Over the themes sits a team arc: forming, storming, norming and performing. These are Bruce Tuckman's four stages of group development, from 1965. <!-- CHECK: Tuckman, "Developmental sequence in small groups", Psychological Bulletin, 1965 --> The docs never name him, and the brief uses the stages loosely. Storming in the 8K game is Alex's distrust of the newcomer: "'Too perfect,' he thought. 'Too... square.'" Norming in the third game includes the team's first loss. @sec-design-theory covers how the two arcs map onto the cartridges and how the characters' eyes carry them.
+
+The cast is four shapes. Stella is a tall red rectangle with the highest jump and the slowest walk. Alex is a flat green one, the fastest, and fits through gaps the others cannot. Marcus, a blue square, arrives in the 8K game. Flicker, a circle visible only every other frame, arrives in the third. The brief gives each body a temperament: Stella contemplative, Alex practical and sceptical, Marcus the mediator, Flicker gentle and self-effacing. Its rule for the series is that "Character abilities should reflect their personalities."
+
+Michael settled the first questions on 2026-07-04. Decision 6 made the homage spiritual. The ARM game was renamed from "Stella Meets Thomas" to "Stella Was Aware", and its crossover became wordless "echo" sequences with original, unnamed silhouettes. The log states the motive: "The intent is to do right by the original, not merely to stay legal". It plans to contact Bithell Games before production, and to ship the echoes unchanged whatever the answer. Decision 11 gave the series real loss. Flicker gives itself up at the end of the third game to hold the way open, and returns in the fourth "transformed, not restored." Decision 2 made narration hybrid, so the five lines the brief wrote for the 4K game are that game's whole script. Decision 4, Michael's call against the log's recommendation, holds the release until all four can ship together as a boxed set.
+
+A later addendum, `gameplay-mechanics.md`, added three ideas. "Chase the beam" became the tagline. The TIA has no frame buffer, so a program must feed it each line before the electron beam moves on. Flicker, the real artefact of multiplexed sprites, became a character. And bankswitching was proposed as a puzzle mechanic: each ROM bank holds a version of the same level, and switching banks changes the walls while the characters stay put. The addendum argued that it "maps 1:1 to real Atari 2600 hardware", and that every puzzle "teaches the player something true about how bankswitching works."
+
+## What the model built
+
+By early December 2026 three games were built and a fourth begun.
+
+| Game | Cartridge as built | Cast | What is new in the space | State, December 2026 |
+|---|---|---|---|---|
+| *Stella Was Alone* | 4K; 87 of 128 bytes of RAM used | 2 | One sealed screen, and a second run upside down | v1.0-rc3 |
+| *Stella Was Together* | 8K, F8 | 3 | Edges that wrap, then portals, then a second world | v1.0-rc3 |
+| *Stella's Journey* | 32K, F4 with the Superchip | 4 | Tall rooms that scroll, joined by gates | Feature complete, with playtesters |
+| *Stella Was Aware* | 32K CDFJ, an ARM beside the 6507 | 4 | Gravity that changes; companions who move alone | Prototypes |
+
+**Game 1** keeps to what decision 42 calls "Made the 4K Way": 4,096 bytes, no on-screen menu, the console switches for options, five narration screens, and the rest of the story in the manual. It has ten levels. After the ending, the same ten play again with the view upside down. A solver, `check_levels.py`, re-implements the ROM's physics and stops the build on an unsolvable level (decision 14). Among the faults it caught that nobody had noticed, Alex could not jump onto Stella's head, because she is 9 units tall and his jump rose 8.2.
+
+**Game 2** had to draw three characters with two sprites. Decision 19 gives Stella one sprite and lets Alex and Marcus share the other, which the kernel moves mid-frame when the two are at different heights. Its amendment pairs whichever two characters are apart vertically, so nothing flickers unless all three stand at one height. The floors climb a ladder of spatial ideas (decision 18): edges that wrap on every floor, then portals, then a second version of the room. Decision 26 settled one goal for the whole series, place and hold. A floor is done when every character stands on its own home at once, so every level ends with the cast together on screen.
+
+**Game 3** moved to rooms two or three screens tall, joined sideways by gates (decision 65). The corruption is static that sends anyone who touches it back to their last lamp. Flicker passes through it, and so does whoever stands on Flicker. Bodies became solid to each other for the first time (decision 53). `ROOMS.md` lists ten rooms and an epilogue. A room goes in only when the solver has a route, the build finds no dead ends, and, for a room that teaches a move, the room cannot be finished without that move. In room 10, "The Cost", the last gate stays open only while Flicker holds its switch inside the static, and the checks prove that all four cannot get out (decision 82).
+
+**Game 4** is at the prototype stage. Game 3's rules have been rewritten in C for the ARM, and a check runs them beside Game 3's ROM: 220,238 frames across 577 cases match. That port found the ceiling bug described in @sec-checking-the-work. As of its README on 2026-12-03, "Nothing has been seen move yet."
+
+### Personality from rectangles
+
+Each shape's size is its ability, and the ability is how the player learns who it is. @sec-design-theory gives the example of Marcus, found by failing with the other two first.
+
+Flicker is the strongest case. Decision 29 had to fit a fourth character onto two sprites without breaking the rule that the character you control never flickers. Its answer is that Flicker's blink pays for the fourth sprite. When Flicker is held, it is drawn only on alternate frames, "BECAUSE THAT IS WHAT IT IS", and the free frames go to someone else. In the log's words, "Its nature is arithmetic, not a drawn effect."
+
+Colour got the same treatment. Decision 27 began as an accessibility fix. The three characters and their homes were told apart by hue alone at similar brightness, the worst case for red-green colour vision. Michael's proposal on 2026-07-29 turned the fix into a rule: "COLOUR MEANS AGENCY; the world is greyscale." Sky and platforms sit on the neutral ramp, so any hue on screen belongs to something with a will. Brightness tells the characters apart, and a blinking lamp marks a home still to fill.
+
+## What the theory said was wrong
+
+Six diagnoses came out of the log. Most were caught by measurement and then named by theory.
+
+### The hardware's truth was invisible
+
+@sec-directing-the-model shows how decision 9 framed bankswitching as a question with options, and how play chose showcase levels only, because swapping the whole screen read as "teleport to a different place". The amendment of 2026-08-13 went further. In the shipped game the swap is a pointer change. The second world sits after the first in the floor's record, and the swap points the kernel at it. "The mapper chip never switches during play at all." The log adds: "the hardware poetry was never visible to them."
+
+This is the MDA point from @sec-design-theory. The player meets a game through what it feels like and works back to the rules, if ever. The addendum's claim that every puzzle teaches something true about bankswitching was a story for the designer. The player saw a room change and felt teleported. What survived is the part the player can see, that "this place has two truths", with a grammar that keeps it fair. Only one-way ledges may differ between the worlds, and a swap happens only from the ground, at a rift, so the worst it can do is drop someone.
+
+The beam and the banks still shape the cartridge, in places only the code sees. In Game 3 the loop that draws a room reads its playfield as the beam crosses the screen, and the 6507 can see only one bank at a time. So the drawing loop must sit in the same bank as the room it draws, and banks 2 and 3 each hold a copy of it at the same addresses (decision 72).
+
+### Half the cast was not playing
+
+Game 1 "felt easy", and Michael could not say why. Decision 33 found the cause: "in all eight two-character levels, at least one character's home sat on the ground floor." In every level, half the cast walked right and stopped. This is the "choice needs cost" problem from @sec-why-the-hits-hit at the scale of a cast. A level is a puzzle only for the characters who have to think to get home.
+
+The fix became a standing check: "Every character in every level must have a route that is a climb." The decision also states the general lesson: "a level's stated intent is a hypothesis, and the solver is how you test it." Two level comments had described co-operation that the geometry did not contain. Six weeks later, when decision 35 made the rule a build failure, the log admitted the checker had never been able to fail on it. That is how three homes on the floor survived "a commit titled 'every goal in both variants is now a climb'".
+
+Ask the model for the measure that would have caught it:
+
+```
+Run the solver on every level. For each character, give the surface
+its home is on and whether it needs a friend to get there. Fail the
+build if any home is on the floor. Then compare each level's comment
+with what the solver found, and list every claim the geometry does
+not support.
+```
+
+### The bigger cartridge was easier
+
+An audit on 2026-10-10 (decision 32) found that Game 2 had no clock, though Game 1 timed every level. The amendment calls that the reason Game 2 "felt easier than Game 1 despite shipping twice the geometry", and puts it in the series' own terms: "A later, roomier cartridge that is strictly more forgiving than the earlier one is the series' thesis running backwards." The clock came back on the left difficulty switch, at 45 seconds a floor. Game 1 warns by turning the sky red. Game 2 cannot, because hue belongs to the characters, so its world goes dark instead.
+
+The same audit found Game 2's README claiming 11 bytes free in its main bank when it had 408. The rule it set fits any project where a model writes the notes: "every claim in these docs about bytes, rules or behaviour is checked by the build or measured from the ROM."
+
+### A new rule must not unteach an old one
+
+Decision 29 first gave Game 3 carry physics, where a rider moves with whoever is underneath. Michael caught the problem the same day: "if not in Game 1, or Game 2, then why in Game 3?" Since Game 1's sixth level, the player has learned that if the friend you stand on walks away, you fall. The amendment draws a line between adding an ability and contradicting a learned rule. The series teaches without words, so the log rules that "a silent reversal is not a teaching problem to solve". It is a design error, and it was removed.
+
+So only Flicker carries, because Flicker is half there and a rider sinks into it. A stack with Flicker in it fuses into one body, and the stack's outline becomes the puzzle piece. Decision 53 put touch through the same test. Bodies bump in Game 3 as the next step of the awareness arc: "Game 1 is blind, in Game 2 they see each other, in Game 3 they feel each other." The condition was that the first room teaches it, with a friend standing in the only corridor. Decision 65 then dropped the new abilities the brief had given the first three, a wall cling, a slide and a boost. Stella already jumps highest, Alex already goes under, and any head has been a step since Game 1.
+
+The same question can be put to any proposal a model makes for a sequel:
+
+```
+Before this goes into Game 3, list every rule a player has learned in
+Games 1 and 2 that it changes. If it makes any of them false, propose
+a way to give the new behaviour to one character or one object, so
+the old rule stays true everywhere else.
+```
+
+### More room did not mean more world
+
+Michael wanted each game to feel larger than the last, and reached for generation in the style of *Pitfall!* (decision 34). The log turned it down. A generated layout "has no intended solution", so the player's job shifts from discovery to execution, and the game "feels bigger while being emptier". Generation moved to the designer's machine: generate offline, prove with the solver, and curate the survivors by hand. Game 3 got rooms joined by gates instead, on the model of *Adventure*, which never scrolls.
+
+Decision 60 set down why ROM size alone could not carry the thesis: "A bigger ROM adds room and does not add power." The processor, the 128 bytes and the two sprites are the same at 2K as at 32K. What changed the machine was hardware on the cartridge. Decision 62 restated the arc that way when Game 3 took the Superchip. Game 1's cartridge holds the program. Game 2's holds more program than the console can see at once. Game 3's adds memory of its own, and Game 4's a processor of its own. "The console never changes. More of the machine moves onto the cartridge each time."
+
+That arc survived decision 84. With all ten rooms built, 16K had 341 bytes left in its main bank, and the narration, sound and closing screen needed 1 to 2K. Michael chose 32K, F4 with the Superchip, over cutting sound or narration. Decision 93 then turned down 64K, which is "homebrew only and only more memory", and kept a format Atari itself sold (*Fatal Run*, 1990).
+
+### Awareness told is awareness unplayed
+
+The brief ends with the shapes going on "in the minds of those who played their game". In decision 99 Michael asked what that means in play. Option A was the brief as written, where awareness is told and nothing changes in how the game works. Option B, absorbing or merging the shapes, went against four games that argued each shape matters. He chose C: they learn to move themselves. In every game so far, nobody moves unless the player holds them. In Game 4 the ones nobody holds first repeat what they were last shown, then work out what is needed. In the last room the player lets go of the stick and the four finish alone.
+
+This takes the ludonarrative alignment of @sec-design-theory down to a verb. The proof rig becomes the story: "The tool that made the games honest becomes what the characters think with." The solver that proved every room is meant to run on the ARM as the companions' minds. Flicker blinked because the console could not draw four bodies every frame. On the ARM it can be drawn steady, which shows decision 11's "transformed, not restored" on screen. Decision 103 keeps the homage at arm's length here too. Gravity changes in Game 4 belong "to places and time, never to one character who always falls up, so the idea stays ours."
+
+## What changed
+
+Set beside the first documents, the series as built looks like this:
+
+| Part of the design | The first documents, July 2026 | Built or decided, December 2026 |
+|---|---|---|
+| Hardware line | 4K, 8K, 16K, ARM | 4K, 8K F8, 32K F4SC, 32K CDFJ |
+| Cast | 2, 3, 3, then 5 or more with echoes | 2, 3, 4, 4; the echoes are scenery (decision 30) |
+| Bankswitching | A puzzle mechanic in games 2 and 3 | One showcase rung in Game 2, done by a pointer swap |
+| Game 3's abilities | A wall cling, a slide, a boost | None; new moves come from Flicker and from touch |
+| Flicker | Playable if the kernel allows | Playable; its blink pays for the fourth sprite |
+| Levels | 4 to 5, 8 to 10, 12 to 15, 15 to 20 | 10, 11, 10 and an epilogue, about 12 planned |
+| Game 4's ARM | Over 400 MHz and several megabytes | An ARM7 at 70 MHz with 8 KB of RAM <!-- CHECK: against the Harmony board's documentation, as decision 99 itself asks --> |
+| The ending | Transcendence, told | The shapes move without the player |
+
+### Why this series breaks the house rule
+
+@sec-the-retroverse-pattern sets the house standard: 3E at 256K, pure 6507, no ARM code in the game. *Stella's Evolution* uses four schemes and ends on an ARM. It is the deliberate exception, and its reasons hold up against that chapter's own test.
+
+The first reason is that the formats are the story. A series about a world that grows with its cartridge cannot live on one cartridge. Each step is "a real kind of cartridge, built in the order the industry built them" (decision 62). The series has also refused steps that would break that order: 64K, and any coprocessor doing the 2600's work in Game 3, which Michael ruled out on 2026-11-29.
+
+The second is that Game 4 passes the test in @sec-the-retroverse-pattern: would ARM time change the design, or only make it easier? Here it changes the design. Companions that find their own routes need the solver, and the solver needs the ARM. Michael's doubt is on the record. He "felt an ARM cartridge was cheating when the console only drew what it was told." Decision 99 turns the doubt into the plot: "a second mind arrives beside the 1977 one." The 6507 still feeds the TIA every line, from bytes the ARM leaves for it.
+
+The house rule's emulation argument comes back as a cost. 6502.ts, the browser player behind the play pages, refused the first CDFJ+ test ROM (decision 100). Decision 101 starts Game 4 at 32K CDFJ, which that player runs, and moves to CDFJ+ only "when a measured budget shows 32K cannot hold the game as designed". Decision 43 adds a page to each manual on how the games were made with AI models and checked with tools that never ship, which @sec-provenance-card takes further.
+
+### Where it stands
+
+Games 1 and 2 are at v1.0-rc3, and both play in the browser. Decision 98 records what Game 2's rc3 still lacks: "a hand check on hardware or by a second person". Game 1's README lists flash-cart testing on hardware as owed again after rc3. Decision 99 says Games 1 to 3 are "feature complete and with playtesters", and decision 109 fixed a Game 3 bug "while it is with playtesters". No playtest results are in the log yet. <!-- CHECK: whether playtest reports for Games 1 to 3 have been logged since 2026-12-03 --> Game 4 has prototypes and no finished room. Bithell Games has not yet been contacted, and the boxed set waits for all four.
+
+## What to carry forward
+
+When the hardware is the theme, check what the player can see of it. Bankswitching was true to the machine and invisible in play. The eyes, the blink and the grey world reached the screen.
+
+Count puzzles per character. A two-character level where one character just walks home is a one-character puzzle, and the solver can say so once someone asks.
+
+Hold a sequel to the pressure of the game before it. Game 2 dropped the clock and felt easier on a bigger cartridge.
+
+Add to what players know, and never make any of it false. Michael's question about carry physics, "why in Game 3?", is a test any proposal from a model can be put through. When a new behaviour is needed, give it to a new character or object.
+
+Give the theme a verb. The brief's ending was a sentence. Decision 99 made it something the player does, by letting go, and built it from the tool that proved every room.
+
+## Diagnosis
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "The hardware trick is clever, but I can't see it." | A mechanic true to the machine and invisible in play (decision 9) | Describe what the player sees change. If it reads as a teleport, keep it to one showcase room with a rule the player can learn. |
+| "One of them just walks over and stands there." | A character with no puzzle of its own (decision 33) | Report the surface of every home. Fail the build if any character reaches home without a climb. |
+| "The sequel feels easier than the first game." | Pressure dropped between games (the amendment to decision 32) | List each source of pressure in the earlier game, such as clocks and the cost of failing, and keep or replace each one. |
+| "That used to work. Why doesn't it now?" | A new rule contradicts a learned one with no way to announce it (decision 29) | Give the new behaviour to one new character or object, and leave the old rule true everywhere else. |
+| "It's bigger, but there's less to work out." | Volume without intended solutions (decision 34) | Generate candidates offline, prove them with the solver and keep the best by hand. Generate nothing in the cartridge. |
+| "The bigger cartridge plays like the smaller one." | More ROM adds room and no power (decision 60) | Name what the new cartridge can do that the last could not, and which part of the design uses it. |
+| "I can't tell whose home is whose." | Identity carried by hue alone (decision 27) | Keep the world grey, separate the characters by brightness, and blink the homes still to fill. |
+| "The story says they've changed, but it plays the same." | A theme told and not played (decision 99) | Give the theme a verb, and make the last room the place the player uses it. |

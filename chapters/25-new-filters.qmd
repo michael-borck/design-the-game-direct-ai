@@ -1,0 +1,131 @@
+# New Filters for Quality {#sec-new-filters}
+
+> When you cannot tell who wrote the code, judge what you can see: the game, and the evidence of care.
+
+The awards stopped because the scene's oldest filter stopped working (@sec-after-the-awards). A finished cartridge used to prove that someone had cared, and now it does not. The question is what a judge, a reviewer or a player can check instead.
+
+## Why the old filters broke
+
+### Hand-written 6502 was the proof of care
+
+On the 2600, writing the game was the hard part, and the hardness did a job nobody had to organise. To finish a cartridge you had to learn the TIA, count cycles in the kernel, and fit everything into a few kilobytes of ROM and 128 bytes of RAM. Most low-effort ideas died along the way. A person who did not care enough to learn the machine never got as far as a ROM. So a finished game told you, without anyone checking, that somebody had cared about it for months.
+
+It held volume down too. A careful developer might finish a game a year, and the scene could play every release.
+
+A model removes that proof. It writes kernels, bank switching and sound drivers on request, so a finished ROM no longer shows that anyone learned the machine. It also removes the limit on pace. One person can now release several games in the time a hand-coder spends on one routine.
+
+### What slop means
+
+Simon Willison, a software developer, is credited with popularising "slop" for unwanted AI output, and his definition is narrower than the way the word is often used. "Not all promotional content is spam, and not all AI-generated content is slop," he wrote, and he kept the word for content that is "mindlessly generated and thrust upon someone who didn't ask for it". <!-- CHECK: Willison's "slop" post, exact wording of both quotes --> His test is about behaviour. Did anyone review it? Does anyone stand behind it? The educator Leon Furze puts it as content that takes more effort to consume than it took to produce. <!-- CHECK: Furze's "effort economy" wording and source -->
+
+On the 2600 this gives a usable rule. A game is slop when it was generated, not played, and posted anyway. The tool alone does not decide it. A model-written game that was briefed, checked and played by other people is not slop, and a hand-coded game nobody tested puts the same cost on its players as one that is. The cost lands where Furze says it does: on the forum readers, reviewers and judges who download it and find out.
+
+### The fluency fallacy
+
+People take smooth things for good things. Psychologists call it processing fluency: what is easy to read tends to be judged truer and better. <!-- CHECK: Alter and Oppenheimer's review of processing fluency, via the AI slop research notes --> Edward Tufte made a similar charge against slide software, which made weak reasoning look organised. <!-- CHECK: Tufte, The Cognitive Style of PowerPoint --> The research notes report a study in which readers who were not experts rated poems written by a model above poems by famous poets, and could not tell which was which. <!-- CHECK: Porter and Machery, Scientific Reports, AI poetry study and its figures -->
+
+A 2600 release has its own fluent surface: a manual with a backstory, a box in the style of the old Atari catalogue, a landing page with a map and a play button. Each of these once took real effort, so each was a fair hint that the game behind it had been cared for too. A model now makes all three in an afternoon. A polished page is still worth having. It just tells a judge nothing about the game. @sec-checking-the-work makes the same point about code: a model's code reads as fluently when it is wrong as when it is right.
+
+### The new average is higher
+
+The research on AI and work keeps finding the same pattern. Tools raise the floor most for the people who started lowest. In one experiment with professional writing tasks, people using a model finished faster and were rated higher, and the gap between weaker and stronger writers narrowed. <!-- CHECK: Noy and Zhang, Science, writing experiment and figures --> In a study of customer support agents, novices gained far more than veterans. <!-- CHECK: Brynjolfsson, Li and Raymond, QJE --> A field experiment with management consultants found the same lift for the bottom half, inside the range of tasks the model handled well. <!-- CHECK: Dell'Acqua et al., BCG experiment and figures -->
+
+The 2600 version is plain to see. A newcomer's first game was often a square that moved, with a flickering score and no sound. Now a first game can arrive with a title screen, music, a stable 262 lines and a scrolling world. The middle of the field has moved up. That is good for players and hard on judges, because "it runs and it looks finished" no longer separates anything. The best work now has to clear a higher bar to stand out, and the filters have to be able to see the bar.
+
+## Filters that can be checked
+
+A filter is only useful if someone can check it. Each one below is judged on that test, and each has a cost.
+
+### Live, supervised compos
+
+The only way to get a human-only result like chess is to do what chess does: make the work happen where people can see it. Code in a room or on a stream, in a fixed time, on a machine set up for the purpose. The demoscene already runs events like this. Revision's Shader Showdown sets coders against each other live on stage, writing graphics code in front of the audience, and Byte Battle runs tiny-code duels on the TIC-80 fantasy console in the same spirit. <!-- CHECK: current examples and formats of Revision's Shader Showdown and Byte Battle before citing -->
+
+A 2600 version is easy to picture. Each entrant gets a laptop with DASM and Stella and no network, a theme announced at the start, and four hours. The screens are streamed. At the end, every ROM goes onto a Harmony cartridge and is played on a real console in front of the room. Nobody needs to trust anybody, because everyone watched.
+
+This is where a craft prize can live. It costs organisers, a venue or a stream, and a fixed time that some entrants cannot make. Four hours tests fluency with the machine under pressure, which is narrower than making a finished cartridge over a year of evenings. It is still the one route where "written by a person" can be checked.
+
+### Judge the game by playing it
+
+Design, feel and originality can be judged by playing, whatever tools were used. A judge does not need to know who wrote the kernel to notice that the goal is unclear, that every screen looks the same or that the difficulty never rises. The playtest kit (@sec-playtest-kit) gives judges a common method. Play the first 90 seconds without the manual. Note every moment of "what do I do?". Write down where you got lost and what you said out loud. Then answer the same six questions for every entry.
+
+The 2600 scene has done this in public for years. A stream that plays the community's new games on air is judging by play in front of an audience. Large platforms have reached the same idea for their own floods. Google's policy on scaled content is aimed at low-value pages "whether automation, humans or a combination are involved". <!-- CHECK: Google Search spam policy on scaled content abuse, exact wording --> It judges what was made, whatever made it.
+
+The cost is time. Playing every entry properly is exactly the load that broke the awards. Judging by play works only if the number of entries is held down, which is why it pairs with the last filter in this section.
+
+### Size and format limits
+
+A 4K compo rewards tight design, whoever writes the code. Inside 4,096 bytes there is no room for a menu system, a long story or a second game bolted on. The designer has to choose. *The Deep Six* is six plain 4K cartridges, and each was forced down to one idea and one trick to make it fit (@sec-deep-six). *Stella's Evolution* calls its rule "Made the 4K Way": no on-screen menu, the console switches for options, and the rest of the story in the manual (@sec-stellas-evolution). The scene has run small-size compos before. <!-- CHECK: AtariAge minigame compos (1K and 2K categories) and their details before naming them -->
+
+A size limit shows nothing about authorship. A model can fill 4K as fast as it fills 256K. What the limit does is keep scope down, so each entry is quick to judge, and keep the contest about choices. Format limits work the same way. The scene already tends to treat an ARM cartridge as a different platform from a classic bank-switched one (@sec-the-retroverse-pattern). <!-- CHECK: community view on ARM and classic cartridges, cited to AtariAge in Volume I --> That is a declared category in all but name, and it shows a split can work without anyone opening the ROM.
+
+The cost is that some games cannot be made small. An open world in 4K is an illusion built with care (@sec-illusion-toolkit), and some designs need 256K. A size limit suits a compo, and only a compo.
+
+### Declared categories
+
+Split the field by how the game was made, and judge each part on its own terms. Hand-coded: the entrant wrote the 6502. Tool-assisted: batari Basic, a visual tool such as Cartwright, or a framework the entrant did not write. AI-directed: a model wrote most of the code, and the entrant briefed, checked and played it.
+
+Say openly that the hand-coded category runs on trust. Nothing in a ROM can prove it, and a rule that pretends otherwise will be broken by the first person willing to lie. The enforcement is social. An entrant declares the category in public, under their own name, in a scene where peers know their work. Someone with years of forum threads, posted source and talks about their kernels has a record. Someone whose first post is a finished hand-coded masterpiece will get questions, and that is fair.
+
+The cost is more work, since three categories need three rounds of judging, and an argument at every boundary. Does a model that wrote the sound driver move a game out of hand-coded? The categories need a plain rule for that, such as "the category describes the game logic and the kernel", and the rule will never please everyone.
+
+### Entry requirements that show care
+
+Effort is no longer visible. Care still is, if you ask for the right things. Four requirements fit the 2600 well. The first is a decision log, the `docs/decisions.md` every RetroVerse game keeps, which records what was asked for, what changed and why (@sec-the-brief). The second is outside playtests, filed with the playtest kit's form, with the count stated even when it is zero. The third is a run on real hardware: a Harmony, UnoCart or PlusCart cartridge in a real console, with a photo or a short video. The fourth is a provenance card (@sec-provenance-card) that says who or what made each part.
+
+Any one of these can be faked. Faking all four is more work than doing them. A made-up decision log has to be consistent with the game. Made-up playtests have to name players who exist. Real hardware either runs the ROM or shows the fault that Stella forgave. Four records that agree with each other and with the game are good evidence that someone cared, whatever wrote the code.
+
+The cards are also honest about gaps. The three lab cartridges in @sec-worlds-that-teach had, at last report, never been played on a real console or by an outside player. Their provenance cards would say "not yet" on both lines. That is more useful to a judge than a polished page, and it tells the maker what to do next.
+
+A model can do the clerical part. The facts have to come from the log.
+
+```
+Fill in the provenance card in appendix D for this game, using only
+docs/decisions.md and the README. Leave any line blank that those
+files do not answer. Do not guess the playtest count or the hardware.
+List the blank lines at the end so I can fill them in.
+```
+
+The cost falls on newcomers. A flash cartridge and a console cost money, and outside players take time to find. An award that asks for real hardware could accept a run by a friend or on a stream, so the requirement tests the game and not the entrant's wallet.
+
+### Caps on entries
+
+When submissions flood in, other fields have capped them. The research notes report that arXiv limited submitters to two papers a month, and that the science fiction magazine Clarkesworld closed submissions for a time after a wave of machine-written stories. <!-- CHECK: arXiv per-submitter limit and its terms; Clarkesworld closure and bans, via the AI slop research notes -->
+
+For a 2600 award the cap could be one or two entries per person in a year. It answers the judging load directly. It costs nothing to check, because entries carry names. And it changes what a maker sends. With one entry, a developer of ten games enters the best one, which is the choice a judge would have made anyway. The *Deep Six* feasibility review gave the same advice for releases: put out one game at a time, finished properly (@sec-deep-six).
+
+The cost is that a cap limits the prolific hand-coder along with everyone else. That is fair, since the cap is about the judges' time and not about anyone's tools.
+
+## A future award, as a sketch
+
+What follows is a sketch for the scene to argue with. It is not a demand, and the people who run awards are the ones who will decide.
+
+It would have two awards where there was one. A craft award honours the 6502, and a design award honours the game.
+
+The craft award would be won at a live hand-coding compo, in a room or on stream, under the conditions above. A hand-coded category for released games could sit beside it, run openly on trust and declared in public.
+
+The design award would be open to any tools. The entry ticket is disclosure and a provenance card, with a decision log and at least one outside playtest attached. Judges play every entry using the playtest kit and judge what they find: whether the goal is clear, whether the world feels open, whether the choices cost something, whether they want to play again.
+
+Both would carry a cap of one or two entries per person.
+
+None of this is free. Two awards need more volunteers than one. A live compo needs a venue or a stream and a date that suits people across time zones. A design award still asks judges to play every entry. What the sketch buys is that each prize asks a question someone can answer.
+
+## Raising the bar
+
+The research notes on AI slop come to a split verdict. <!-- CHECK: both research notes ("AI Slop and Quality Evolution", "Beyond") were drafted with AI help; verify the studies they cite before relying on them --> The hopeful half starts with Theodore Sturgeon, who defended science fiction by saying that "ninety percent of everything is crud". <!-- CHECK: exact wording and source of Sturgeon's Law --> More people making things means more crud and more good work. The scene has seen a version of this before, when batari Basic and emulators let far more people finish a game.
+
+The other half is less comfortable. A study of self-published genre fiction on Amazon found that books with a lot of machine-written text sold worse one by one. The sheer number of them still pulled down earnings per title for every book in the most crowded genres, including books with no machine text at all. <!-- CHECK: Chakrabarty, Liu, Ginsburg and Dhillon, working paper on AI and the ebook market, and its figures --> The books written by people held their own on quality and still lost attention. A 2600 forum front page is a small version of that market. If ten generated games arrive for every hand-made one, the hand-made one scrolls off the page before anyone plays it.
+
+Read together, the evidence says the good work rises only where the filters keep up with the volume. Where people rebuilt the checks, good work separated from the new average. Where nobody did, the flood won on numbers. For the 2600 scene that makes the filters in this chapter the condition for the hopeful reading.
+
+The book's own position is the one it started with. AI is a way to make games. What makes them good is the theory, the checking and the play: knowing what to ask for, testing what comes back, and watching other people play until the game makes sense to them. A study of consultants using the same model found some who divided the work with care and checked it, and others who handed over the whole task in a prompt or two. The second group finished fastest and produced the weakest work. <!-- CHECK: Randazzo et al., Harvard Business School working paper on Centaurs, Cyborgs and Self-Automators --> The tool was the same for both. The difference was judgment, and judgment is a skill worth honouring alongside the craft of the kernel.
+
+## The filters side by side
+
+| Filter | What it checks | What it cannot check | Cost to the scene |
+|---|---|---|---|
+| Live, supervised compo | That a person wrote the code, by watching | Whether they could make a finished, polished game over months | Organisers, a venue or stream, a fixed time that excludes some entrants |
+| Judge by playing | Design, feel and originality | Who wrote the code | Judges' time, which grows with every entry |
+| Size and format limits | Tight design and small scope | Authorship | Rules out designs that need more memory |
+| Declared categories | What the maker says about how it was made | Whether that is true, for the hand-coded category | More judging, and arguments over every boundary |
+| Entry requirements (log, playtests, hardware, card) | Evidence of care, consistent across four records | Who wrote any given line | Effort and hardware costs that fall hardest on newcomers |
+| Caps on entries | The number of entries per person | Quality | Limits prolific makers of every kind |

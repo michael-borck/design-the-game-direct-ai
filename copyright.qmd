@@ -1,0 +1,9 @@
+# Copyright {.unnumbered}
+
+**Design the Game, Direct the AI: Making Atari 2600 Games with Game Theory as the Guide**
+
+© 2026 Michael Borck.
+
+Book text is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Each cartridge keeps its own licence, stated in its repository.
+
+Atari and Atari 2600 are trademarks of their owners. This book is not affiliated with or endorsed by them.

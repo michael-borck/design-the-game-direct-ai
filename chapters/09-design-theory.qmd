@@ -1,0 +1,186 @@
+# Design Theory That Fits in 4K {#sec-design-theory}
+
+> A handful of frameworks explain most of what works, and they all survive the trip to a cartridge.
+
+Game theory, in @sec-game-theory-on-the-2600, is about strategy: what a player should do when the payoffs are known. Design theory asks why one game holds a person for an evening and another for a minute. The research behind this book draws on dozens of frameworks. Eight of them earn a place on a homebrew designer's desk, because each names a problem you can see in a build and points to a change a model can make.
+
+Each section gives the idea, one classic cartridge that shows it, one RetroVerse cartridge that used it or needed it, and how to put it to work when you direct a model. Kevin Lynch's elements of a city belong on the list too, and @sec-pillars-and-gates already covers them with the gate graph.
+
+| Framework | The question it answers |
+|---|---|
+| MDA and ludonarrative alignment | Do the rules produce the feeling I want, and does the story agree with them? |
+| Flow | Is the challenge rising as fast as the player's skill? |
+| Fun as pattern-learning | Is there still something left to learn? |
+| Self-determination theory | Does the player feel free, able and connected? |
+| The information gap | What does the player know they don't know? |
+| Three loops | Is play good at every timescale? |
+| Four layers | Which part of the game is out of step with the one beside it? |
+| Embedded and emergent narrative | Where does the story live? |
+
+One caution before using any of them with a model. Ask a model to "apply flow theory" and you will get a paragraph that sounds right and changes nothing. Each section here ends with a request that ties the theory to something on the screen, such as a number, a frame count, a colour or a switch.
+
+## MDA: rules, behaviour, feeling
+
+Robin Hunicke, Marc LeBlanc and Robert Zubek's MDA framework (2004) splits a game into three parts. <!-- CHECK: Hunicke, LeBlanc and Zubek, "MDA: A Formal Approach to Game Design and Game Research", 2004 --> Mechanics are the rules and data. Dynamics are what the rules do when a player runs into them. Aesthetics are what the player feels. The designer builds from mechanics up. The player meets the game from aesthetics down, feeling tension or wonder first and working out the rules later, if ever.
+
+The split matters because you cannot set a feeling directly. You can only set a rule and watch what behaviour it produces. MDA lists eight aesthetics as a checklist: sensation, fantasy, narrative, challenge, fellowship, discovery, expression and submission. The research notes find that the 2600's hits lead with challenge, and discovery only in the exploration games. <!-- CHECK: judgement from the "Why the Hits Hit" notes, not a measured result -->
+
+*River Raid* is MDA in one meter. The mechanic: fuel drains as you fly, flying over a depot fills the tank, and shooting a depot scores points. The dynamic: a player low on fuel spares depots and a player with a full tank shoots them, so the same object is a different decision every time it scrolls into view. The aesthetic is challenge, with a thread of worry running through it. Nobody wrote worry into the code. It comes out of one rule about fuel.
+
+*Still Life* shows MDA used before the cartridge existed. Pieces fall into a well, and once they land, their cells obey Conway's Game of Life. The Python experiments in its brief found that a careful player who kills every piece as it lands never loses. A game scored on survival would reward that, and the dynamic would be tidy and dull. So the scoring rule was chosen against it. Each landing scores the live cells that are part of a stable shape, and a player who kills everything scores nothing. The brief names the dynamic that follows: "The game is then a matter of greed. Every point comes from a shape that could end the game."
+
+### Ludonarrative alignment
+
+Clint Hocking coined "ludonarrative dissonance" in 2007, writing about *BioShock*, for a game whose rules reward one thing while its story praises another. <!-- CHECK: Hocking, "Ludonarrative Dissonance in Bioshock", blog post, October 2007 --> Simon Chauvin and colleagues later proposed criteria for the opposite, harmony. The first is coherence: rules that stay consistent and a world whose state persists. <!-- CHECK: Chauvin, Levieux, Donnart and Natkin, 2014, and their five criteria --> Coherence is the cheapest of these on the 2600 and the most often broken. In *Adventure*, a dragon killed with the sword stays dead. A dragon that came back on the next visit would make the sword a lie.
+
+*Stella's Evolution* aligns story and machine across a series. Its four games step up through the 2600's hardware, from a bare 4K cartridge to one with an ARM coprocessor, and the characters' awareness grows with the ROM. The creative brief lays two arcs over the four cartridges: forming, storming, norming and performing for the team, and existence, connection, purpose and meta-awareness for the theme. Decision 23 draws it. The 4K game's characters are solid blocks with no eyes. In the 8K game they have eyes, two dark pixels each, and can see each other, which is why connection is that game's theme. The log sums it up as "more bits = more awareness".
+
+**Using it with a model.** Give the model the feeling you want and ask for the behaviour each rule will produce before it builds anything. A model will often skip the middle step and claim that a rule produces a feeling. Make it name the behaviour in between.
+
+```
+The feeling we want in the dark hold is dread, not panic. List the
+mechanics in the current design that touch the hold. For each one,
+say what a player will do because of it, minute by minute. Flag any
+mechanic whose likely behaviour works against dread, and any place
+where the story says one thing and the rules reward another.
+```
+
+## Flow and the difficulty curve
+
+Mihály Csíkszentmihályi's *Flow* (1990) describes being absorbed in a task hard enough to need all your attention and not so hard that you fail. <!-- CHECK: Csikszentmihalyi, Flow: The Psychology of Optimal Experience, 1990 --> Plot challenge against skill and flow is a channel between two banks, with anxiety above it and boredom below. As the player improves, the channel moves. A game that stays the same drifts into boredom, however well it started.
+
+The arcade hits keep players in the channel with very little. *Space Invaders* speeds the invaders up as the player thins them out, so a wave gets harder as it gets closer to being won. *Enduro*'s traffic tightens each day. The research notes name the parts that make flow cheap on this console: a short loop, a curve that rises smoothly, and a restart that takes one press of the Reset switch. Cheap failure encourages risk, and a rising curve is only fun when the player is willing to take risks against it.
+
+A finite world makes the curve harder to lay. An arcade game loops back to the start with faster enemies, and the curve takes care of itself. *The Deep Six*, six cartridges that make one journey, gives that up on purpose. Its decision 13, written because the author wanted the games "polished to feel modern", sets rules for the whole series. One reads: "Every cart ends. The world is finite and has a last screen. No cart loops back to the start with faster enemies." Without the loop, the curve has to be built into the world, and two more rules from the list do that. "The first part of every world teaches. Each rule appears once, alone, before it is combined with another." And "Colour follows depth, so a screenshot shows how far in you are." Three more rules keep failure cheap enough to stay in the channel: playing again takes one press and under a second, a press a few frames early or late still counts, and there is no flicker the player has to forgive. None has yet been costed game by game.
+
+**Using it with a model.** Flow is a curve, and a model can draw one if you ask for numbers. Ask for the variables that make the game harder and their values by stage. Then have the model run its computer players and report where each one fails. If the careless player and the careful one both fall off at the same stage, the curve has a wall in it.
+
+```
+List every variable that makes this game harder (speed, count,
+gap width, hazard types) and its value at each stage of the world.
+Then run the careless and careful players 500 times each and report
+where each one loses its last life, as a count by stage. I am
+looking for a stage where both fall off at once.
+```
+
+## Fun is learning patterns
+
+Raph Koster's *A Theory of Fun for Game Design* (2004) argues that fun is the feeling of learning. <!-- CHECK: Koster, A Theory of Fun for Game Design, 2004 --> A game is a set of patterns. The player enjoys working them out, and once a pattern is fully learned, the game turns boring. That gives a designer two tests. Is there a pattern to learn at all? And when the player has learned it, is there another one underneath?
+
+*Kaboom!* has a single verb, catch, played with a paddle. The pattern is the Mad Bomber's run along the top of the screen, and each wave drops its bombs faster. A pattern the player has just learned gives way to a quicker one before it goes stale.
+
+*Still Life* is built on a pattern most players have never met, so the learning is the game. Its brief records what the four-cell pieces do once Life takes them. The square holds for ever. A flat line of four on the floor becomes a square in one generation. The T is the piece to fear: on the floor it "boils for 65 generations, spreads ten cells wide and ten high". To help the player learn this, the cartridge names what they make. When a known shape settles, it prints its name, such as BEEHIVE, LOAF or BOAT, and the test suite sets all 41 named shapes into the well, every way round, to check the cartridge names each one. The brief gives the reason: "It teaches the shapes and is a small reward."
+
+**Using it with a model.** Ask the model what a player has to learn, in what order, and what tells them they have learned it. A model will happily list mechanics. Ask for the lessons instead.
+
+```
+List what a player must learn to play this well, as patterns
+("the T piece spreads on the floor"), in the order a new player is
+likely to meet them. For each, name the screen event that teaches
+it and the feedback that tells the player they have it. Mark any
+pattern with no feedback, and say what is left to learn after
+twenty minutes of play.
+```
+
+## Autonomy, competence and relatedness
+
+Self-determination theory, from Edward Deci and Richard Ryan, names three needs that keep people doing something for its own sake: autonomy, the sense of choosing; competence, the sense of getting better; and relatedness, the sense of connection. <!-- CHECK: Deci and Ryan, self-determination theory, original sources --> Richard Ryan, C. Scott Rigby and Andrew Przybylski tested it on video games in 2006. <!-- CHECK: Ryan, Rigby and Przybylski, "The Motivational Pull of Video Games: A Self-Determination Theory Approach", Motivation and Emotion, 2006 --> The research notes take two findings from that study. Perceived competence and autonomy both predicted enjoyment and wanting to keep playing, and intuitive controls mattered largely because they support both. <!-- CHECK: both findings against the original paper; the notes give statistics that should not be quoted until checked --> Freedom without a sense of mastery is not enough.
+
+On a console with one button, the controls carry more of that load than usual. *Adventure* gets it right. You pick something up by touching it and drop it with the button, which a child learns in seconds. *Raiders of the Lost Ark* puts its inventory on a second joystick in the other port, <!-- CHECK: Raiders' use of the right-hand joystick for items --> and the notes record that it is remembered as hard to work out without the manual. A player who cannot work the controls feels neither free nor able, whatever the world offers. @sec-why-the-misses-missed looks at games that lost players this way.
+
+Autonomy also needs choices that cost something, such as *Adventure*'s one-item limit, where carrying the sword means leaving the key (@sec-why-the-hits-hit).
+
+*Wake Diver* found a second input on the console itself. In its dark wreck, the Wick, the lamp is the Colour/B&W switch (decision 17). Colour is on and B&W is off. With the lamp off you see nothing, and the hunter in the hold cannot see you. The mapping is physical, a switch on the console for a switch on a lamp, and the hand learns it at once. The manual's words are plain feedback: "Lamp out. Unseen." when you put it out, "Lamp on. It can see." when you light it. Turning the lamp is not a turn, so the player hides in their own time and always knows whether hiding worked.
+
+Relatedness on the 2600 mostly means people at one television, as in *Combat* and *Warlords*. It can also mean characters. *Stella's Evolution* is about a team of rectangles, and its decision 21 lets the player find out what the new one, Marcus, can do by failing with the other two first: "One failure each, insight owned forever."
+
+**Using it with a model.** Ask for every input and what it does on every screen, and treat an input with two meanings as a cost the design has to justify.
+
+```
+Make a table of every input (stick directions, fire, held fire,
+each console switch) and what it does on every screen. Mark any
+input that does two different things depending on context. For
+each marked one, propose a way to give it one meaning, using a
+console switch if one is free. Do not change any timing.
+```
+
+## Curiosity and the information gap
+
+George Loewenstein's information-gap theory says curiosity rises when a person notices a specific piece of knowledge they lack. <!-- CHECK: Loewenstein, "The Psychology of Curiosity: A Review and Reinterpretation", Psychological Bulletin, 1994 --> Total mystery does not motivate. A partial view does. A locked door, a gap in a wall, an item seen and out of reach: each makes a small, definite question the player wants to close.
+
+*Adventure*'s bat makes gaps by itself. It flies through the kingdom carrying whatever it has grabbed, and a player who sees it cross the screen with the key now has a precise question about where it is going. *Swordquest* shows the gap gone wrong. Its puzzles were cryptic enough that players needed outside help, and a gap too wide to reason across stops being a question. @sec-pillars-and-gates calls this a knowledge gate with no fair clue.
+
+*Please Go On* is a detective game made of information gaps. You play by talking to witnesses who answer the way ELIZA, the 1966 program, answered, and you build your questions from a list of words. In act one you arrive with about twenty words and know almost nothing. Each witness's replies hold new words, shown brighter than the rest, and taking one adds it to your list. In act two you go back with them, and keywords fire that could not fire before. The brief puts it in one line: "A locked door in this game is a sentence you cannot yet build." The gap is always on screen, as a bright word. @sec-the-retroverse-pattern shows the same idea at the scale of a world, where the main mystery breaks a rule the player already knows.
+
+**Using it with a model.** Ask the model, at fixed moments in play, for everything the player can see but cannot yet reach or understand. If the list is empty, there is nothing to be curious about. If something on it has no clue anywhere in the game, it is a wall.
+
+## Three loops at three timescales
+
+Every open world runs three loops at once. The moment loop lasts seconds and asks "can I get past this?" The excursion loop lasts minutes and asks "what is over there, and was it worth it?" The campaign loop lasts the whole game and asks "am I closer to the goal?" The research notes trace the smallest loop to Halo designer Jaime Griesemer's idea of a short, repeatable core of fun. <!-- CHECK: Griesemer and the "30 seconds of fun" idea; confirm attribution --> Each loop has to work alone. If the moment loop is weak, no map will save the game, and if the excursion loop is weak, the world is a corridor of moments.
+
+*Adventure* has all three in 4K. The moment is a dragon on the screen and the sword in your hand. The excursion is a trip out from the gold castle to fetch a key. The campaign is getting the chalice home. Most of the console's hits have only the first loop, which is why an open world on the 2600 should still be built on an arcade-grade moment.
+
+*The Deep Six* stretches the campaign loop across six cartridges. Decision 13 makes the link "one person, one world and one trip", and the last screen of one cart is the first screen of the next, with the same colours, shapes and sound. Inside that trip, *Downclimb* keeps an excursion loop the rest of the series lacks. The trip never goes back, and *Downclimb* is built around going back. You follow a ping down a shaft to an abandoned beacon lying beside a shovel, and carry the shovel out, past the ropes you hung on the way down (decision 14). The log calls ropes that stay where you hang them "the best idea in the game". A one-way descent would have fitted the trip better and lost them, so the author kept the return and the story gave it a reason.
+
+**Using it with a model.** Ask for each loop separately, with its length.
+
+```
+Describe the three loops of this game: the moment (seconds), the
+excursion (minutes) and the campaign (the whole game). For each,
+give its typical length from the careful player's runs, what the
+player risks, and what they get at the end. If the moment loop
+would not stand as a small arcade game on one screen, say so.
+```
+
+## Four layers, and failure as shear
+
+The notebook behind this book reads an open world as four stacked layers, adapted from MDA. Rules are at the bottom: contact rules, agents, timers, flags. Space sits on the rules: the screen graph, regions and gates. The interface shows the space through colour, sound and sprites. Motivation is at the top: why the player cares, which on the 2600 means a horizon goal and a signature rule. The designer builds from the bottom up, and the player feels the game from the top down. This is the notebook's own synthesis, not a published model, and its use is in what it says about failure.
+
+Most open-world failures, the notes argue, are a mismatch between neighbouring layers, called shear. Rules and space shear apart when a large map rests on rules that do not react, so the world is a stage set: many screens, and no agent or changing state. *Adventure* avoids this with one bat that moves things around a thirty-screen kingdom. Space and interface shear apart when unreadable space is patched with markers and checklists. That is rare on a 2600, which has no room for markers, and the risk here runs the other way: unreadable space with no help at all. Interface and motivation shear apart when the story's urgency fights the play, such as a nagging timer laid over a world built for wandering.
+
+The 2600's limits help in the interface layer. *Enduro*'s sky tells you how much of the day is left, with no clock on screen. The notes point out that large studios now work hard to get this kind of wayfinding, and the 2600 forces it. *The Deep Six*'s rule that colour follows depth does the same for a trip, so the interface reports the campaign without a single digit. Shear also tells you where to look: when the rules check out and the build still feels wrong, look at the layer above.
+
+**Using it with a model.** Ask the model to describe the build one layer at a time, then check each pair of neighbours.
+
+```
+Describe this build in four layers: rules, space, interface and
+motivation. Then check each neighbouring pair. Rules and space: does
+anything change in the world without the player? Space and
+interface: how does the player tell regions apart without a map?
+Interface and motivation: does any timer or prompt push the player
+to hurry where the world invites them to wander? Quote the code or
+data behind each answer.
+```
+
+## Embedded and emergent story
+
+Henry Jenkins's essay "Game Design as Narrative Architecture" (2004) treats designers as architects of spaces that tell stories, and names four ways a space does it. <!-- CHECK: Jenkins, 2004, and his four modes --> Evoked story calls up a world the player already knows. Enacted story happens as the player travels. Embedded story is placed in the world to be read, such as a ruin or an object left where it fell. Emergent story is what the systems produce, the tale a player tells afterwards that nobody wrote. With no room for cutscenes, the 2600 leans on the last two.
+
+*Adventure* has both. The castle colours and the hidden room with Warren Robinett's name are embedded. The bat that steals the sword at the worst moment makes emergent stories, and those are the ones players remember (@sec-open-is-a-feeling).
+
+Michael Nitsche's *Video Game Spaces* (2008) adds a plane that matters more on this console than almost any other: fictional space, the world the player builds in their head. <!-- CHECK: Nitsche 2008 and his five planes --> On the 2600, the manual and the box art fill it. *Adventure*'s manual supplies the premise, an evil magician who has stolen an enchanted chalice, <!-- CHECK: wording of Adventure's premise in the manual --> and the screen never mentions it. *Yars' Revenge* and the *Swordquest* games came with comic books. The trap is a manual that carries the rules instead of the fiction. *Raiders of the Lost Ark* needed its manual to be played at all. A good manual deepens a game the player can already work out.
+
+*Wake Diver* uses all three. Its manual and site tell the frame: Ruth Calder, a salvage diver, left a chart of six wrecks and did not come back from the last. The box front is a painting of a diver with a lamp in a flooded corridor. In the cartridge, the last wreck holds her trail as embedded story (decision 35). Her lamp lies near the way in, switched off and set down pointing the way she went. Her slate lies deeper and reads "THE DOORS LIE". Her tank lies deepest, empty, with the valve shut. The ending's words grow with how much of the trail you found, and her fate stays open. The log marks those words as a first draft for Michael to rewrite. The emergent story comes from the hunter in the dark holds, which goes back to its round when you put your lamp out, and from whatever happens to a diver low on air who waited too long.
+
+**Using it with a model.** Ask the model to sort every piece of story by where it lives. Text on screen is the most expensive in ROM and the least read.
+
+```
+List every piece of story in this game and where it lives: screen
+text, an object or place in the world, a system's behaviour, or the
+manual and box. For each piece of screen text over one line, propose
+an object or a place that could carry it instead. Then list every
+rule a player needs the manual to learn. That list should be empty.
+```
+
+## Diagnosis
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "I know the rules but I don't feel anything." | Mechanics chosen without asking what behaviour they cause (MDA) | Name the feeling you want. List the behaviour each rule causes, and change the rule whose behaviour works against the feeling. |
+| "The safest way to play is the dullest." | A scoring rule that rewards a dull dynamic (the survival score *Still Life* turned down) | Change what scores so the safe play earns nothing. Run the careful player again to check it can still lose. |
+| "The game tells me to hurry, but the world wants me to look around." | Interface and motivation shear; ludonarrative dissonance | Take the timer off the exploring part, or make the pressure part of the world, such as air or daylight, with a reason in the fiction. |
+| "I worked it out and then it was boring." | The pattern is fully learned (Koster) | Add a second pattern under the first, or vary the first by stage. List what is left to learn after twenty minutes. |
+| "I kept pressing the wrong thing." | Controls that are not intuitive undercut autonomy and competence | Give each input one meaning. Move a second verb to a free console switch. |
+| "Nothing made me wonder." | No information gap | Put one thing in view that the player cannot reach yet, and place its clue somewhere else in the world. |
+| "The trips were fine but every screen was a chore." | A weak moment loop | Make one screen work as a small arcade game on its own before touching the map. |
+| "I needed the manual to play it." | The manual carries rules instead of fiction (*Raiders*) | Teach every rule on screen in the first minute. Keep the manual for the premise and the world. |

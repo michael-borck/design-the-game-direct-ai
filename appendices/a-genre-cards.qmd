@@ -1,0 +1,106 @@
+# Genre Cards {#sec-genre-cards}
+
+> One page per kind of game: the test, the habits, the traps and the cost on a 2600.
+
+Each card is meant to be kept beside you while you write a brief. The card says what the genre must do, not how to code it. Tick a box only when you can point at the screen that proves it. Each card ends with a brief starter to paste into your first conversation with the model, and its problems are collected in the diagnosis table (@sec-diagnosis-table).
+
+Cards to come: arena duel, endless runner, maze, single-screen puzzle, conversation game, lab cartridge, 4K series.
+
+## Open world
+
+**The test.** A game feels open when the player holds several credible next moves, can tell them apart, and expects each to pay off. If you fail any of the three, you have a corridor, however big the map.
+
+**Classics.** *Adventure* (about 30 screens remembered as a kingdom), *Pitfall!* (255 seeded screens in 4K), *Pitfall II*, *Superman*, *Haunted House* (one global rule: darkness).
+
+**RetroVerse.** *Long Haul*, *Last Spur*. *Collateral* is the warning: it played well, but hopping square to square on a chart felt like a board game.
+
+**Minimum tier.** 4K can do it (*Adventure*). 8K and up gives you a generated world plus hand-placed landmarks.
+
+### Checklist
+
+**Goals**
+
+- [ ] The horizon goal fits in one sentence.
+- [ ] At least three local goals are visible in the first five minutes.
+- [ ] The main story waits. The player can ignore it and still have things to do.
+- [ ] Self-set goals (chart everything, finish clean) are counted somewhere, even if only on the ending screen.
+
+**Readable space**
+
+- [ ] Every region has its own hue or playfield silhouette. A player can say "the red maze", not "room 17".
+- [ ] One tall landmark is visible from the hub before the player can reach it.
+- [ ] A player can draw a rough map from memory after twenty minutes.
+
+**Gates**
+
+- [ ] The lock is shown before the key.
+- [ ] At every stage at least two routes are open.
+- [ ] Every dead end holds something: a key, a secret or a view.
+- [ ] At least one one-way shortcut leads back to the hub.
+- [ ] Two items can be found in either order.
+
+**Traversal**
+
+- [ ] Crossing a screen is a small skill or timing problem, not a menu choice.
+- [ ] Travel has a cost the player feels (fuel, air, time, daylight).
+
+**Systems and rhythm**
+
+- [ ] One wandering agent with one rule changes the world without the player.
+- [ ] One global rule (darkness, weather, a clock, news travelling slowly) gives the world its character.
+- [ ] Danger, calm, puzzle and reward take turns without a script.
+
+**Persistence**
+
+- [ ] If a full game runs past twenty minutes, there is a password or SaveKey save.
+- [ ] Only changes are stored. The untouched world comes from the seed.
+
+### Traps
+
+| Trap | What the player feels | Fix |
+|---|---|---|
+| A corridor dressed as a world | "There was only one way to go." | Open a second edge at every stage. |
+| Identical rooms | "I'm lost and nothing looks different." | One colour or shape per region. |
+| Empty detours | "Exploring is a waste." | Make every dead end pay. |
+| Board-game travel | "I'm moving a counter, not going anywhere." | Make the crossing itself playable. |
+| A wall of text | "I stopped reading." | Tell story through places and objects. Leave the rest to the manual. |
+
+### Brief starter
+
+Paste this into the first conversation with the model, then fill in the brackets. Leave anything you are unsure of as a question for the model.
+
+```
+We are designing an open-world Atari 2600 game.
+
+Cartridge: [4K / F8 8K / 3E up to 256K], pure 6507, 128 bytes of RAM
+plus [cartridge RAM, if any]. Two sprites, two missiles, a ball, a
+playfield. One joystick, one button.
+
+Horizon goal, in one sentence: [ ]
+The world's one signature rule: [ ]
+A mystery that breaks that rule: [optional]
+The verbs: [move, plus at most one or two]
+Regions, each with its own colour and shape: [ ]
+Gates: [item / ability / power / knowledge / timing], each shown before
+its key.
+One wandering agent and its rule: [ ]
+How travel feels on a single screen: [ ]
+Save: [none / password / SaveKey]
+
+Before any code, propose the gate graph: places, routes, and the
+condition on each route. Keep at least two routes open at every stage.
+Then propose a RAM budget in bytes. Record what we settle in
+docs/decisions.md.
+```
+
+### 2600 cost
+
+| Feature | Cost |
+|---|---|
+| A gate | One flag bit |
+| A region's identity | A colour byte and a playfield table |
+| A wandering agent | About 4 bytes of RAM and one rule |
+| A seeded screen | Nothing in RAM; a few bytes of generator code |
+| A save | 80 bits or fewer as a password (about 25 digits); the full save on a SaveKey |
+
+See @sec-open-is-a-feeling to @sec-the-retroverse-pattern for the reasoning behind each line.

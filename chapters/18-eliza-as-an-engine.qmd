@@ -1,0 +1,158 @@
+# ELIZA as an Engine {#sec-eliza-as-an-engine}
+
+> The first chatbot makes a good witness, because it never tells you more than you ask.
+
+*Please Go On* is a detective game you play by talking. Every witness answers the way ELIZA, Joseph Weizenbaum's 1966 program, answered, and you build your questions from a list of words you hold. This case file has the same four parts as @sec-collateral-to-long-haul. @sec-play-and-diagnose used the four decisions from its first playtest as an example of naming a problem. This chapter asks why each of those problems came from putting ELIZA behind a word list, and why the fixes took the shape they did.
+
+## What was asked for
+
+Michael settled the first two choices on 2026-11-29: a cartridge of its own and a full game (decision 1), and an interview detective game (decision 2). The plain ELIZA was already a room in Hands-on AI Lab, and that room was to stay a demo. Its first setting, shared with Collateral, was dropped on 2026-12-01 for a world of its own (decision 9). The same day brought the shape that stuck. The title screen is a bookshelf, and each book is a case set in its own year (decision 10). ELIZA is the librarian, an old terminal at the end of the shelf and the one character in every book (decision 11). A case has two acts, "find out what happened, then who and why", which the log records as Michael's idea (decision 12).
+
+The brief opens: "A detective game for the Atari 2600 that you play by talking." It then splits the game into three layers, and only one of them is ELIZA.
+
+| Layer | What it is | Is it ELIZA? |
+|---|---|---|
+| You | A sentence builder. You pick words from the ones you hold | No. A menu of words |
+| Them | Each witness is an ELIZA script: keywords, ranks, patterns, I swapped for YOU, replies taken in turn | Yes, ELIZA's own rules |
+| The case | A reply can hand you a new word, set a flag, or change how far a witness trusts you | No. This is the game |
+
+The brief describes ELIZA in five steps: find the highest-ranked keyword, try its patterns of fixed words and gaps, swap I for YOU in the words that fell in a gap, drop them into the next of several replies, and with no keyword say PLEASE GO ON. Its verdict is short: "It is table lookup with a little string matching. Nothing is worked out." The game adds three things to that and no more: a reply can teach a word, a reply can set a flag, and a witness has one number for trust.
+
+### Why a limited engine makes a good witness
+
+ELIZA's famous weakness is that it understands nothing. It finds a keyword and hands your words back. DOCTOR got away with that because a therapist of Carl Rogers' school can know nothing about the world and still sound right. A witness in a detective story gets away with it for a different reason. A witness is meant to hold back. A person who answers a question with a question, who changes the subject, who says nothing until you name the ledger, is a person with something to hide.
+
+So the engine's limits map onto characters. The brief lists six kinds of talker (decision 13), each one ELIZA with its script written a certain way. The mirror turns everything back into a question. The clerk says nothing useful until you name the right thing; in *The Dark Light* that is Mr Fenwick, the inspector, who opens up at LOGBOOK or OIL. The suspicious one, credited to Kenneth Colby's PARRY, has a trust number that a wrong word lowers. The liar, the one in the wrong year and the echo complete the set. None of them needs anything ELIZA lacks.
+
+The keyword is also the lock. A witness cannot tell you about the oil until OIL is in your sentence, and you cannot put it there until someone has taught you the word. The brief's line for this is "A locked door in this game is a sentence you cannot yet build." @sec-design-theory covers the information gap this makes.
+
+The limits matter for proof as well. A reply depends only on the sentence, the words held, the flags and trust, so a program can walk every state a book can reach. The brief makes that a rule: "Add no feature the solver cannot check." ELIZA's split between a small engine and a script also suits a cartridge. Every word of every witness is data, so a book can be rewritten and rebuilt without touching the code.
+
+The ending was to turn the limit into the point. After a case you could talk to the witnesses again with "the workings" shown: the keyword that fired, its rank, the pattern and the reply it filled in. In the brief's words, "A player who thought a witness understood them finds it read one word. Weizenbaum spent years telling people the same about his program."
+
+## What the model built
+
+Most of the game was built on 2026-12-01, the day the shape was settled.
+
+**The model came first.** Decision 19 records an engine, a book checker, a solver and a terminal player in Python, with *The Dark Light* written in full as one data file. The solver's first run found a road to an ending that skipped Nell's lie, which decision 24 closed (@sec-checking-the-work). After the fix the solver reported about 24,000 states, all three endings reachable, no state that leaves the player stuck, and all 100 rules firing. The shortest road was 10 sentences, and a written walkthrough with mistakes took 31.
+
+**The cartridge followed within hours.** Decision 25, Michael's, reversed the plan to play the story in a terminal first: "the terminal did not give the feel." The model stayed the authority. The cartridge's tests build sentences with the joystick in a 6507 emulator and compare every reply with the model's, letter for letter.
+
+**Then the shelf.** *One Passenger Short* (1909), the shelf with its spinning date and *The Night Operator* (1966) followed the same day (decisions 32, 33 and 36). On 2026-12-02 Michael asked for a book spoken in signs, with a language barrier as the reason (decision 38). In *Signs of Life* (2190) you wake on a ship where nobody speaks as you do now, and every witness talks in sixteen signs. The hand is I and the ring is you, "turned round as ELIZA turns I and YOU."
+
+### Making text work on a 2600
+
+Please Go On uses the lab kit's 96 by 80 dot picture. Text in it is 24 characters a line and 13 lines, in capitals 3 dots by 5. The font has no lower case, "which suits a teletype", in the spec's words. Characters are drawn in pairs, so every string has an even length, and M and W are two cells wide so they do not look like H. The spec divides the 13 lines:
+
+```
+ 1  TOM PARDOE
+ 2  NO STORM. FOG, THICK AS
+ 3  WOOL.
+ 4  >WHO SAW THE LIGHT
+ 5  NOBODY SAW NOTHING BUT
+ 6  FOG.
+ 7  >I SAW THE BOAT_
+ 8  ------------------------
+ 9  NEW WORD: FOG
+10  FOLK [ASK] THING DO TALK
+11   WHO   WHAT  >WHERE<
+12   WHEN  WHY    HOW
+13   DID   WAS    WERE
+```
+
+The build changed the bottom half after Michael chose from three designs (decision 31): words two to a row, with arrows when there are more.
+
+The deeper choice is that the cartridge never handles letters from the player. Every way in, from the joystick to a future voice dongle, hands the engine a word number (decision 7). Each book has up to 112 words, numbered `$10` to `$7F` (decision 14), so the words a player holds fit in 14 bytes of RAM. Every reply is known when the cartridge is built, so a desktop compiler wraps the text and the book checker holds each page to the lines it has (decision 36). Replies print a letter at a time, with a click for each pair, and fire prints the rest at once.
+
+The left difficulty switch picks the picture (decision 27): scanlines and no flicker at B, or solid letters twice as tall that flicker at A, which some prefer on a television. ROM is mostly words. A book takes about 20K, which is why the cartridge grew from 32K to 128K, still plain 3E bank switching with no ARM chip (decision 28). The signs book pushed the font from 64 characters to 96. Sixteen signs is the limit, because a code of 128 or more marks a gap in a reply (decision 38).
+
+## What the theory said was wrong
+
+The solver could prove that *The Dark Light* could be finished. It could not say whether a new player could start it. Four decisions in the log are marked "from the first playtest", all dated 2026-12-01: 20, 21, 26 and 29. The log does not say who played. Its numbering shows that 20 and 21 were written before the cartridge existed (decision 25), so they came from the terminal player, and 26 and 29 came after. <!-- CHECK: who played the first Please Go On playtest, and whether 26 and 29 came from the terminal or the cartridge -->
+
+All four problems sit at the entrance to the case, and the reason is in how the solver works. To the solver, a rule can fire whenever the player holds every word its pattern needs. So it tries the sentences the rules need, with every witness, and never a sentence that no rule needs. A new player does the opposite. They start with what anyone would say to a stranger, and only later learn what the script wants. The solver searched the book from the inside. The playtest came at it from outside, where the script had nothing written.
+
+### Decision 21: the words a player reaches for
+
+Every book starts the player with the same plain words: I, YOU, WHAT, WHO, WHY, WHERE, SAW, HEARD and so on, about twenty. The player could not say WHO ARE YOU or WHAT HAPPENED, because ARE and HAPPENED were not on the list. Decision 21 added twelve: IS, ARE, IT, THAT, THERE, A, TO, IN, AT, KEPT, HAPPENED and OUT. The book went to 70 words, 49 of them held from the start.
+
+The list held question words and the verbs of a witness, such as SAW, HEARD and SAID. It lacked the small words that join them. In 1966 that gap did not exist. A person at a teletype could type any word, and ELIZA ignored the ones it did not know. Put ELIZA behind a word list and both sides of the conversation are narrow. The player can only say what the designer thought to offer. Words like IS and A will rarely fire a rule, and that is why the designer left them out. They are still what a person needs to make a sentence that sounds like a question.
+
+### Decision 29: an answer to the first question
+
+With HAPPENED on the list, a player could ask WHAT HAPPENED. The reply was "EH? SPEAK UP.", which is what Abel Rusk, the keeper, says when no rule fits. The first question anyone would ask got a shrug.
+
+Decision 29 gave every witness an answer to HAPPENED, and Fenwick an answer to YOU, and made each reply name something the player already holds to ask about next. The book file shows the pattern.
+
+> NOTHING HAPPENS ON THIS ROCK BUT WEATHER. ASK ME ABOUT THE LAMP, IF YOU MUST ASK.
+>
+> THE BOAT'S ON THE REEF. THAT'S WHAT HAPPENED. ASK ME ABOUT THE BOAT IF YOU LIKE.
+>
+> WHAT HAPPENED IS WHAT THE RECORDS SAY. A KEEPER KEEPS A LOGBOOK. FIND IT, AND COME BACK.
+
+These are Abel, Tom and Fenwick, and each stays in character. Abel deflects, Tom is curt and Fenwick wants paper. Each also points to the next step. In @sec-design-theory terms, the information gap now comes with a visible way across.
+
+ELIZA's ranking does part of the work. Every one of these rules has rank 1, near the bottom. A case keyword such as LAMP or OIL ranks higher, so if the sentence holds one, its rule fires instead. The safety net catches a sentence that would otherwise fall through, and changes little for a player who already knows what to ask.
+
+Decisions 21 and 29 are a pair. The first made the obvious question sayable. The second made it worth saying. With only one of them the player could either not ask or not get an answer.
+
+Here is the shape of the request, using the book's own terms:
+
+```
+Playtest: WHAT HAPPENED to Abel got EH? SPEAK UP.
+Give every witness in The Dark Light a rule for HAPPENED at rank 1,
+so any case keyword in the same sentence still wins. Each reply must
+stay in the witness's voice and name a word the player already holds.
+Run the checker and the solver again, and report any rule that no
+longer fires.
+```
+
+### Decision 20: a number nobody could see
+
+Tom Pardoe, the assistant keeper, is the suspicious one. His trust starts at 2 of 7. Calm words such as HOME, BOAT and WEATHER raise it. Hard words such as WATCH, LAMP and LIGHT lower it while it is under 4, and he says nothing about the watch or the oil below that. In the playtest, Tom went cold after one question about the light, and nothing on the screen said so.
+
+The kind of talker existed only for the designer. Order was meant to matter with Tom, and a player had no way to learn that. Decision 20 gave every witness whose trust can move a warmer and a cooler line, shown under a reply when trust rises or falls. Tom's are "TOM LOOKS A LITTLE EASIER." and "TOM'S FACE CLOSES LIKE A DOOR." On the cartridge each is one more line under the reply.
+
+The fix also became a rule. The spec's list of what the book checker enforces includes "A witness whose trust can move has its warmer and cooler lines." Every later book obeys it. The steward in *One Passenger Short* gets "DANNY GOES QUIET AND POLISHES A SPOON." The gardener in *Signs of Life*, a book told in signs, gets her lines in English: "THE GARDENER TURNS AWAY."
+
+### Decision 26: one stray word
+
+Typing in the terminal, a player used a word they did not hold, and the whole sentence stopped. Decision 26 changed that. A word the player does not hold is dropped and shown as NOT HEARD, and the rest of the sentence goes to the witness.
+
+The log's reason is ELIZA's own: it "passed over a word with no keyword." The engine had been stricter than its 1966 model, and the fix took it back. The input roadmap adds care. Before dropping a word the game tries it without punctuation or a plural S, and a book word the player has not learned yet is dropped the same way, "so typing gives nothing away." Decision 30 then mapped everyday words to the book's own, so LIGHTHOUSE is heard as LIGHT. On the joystick none of this arises, since the picker offers only words the player holds. It matters for every input still to come.
+
+## What changed
+
+Every change from the playtest went into the book's data and reached the cartridge by rebuilding, as decision 25 intended, and the cartridge's tests held it to the model again. Two of the fixes became part of how a book is written. Every later book starts with IS, ARE and HAPPENED among its plain words, and every witness with a trust number has a warmer and a cooler line, because the checker will not build a book without them.
+
+Decision 22 belongs to the same lesson. ELIZA's patterns were ordered, and the first spec allowed any order only for the last sentence of a case. Decision 22 opened it to every rule, because "players build sentences from a list and should not have to guess a rule's word order." A typist writes in English order. A player picking from groups on a joystick may not.
+
+The word-number rule paid off in *Signs of Life*. The engine never sees letters, so a sign is a word like any other (decision 37). The book needed new glyphs and a date that spins forward, and nothing new in how a reply is chosen.
+
+Decision 39 stopped the shelf at four books and left 20 slices free for the librarian and the workings. It sent one idea to a sibling project, "since it needs a different engine": a game where you play ELIZA's part. The note `ideas/eliza-games.md` calls it *Earlier You Said* and marks it as Michael's next. A person talks to you at a terminal, and you can only hand their words back. Its rule is the witness rule turned round: "you can never use a word they have not said."
+
+As of the README and logs in early December 2026, four books play on a 128K cartridge in Stella and in a terminal, and the tests play every book against the model. The librarian is a terminal on the shelf that says NOT WIRED UP YET, and the workings screen is not built. The two features that put ELIZA itself on show are both still to come. Whether the librarian may use Weizenbaum's own DOCTOR wording waits on a licence file (open item C). One playtest is recorded, on *The Dark Light*. Open item E, on how long a book takes, gives the solver's shortest road and a walkthrough for three of the books and ends "Only people playing them will say." Nobody outside has reported on the game through the kit in @sec-playtest-kit.
+
+## What to carry forward
+
+Choose an engine whose limits suit the part. ELIZA cannot understand anything, and a witness who holds back is a character a player believes. Writing each witness to a kind of talker turned one engine into six manners, each written as data.
+
+Keep the engine simple enough to prove. Because a reply depends only on words, flags and trust, the solver could walk every state and find the road that skipped Nell's lie.
+
+Remember what the solver tries. It says every sentence a rule needs, and nothing else. A new player says what people say. The first playtest found its four problems in the gap between those two, at the entrance, where the script was thinnest.
+
+When play finds a problem, fix the book and then fix the checker. Warmer and cooler lines started as one complaint about Tom. As a checker rule, they appear in every book written since.
+
+Give every input the same small thing. Because the engine sees only word numbers, the joystick, typing, signs and a future voice dongle all reach it the same way, and the fix for stray words was written once for all of them.
+
+## Diagnosis
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "I asked what happened and got a shrug." | The first questions fall through to a nothing-fits reply (Please Go On decision 29) | Give every character a low-ranked answer to the first questions a stranger asks, in their own voice, naming one thing to ask about next. |
+| "All the witnesses sound alike." | One engine with scripts written the same way | Write each character to one kind of talker. For each, list what it holds back and the word that opens it. |
+| "I tried every word on everyone." | A keyword lock with no clue to the key | Have the checker list every word that opens a rule and the replies that teach it. Flag any word no reply names. |
+| "One wrong word and it ignored my whole sentence." | Input stricter than the engine needs (Please Go On decision 26) | Drop the words the engine cannot use, show which ones were dropped, and answer the rest. |
+| "I had to guess what order it wanted." | Ordered patterns behind a word picker (Please Go On decision 22) | Let a rule match its words in any order unless the order changes the meaning. |
+| "The solver says it can be finished, but nobody finishes it." | The solver tries only what the rules need | Keep the sentences new players tried in each playtest as a script, and play it against every book in the tests. |
+| "Half the reply ran off the screen." | Text not measured against the lines it has | Have the checker work out the longest reply each rule can make with its gaps filled, and warn when it would overflow the lines set aside. |

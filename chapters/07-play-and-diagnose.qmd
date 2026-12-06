@@ -1,0 +1,128 @@
+# Play and Diagnose {#sec-play-and-diagnose}
+
+> Play it, name what is wrong in design terms, then tell the model.
+
+*Undercut* passed every check in @sec-checking-the-work before I played it. The cartridge and its Python model agreed on every byte for 132,000 frames. Every frame was 262 lines. A careful computer digger broke through to the bottom in about seven minutes. Then I played it in Stella for the first time, and the log records what I said: I did not know how to play, nothing seemed like an obstacle, a roof hit showed no penalty I could see, and digging did not look like digging (decision 54 in *The Deep Six*'s log).
+
+None of that was a bug. The cartridge did what the rules said, and the rules' numbers were first guesses the checks had no way to judge. What the checks could not tell me was whether a person sitting down with a joystick would know what was going on and care about it. That takes play. This chapter is about turning what you feel while playing into something a model can act on, first from your own play and then from other people's.
+
+## From a feeling to a named problem
+
+What you feel while playing a weak build is vague. "It's boring." "I'm lost." "Something's off." Those are honest reports, and they are no use to a model. Tell a model "make it more fun" and it will add something: a power-up, a bigger explosion, more enemies. It cannot know which of a hundred possible changes you meant, so it guesses, and you are back to an ambiguous request with no check.
+
+The step that makes play useful is naming. You take the feeling, ask what the player was missing at that moment, and give it a name from design: no goal in view, no pressure, no feedback when something changes, a verb with no visible action. A named problem points at a part of the game. A part of the game can be changed and checked.
+
+The four complaints about *Undercut* became seven changes I approved. Read against those changes, the complaints sort like this.
+
+| What I said | The named problem | What changed |
+|---|---|---|
+| "Nothing seemed like an obstacle." | No pressure. The threats were slower than the player | The creeping roof roughly doubled its speed; it had been a row every 3.4 seconds, which a digger outran eight times over. The grub now steps every 24 frames, so it gains on a digger who stops |
+| "A roof hit showed no penalty I could see." | No feedback when the state changes | After a hit the digger blinks and the shaft behind him flashes red for 16 frames |
+| "Digging did not look like digging." | A verb with no visible action | He swings the shovel for four frames after each bite, and the bite has a sound |
+| "I did not know how to play." | Nothing to do but dig; no reason to look around | Fire pushes a boulder, so a player can aim one at the grub. The diamond became pale cyan with its own shape and the gem ruby red, so the prize reads as a prize. Sound came forward a milestone, with a low knock that keeps the roof's time |
+
+The simulation had raised the first problem before I played. The report on the model's first run said the careful digger was never close to the roof and asked whether the roof was too slow. A computer player that ignores danger cannot tell you that danger feels absent. A person can.
+
+Every one of the seven changes then went back through the checks. Gate 8 played 136,000 frames with the sound and the shovel compared as well, and the careful computer digger, which ignores the grub, was given enough lives to survive the faster one.
+
+## Using the diagnosis table
+
+Naming gets easier with a list of names. Appendix B (@sec-diagnosis-table) collects the rows from every theory chapter in this book. Each row has three parts. The left column is what a player says, in plain words. The middle column names the problem and the chapter that explains it. The right column is a starting point for what to tell the model.
+
+To use it, write down what you felt in your own words before you look at the table. Then find the closest row. The left column will rarely match word for word; "I keep dying and I don't know what hit me" is close enough to "I died and don't know why". Read the middle column, and if the name is new to you, read the chapter it points to. The right column is a direction, and it needs your game's numbers before it goes to a model.
+
+The right column for "I died and don't know why" says to show every hazard a moment before it can hurt. A request a model can check says how long that moment is, which hazards, and what must stay the same.
+
+```
+Playtest note: "A roof hit showed no penalty I could see."
+Problem: no feedback when a life is lost (diagnosis table, feel
+and fairness). Change: when a life is lost, blink the digger and
+flash the shaft behind him red for the first 16 frames of the pause.
+Add the flash to the model so gate 8 still compares it. Do not change
+the creep's speed or the number of lives.
+```
+
+The request names the feeling, the problem, the change, the check and the limits. It is short because the work of thinking was done before it was written.
+
+### Growing the table
+
+The table will not have every row you need. When a feeling matches nothing, find the name yourself. Ask what the player expected and did not get. Ask whether they could see the thing that mattered. Ask whether their choices had a cost. The theory chapters in Part III are there for this. Once a fix works, write the row: the words the player used, the name of the problem, and the instruction that fixed it. Over a few games the table becomes yours. Each theory chapter in this book ends with rows of its own for the same reason.
+
+## Your own play
+
+Appendix C opens with a hard fact: the designer cannot play their own game for the first time. You know where the exit is. You know which words the parser holds. You wrote the rule about the boulder. What you can still judge is feel: whether movement has weight, whether a threat is frightening, whether a number is too high. *The Deep Six*'s verification spec gives this its own gate. Gate 10 is the author playing the game and signing off on feel, and the spec says no tool can do it. To make that tuning cheap, the numbers a designer will want to change (gravity, swing strength, scroll speed) live in one include file per game, so tuning does not mean reading the kernel.
+
+### Play the real thing
+
+Play on the medium the game is for. *Please Go On* planned to have its story played and fixed in a terminal, on the Python model, before any 6502 was written. I tried, and the terminal did not give the feel, so the cartridge was built early to be played in Stella (decision 25). The model stayed the authority. A change from play goes into the book's data, and the cartridge is rebuilt from it.
+
+Then play on hardware when you can, for the reasons in @sec-checking-the-work. A flash cartridge on a console and a television will show roll, colour and flicker the way a player will see them.
+
+### Say what you want, in your own words first
+
+*Rail Ghost* is the *Deep Six* game where a cart rides three rails through the dark. After playing its third milestone I described what I wanted from the light in my own words, and the log keeps them as I typed them:
+
+> "as the fuel drop low we see ahead less, the tracks we are not on are very dimly lit by lamp radiance. We can always see the arrows. If the lamp goes out we can't see a slipped track and may hit it."
+
+And about the gems the spec had scattered along the rails: "no gems, they mean nothing". That is a feeling with a design problem inside it. A pickup that changes nothing the player cares about is decoration. The named fix was to tie the reward to the one resource under pressure. Gems became lamp fuel, the pool of light became the fuel gauge, and the dark became the danger (decision 69).
+
+Write the raw words down before you translate them. They carry information the translation loses, and the next session can read them in the log.
+
+### Play again after every change
+
+Playing the next milestone, I asked for more forgiving lane switching, and the window for a junction press grew from 12 frames to 24. After more play of that build, and some work on it with another model in between, I asked for "fuel worth a risk, and a goal a player can find" (decision 70). Fuel now hangs at jump height, so taking it means a jump that might land in a pit. The counter on the strip now runs down from 400 to 0, so that the goal reads as a distance to the end. That build is recorded as not yet played by its author. Each round of play finds the next most visible problem, and the round after a fix is where you learn whether the fix worked.
+
+## Other people's play
+
+Your own play runs out quickly. After a few sessions you can no longer see the game as a stranger does. Appendix C (@sec-playtest-kit) is a kit for watching someone else: one player, one build, about twenty minutes. You watch and say nothing. You note the first ninety seconds, every "what do I do?", where they got lost, their exact words and why they stopped. Afterwards you ask what the game was about, what they were trying to do, and, for an open world, ask them to draw the map.
+
+The exact words matter most, because they are what goes in the left column of the diagnosis table.
+
+### What a first playtest found
+
+*Please Go On*'s log marks four decisions as coming from its first playtest, all on the same day the Python model of the first book was finished. Each one is a small, specific change, and each started as something a player could not do or could not see. <!-- CHECK: who played the first Please Go On playtest, and on the terminal model or the cartridge -->
+
+| What happened | The named problem | What changed |
+|---|---|---|
+| Tom went cold after one question about the light, and nothing on screen said so | A hidden number with no visible sign | A witness whose trust can move now has a warmer and a cooler line, shown when trust rises or falls (decision 20) |
+| The player could not say WHO ARE YOU or WHAT HAPPENED | A vocabulary only the designer knows | Twelve plain words added to the starting list, among them IS, ARE, IT and HAPPENED (decision 21) |
+| One word the player did not hold stopped a whole sentence | Input too strict | A word not held is passed over and shown as NOT HEARD, the way ELIZA passed over a word with no keyword (decision 26) |
+| WHAT HAPPENED got EH? SPEAK UP | The first questions unanswered | Every witness answers HAPPENED, with a reply that names something to ask about next (decision 29) |
+
+None of these would show up in a solver. The solver had already proved every ending reachable and no state stuck. The book could be finished; a new player could not find the way in.
+
+### Be honest about how much play there has been
+
+Outside playtesting of the RetroVerse cartridges has barely begun. *Please Go On*'s log still lists the length of a book as open: the solver's shortest road through *The Dark Light* is 10 sentences and a walkthrough with mistakes 31, and the log says that only people playing will tell how long a book really takes. Games 1 to 3 of *Stella's Evolution* were with playtesters by early December 2026. <!-- CHECK: whether any playtest results from Stella's Evolution have been logged --> Most of the case files in Part V rest on my own play and on the checks in @sec-checking-the-work. The preface says the same.
+
+The provenance card in Appendix D (@sec-provenance-card) asks for the count of outside playtests and a link to them. Fill it in with the real number, including zero. Cartographer's spec makes the same point from the other side: its measures of difficulty and replay value stay guesses until someone compares them with people playing, and nothing is yet planned to collect that data.
+
+## Record what play changed
+
+A playtest that changes the game goes into the decision log. Appendix C asks for two things: an issue on the game's repository titled `Playtest: <game> <build> <date>` with the form pasted in, and a line in `docs/decisions.md` for anything the playtest changes, marked "from playtest" with the date.
+
+The log entry is short, and it keeps the player's words beside the change.
+
+```
+**[N]. [What changed, in one line].** [date], from playtest
+([who], [build]). They said: "[exact words]". The problem: [named
+problem, and the table row]. The change: [numbers before and after].
+Checked: [tests and simulations run again].
+```
+
+The record matters for two reasons. The first is the next session. A model starts each session by reading the log (@sec-directing-the-model). If a number was raised because a player found the roof toothless, and the log does not say so, a later session tidying the tables may set it back. The reason in the log protects the change.
+
+The second is the model of the rules. A change made from play is a change to the rules, so it goes into the Python model first. Then the simulations run again and the cartridge is held to the model again. *Undercut*'s faster grub was tried in the model before it reached the cartridge. A grub as fast as walking was also tried there, and rejected, because it caught a digger who never stopped about every twenty seconds. Play found the problem, and the model set how far the fix should go.
+
+## Diagnosis
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "Nothing seemed like an obstacle." | Pressure below the player's skill; the threat was tuned against a computer player that ignores it (@sec-design-theory) | State the threat against the player: "the roof gains on a digger who stops for two seconds." Run the simulation again and report how close the careful player comes. |
+| "I lost a life and nothing showed it." | No feedback on a change of state | Give every loss a sight and a sound for a set number of frames, and add both to the model so the lockstep test compares them. |
+| "He went quiet and I don't know why." | A hidden number with no visible sign | When a hidden value moves (trust, fuel, alarm), show a line, a colour or a sound in the same frame. |
+| "I couldn't say the obvious thing." | A word list built by the designer, missing the first questions a player asks | List the first five things a new player tries. Make each one possible and give each a reply that points somewhere. |
+| "It doesn't look like what it does." | A verb with no visible action | Give the action its own pose or frame for a few frames, and its own sound. |
+| "This pickup means nothing." | A reward not tied to the resource under pressure | Make the pickup feed the one resource the player is short of, and show that resource on screen. |
+| "The computer player wins and I don't." | The bot is not a person: it sees every landing and never hesitates | Give the bot a person's limits (one look ahead, a reaction delay) and tune the numbers against that bot. |
+| "It played fine in the terminal." | Judged on the wrong medium | Play it as a cartridge in an emulator, then on a console, before judging feel. |

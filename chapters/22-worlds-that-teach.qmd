@@ -1,0 +1,161 @@
+# Worlds That Teach {#sec-worlds-that-teach}
+
+> A map of islands makes an algorithm feel like a place to visit.
+
+The last case file in Part V follows three cartridges that set out to teach. *Hands-on AI Lab*, *Hands-on Algorithms Lab* and *Hands-on Security Lab* are lab cartridges: each is a set of rooms, every room holds one idea you can play with, and all three are built on a shared framework called the lab kit. Michael is plain about what they are. They are not great games and were never meant to be. They take the mystery out of AI, security and computer science algorithms by running them on the console's own processor, they use world maps to make exploring them more fun, and they push the 6507 further than it usually goes. The chapter follows the four parts of @sec-collateral-to-long-haul. The three decision logs number separately, so each decision is quoted with its lab.
+
+## What was asked for
+
+The idea arrived sideways on 2026-11-29, while *B3/S23* (@sec-life-as-an-engine) was being built. Michael asked whether to "extend this to 'AI' on the atari or something". His list was a Mandelbrot set, a Monte Carlo simulation, Bayesian statistics, an early ELIZA, and a bird simulation he remembered, where simple rules make a flock. He also asked whether all of that would need the ARM version, "which feels a bit like cheating" (decision 2).
+
+Within the day the brief had three firm parts. Decision 8 set the rule for the hardware, in Michael's words: "so long as not using ARM, let's give this the best experience." Any bank switching and any amount of cartridge RAM were allowed, and nothing in the cartridge may compute. Decision 6 set the scope: "I want the complete set of all the AI ideas, so a menu system etc. Where possible some way to set parameters or weights, so not just sit and watch." Decision 17 took four house rules from Michael's AI Toys, a set of one-page web toys each built to break one misconception about AI. A room teaches one idea. It is playable in 90 seconds by someone who read no instructions. It has a named "wait, what?" moment. And it has a spec.
+
+The two siblings came out of the same conversation. Michael pointed at his Security Toys and asked for "a defence-in-depth game (simplified if needed, there were three levels, basic, budget, budget_risk)". The security lab's decision 6 records the shape he wanted: "Not python, but 6502 game. Some menu systems to select the various Security related stuff and go." For algorithms he wanted something "cooler" than a computer science course, and the algorithms lab's decision 3 makes each room an everyday problem first and its algorithm second. In his words the labs are "to showcase with some light interactions" (algorithms decision 16).
+
+Two of those briefs name a menu at the front door, and the third assumed one. As @sec-the-brief warns, a model builds what it is asked for.
+
+## What the model built
+
+### A kit and its rooms
+
+Iced or hot came first, in early build 0.1. A neural network learns which drinks you enjoy: iced on a hot day, hot on a cold one. One neuron gets three of the four right and stays there. Give it a hidden layer of two and in about 200 epochs it gets all four. That room proved the framework, and at build 0.4 the framework was lifted out as the lab kit so the security lab could share it (AI decision 26).
+
+The kit gives every room the same parts: a 96 by 80 picture in one colour, drawn from 1K of cartridge RAM, two lines of 24-character text under it, a cursor, the joystick, and a frame clock that holds every frame at 262 lines. The cartridge format is 3E. Each room also has a Python model in whole numbers and a test that drives the cartridge by joystick in a cycle-exact 6507 and compares the two dot for dot (@sec-checking-the-work). The models are answer keys. The game is 6507 code, and the model is what it is marked against (security lab decision 6).
+
+That discipline produced claims exact enough for a player to check. Matchboxes is Martin Gardner's hexapawn machine of 1962. Against the best white player it loses 12 games, the last at game 66, and never loses again. In the algorithms lab's Sorting race, quicksort wins on a shuffled shelf and comes last on a nearly sorted one, at about 90 comparisons against insertion sort's 16. In the security lab's Crack Time the console finds CAT in 8 seconds. Change how the site keeps the password from a plain hash to a slow one, and the worst case goes from 78 seconds to 33 minutes. Each is its room's "wait, what?" moment, written into its spec. By 2026-12-01 the AI lab had 36 rooms on a 256K cartridge (decisions 53 and 61), the algorithms lab 15 on 128K, and the security lab five on 128K.
+
+### Real algorithms in 128 bytes
+
+The 6507 has 128 bytes of RAM. The kit spends them this way: 30 bytes for itself, 86 for whichever room is running, and 12 for the stack. A room's 86 bytes are laid over every other room's, since only one runs at a time. Anything larger goes in the cartridge's RAM, reached a byte at a time through small routines in the fixed slice (AI decision 31).
+
+Fitting forces a decision about what the algorithm is. Matchboxes uses 79 of its 86 bytes, and its 19 matchboxes take 19 of them. Memory that repairs, a Hopfield network of 64 cells, never stores its weights. It keeps 16 bytes of overlaps instead, which turns 64 multiplies a cell into one add a picture (decision 43). Tiny GPT is a transformer of 4,688 weights, a byte each, spread over seven ROM slices with the code that multiplies by them (decision 38). In whole numbers it scores 3.51 bits a letter, against 3.52 for the notebook that trained it.
+
+Time is the other budget. The 6507 has no multiply instruction. The kit's quarter-squares multiply takes 119 cycles from 2K of tables, against 303 for shift and add (decision 14). A frame gives a room two spells while the picture is off, of about 3,600 and 3,200 cycles, so the work is cut into measured units, each started only when the timer has room for it. Decision 2 set the attitude early: several of the ideas are slow, "and for those the slowness is part of the show."
+
+The budget also forced honesty about where the work happens. Nearly English writes Atari titles from counts of which letter follows which. Counting 7,811 characters into 2,337 contexts would need memory the console does not have. So a desktop counts, the console rolls the dice, and the room's help page says so (decision 36). Datasaurus goes the other way: the console adds up all thirteen sets itself, in 48-bit arithmetic, and blanks the numbers first so the player sees them come back unchanged (decision 32).
+
+The AI lab's manual notes that no cartridge sold in the console's lifetime went past 32K, and Hands-on AI Lab is eight times that. <!-- CHECK: largest 2600 cartridge sold in the console's lifetime was 32K, as the lab's manual and decision 57 say --> Homebrew's 3E format and cheap flash cartridges made that possible. The 128 bytes never grew, and the fixed slice, the 2K that every routine touching cartridge RAM must live in, finished the AI lab with 4 bytes free (decision 54).
+
+## What the theory said was wrong
+
+### The list hid the middle
+
+The kit's menu shows four rooms at a time, in pages. By decision 52 the AI lab had more than twenty rooms on it. Michael saw the problem from the player's chair: "A fixed list means the ones at the top, and perhaps the bottom if they scroll backwards, get discovered most. So it is hard to discover things in the middle or back of the menu." He asked to "break the AI stuff into themes to explore, like a map", so that "it feels like we are an explorer, not just scrolling a list."
+
+Run the test from @sec-open-is-a-feeling on a menu. Does the player hold several credible next moves? Yes, about two dozen. Can they tell them apart? Barely. A column of names gives each the same weight, and a name like "Dividing line" does not say what kind of idea is behind it. Does the player expect each to pay off? Only for the rooms they reach, and the list's order decides which those are. A menu is a corridor with doors along one wall, and the doors at the ends get opened.
+
+The pillars in @sec-pillars-and-gates say what to borrow. Readable space comes first: the open-world card wants a player to say "the red maze", and a lab wants them to say "the Words island" where they would have said "page five". Discovery comes next. Curiosity needs a gap the player can see, which Collateral's chart lacked (@sec-collateral-to-long-haul). On a lab map an empty hut is that gap.
+
+The same theory says what to leave out. The labs have no gates, on purpose: a teacher must be able to send a class to any room at once. They have no horizon goal, because the rooms are not a story (AI decision 57). And the crossing has no texture, since the boat moves a dot a push. In Collateral that was the board-game trap. On a lab map it is the right choice, because the map is the way in and the rooms carry the play.
+
+### Names from the textbook
+
+Decision 29 renamed a room on the day it was built. It had been called One neuron. Michael: "'One neuron' I think will confuse people. It looks more like linear regression, which is confusing, but 'neuron' feels like a neural network or something." It became Dividing line, and the log drew a rule from it: name a room for what the player sees and does, and put the technical word in the help page. Shortest route became Every town, which Michael thought "more approachable" (decision 40). The algorithms lab started with the rule in place, so hashing is Cloakroom and optimal stopping is When to stop. This is readable space at the scale of a word. A term the player does not know tells them nothing about what fire will do.
+
+### Lessons the textbook version hides
+
+The third house rule carries the most weight. The page that adapted the AI Toys says why: "Most rooms in `03-lab-plan.md` say what happens, not what the player should be surprised by." A faithful algorithm does not guarantee the moment, and decision 28 shows it. A textbook decision tree takes the best split whatever it gains. On 32 points some sliver always puts one more point right by luck, so on the XOR pattern the tree never looks stuck and the lesson never shows. The room's tree asks a question only if it puts 3 more points right. The cost is logged too: on the slanted set it draws a comb of 17 lines where the plan promised a staircase.
+
+Asking for the moment first keeps the model honest about it:
+
+```
+New room: [the idea]. Before any 6507 code, write docs/rooms/[name].md:
+the one sentence it teaches, and the "wait, what?" moment as the player
+sees it, push by push, with the numbers on screen. Then write the Python
+model and show me that the moment comes out of it. If it does not, tell
+me what in the textbook version hides it.
+```
+
+The 90-second rule did the same work on time. Mandelbrot's plain picture at every dot takes four minutes, so DETAIL starts at LOW, where it takes 59 seconds and the shortcuts 18 (decision 37). Fair shuffle needs 36 seconds for a run. Michael said "I am okay with slow" and asked for some sign that the console was working, so the status line says SHUFFLING and a riffle of noise plays (algorithms decision 13). Michael's first question on playing Defence in Depth was "How do I add a defence", and the text lines now say `DOWN:DEFEND` and `FIRE: PLUG` (security decision 7).
+
+### A model that agrees with a bug
+
+The Flock's birds spent 94% of their time in the top left corner. Every check had passed, because the cartridge matched the model and the model had the same fault. Its shifts rounded down, which put a small pull up and to the left on every bird every turn (decision 34). It surfaced only when placing posts meant asking where the birds spend their time. The shifts now round towards nought, and the model's own checks ask where the flock goes. A test against a model proves that two programs agree. It cannot prove that either shows the idea, and for a lab that is the main risk. Ask for a check on the behaviour itself:
+
+```
+The Flock matches its model, which only proves the two agree. Add a
+check to the model itself: over 10,000 frames, how much time do the
+birds spend in each quarter of the screen? If one quarter holds most of
+it, find the arithmetic that pushes them there before changing anything.
+```
+
+## What changed
+
+### The map
+
+Decision 52, accepted on 2026-12-01, replaced the AI lab's menu with a map. The player sails a boat between islands, each a theme, and fire on an island lists its rooms on one screen. A hut fills in for each room visited. Three places are not islands. The whirlpool goes to a room chosen at random from those not yet seen, "so that it always shows something new." The harbour lists every room A to Z for a teacher, and the boat starts there. The lighthouse holds the one setting, scanlines or flicker (decision 54).
+
+The log records what was turned down. A random order would cost a teacher's "go to room 12". An alphabetical list "does not help anyone find what they did not know to look for", so the A to Z list lives only at the harbour. A sixth island came with the last eight rooms (decision 61).
+
+Set beside the open-world card, the map takes some pillars and drops others on purpose.
+
+| Open-world pillar | On the AI lab's map |
+|---|---|
+| Readable space | Six named islands; each says what kind of idea its rooms hold before one is opened |
+| Landmarks | The harbour, the whirlpool and the lighthouse along the bottom |
+| Local goals | Empty huts, and `SEEN 2 OF 5` on landing |
+| Self-set goals | `SEEN 9 OF 36 ROOMS` on the open sea |
+| Discovery | The whirlpool, which only goes somewhere new |
+| Gates | None; the harbour reaches every room |
+| Traversal | A dot a push; the crossing is never the content |
+
+The algorithms lab asked for the same thing a day later. Michael wanted a map with regions such as mountains and lakes, and a record of what had been seen. Asked whether to keep the password he had floated for the end, he answered "Forgotten" (algorithms decision 24). The same decision moved the map into the kit, and the algorithms lab became its first user. A walker crosses a town, a market, mountains and a lake, with a station for the A to Z list and a signpost to somewhere new. A lab now describes its map once, in Python, and the kit checks it: every room on one region, every list on a page, every line 24 characters. The security lab still opens on the kit's menu.
+
+### The lab card
+
+The kit's manual now carries the rules every lab follows, under "Designing a lab". They are about the player, so they are checked in review. Appendix A lists a lab cartridge among its cards to come (@sec-genre-cards). Here it is in the same form.
+
+**The test.** A player who has read nothing presses fire and, within 90 seconds, sees the idea for themselves.
+
+**Each room**
+
+- [ ] It teaches one idea, written as one sentence at the top of its spec.
+- [ ] Fire from the help page makes something happen at once.
+- [ ] The "wait, what?" moment is named in the spec, as the push or two after which the player sees the idea. A build that does not produce it is not finished.
+- [ ] It is named for what the player sees. The technical term goes in the help page.
+- [ ] The player can change something: a knob, a point, a weight.
+- [ ] The dice are seeded, so a whole class sees the same numbers.
+- [ ] When the console is slow, the screen shows that it is working.
+- [ ] When a desktop did part of the work, the help page says so.
+
+**Each proof**
+
+- [ ] A spec in `docs/rooms/`: the idea, the moment, the screen, the controls, and the numbers to reproduce.
+- [ ] A Python model in whole numbers, and a test that drives the room by joystick and matches it dot for dot.
+- [ ] A check in the model on the behaviour the room claims, beyond agreement with the cartridge.
+
+**The way in**
+
+- [ ] The lab opens on a map of its themes, four to seven rooms each, every list on one screen.
+- [ ] Rooms visited are marked. One place goes to a room not yet seen, one lists every room A to Z, one holds the settings.
+- [ ] No gates and no cost to travel.
+- [ ] In the browser player, the keys and the console's switches sit beside the picture.
+
+### Where the labs stand
+
+As of their READMEs in December 2026, Hands-on AI Lab is at build 1.0, with every room its plan had. Hands-on Algorithms Lab has all fifteen rooms built, with sound, and each has been seen running in at least one emulator. Hands-on Security Lab has five rooms, with Defence in Depth built to the first of its three levels. None of the three has been played on a real console or by an outside player. Michael's tests on his own flash cartridges are still to come, and the AI lab's decision 53 notes forum reports that the Harmony has trouble with 3E past 32K. Until the playtest kit in @sec-playtest-kit has been run, every claim here about how a player will feel is a prediction.
+
+## What to carry forward
+
+Write the moment before the room, in pushes and numbers. The decision tree was a correct algorithm that hid its own lesson.
+
+Name things for the screen. A room's name and the text line under the picture are the only instructions most players read.
+
+Treat a hub as an open world with parts removed on purpose. The map borrowed readable space and discovery and dropped gates, goals and traversal, because a classroom needs every room open at once. The open-world card would fault the boat's plain crossing; the lab card does not.
+
+Make the model check the claim. The Flock's corner passed every test because model and cartridge shared one rounding.
+
+Let the limits shape the algorithm, and say where you cut. Overlaps in place of weights and a desktop that counts while the console rolls are both written down where a player or teacher can find them.
+
+## Diagnosis
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "I only ever tried the rooms at the top." | A list is a corridor; its middle has no pull (@sec-open-is-a-feeling) | Open on a map of themes, every list on one screen, with rooms visited marked. |
+| "I didn't know what a room was until I opened it." | No readable space on the way in (@sec-pillars-and-gates) | Group rooms by theme, and let each region's name say what kind of idea is inside. |
+| "The name meant nothing to me." | A textbook term where a picture should be (AI lab decision 29) | Name the room for what is on the screen, and move the term to the help page. |
+| "It ran and ran, and I never saw the point." | No named moment; the textbook version hides the lesson (AI lab decision 28) | Write the "wait, what?" moment as pushes and numbers, then tune the room until the model produces it. |
+| "I pressed fire and nothing seemed to happen." | Slow work with no feedback (algorithms lab decision 13) | Show the work with a status word, a count or a sound. Start at the coarsest setting that still shows the idea. |
+| "How do I do anything?" | The next action is hidden (security lab decision 7) | Put the next action on the text line, and the keys beside the picture in the browser player. |
+| "The test passes, but the birds all end up in one corner." | A model that shares the cartridge's bug (AI lab decision 34) | Add a check on the behaviour to the model, then look for the arithmetic that biases it. |
+| "Sailing between islands is dull." | Traversal judged by the wrong genre card | Keep the crossing short. On a lab map the rooms carry the play. |

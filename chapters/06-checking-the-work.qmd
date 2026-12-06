@@ -1,0 +1,181 @@
+# Checking the Model's Work {#sec-checking-the-work}
+
+> Fluent code is not correct code. Check it against something you trust.
+
+In *Undercut*, one of the six cartridges of *The Deep Six*, a grub crawls through the dirt towards the digger. In the first cartridge build the grub sometimes walked into a boulder's cell as if it were open. The routine that reported what was in a cell used an old 6502 trick: a `bit` opcode placed to skip over the next instruction. The trick saves a byte. It also set the zero flag from whatever byte in memory the skipped operand happened to point at, so the grub saw a hole where a boulder sat. One more instruction fixed it (decision 53 in the series' log).
+
+A check found it. The check played the same inputs into the cartridge and into a Python copy of the rules, and stopped on the first frame where the two disagreed. This chapter is about building checks like that one, and about the second kind of check, simulation, that answers design questions before anyone plays.
+
+## Three kinds of check
+
+@sec-why-the-2600-suits-ai made the case that English is ambiguous and that specs and tests are how software has always settled ambiguity. A model will take "make the grub chase the digger" and build something. Whether it built what you meant is a separate question, and a model's confidence tells you nothing about the answer. A model's code reads as fluently when it is wrong as when it is right.
+
+There are three things you want to know about a build, and each needs its own kind of check.
+
+| Kind of good | The question | The check | Covered in |
+|---|---|---|---|
+| Correct | Does the cartridge do what the rules say? Does it keep time? | Tests: the ROM against a model, frame by frame; 262 lines a frame | This chapter |
+| Balanced | Do the rules make a fair game of the right length? Can it be finished? | Simulation: computer players over many seeds; solvers that walk every state | This chapter |
+| Good to play | Can a person tell what to do, and do they want to keep going? | Play: your own, then other people's | @sec-play-and-diagnose |
+
+Automate the first two, because a model makes changes faster than you can play them.
+
+## Write the check before the feature
+
+Test-driven development has a simple rule: write the test first, watch it fail, then write the code until it passes. With a model the test is the one part of the request that cannot be misread. You write it in English, the model turns it into code, and from then on it has a yes or no answer.
+
+Compare two ways of asking for the same thing.
+
+```
+Make the grub chase the digger.
+```
+
+```
+The grub steps one cell towards the digger every N frames, through
+open cells only. Add a check to the model before you change anything:
+a digger who digs straight down is never caught, and a digger who
+stops for two seconds is caught. Run it for N = 10, 24 and 32 and
+show me which pass.
+```
+
+The second settles what "chase" means, and leaves a check behind that still runs after the next ten changes. The *Undercut* model went through this. The spec said the grub stepped every 10 frames. Digging a row takes 26 frames, so at 10 the grub caught a digger going straight down every few seconds. At 32 it followed and caught only a digger who stopped (decision 52). Later, after play, it moved to 24, and the model was used to reject a faster grub before it reached the cartridge (decision 54).
+
+The same habit works for balance. *Collateral*, a space trading game about paying off a loan, wrote its target down before the model existed: the careful captain pays from every seed, the careless one mostly does not, and a game lasts 30 to 45 turns. "Is the economy right?" became something a script could answer.
+
+## Lockstep
+
+Every RetroVerse 2600 game from *Stella's Evolution* on was built with a Python model beside it. The method has a name, Lockstep, and its own repository. The guide there is still an outline, so what follows is drawn from the games. There are five steps. The third, asking the model questions, is simulation, and has its own section below.
+
+### Mock the screens
+
+Before any kernel exists, draw the screens at the 2600's real proportions. The screen is 160 colour clocks across, and a clock is about 1.6 times as wide as a line is tall, so a square on paper is not a square on the television. *Collateral*'s mock script draws on that grid, two TV lines to a row, in the lab kit's 3 by 5 font. *Still Life* mocked one made-up moment of its two-player screen to see whether two wells would fit side by side and still read.
+
+Draw the mock with the cartridge's own font and cells, so it cannot promise what the cartridge cannot draw. Label it as a mock. A model shown a pretty picture will happily agree to build it.
+
+### Write the rules as a Python model
+
+The model is the spec you can run. Three rules keep it honest. Use whole numbers only, in the ranges the 6507 will hold, so there are no floats to round differently. Use the same random number generator as the cartridge, so a seed means the same game in both. Keep it small enough to read beside the assembly.
+
+*Please Go On*, the ELIZA detective game, wrote its whole conversation engine in Python before any 6502 existed, and the cartridge is held to it letter for letter (@sec-eliza-as-an-engine). The model is also what you keep. The prompt that produced a routine is gone when the session ends. The model, the spec and the decision log are what the next session reads (@sec-directing-the-model).
+
+### Make the cartridge's tables from the model
+
+If the script that writes the cartridge's data reads the same data the model plays, the two cannot drift apart. Nobody edits the generated files by hand. *Wake Diver* draws every look of its first-person view in Python at build time, 42 strips, and packs them for the kernel.
+
+### Run the cartridge in lockstep
+
+This is the step that gives the method its name. A cycle-exact 6507 written in Python runs the ROM with no screen. It is the lab kit's `tools/vcs.py`, and copies of it live in *B3/S23* and *The Deep Six*. It models the processor, the RAM, the RIOT timer and the bank switching, and logs every write to the TIA with its scanline and cycle. It draws nothing.
+
+A test drives the ROM with the joystick, as a player would, and reads its variables by name from the symbol file. It plays the model to the same point and compares memory, and where it can, the picture. *Please Go On*'s test says sentences to the cartridge and to the model and compares the replies. *Phosphor Deep*'s reads each level's seed from the cartridge, builds the level in the model, and compares every tile. *The Deep Six* calls this gate 8. By the time *Undercut* had sound, gate 8 had played 136,000 frames with every byte of the game's state the same in both.
+
+A check that always passes is worth nothing, so *The Deep Six* checks its checker. Gate 8 has a mode that changes one number in the model alone (the grub's step, the creep's speed, the length of a sound) and the gate must fail. If it passes anyway, the gate was not looking.
+
+## The checks every build owes
+
+An NTSC frame is 262 lines: three lines of vertical sync, 37 of vertical blank, 192 of picture and 30 of overscan. Each line is 76 processor cycles. Your game's logic runs in the blank and the overscan. If it takes too long, the frame grows to 263 lines or more, and the picture rolls or jitters on a real television. A kernel has to land each write to the TIA inside the window where it changes the right part of the line. Models remember this roughly and get the details wrong.
+
+*The Deep Six* writes these down as five gates that run on every build.
+
+| Gate | What it checks |
+|---|---|
+| 1. Size | 4,096 bytes, the bytes free, and no bank switching hotspot touched |
+| 2. Opcodes | Every instruction is one of the 151 documented opcodes |
+| 3. Memory | Writes go only to RAM, TIA and RIOT; the stack stays in its reserve; a cold boot with random RAM runs the same as one with zeroed RAM |
+| 4. Frame | VSYNC for 3 lines, VBLANK off on line 40 and on at line 232, 262 lines from sync to sync, over a scripted walk and many runs of random input |
+| 5. Cycles | Every TIA write in a kernel lands in its window, and no frame's logic is still running when its timer runs out |
+
+These checks catch what play almost never does. In *Piton*, another *Deep Six* game, a piton holding in mid-air and a bat touching the climber in the same frame together ran past the overscan timer, so that one frame was longer than 262 lines. The fault had been there since an earlier milestone. Gate 8 found it only when a new route through a room happened to put both events in one frame.
+
+### The checker can be wrong too
+
+A checker is code, and a model may have written it. *The Deep Six*'s first harness charged `PHA`, `PHP`, `PLA` and `PLP` two cycles each, and `JMP` absolute four. They are three, three, four, four and three. Now a self-test runs all 151 opcodes against the 6502 data sheet's cycle table, and builds a test ROM with three faults put in on purpose (a late write, a 263-line frame and logic that outlasts its timer). Each gate has to catch its fault.
+
+### A build order with checks in it
+
+The RetroVerse open-world pattern puts the checks into the build order itself (@sec-the-retroverse-pattern).
+
+| Milestone | What it is | How it passes |
+|---|---|---|
+| M0 | Two or three tiny test ROMs that prove the signature kernels | Judged by eye in Stella and on real hardware: 60 frames a second, 262 lines |
+| M1 | The whole game as a Python model, with simulated play over 500 seeds or more | The main story can be finished and the free-roam loops pay |
+| M2 to M6 | The cartridge, built up a step at a time to match the model | Headless 6507 tests: state, 262 lines, the story still reachable |
+| M7 | Sound, password, manual, site and browser player, real console | Ready to ship |
+
+M1 is the cheapest place to find out the game does not work, because no 6502 has been written yet.
+
+## What an emulator forgives
+
+"It looked fine in the emulator" is not evidence. *The Deep Six*'s verification spec says so in its first lines, and adds that timing is where AI-written 2600 games have failed in public. <!-- CHECK: the spec gives no source for this claim; find a public example or soften -->
+
+An emulator is kinder than a console in ways that matter.
+
+**Frames of the wrong length.** Many emulators draw a 263-line frame without complaint. A television may roll. Count lines with a tool, every build.
+
+**Memory at power-on.** An emulator may start with RAM and registers cleared. A console starts with whatever was there. A game that forgets to clear a byte works every time in the emulator and fails some of the time on hardware. *The Deep Six*'s gate 3 boots each build with random RAM and requires it to run exactly as it does from zeroed RAM.
+
+**Saving.** Emulators save state for you. Consoles do not. A long open-world game that relies on save states has no save on a real 2600, which is why the RetroVerse pattern uses a password or a SaveKey.
+
+**The picture.** A sharp emulator shows every pixel hard-edged. A television blurs and blends. The lab kit's scanline text has a slight wave in a sharp emulator that hardly shows on a television. Colour differs too: in *Undercut*, white was tried for the diamond, but the emulator drew it the same as a nearby grey.
+
+**Each other.** Emulators disagree. *The Deep Six*'s first scaffold raised VSYNC late in a line. A review counted 262 lines a frame, the harness 261 and Gopher2600 260. Gate 4 now fails any frame whose VSYNC lands after cycle 10 of its line, so every tool counts the same frame.
+
+So *The Deep Six* keeps an order of trust. When two checks disagree, believe a real console first, then Stella, then Gopher2600, then the Python cycle counter, and last of all your own reading of the source. Its hardware gate runs on a real NTSC console through a flash cartridge, on a CRT where one is available: boot from cold ten times, hold a steady picture, sound on both channels, every switch, one full run. The Atari 2600+ copies the cartridge and runs it in Stella, so a test on one counts as another run in Stella.
+
+## Simulation as early playtesting
+
+Tests say whether the cartridge does what the rules say. Simulation asks whether the rules are any good: can every ending be reached, can the player get stuck, does the economy pay, how long is a game. It answers in seconds what would take days of play.
+
+The simplest version uses two computer players, one careless and one careful. A game is in shape when the careless one usually loses and the careful one usually wins. More ambitious versions use solvers that walk every state, or whole campaigns played by a bot with simple habits. Each of these RetroVerse games changed its rules because of what a simulation said.
+
+### *Collateral*: the careful captain never paid
+
+On the first run of *Collateral*'s model, with the spec's numbers, the careful captain never paid the loan. Every action in port cost a turn, and ports were about five sectors apart, so a trade run took eight turns or more. With higher prices and a smaller loan the careful captain paid in 80% of 2,000 games and the careless one never. Making everything done in port free, once docked, lifted the careful captain to 86% (decision 15).
+
+The model then found a fault in the target itself. An oracle player, which plays out every next port to the end and so sees the future, paid from every seed the careful captain lost. "The careful captain pays from every seed" had been measuring the captain's skill. The proposed target is now: the oracle pays from 99% of seeds or more, the careful captain from most, the careless from none.
+
+Simulation also showed when a feature did nothing. Sable, a rival captain, was first built as the spec had it, taking jobs only. Sable took about three jobs a game, and the careful captain paid in 76.8% of games with Sable and 77% without. Sable was rebuilt to race you to pay off a loan of its own, and to trade (decision 29; see @sec-collateral-to-long-haul).
+
+### *Please Go On*: every ending, and no way to get stuck
+
+A conversation game cannot be tested with a random player; the space of sentences is too large. *Please Go On* has a solver instead. A state is the words held, the flags, each witness's trust and the act. From each state the solver tries every sentence that a rule needs, with every witness, and runs the real chooser from the engine on each one. It reports every ending with the fewest sentences that reach it, every state from which no ending can be reached, and every rule that never fires.
+
+Its first run on *The Dark Light* found a nine-sentence road to an ending that skipped Nell's lie, the turn the whole case was built on. Now Nell's handwriting confession needs her to have said she was asleep, and every road to an ending goes through the lie (decision 24). A player could have found it and finished the case without ever meeting the lie.
+
+### *Phosphor Deep*: campaigns played by a bot
+
+*Phosphor Deep*, a dungeon game, was balanced by a bot with plain habits: fight what is in sight, take what is in the room, rest below 60% of its hit points, and rest to full before the dragon. With a fixed 12 hit points no simulated game reached the treasure. Every bot that took the treasure got out again, so the climb back gained "the dead rise": with the treasure in hand, wraiths appear on every level, and about 3 in 10 bots then died on the way up. When the game grew to six dungeons, the bot played whole campaigns, retrying from the last password after a death. Under the old rules every hero won, so growth moved from ordinary kills to the dungeons' guardians. The bot's first try now succeeds 9 times in 10 in the first dungeons and 3 times in 10 in the last.
+
+### *Still Life*: the rules settled in Python
+
+*Still Life* drops pieces into a well where Conway's Life runs. The question was whether it was the reverse of Tetris. The Python model answered it before any spec existed. A careless player filled the well in 16 to 21 pieces. A careful player, looking at every landing for the lowest result, never lost in 300 pieces, and with Life running fast it emptied the well over 100 times a game. The same careful player with Life switched off lost after about 42 pieces.
+
+So topping out was a real danger and could not be the way to win, and an empty well was too easy to be the goal. The loss stayed as in Tetris and the score became the reverse: points for live cells in stable shapes. A second script tried 18 Life-like rules. Two that played most unlike Conway and still made a game, MAZE and CITIES, became settings.
+
+### Asking for a simulation
+
+A request for a simulation should name the players, the number of games and the target.
+
+```
+Add two players to the model. Careless drops each piece at a random
+column. Careful tries every landing and takes the one that leaves the
+well lowest. Play 1,000 games of each at the current speed. Report the
+median pieces before the well fills. Target: careless under 25,
+careful over 200. Do not change the rules; tell me which number you
+would change and why.
+```
+
+Without the last line, a model asked to meet a target will change whatever it can reach. Keep the decision about which rule to change for yourself, and record it in the log.
+
+## What the checks cannot see
+
+Checks are only as good as what they look at. In Game 3 of *Stella's Evolution*, one room's ceiling was never solid: the code that read its list of solid boxes stopped early on a box number above 127, so a stack of characters could rise through it and skip the puzzle. The solver proved the room on the same ROM, and nothing caught the bug until the rules were ported to C for Game 4 (decision 109).
+
+A check can also pass a room that nobody would want to play. A draft of floor 1 in *Stella's Evolution*'s second game was provably solvable and miserable to play. The solver counted its "ways in" at 6, against 92 for the floor that replaced it. That count hints at something a person felt, and it is a single data point.
+
+A simulation can point at a problem without settling it. *Undercut*'s model reported that its careful digger was never close to the creeping roof, and the report asked the author to judge whether the roof was too slow. The numbers raised the question. My first play in Stella answered it, as @sec-play-and-diagnose shows.
+
+### A planned tool: Cartographer
+
+Every check above needs a model of the game. Cartographer is a planned tool that would not. It would play any 2600 ROM by itself in an emulator, thousands of times, saving and reloading the machine's state, and map what it found: every room it can reach, where a player gets stuck, the fastest route, and any frame that is not 262 lines. Its search follows Go-Explore, the method that solved *Montezuma's Revenge*: keep a list of the situations reached so far, go back to one, and explore from there.
+
+It is a spec with no code yet. Two of its decisions are worth borrowing now. Generative AI does not play the games; the search uses older methods that need no learning. And its measures of difficulty, findability and replay value are reported as numbers whose meanings stay guesses until someone compares them with people playing. That is the limit of everything in this chapter. The checks say the cartridge is correct and the rules are balanced. Whether a person can tell what to do, and wants to keep going, is the subject of @sec-play-and-diagnose.

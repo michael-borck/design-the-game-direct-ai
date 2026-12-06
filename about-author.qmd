@@ -1,0 +1,5 @@
+# About the Author {.unnumbered}
+
+**Michael Borck** is a software developer and educator. He runs RetroVerse Studios, which makes Atari 2600 cartridges and the tools behind them: Cartwright, Hey Stella and the atari-lab-kit.
+
+His books include *Security Toys*, *AI Toys* and *Break with Permission*.
