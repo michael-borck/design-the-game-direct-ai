@@ -1,0 +1,163 @@
+# Where the Game Will Be Played {#sec-where-it-plays}
+
+> Every extra the game needs is a player it loses. Decide what it needs before the world is drawn.
+
+In 1982 a 2600 game was played on a 2600 with a joystick. Today the same file may be played on a console from 1977, on a new console that copies the cartridge and runs it in an emulator, on a flash cartridge, in a desktop emulator, or in a web page on a telephone. It may be played with a joystick, a pair of paddles, a keypad, a modern game pad or a touch screen.
+
+These are not the same machine. Each supports a different set of cartridge formats and controllers, and the sets change with every firmware release. This chapter gives the map and one rule for using it. The table of what runs where is in @sec-format-compatibility, with a date on it, because it will be out of date before the rest of the book is.
+
+## The rule
+
+A plain 4K game for one joystick plays on everything in this chapter. Each thing you add takes some of that away.
+
+So treat reach as a budget, as @sec-a-world-at-every-size did for ROM and RAM. Write three lines in the brief (@sec-the-brief) before any design work.
+
+- **Needs.** What the game cannot be played without.
+- **Better with.** What improves it for the players who have it.
+- **Tested on.** The devices you have seen it run on yourself.
+
+The first line should be short. For most games it reads "a 2600 or anything that plays 2600 games, and one joystick". Everything else goes on the second line, and the game must be whole without it.
+
+Champ Games does this well for its cartridges. Each title's page says which format it uses and the lowest Atari 2600+ firmware that runs it. <!-- CHECK: Champ Games per-title firmware notes, as read in December 2026 --> A player knows before buying.
+
+## The machines
+
+### Original consoles
+
+The 2600 was sold from 1977 into the 1990s in several cases: the wood-fronted six-switch and four-switch models, the black "Vader" and the small Junior. Sears sold it as the Video Arcade. <!-- CHECK: model names and the years of sale --> They all play the same cartridges.
+
+They are not quite identical inside. The picture chip changed over the years, and a few display tricks that depend on exact timing behave differently on a Junior or on some 7800s. The December 2026 review notes that the Junior's chip breaks some of the tricks *Pitfall II* uses. <!-- CHECK: TIA revision differences, from the Atari Compendium FAQ --> A game that sticks to the documented way of placing objects will not notice.
+
+The larger difference is the television standard. An American console draws 262 lines 60 times a second. A European one draws 312 lines 50 times a second and has a different set of colours. A game written for one plays on the other at the wrong speed and in the wrong colours, or with a rolling picture. Homebrew usually ships in two or three versions for this reason. Say which you have built and tested.
+
+### The Atari 7800
+
+The 7800 plays 2600 cartridges as well as its own. It decides which kind it has been given by looking at the cartridge, and the review found that European units do this by guesswork where American ones check a signature. <!-- CHECK: 7800 detection of 2600 cartridges, NTSC and PAL --> Flash cartridges for the 2600 work in it. This book is about the 2600, and a 7800 is one more place a 2600 game may be played.
+
+### Clones and adapters
+
+Other companies made machines that take 2600 cartridges. Coleco sold the Gemini, a 2600 work-alike, and an add-on for its ColecoVision, Expansion Module #1, that did the same job. Atari made an adapter for its own 5200. <!-- CHECK: Coleco Gemini, ColecoVision Expansion Module #1, Atari 5200 VCS Cartridge Adapter; names and dates --> All of them contain the real chips or copies of them, so a cartridge that runs on a 2600 should run on these. Few players use them today, and nobody tests on them. Do not promise them on the box.
+
+### Consoles that copy the cartridge
+
+This is the group that changes design decisions.
+
+The **Atari 2600+** and **7800+** are new consoles from Atari with a cartridge slot and a modern television output. Hyperkin's **RetroN 77** is an older machine of the same kind. None of them runs the cartridge the way a 1977 console does. Each one reads the cartridge's contents once, at the start, and hands the copy to an emulator inside.
+
+Three things follow from that.
+
+**The console must know the format.** A plain 4K cartridge copies without trouble. A bank-switched one has to be recognised first, or only part of it is read. Atari adds support with each firmware release, sometimes one game at a time. The review found the 2600+ confirmed for the classic sizes up to 32K, with and without the Superchip, and unconfirmed for 3E at every size.
+
+**A cartridge that does work of its own may not copy.** Flash cartridges with a menu do not work in a 2600+, because the console reads the cartridge once and the menu never gets to run. A Harmony works only when it has been loaded with a single game beforehand. Cartridges with an ARM processor work when the firmware knows the particular title.
+
+**Add-ons may not be there.** The review found paddles working on the 2600+, the keypad reported as not working in 2024, and saved scores through a SaveKey working on recent firmware. Whether an AtariVox speaks through it is unconfirmed.
+
+The RetroN 77 shipped with an old version of Stella, and reports say homebrew cartridges often fail on the stock unit. Community firmware brings a newer Stella, and games load more reliably from its memory card than from the slot. <!-- CHECK: RetroN 77 stock and community firmware, from AtariAge threads dated 2018 to 2022 --> Treat it as unconfirmed for anything but the classic formats.
+
+If you want your game played on a 2600+, stay at 32K or below and test on one.
+
+### Flash cartridges
+
+A flash cartridge plugs into a real console and plays files from a memory card. It is how most homebrew is played on original hardware, and it is the cheapest way to see your own game on a real television.
+
+| Cartridge | Largest plain ROM | Note |
+|---|---|---|
+| Harmony | 32K | The oldest and most widely owned. Runs the ARM formats |
+| Harmony Encore | 512K or so | Adds the large formats. 3E was tested only to 32K of ROM with 16K of RAM |
+| UnoCart 2600 | 512K in some formats | Two firmwares exist, and they differ on large 3E |
+| PlusCart | 512K in some formats, 64K for 3E | An UnoCart with network access to an online library |
+
+: Flash cartridges, from RetroVerse's review of 6 December 2026. <!-- CHECK: each row against current firmware before print -->
+
+The four disagree about the large formats, and the disagreements are in @sec-format-compatibility. They agree on everything up to 32K.
+
+### Emulators
+
+**Stella** is the reference. It supports every format in this book, and most other players are compared with it. **Gopher2600** is the second opinion, with a different author and different code. A game that runs in both is less likely to lean on one emulator's habits. It stops at 128K for 3E.
+
+**Browser players** let a game be played from a link, which is how most people will first meet it. Javatari, which 8bitworkshop uses, and Stellerator both handle the classic sizes and large 3E. Neither handles every modern format. If your landing page plays the game (@sec-outside-the-cartridge), the page's player is a device like any other, and it needs testing.
+
+**RetroArch** has several cores named after Stella, of different ages. A player with an old one may see a game fail that works in current Stella.
+
+Hardware re-creations such as the MiSTer rebuild the console's chips in programmable logic. They are accurate for the classic formats. Support for the modern ones depends on which version of the core a player has installed.
+
+## Controllers
+
+The controller is a design decision before it is a hardware one. It sets the verbs the player has.
+
+| Controller | What it gives | What it costs |
+|---|---|---|
+| Joystick | Eight directions and one button | Nothing. Everyone has one |
+| Paddles | A knob with a fixed range, and a button. Two to a port | Players must own a working pair. Old paddles jitter |
+| Driving controller | A knob that turns without end | Sold with one game. Few players have it |
+| Keypad | Twelve keys | Takes a port. Not confirmed on the 2600+ |
+| Game pad with a second button | A second verb | The game must also work with one button |
+| Second joystick | Another eight directions and a button | Takes the port a SaveKey would use |
+
+: Controllers and what they change. <!-- CHECK: second-button support through a Sega Genesis pad, and which devices read it -->
+
+**One button is the design.** @sec-design-theory showed how *Adventure* gets pick up and drop from touching and one button. Most of the craft of 2600 controls is finding the verb that context can supply. Before reaching for a second controller, look at the console's own switches. Select, Reset, the two difficulty switches and the colour switch can all be read by the game, and every console has them. *Raiders of the Lost Ark* used a whole second joystick for its inventory and paid for it in confusion (@sec-why-the-misses-missed).
+
+**Paddles** are the best controller the console has for some games. An open world is rarely one of them, since a paddle has one axis. They suit a map cursor, a dial or a menu.
+
+**The keypad** suits games of words and numbers. *Please Go On* plans it as one of several ways to choose words, and every one of them hands the game a word number, so the game plays the same whichever is used (@sec-eliza-as-an-engine). That is the pattern to copy: several ways in, one game underneath.
+
+### Four players
+
+Atari never made a four-joystick adapter for the 2600. Four-player games of the period used paddles, which come two to a port. <!-- CHECK: Warlords as the usual example of four-player paddle play --> The QuadTari is a modern adapter, sold through AtariAge, that puts two controllers on each port. It also lets a SaveKey share the console with two joysticks. Few players own one, so a game written for it belongs on the "better with" line and needs a one- or two-player form.
+
+## Saving and speech
+
+The 2600 forgets everything when it is switched off. An open world can live with that in three ways.
+
+**Play in one sitting.** Most classics did. A world that takes forty minutes needs no save.
+
+**A password.** The game shows a short code and takes it back later. It costs no hardware and works on every device in this chapter. The RetroVerse pattern uses a password log for this reason (@sec-the-retroverse-pattern).
+
+**A SaveKey or AtariVox.** These plug into the right-hand port and hold saved data. The AtariVox also speaks (@sec-story-text-and-sound). They work on real consoles with any cartridge, since they connect to the console and not the cartridge. Emulators imitate them. Support on the 2600+ is partial.
+
+Prefer the password, and add the SaveKey as a convenience for those who have one.
+
+## Testing across devices
+
+No one tests on everything. Choose a ladder and climb it at each milestone, cheapest rung first.
+
+1. **Stella**, on every build.
+2. **A second emulator**, Gopher2600 or the browser player your page uses, before each release.
+3. **A real console through a flash cartridge**, on a tube television if you can find one. This is where rolling pictures and wrong colours show.
+4. **An Atari 2600+**, if you claim it.
+
+*The Deep Six* keeps an order of trust for when these disagree: a real console first, then Stella, then Gopher2600 (@sec-checking-the-work).
+
+A model cannot do rungs 3 and 4, and it will not remind you that they exist. It can do something useful at rung 1, which is to hold the list of targets and object when a change breaks one.
+
+```
+Target devices for this game: Stella 7, Gopher2600, the Javatari
+player on our web page, Harmony and PlusCart on an NTSC console, and
+the Atari 2600+. One joystick. No add-ons required.
+Before any change that alters the cartridge format, the ROM size, the
+controller or the frame timing, tell me which of these targets it
+affects and how you know. If you are not sure, say so. Do not guess
+that a device supports a format.
+```
+
+The last two sentences are the important ones. Device support is exactly the kind of fact a model states with confidence and gets wrong, because the truth changed after it was trained. Two RetroVerse specs carried wrong claims of this kind until a review caught them (@sec-the-retroverse-pattern).
+
+## What to print on the box
+
+End with a line the player can trust. It should say what the game needs, what it was tested on, and the date.
+
+> 16K (F6SC). One joystick. Tested December 2026 on an NTSC four-switch 2600 with a Harmony cartridge, on an Atari 2600+ with firmware 2.0.1.7, in Stella 7.0 and in the player on this page. Not tested on PAL.
+
+That line is an example and not a record of any RetroVerse game. A line like it takes an afternoon to earn. It is worth more to a player than any claim that a game "runs on real hardware", and it is the same habit as the provenance card (@sec-provenance-card): say what you did, and no more.
+
+## Diagnosis
+
+| What you notice | The cause | What to tell the model |
+|---|---|---|
+| "It works in Stella but my flash cartridge shows a black screen." | A format or size the cartridge does not support, or one it failed to recognise | Check the format against the table. Name the file with the format's extension so nothing has to guess. |
+| "The colours are wrong and it runs slow." | An NTSC game on a PAL console, or the reverse | Build a version for each standard, with its own colour table and frame length. |
+| "It fails on the 2600+." | The console could not copy the cartridge, or does not know the format | Stay at 32K or below with a classic format. Test on current firmware and print the version. |
+| "I need two joysticks and a SaveKey and have two ports." | Add-ons competing for the right-hand port | Decide which is required. Offer a password in place of the SaveKey. |
+| "Half my players cannot use the main feature." | A "better with" item became a "needs" item | The game must be whole with one joystick. Move the feature to an option. |
+| "The spec says it runs on a device it has never touched." | A claim copied from an earlier document | Keep one dated table of targets. Every claim points at it, and "not tested" is an allowed answer. |

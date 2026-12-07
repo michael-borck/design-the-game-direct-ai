@@ -59,14 +59,17 @@ Rules:
 | Target | 256K 3E with 32K RAM |
 |---|---|
 | Stella | Supported. Its 3E allows 32 RAM banks of 1K |
-| Gopher2600 | Not at 256K. The lab kit records that it runs 3E only up to 128K. Use it for 128K builds, or check for a newer version |
+| Gopher2600 | Not at 256K. It runs 3E only up to 128K. Use it for 128K builds, or check for a newer version |
 | Original Harmony and Melody | No. Maximum ROM is 32K |
-| Harmony Encore | Size is fine, but 3E has been reported broken in some firmware versions. Test current firmware |
-| UnoCart | Needs the UCA firmware for images over 64K |
-| PlusCart | Check current firmware |
+| Harmony Encore | No on firmware 1.06. 3E was shown working only to 32K of ROM with 16K of RAM |
+| UnoCart | Yes on the DirtyHairy firmware, by its source and with the `.3e` extension. No on the UCA firmware, which stops at 64K |
+| PlusCart | No. Its 3E stops at 64K of ROM |
+| Atari 2600+ and 7800+ | Unconfirmed for 3E at any size |
 | Stellerator and other browser players | Set the type to 3E explicitly, and check the size limit of the version you embed |
 
 <!-- CHECK: every row against current firmware and emulator releases before print -->
+
+The rows come from the review of 6 December 2026, which read manuals and source code and tested nothing on hardware. @sec-format-compatibility has the full table, and @sec-where-it-plays explains the devices.
 
 Two of the specs got this wrong before the review. Long Haul's said "Stella and the Harmony run it". The original Harmony stops at 32K, so the claim had to name the Encore and test it. Last Spur listed Gopher2600 as a 256K target. A claim like that travels from one spec to the next unless someone checks it, which is a good reason to keep this table in one place and point every spec at it.
 

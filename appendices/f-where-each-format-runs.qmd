@@ -1,0 +1,117 @@
+# Where Each Format Runs {#sec-format-compatibility}
+
+This appendix is dated **6 December 2026**. It condenses a review RetroVerse made on that day of which cartridge formats run on which devices. It is here, and not in a chapter, because firmware and emulator releases change it every few months.
+
+Read it knowing how it was made. The review read manuals, firmware source code, emulator source code and forum threads. It did not test on hardware. "Unconfirmed" means no reliable source was found either way, and it is the most common answer for the Atari 2600+. Before you rely on a cell, check the device's current documentation. <!-- CHECK: the whole appendix against current firmware and emulator releases before print. Source: retroverse/atari-game-design/report-card-2026-12-06/compatibility.md -->
+
+@sec-where-it-plays explains the devices. @sec-a-world-at-every-size explains the sizes.
+
+## Versions reviewed
+
+| Device | Version |
+|---|---|
+| Stella | 7.0 (October 2024). Version 8.0 was in development |
+| Gopher2600 | 0.57.2 and the development branch of November 2026 |
+| Javatari (also the 2600 player in 8bitworkshop) | Source as of December 2024 |
+| 6502.ts (Stellerator) | Source as of January 2025 |
+| Harmony and Harmony Encore | Manual version 2, the Encore addendum, firmware 1.06 |
+| UnoCart 2600 | DirtyHairy firmware v18 |
+| PlusCart, and UnoCart on the UCA firmware | v2.3.28 |
+| Atari 2600+ and 7800+ | Firmware 2.0.1.4 to 2.0.1.7 |
+
+## The classic formats
+
+These use only the 6507. All run in Stella, Gopher2600 and both browser players.
+
+| Format | ROM | Extra RAM | Harmony | Encore | UnoCart | PlusCart | 2600+ / 7800+ |
+|---|---|---|---|---|---|---|---|
+| 2K, 4K | 2K, 4K | None | Yes | Yes | Yes | Yes | Yes |
+| F8 | 8K | None | Yes | Yes | Yes | Yes | Yes |
+| F6 | 16K | None | Yes | Yes | Yes | Yes | Yes |
+| F4 | 32K | None | Yes, though some 32K files do not fit | Yes | Yes | Yes | Yes |
+| F8SC, F6SC, F4SC | 8K to 32K | 128 bytes | Yes | Yes | Yes | Yes | Yes |
+| FA | 12K | 256 bytes | Yes | Yes | Yes | Yes | Probably |
+| E7 | 16K | 2K | Yes | Yes | Yes | Yes | Unconfirmed |
+
+: Formats up to 32K.
+
+## The large formats
+
+| Format | ROM | Extra RAM | Harmony | Encore | UnoCart | PlusCart | 2600+ / 7800+ |
+|---|---|---|---|---|---|---|---|
+| EF | 64K | None | No | Yes | Yes | Yes | Yes |
+| EFSC | 64K | 128 bytes | No | Yes | Yes | Yes | Unconfirmed |
+| DF, DFSC | 128K | 128 bytes with SC | No | Yes | Yes | Yes | Unconfirmed |
+| BF, BFSC | 256K | 128 bytes with SC | No | Yes | Yes | Yes | Unconfirmed |
+| 3E+ | 64K | 32K | No | No | Yes | Yes | Unconfirmed |
+
+: Formats above 32K, other than 3E. The browser players do not run DF, BF or 3E+.
+
+## 3E by size
+
+3E is the RetroVerse house format (@sec-the-retroverse-pattern). Support stops at different sizes on different devices, so it has a table of its own.
+
+| 3E image | Harmony | Encore | UnoCart, DirtyHairy firmware | PlusCart, or UnoCart on UCA firmware | 2600+ | Stella | Gopher2600 | Browser players |
+|---|---|---|---|---|---|---|---|---|
+| Up to 32K ROM | Partial. The manual gives 4K of RAM as the limit | Partial. 32K ROM with 16K RAM tested; 32K RAM failed | Yes | Yes | Unconfirmed | Yes | Yes | Yes |
+| 64K ROM, 32K RAM | No | No on firmware 1.06 | Yes | Yes. This is its limit | Unconfirmed | Yes | Yes | Yes |
+| 128K ROM | No | No on firmware 1.06 | Yes by its source | No | Unconfirmed | Yes | Yes | Yes |
+| 256K ROM, 32K RAM | No | No on firmware 1.06 | Yes by its source. Not tested on hardware | No | Unconfirmed | Yes | No. It stops at 128K | Yes |
+
+: 3E support by image size.
+
+Two practical points come out of this.
+
+- Name the file with the `.3e` extension. Each device recognises 3E by a different pattern in the ROM, and some only look when the file is exactly 8K, 16K, 32K or 64K. The extension forces the format in Stella, Gopher2600, Harmony, UnoCart and PlusCart.
+- If PlusCart owners matter, the real limit is 64K of ROM with 32K of RAM. If Harmony owners matter, it is about 32K of ROM with 16K of RAM, on the Encore only.
+
+## The ARM formats
+
+These put a second processor in the cartridge.
+
+| Format | Harmony | Encore | UnoCart | PlusCart | 2600+ / 7800+ | Stella | Gopher2600 |
+|---|---|---|---|---|---|---|---|
+| DPC+ | Yes | Yes | Only after conversion | Only after conversion | Yes for physical cartridges, on firmware 2.0.1.4 or later | Yes | Yes |
+| CDFJ | Yes | Yes | No | Only after conversion | Yes, title by title | Yes | Yes |
+| CDFJ+ | Partial | Partial | No | Only after conversion | Partial, title by title | Yes | Yes |
+
+: ARM formats. "After conversion" means the game's author must build a separate file for that cartridge.
+
+## Flash cartridges in an Atari 2600+
+
+The 2600+ reads a cartridge once, when it starts. A flash cartridge's menu therefore cannot run. A Harmony works only in its single-game mode, loaded beforehand, and early reports needed replacement driver files for the common formats. PlusCart and UnoCart in a 2600+ are unconfirmed.
+
+## Add-ons
+
+| Add-on | Real console | Atari 2600+ | Stella | Gopher2600 |
+|---|---|---|---|---|
+| SaveKey, AtariVox memory | Yes, in the right-hand port | Partial. Saved scores are reported on firmware 2.0.1.6 and later | Yes | Yes |
+| AtariVox speech | Yes | Unconfirmed | Coming in 8.0 | Yes, through a desktop speech program |
+| Paddles | Yes | Yes, with fixes in firmware 2.0.1.4 | Yes | Yes |
+| Keypad | Yes | Reported not working in 2024. Current state unconfirmed | Yes | Yes |
+
+: Add-ons by device.
+
+## Safe choices
+
+These are the review's conclusions for a game that must run in as many places as possible.
+
+| You need | Use | Runs on |
+|---|---|---|
+| No extra RAM | 4K, or F8, F6, F4 as the game grows | Everything reviewed |
+| A little RAM | F8SC, F6SC or F4SC | Everything reviewed |
+| 2K of RAM | E7 | All four flash cartridges and all emulators. 2600+ unconfirmed |
+| Several K of RAM | 3E, kept to 32K of ROM and 16K of RAM or less | Encore, UnoCart, PlusCart, emulators. Not the original Harmony with certainty. 2600+ unconfirmed |
+| A very large ROM and little RAM | BFSC | Encore, UnoCart, PlusCart, Stella, Gopher2600. Not the browser players |
+
+: Recommended formats by need.
+
+Nothing above 32K with several K of RAM runs everywhere. That is the main finding, and it is why @sec-a-world-at-every-size treats 32K as a boundary.
+
+## Other traps the review found
+
+- **Television standard on the 2600+.** The console guesses whether a game is for American or European television, and its firmware carries a list of corrections for particular titles. A new game may come out at the wrong rate.
+- **Console revisions.** Late 2600s and some 7800s have picture chips that place objects slightly differently when a game uses timing tricks.
+- **RetroArch.** Its several Stella cores are of different ages. The oldest gained the newer formats only in mid 2026, and a player's copy may be older still.
+- **The RetroN 77.** Treat it as unconfirmed for every homebrew format.
+- **Where to check.** The Stella manual lists the formats it supports. AtariAge keeps a comparison of flash cartridges. Each flash cartridge's firmware has release notes. Check all three for the size you plan to ship.

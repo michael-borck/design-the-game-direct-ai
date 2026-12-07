@@ -2,7 +2,7 @@
 
 *Making Atari 2600 Games with AI, and Telling Whether They Are Any Good.*
 
-Status, 2026-12-06: complete first draft. All 27 chapters, preface and five appendices, about 86,000 words. About 100 `<!-- CHECK -->` comments mark facts to verify before release, most in chapters 9 to 12 and 27, which draw on the AI-drafted research notes. Registered with books-hq and book-publisher (key `game`, web-only). Repository: <https://github.com/michael-borck/design-the-game-direct-ai>.
+Status, 2026-12-07: complete first draft. All 30 chapters, preface and six appendices, about 103,000 words. About 110 `<!-- CHECK -->` comments mark facts to verify before release, most in chapters 9 to 12 and 30, which draw on the AI-drafted research notes. Registered with books-hq and book-publisher (key `game`, web-only). Repository: <https://github.com/michael-borck/design-the-game-direct-ai>.
 
 ## What it is
 
@@ -19,7 +19,8 @@ A web-first book for the Atari 2600 homebrew community about making games by dir
 - Cover: series layout with a wall of nine frames from our own cartridges, built by `tools/make_cover_art.py`. No commercial game art. (2026-12-07)
 - Chapter 4, Four Ways In, is the on-ramp: Cartwright and 8bitworkshop for the simplest start, a coding agent with dasm and Stella and then the lab kit for going deeper. Appendix E holds the dated tool list and install steps. The preface now names newcomers as readers. (Michael, 2026-12-07)
 - The preface says the RetroVerse games are used because the author owns the rights and knows their faults, not to advertise them, and says why the book stays on the 2600 and not a later machine or engine. (Michael, 2026-12-07)
-- Chapter 25, The World Outside the Cartridge, covers the extras around a game. Chapter 24's publishing section points to it. (Michael, 2026-12-07)
+- Chapter 28, The World Outside the Cartridge, covers the extras around a game. Chapter 27's publishing section points to it. (Michael, 2026-12-07)
+- Part IV leans the book toward open worlds with three chapters added on 2026-12-07: 16 A World at Every Size (what fits at 4K, 8K, 16K, 32K and above), 17 Story, Text and Sound (narration, cut scenes, music, speech), 18 Where the Game Will Be Played (consoles, the 2600+, flash cartridges, emulators, controllers, add-ons). Appendix F holds the dated compatibility table, condensed from `retroverse/atari-game-design/report-card-2026-12-06/compatibility.md`. The book does not try to list every way to play a 2600. (Michael, 2026-12-07)
 - Playtest kit in the book. 2600 only, no 7800.
 - Atari 2600 focus throughout. Wider ideas (the history of programming, AI slop research, spec- and test-driven development) appear only as a frame, and each one is shown through a 2600 example. (Michael, 2026-12-06)
 
@@ -29,6 +30,7 @@ A web-first book for the Atari 2600 homebrew community about making games by dir
 - E. Do not cite the Toner-Rodgers AI materials-discovery study from the slop notes; check its status (it is reported to have been withdrawn).
 - F. Chapter 4 and Appendix E name tools and versions as checked in December 2026. Their `<!-- CHECK -->` comments need a pass before release, and the appendix needs re-checking at each release.
 - H. Chapter 3's section "A route with no code and no AI" overlaps chapter 4's Cartwright route. Decide which keeps the detail.
+- I. Appendix F and chapters 16 and 18 rest on a review that tested nothing on hardware. Re-check at each release, and replace "unconfirmed" cells for the 2600+ when someone has tested.
 - G. The cover is not yet recorded in `_cover_mocks/complete-set-v1/manifest.json`, which `check_cover_collection.py` reads.
 
 ## Structure
@@ -38,10 +40,10 @@ A web-first book for the Atari 2600 homebrew community about making games by dir
 | I. Why the 2600 | 1 The Machine, 2 Standing on Shoulders, 3 Why the 2600 Suits Directing a Model, 4 Four Ways In |
 | II. The loop | 5 The Brief, 6 Directing the Model, 7 Checking the Model's Work, 8 Play and Diagnose |
 | III. Theory as diagnosis | 9 Game Theory on the 2600, 10 Design Theory That Fits in 4K, 11 Why the Hits Hit, 12 Why the Misses Missed |
-| IV. Open worlds | 13 Open Is a Feeling, 14 Seven Pillars and a Gate Graph, 15 The Illusion Toolkit, 16 The RetroVerse Pattern |
-| V. Case files | 17 Collateral to Long Haul, 18 Life as an Engine, 19 ELIZA as an Engine, 20 Six Cartridges One Journey, 21 Wake Diver, 22 Stella's Evolution, 23 Worlds That Teach |
-| VI. The scene | 24 A Studio of One, 25 The World Outside the Cartridge, 26 After the Awards, 27 New Filters for Quality |
-| Appendices | A Genre Cards, B Diagnosis Table, C Playtest Kit, D Provenance Card, E Tools and Setup |
+| IV. Open worlds | 13 Open Is a Feeling, 14 Seven Pillars and a Gate Graph, 15 The Illusion Toolkit, 16 A World at Every Size, 17 Story, Text and Sound, 18 Where the Game Will Be Played, 19 The RetroVerse Pattern |
+| V. Case files | 20 Collateral to Long Haul, 21 Life as an Engine, 22 ELIZA as an Engine, 23 Six Cartridges One Journey, 24 Wake Diver, 25 Stella's Evolution, 26 Worlds That Teach |
+| VI. The scene | 27 A Studio of One, 28 The World Outside the Cartridge, 29 After the Awards, 30 New Filters for Quality |
+| Appendices | A Genre Cards, B Diagnosis Table, C Playtest Kit, D Provenance Card, E Tools and Setup, F Where Each Format Runs |
 
 Each stub lists its draft notes and the files it draws on. Case files share one shape: what I asked for, what the model built, what the theory said was wrong, what I changed.
 

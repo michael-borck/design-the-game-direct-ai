@@ -1,0 +1,173 @@
+# A World at Every Size {#sec-a-world-at-every-size}
+
+> Count the memory your world must keep. Then pick the smallest cartridge that keeps it.
+
+@sec-illusion-toolkit ended with a table of cartridge sizes, one line each. This chapter takes that table a size at a time. For each size it says what shape of open world fits, what to spend the space on, what to leave out, and how many places the game will play.
+
+Read it with one fact in mind. The size printed on a cartridge is its ROM, and ROM is the last thing an open world runs out of. The first is RAM. The console has 128 bytes, and the stack and the display take a share before the world gets any. A world that changes has to remember the change somewhere.
+
+## Three budgets
+
+Every size below is a trade between three things.
+
+**ROM holds what never changes.** Room shapes, sprites, text, sound tables and code live here. More ROM buys variety: more kinds of room, more creatures, more words.
+
+**RAM holds what the player did.** Which doors are open, what was carried where, which rooms have been seen, where the dragon went. More RAM buys a world that stays changed.
+
+**Reach is how many people can play it.** A plain 4K game runs on every console, flash cartridge and emulator there is. Each step up in size or cleverness drops some of them. @sec-where-it-plays explains why, and @sec-format-compatibility has the table.
+
+A fourth budget sits outside the cartridge, and it is yours. Somebody has to make what fills the ROM. That limit arrives sooner than most people expect, and this chapter comes back to it at the end.
+
+## Count before you choose
+
+Before you pick a size, write down what the world must remember. Count it in bits. One open door is one bit. A room the player has visited is one bit. An object that can lie in any of 30 rooms needs five bits for the room, and more if its place inside the room matters.
+
+Here is a count for a small adventure, to show the method.
+
+| Thing to remember | How it is counted | Bytes |
+|---|---|---|
+| Player: room, x, y, item held | One byte each | 4 |
+| Six objects: room, x, y | Three bytes each | 18 |
+| Three creatures: room, x, y, state | Four bytes each | 12 |
+| 30 rooms visited | One bit each | 4 |
+| 12 gates open or shut | One bit each | 2 |
+| Timers, random seed, sound | | 8 |
+| Display and stack | | 30 |
+| **Total** | | **78** |
+
+: An example count. The display and stack figure is a guess to be measured, and yours will differ.
+
+That fits the console's own 128 bytes, with room to spare, so this world needs no extra RAM. If the count had come to 200, no amount of ROM would have helped. You would need a cartridge with RAM on it, or a smaller world, or a way to compute something you planned to store.
+
+Ask the model to make this count before it writes any code:
+
+```
+Before any code, list every piece of state this world must remember
+between frames and between rooms. For each one give the number of
+bits and say why it cannot be computed from something else. Add the
+display's and the stack's needs. Give me the total in bytes, and tell
+me what you would cut first if it had to fit in 128.
+```
+
+The last line matters. A model asked only for a total will give a comfortable one. Asked what it would cut, it shows you which parts of the world it thinks are optional, and you can disagree.
+
+## 4K: one idea, and no memory to spare
+
+4K is the size of *Adventure* and *Pitfall!*. It has the console's 128 bytes and nothing more. It runs everywhere, including the Atari 2600+, with no questions asked.
+
+**The shape.** Choose one of two worlds. The first is a generated world, where a short rule makes each screen from its number and nothing is stored. *Pitfall!* does this for 255 screens (@sec-illusion-toolkit). The second is a hand-built graph of about thirty rooms, as in *Adventure*, where a few objects move and the rooms themselves never change. A 4K cartridge does not have room for both.
+
+**Spend on.** One rule that makes the world feel like a place. Two or three things that move between rooms. A colour for each region.
+
+**Leave out.** Text beyond a line or two. A map screen. Rooms that remember what you did to them. A second kind of display, since each new one costs several hundred bytes.
+
+**From the case files.** *Stella Was Alone* is 4K and uses 87 of the 128 bytes of RAM. Its ten levels cost 73 bytes each, and the whole of its story text, with the font and the routine that draws it, costs between 650 and 850 bytes (@sec-story-text-and-sound). Those two numbers are the kind you need before you promise a world of a given size.
+
+**Tell the model.** "The world is a function of the room number. Store nothing about a room after the player leaves it." Or: "Thirty rooms as a table. The only state is where the objects and creatures are."
+
+## 8K: a generated world with made places in it
+
+8K is two 4K banks, and the scheme is called F8. With a Superchip on the cartridge (F8SC) it gains 128 bytes of RAM, which doubles what the console has. Both run on every device in the compatibility table, the 2600+ included.
+
+**The shape.** A generated world with hand-made rooms set into it. The rule makes the wilderness. You make the town, the gate, the landmark and the ending, and you place them by overriding a few room numbers. This is the cheapest way to get both size and places worth finding.
+
+**Spend on.** The second bank. Put the world's tables and one extra display in it: a map, a shop, or an inventory screen. Spend the Superchip's 128 bytes on memory of change. At one bit each, that is 1,024 things the world can remember: every door, every picked flower, every room seen.
+
+**Leave out.** Long text. More than two or three kinds of display. Anything that needs the two banks to talk to each other every frame, because a jump between banks costs time on every scanline it happens in.
+
+**A classic that did it.** *Raiders of the Lost Ark* and *E.T.* are both 8K. <!-- CHECK: ROM sizes of Raiders of the Lost Ark and E.T. (both believed 8K, F8) --> Both spent the second bank on more places and more items, and both ran into the limits of telling the player what those were for (@sec-why-the-misses-missed). The lesson for a new game is to spend part of 8K on clues, and not all of it on rooms.
+
+**Tell the model.** "Bank 0 holds the kernel and the frame. Bank 1 holds room data and the map screen. Never switch banks inside the visible picture."
+
+## 16K: a region is a kind of picture
+
+16K is four banks (F6, or F6SC with the Superchip). There is a second 16K format worth knowing, E7, which was Mattel's. It carries 2K of RAM, sixteen times the console's own. <!-- CHECK: E7 RAM layout (1K plus four 256-byte pages) and its M-Network origin -->
+
+**The shape.** Regions that look different because they are drawn differently. At 4K and 8K a region is a colour. At 16K it can be a kernel of its own: an overworld seen from above, a cave seen from the side, water with a moving surface. The player feels they have gone somewhere, because the rules of the picture changed.
+
+**Spend on.** One bank for each kind of region. The rooms of a region live in the bank with the kernel that draws them, so no bank switch happens while the picture is being drawn.
+
+**The E7 choice.** With 2K of RAM a world can hold a byte for every room of a 16 by 16 map and still have most of its memory left. That is enough for a world where things grow back, wear out or get moved by creatures while you are elsewhere. E7 runs on both kinds of Harmony cartridge, on the UnoCart and PlusCart and in every emulator in the table. On the Atari 2600+ it is unconfirmed (@sec-format-compatibility).
+
+**Leave out.** A simulation that runs for the whole world every frame. The 6507 is no faster with 16K than with 4K. Update one region a frame, or only the region the player is in.
+
+**A classic that did it.** *Solaris* is 16K, with a galactic map that opens onto space battles and planet surfaces. <!-- CHECK: Solaris ROM size (believed 16K, F6) --> Its scale comes from the two views, map and action, more than from the number of sectors.
+
+**Tell the model.** "Each region is one bank: its kernel, its rooms, its sprites. Crossing a region boundary is the only place the bank changes."
+
+## 32K: the last size that runs everywhere
+
+32K is eight banks (F4, or F4SC). It matters for a reason that has nothing to do with design. The original Harmony cartridge stops at 32K, and many players still own one. Above this size the audience starts to shrink.
+
+**The shape.** A full authored adventure: *Adventure* several times over, with a map screen, an inventory, a title, an ending and story cards. At 32K you can afford to write a world by hand and still generate the ground between its places.
+
+**Spend on.** Text, at last. A bank holds about 4,000 letters before packing, which is a short manual's worth (@sec-story-text-and-sound). An ending worth reaching. Music for each region.
+
+**The RAM problem.** F4SC still has only the Superchip's 128 bytes. A 32K world with a lot of ROM and little memory is a museum: large, and nothing in it moves. If the design needs per-room memory, the choices at this size are E7 at 16K, or a small 3E cartridge, which the Harmony's manual limits to 4K of RAM. <!-- CHECK: original Harmony 3E limits, from RetroVerse's December 2026 compatibility review -->
+
+**Leave out.** The temptation to fill it. Eight banks of hand-drawn rooms is months of work for one person, and a model will offer to do it in an afternoon.
+
+**Tell the model.** "Bank 7 is fixed and holds the frame and the bank calls. Give me a table of what is in each bank and how many bytes are free, and update it on every change."
+
+## 64K and above: the world remembers
+
+Above 32K the formats multiply and so do the caveats.
+
+| Format | ROM | Extra RAM | Reach |
+|---|---|---|---|
+| EF, EFSC | 64K | 128 bytes with SC | Encore, UnoCart, PlusCart, most emulators |
+| DF, DFSC | 128K | 128 bytes with SC | Encore, UnoCart, PlusCart; fewer emulators |
+| BF, BFSC | 256K | 128 bytes with SC | Encore, UnoCart, PlusCart; Stella and Gopher2600 |
+| 3E | Up to 512K | Up to 32K | Depends on size. See below |
+| 3E+ | 64K | 32K | UnoCart, PlusCart; not Harmony |
+| DPC+, CDFJ, CDFJ+ | 32K and up, with an ARM processor | 8K and up | Harmony, Stella and Gopher2600; physical cartridges on the 2600+ title by title |
+
+: The large formats. Reach is from RetroVerse's review of 6 December 2026 and will date. <!-- CHECK: every row against @sec-format-compatibility before print -->
+
+**The shape.** A world that remembers everything and has room to tell you about it. With 32K of RAM, every sector of a galaxy can hold its own prices, news and visitors. *Long Haul* is built on this: 256 quadrants made from a seed, 24 worlds written by hand, and news that grows stale with distance (@sec-collateral-to-long-haul).
+
+**Spend on.** RAM first. Then a full-screen picture or text display, which needs RAM to draw into. Then written content: cards, logs, endings.
+
+**The reach problem.** The RetroVerse house standard is 3E at 256K with 32K of RAM (@sec-the-retroverse-pattern). The December 2026 review found that it runs in Stella and in the browser players, and on an UnoCart with one of its two firmwares according to that firmware's source. It does not run on a PlusCart, which stops at 64K for this format, or on any Harmony. So the honest size for a 3E game that PlusCart owners can play is 64K of ROM with 32K of RAM. That is still a great deal of memory, and it is a design fact worth knowing before the world is drawn and not after.
+
+**The ARM formats.** DPC+ and CDFJ put a second processor in the cartridge. It can compute while the 6507 draws, which buys smoother pictures and bigger simulations. This book's case files avoid it, for two reasons. The game then depends on a chip the 1977 console never had, and the same file does not run across flash cartridges without conversion. Champ Games ships physical cartridges this way and lists the 2600+ firmware each one needs, which is the right way to do it.
+
+**Tell the model.** "State the target devices first. If the ROM passes 64K, stop and tell me which devices we have just lost."
+
+## The budget you run out of first
+
+At 4K the machine limits you. Somewhere past 32K the limit becomes your own time. A 256K cartridge holds more hand-made screens than one person will make in a year, and a model can fill it with rooms faster than anyone can play them.
+
+So size the world by what you can make and test. Three rules of thumb help.
+
+A room you have not walked through does not count. If you cannot play every room in an evening, the world is larger than your testing.
+
+Grow by region, and finish each one. A world of three finished regions beats one of nine half-made ones, and it can ship.
+
+Move up a size for a reason you can name. "I need 300 bytes of state and have 128" is a reason. "There is more room" is how a small good game becomes a large dull one.
+
+## Choosing a size
+
+| If the world needs | Smallest size that does it | You give up |
+|---|---|---|
+| One screen rule and no memory of rooms | 4K | Nothing |
+| A few hundred flags of memory | 8K with Superchip (F8SC) | Nothing |
+| Regions that are drawn differently | 16K (F6 or F6SC) | Nothing |
+| A byte of memory for every room | 16K as E7 | The 2600+ is unconfirmed |
+| A written adventure with text and music | 32K (F4 or F4SC) | Nothing |
+| Thousands of bytes of changing state | 3E at 64K with 32K RAM | Harmony owners, and some emulators |
+| The same, with a very large ROM | 3E at 128K or more | PlusCart owners too |
+| More processor time each frame | DPC+ or CDFJ | The pure 1977 machine, and most flash cartridges without conversion |
+
+: Sizes by need. "Nothing" means every device in @sec-format-compatibility runs it.
+
+## Diagnosis
+
+| What you notice | The cause | What to tell the model |
+|---|---|---|
+| "The world resets when I leave a room." | State was never budgeted, so nothing is stored | Count the state in bits. Fit it in the RAM you have, or move up to a size with RAM. |
+| "We moved to 32K and the game is no better." | ROM bought more of the same | Name what the new space is for before using it: a new kind of region, text, an ending. |
+| "It runs in Stella and nowhere else." | The size passed what the devices support | State target devices in the brief. Check the size against the compatibility table at each milestone. |
+| "The picture rolls when I cross into the cave." | A bank switch inside the visible frame | Switch banks only in the blank lines above and below the picture. Keep a region's data with its kernel. |
+| "There are 200 rooms and I remember four." | Content outran the author | Stop adding rooms. Finish one region and play all of it. |
+| "The big cartridge feels emptier than the small one." | ROM grew and RAM did not | Spend on memory of change before more places. |

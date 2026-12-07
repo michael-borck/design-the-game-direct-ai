@@ -40,28 +40,32 @@ book:
         - chapters/13-open-is-a-feeling.qmd
         - chapters/14-pillars-and-gates.qmd
         - chapters/15-illusion-toolkit.qmd
-        - chapters/16-the-retroverse-pattern.qmd
+        - chapters/16-a-world-at-every-size.qmd
+        - chapters/17-story-text-and-sound.qmd
+        - chapters/18-where-the-game-will-be-played.qmd
+        - chapters/19-the-retroverse-pattern.qmd
     - part: "Case files"
       chapters:
-        - chapters/17-collateral-to-long-haul.qmd
-        - chapters/18-life-as-an-engine.qmd
-        - chapters/19-eliza-as-an-engine.qmd
-        - chapters/20-deep-six.qmd
-        - chapters/21-wake-diver.qmd
-        - chapters/22-stellas-evolution.qmd
-        - chapters/23-worlds-that-teach.qmd
+        - chapters/20-collateral-to-long-haul.qmd
+        - chapters/21-life-as-an-engine.qmd
+        - chapters/22-eliza-as-an-engine.qmd
+        - chapters/23-deep-six.qmd
+        - chapters/24-wake-diver.qmd
+        - chapters/25-stellas-evolution.qmd
+        - chapters/26-worlds-that-teach.qmd
     - part: "The scene"
       chapters:
-        - chapters/24-a-studio-of-one.qmd
-        - chapters/25-the-world-outside-the-cartridge.qmd
-        - chapters/26-after-the-awards.qmd
-        - chapters/27-new-filters.qmd
+        - chapters/27-a-studio-of-one.qmd
+        - chapters/28-the-world-outside-the-cartridge.qmd
+        - chapters/29-after-the-awards.qmd
+        - chapters/30-new-filters.qmd
   appendices:
     - appendices/a-genre-cards.qmd
     - appendices/b-diagnosis-table.qmd
     - appendices/c-playtest-kit.qmd
     - appendices/d-provenance-card.qmd
     - appendices/e-tools-and-setup.qmd
+    - appendices/f-where-each-format-runs.qmd
     - acknowledgments.qmd
     - about-author.qmd
   other-links:

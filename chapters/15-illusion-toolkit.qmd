@@ -157,6 +157,8 @@ Two more fakes are worth knowing. Day and night are partly possible, because pal
 
 ## Which cartridge buys what
 
+This section is the short version. @sec-a-world-at-every-size takes each size in turn, and @sec-format-compatibility lists where each format runs.
+
 Cartridge size decides which pillars you can afford, though ROM is rarely the first limit. ROM buys variety. RAM buys memory of change. An ARM coprocessor buys processor time for systems and display. An open world usually runs out of RAM first, then display time, and only then ROM.
 
 | Size | Common schemes | Extra RAM | Open-world approach |

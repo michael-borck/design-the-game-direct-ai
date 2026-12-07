@@ -1,0 +1,159 @@
+# Story, Text and Sound {#sec-story-text-and-sound}
+
+> A line of text at the right moment does more than a page of it. So does a single note.
+
+An open world wants to be about something. On a modern machine the story arrives through voices, cut scenes and an orchestra. The 2600 has a few hundred bytes for words and two sound channels that cannot hold a tune in every key. This chapter is about telling a story with those, and about deciding how much of the story belongs on the cartridge at all.
+
+It covers four things in turn: where a story can live, words on the screen, cut scenes, and sound. Speech, through an AtariVox, comes last because few players have one.
+
+## Where the story lives
+
+@sec-design-theory sorted story by where it sits: in the manual and on the box, in the space of the world, and in what happens when the rules run. A fourth place is the screen itself, between stretches of play. That is narration in the plain sense. A card of text comes up, or a short scene plays, and the game goes on.
+
+Narration is the dearest of the four in ROM and the one players skip soonest. It is also the only one that can say something exact. A dark room can make a player uneasy. It cannot tell them that the lighthouse keeper was their brother. So the working rule is to let the world carry the mood and keep the words for the facts that nothing else can carry.
+
+*Stella's Evolution* made this choice in its decision log, and the entry is a good model. The question was how the story reaches the player. The options were text screens between levels, a world with no text at all, a hybrid that starts small and grows through the series, and a story told only in a booklet. The log chose the hybrid, and set a number: the 4K game's "five key narrative moments" are "its entire text budget". The manual carries the longer telling, and @sec-outside-the-cartridge covers that side.
+
+## What words cost
+
+The 2600 has no text mode. Every letter is a small picture drawn by the same hardware that draws sprites. That gives two costs.
+
+**The routine and the font.** Before the first word appears, the cartridge needs a font and a routine to draw it. In *Stella Was Alone* the text routine, a font of letters three dots wide and five tall, and the five lines of script came to between 650 and 850 bytes together, when a level cost 73. Text was worth nine or ten levels. The log weighed exactly that, and ruled that "levels win any remaining space fight".
+
+**The letters.** Stored plainly, a letter is a byte. A 4K bank filled with nothing but text holds about 4,000 letters, or 700 words. This paragraph and the one before it would take a tenth of a cartridge.
+
+How much fits on screen depends on the routine. A common one uses the trick that draws a six-digit score, which gives a strip 48 dots wide and about twelve small letters to a line. <!-- CHECK: twelve characters per line for a 48-dot text strip with a 3-dot font --> The lab kit draws 24 letters to a line across 96 dots, and its help pages are seven lines long (@sec-the-retroverse-pattern). Seven lines of 24 is 168 letters, about thirty words. That is one page on the best text display in the case files, and a writer should feel how small it is.
+
+Three ways to make words cheaper are worth knowing, in order of effort.
+
+- **Write less.** "STELLA WAS ALONE." is three words and the whole of a screen. Short lines are also the ones players read.
+- **Reuse words.** Store each word once and build sentences from word numbers. *Please Go On* gives each of its books a list of up to 112 words, and every sentence in the game is made from that list (@sec-eliza-as-an-engine). A reply then costs a byte a word.
+- **Pack the letters.** Twenty-six letters and a few marks fit in five bits, which saves three bytes in eight. Ask the model for this only when the text is final, because packed text is hard to edit by hand.
+
+## Cut scenes
+
+A cut scene is any moment where the player stops playing and watches. The 2600 can do four kinds, and they differ a great deal in cost.
+
+| Kind | What the player sees | What it costs |
+|---|---|---|
+| Title card | The game's name and one picture | A picture and sometimes its own display routine. Seen every time |
+| Text card | A line or a few lines on a plain screen, between stretches of play | The text routine, once, then a byte or less a letter |
+| Still with a caption | A picture with a line under it | A picture each time. The dearest kind |
+| Scene in the game's own picture | The usual screen, with the stick switched off, while the figures move by a script | A short table of moves. The cheapest kind |
+
+: Four kinds of cut scene.
+
+The fourth kind is the one to reach for first. The game already knows how to draw its world and move its figures. A scene is then a list of steps, each a few bytes: walk left for 40 frames, wait 30, drop the lamp, turn the sky red. Nothing new has to be drawn. A stranger walking into the room and out again, with one line of text under the picture, can carry more than a full-screen card, because it happens in the place the player has been standing.
+
+*The Deep Six* uses a still at each end of a cartridge to join six games into one trip. The last screen of one cartridge is the first screen of the next, with the same colours and shapes (@sec-deep-six). It costs one picture a cartridge and no words.
+
+### Rules for scenes
+
+**Let the player skip.** A button press ends any scene. The second time through a game, a scene that cannot be skipped is a delay.
+
+**Keep them short.** Ten seconds is long on this machine. A text card can stay until the button is pressed, so a slow reader is not rushed.
+
+**Place them at turns in the story.** *Stella Was Alone* shows a card before levels 1, 2, 3 and 6 and at the ending, and nowhere else. Its level table marks every other level as "no narration, straight into play". A card before every level would have made each one matter less.
+
+**Never put a rule only in a scene.** If the player must know that fire hurts, the first room teaches it. A skipped scene must cost the player story and nothing else.
+
+**Share memory with play.** A scene and the game never run in the same frame, so they can use the same bytes of RAM for different things. *Stella's Evolution* met a shortage of RAM in its second game and recorded this as the fix. On a machine with 128 bytes it is often what makes a text screen possible at all.
+
+### Scenes in an open world
+
+A level game knows what the player has just done. An open world does not, because the player may arrive anywhere in any order. That changes how narration is written.
+
+Tie each scene to a place or an event. A card plays when the player first enters the mine, or first holds the key. It needs one bit of memory to say it has played.
+
+Make each card stand alone. It cannot assume the player saw the one before. Three cards that each make sense alone are worth more than a chapter that must be read in order.
+
+Let the main story wait. In the RetroVerse pattern the story is a line of six to eight places, to follow now, later or never (@sec-the-retroverse-pattern). Each place has its scene. Nothing else in the world stops while the player ignores it.
+
+Use what the player finds. A torn log, a sign, a grave. *Long Haul*'s first story step is a dealer with a lost cartographer's log. Found text is narration the player chose to read, and they read it more closely for that.
+
+### Decks of cards
+
+When a game has many short scenes, treat them as a deck. *Collateral* has 27 cards and ten endings across four story lines. Each card is a small picture, three lines of words and two answers. Because the cards are data, a program can check them: the build plays the game with a captain for each story line and stops if any card is never shown or any ending never reached (@sec-collateral-to-long-haul).
+
+That check is the main reason to keep narration as data. Text scattered through the code cannot be counted, proofread or tested. Text in one file can be all three, and a model can be asked to keep it there.
+
+## Story at each size
+
+This follows the sizes in @sec-a-world-at-every-size.
+
+| Size | Narration that fits |
+|---|---|
+| 4K | A title and up to five one-line cards. Scenes in the game's own picture. The rest in the manual |
+| 8K | A card for each region or act. A title tune. A short ending scene |
+| 16K | A text screen with several lines. A found log or two in each region |
+| 32K | A bank of text, about 700 words plain and more when packed. Scenes with captions. Several endings |
+| 64K and up, with RAM | Decks of cards with pictures. A log the player can read back. Text that changes with what the player did |
+
+: Narration by cartridge size. These are starting points, to be measured in your own build.
+
+## Sound
+
+The console has two sound channels. Each has a volume, a kind of tone, and a pitch chosen from 32 steps. The steps do not fall on a musical scale, so most notes are a little sharp or flat, and a melody has to be written around the few that sound right together (@sec-the-machine). The Deep Six's engine notes put the consequence in one line: a pure tone on this chip cannot be moved to another key and stay in tune.
+
+That limit is real, and it also helps. A tune made from five or six notes is easy to remember, and there is no room to write a bad long one.
+
+### What sound is for
+
+In a game with little text, sound does much of the telling. It has five jobs, and a small game should fill them in this order.
+
+1. **Confirm.** A short sound when a thing is picked up, a door opens or a shot lands. Without it the player doubts the game.
+2. **Warn.** A sound before the danger, so a death feels fair.
+3. **Place.** A different drone or pattern for each region. The player knows where they are with their eyes shut.
+4. **Guide.** A sound that changes as the goal gets nearer. *Mountain King* hides its prize and plays music that grows louder near it (@sec-illusion-toolkit). That is wayfinding at no cost in screen space.
+5. **Reward.** A phrase of melody when something is won. *Pitfall II* goes further and changes the mood of its music with the player's fortunes. <!-- CHECK: Pitfall II's music changes on treasure and on injury, and uses the DPC chip's extra voices -->
+
+### Two channels, shared
+
+The usual split gives one channel to effects and the other to a pattern or tune. *The Deep Six* does this. Its effects come from a table of five bytes each: the tone, the starting pitch, how the pitch moves each frame, the length and a priority. Its second channel steps through a 16-note pattern. *Collateral* has seven effects on one channel, and its log is plain about what they are: "They are cues, not tunes."
+
+Sound can carry state as well. In *Stella Was Alone* the tune on the second channel plays twice as fast when time is short. The player hears the pressure before they look for a clock, and the screen needs no timer.
+
+### Directing a model on sound
+
+A model cannot hear, and neither can the headless emulator that checks its frames. So sound needs a check of its own.
+
+Ask for a preview you can listen to away from the cartridge. *Stella Was Alone* has `make preview`, which renders the tune to a sound file at both speeds. *The Deep Six* lists the same tool in its test plan. You hear the tune in seconds, before any 6502 is written, and judge it yourself. No test can do that part.
+
+Ask for the notes as data. A tune is then a table of pitch and length that you can read, change and count in bytes.
+
+Say which job each sound does. "A pickup sound" gets you a generic blip. "A rising two-note sound, under a quarter of a second, that cannot be mistaken for the warning" gets you something you can test by ear.
+
+```
+Sound plan for this game. Channel 0 is effects, channel 1 is the
+region pattern. List every sound, the job it does (confirm, warn,
+place, guide or reward), its length in frames and its bytes. Use only
+pitches that are in tune with each other on the TIA, and say which
+ones you chose. Write a script that renders each sound to a WAV file
+so I can listen before anything goes in the ROM.
+```
+
+TIATracker is the tool most of the scene uses to write 2600 music by hand, and it is worth knowing if music matters to your game. <!-- CHECK: TIATracker's author (Andre Wichmann) and current availability -->
+
+## Speech
+
+The AtariVox is a small box for the right-hand controller port with a speech chip and a memory chip in it. A cartridge sends it sound codes and it speaks. <!-- CHECK: AtariVox design (Richard Hutchinson), SpeakJet chip, sold by AtariAge --> It can make a 2600 game narrate aloud.
+
+Two facts decide how to use it. Few players own one, and it takes the second controller port. So speech is an extra. The game must be complete in silence, and the cartridge must check whether the device is there.
+
+*Please Go On* plans for it and has not built it. The plan is worth copying. Every word the game can say is known when the cartridge is built, so each is stored ready as the chip's codes, and nothing has to be worked out from spelling while the game runs. One voice setting for each character makes the librarian sound unlike the witnesses.
+
+Speech in emulators is changing. Gopher2600 speaks through a desktop speech program, and Stella's unreleased next version adds speech of its own (@sec-format-compatibility). Until those are common, a browser page can read the reply from the game's memory and speak it, which is what the *Spell Caster* page does.
+
+## Diagnosis
+
+| What you notice | The cause | What to tell the model |
+|---|---|---|
+| "I skipped the story and then did not know what to do." | A rule was taught only in a scene | Teach every rule in play, in the first room. Scenes carry story only. |
+| "The intro plays every time I die." | No skip, and no memory of having shown it | Any button ends a scene. Show the opening once a session. |
+| "The text is too small to read on a television." | A font chosen on a monitor | Mock the screen at the 2600's proportions and view it across a room. Fewer, larger letters. |
+| "There is a story but I met it in the wrong order." | Cards written as a sequence in a world with no order | Tie each card to a place or event, and make each one stand alone. |
+| "The words used up the space for levels." | Text was never budgeted | Give text a byte budget in the brief. Move the long telling to the manual. |
+| "The music is out of tune." | Notes chosen as if the chip had a scale | List the pitches that are in tune together and write only with those. |
+| "I cannot tell the pickup sound from the warning." | Sounds made without jobs | Name the job of each sound. Make warn and confirm differ in direction and length. |
+| "The tune stops whenever I fire." | Effects and music share a channel with no rule | Effects take channel 0. The tune keeps channel 1 and never yields. |
+| "It only makes sense with the speech box." | An add-on carried something essential | The game must be whole without it. Speech repeats what the screen says. |
