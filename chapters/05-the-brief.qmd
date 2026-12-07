@@ -14,6 +14,8 @@ Each step is written for a reader who was not there for the step before. The Col
 
 That is the brief's real reader. You will talk to the model across many sessions. Each new session starts empty. Sometimes a different model does the coding. The brief and the log are what carry the design from one to the next, so they have to make sense with no chat history behind them.
 
+*Speak Software* gives this a test in its chapter "Say What You Mean": hand the document alone to a fresh agent that has never seen your conversation, and see whether what comes back is something you would accept. A brief for a game should pass the same test. Two other habits from the series belong here. *Conversation, Not Delegation* argues for thinking first and bringing the model in afterwards, which is the reason the brief comes before the first prompt. *The Human Edge* treats briefing as what you would do for a colleague, with the context a colleague would need.
+
 *The Deep Six*, a series of six 4K games, shows the fuller version of this chain. Its `docs` folder holds a concept note, a feasibility review, a series bible, an engine spec, a verification spec and a handoff brief addressed "For whoever writes the code, person or model." Six games needed that much paper. A single cartridge needs one brief to start.
 
 ## Start from a genre card

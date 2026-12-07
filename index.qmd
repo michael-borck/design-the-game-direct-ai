@@ -40,4 +40,6 @@ Anyone with an idea for a game and the patience to play it until it is good. You
 
 It is also for Atari 2600 homebrew developers, whether you write every cycle by hand, use a visual tool or direct a model, and for anyone in the scene who wants to talk about why a game works.
 
-The book belongs to a series with a trunk: *Conversation, Not Delegation* for method and *The Human Edge* for professional judgement. This book is the branch for making games. It applies the same habits of briefing, checking and keeping a person in the loop to a 2600 cartridge. You do not need the trunk books to read it.
+The book belongs to a series with a trunk: *Conversation, Not Delegation* for method and *The Human Edge* for professional judgement. This book is the branch for making games. It applies the same habits of briefing, checking and keeping a person in the loop to a 2600 cartridge.
+
+Its nearest relative is *Speak Software*, which teaches the same way of working for ordinary software, to readers who will never write code by hand. That book has the general method and this one has a single small machine to try it on. You do not need any of the three to read this book. Where a chapter here leans on an idea one of them treats at length, it says so, and each is worth reading for the part this book only touches.

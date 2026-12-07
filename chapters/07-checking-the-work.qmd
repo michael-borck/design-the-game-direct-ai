@@ -6,6 +6,8 @@ In *Undercut*, one of the six cartridges of *The Deep Six*, a grub crawls throug
 
 A check found it. The check played the same inputs into the cartridge and into a Python copy of the rules, and stopped on the first frame where the two disagreed. This chapter is about building checks like that one, and about the second kind of check, simulation, that answers design questions before anyone plays.
 
+The habit behind it is general, and two books in this series give it room. *Speak Software* has a chapter called "Trust, Then Verify", whose rule is that you may accept the model's account of what it did as a hypothesis, and that verifying is the separate act of running the thing and seeing. Its chapter "The Demo Illusion" explains why one working run proves little: a demo is one path, walked once, by someone who knows where to step. *The Human Edge* opens on the same warning, that fluent is not the same as correct. On the 2600 the lesson comes with a number attached, 262 lines, which is one reason the machine is a good place to learn it.
+
 ## Three kinds of check
 
 @sec-why-the-2600-suits-ai made the case that English is ambiguous and that specs and tests are how software has always settled ambiguity. A model will take "make the grub chase the digger" and build something. Whether it built what you meant is a separate question, and a model's confidence tells you nothing about the answer. A model's code reads as fluently when it is wrong as when it is right.

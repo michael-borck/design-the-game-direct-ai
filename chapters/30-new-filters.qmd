@@ -20,6 +20,8 @@ Simon Willison, a software developer, is credited with popularising "slop" for u
 
 On the 2600 this gives a usable rule. A game is slop when it was generated, not played, and posted anyway. The tool alone does not decide it. A model-written game that was briefed, checked and played by other people is not slop, and a hand-coded game nobody tested puts the same cost on its players as one that is. The cost lands where Furze says it does: on the forum readers, reviewers and judges who download it and find out.
 
+*Speak Software* reaches the same place from the side of ordinary software. Its chapter "The Slop Question" declines to pick between reviewing every line and reviewing none, and asks how much damage a mistake could do, then matches the care to that. A game is a low-stakes thing to get wrong, which is why it is a good place to practise, and why the test here is play and not line-by-line review.
+
 ### The fluency fallacy
 
 People take smooth things for good things. Psychologists call it processing fluency: what is easy to read tends to be judged truer and better. <!-- CHECK: Alter and Oppenheimer's review of processing fluency, via the AI slop research notes --> Edward Tufte made a similar charge against slide software, which made weak reasoning look organised. <!-- CHECK: Tufte, The Cognitive Style of PowerPoint --> The research notes report a study in which readers who were not experts rated poems written by a model above poems by famous poets, and could not tell which was which. <!-- CHECK: Porter and Machery, Scientific Reports, AI poetry study and its figures -->
@@ -31,6 +33,8 @@ A 2600 release has its own fluent surface: a manual with a backstory, a box in t
 The research on AI and work keeps finding the same pattern. Tools raise the floor most for the people who started lowest. In one experiment with professional writing tasks, people using a model finished faster and were rated higher, and the gap between weaker and stronger writers narrowed. <!-- CHECK: Noy and Zhang, Science, writing experiment and figures --> In a study of customer support agents, novices gained far more than veterans. <!-- CHECK: Brynjolfsson, Li and Raymond, QJE --> A field experiment with management consultants found the same lift for the bottom half, inside the range of tasks the model handled well. <!-- CHECK: Dell'Acqua et al., BCG experiment and figures -->
 
 The 2600 version is plain to see. A newcomer's first game was often a square that moved, with a flickering score and no sound. Now a first game can arrive with a title screen, music, a stable 262 lines and a scrolling world. The middle of the field has moved up. That is good for players and hard on judges, because "it runs and it looks finished" no longer separates anything. The best work now has to clear a higher bar to stand out, and the filters have to be able to see the bar.
+
+This is the argument of the whole series in one small field. *The Human Edge* starts from it: when everyone has the same tools, generic competence is the baseline, and judgement is what is left to tell work apart. *Speak Software* calls that judgement taste, and asks for it in writing, as positions a reasonable person could argue with. A game maker's version is the decision log and the playtest notes.
 
 ## Filters that can be checked
 

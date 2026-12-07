@@ -28,6 +28,8 @@ The Deep Six's log states the rule that keeps all this trustworthy in one line: 
 
 That is what makes the log a memory. It tells the next session what is true now, and also what was tried, what was turned down, and what reason would have to change before the question is worth reopening.
 
+The log is one of two records, and the other is version control. *Speak Software* calls version control the flight recorder: it keeps every state the work has been in and the way back to each one, so a bold change costs nothing to try. The decision log keeps what version control cannot, which is why each choice was made and who made it. Keep both. *Conversation, Not Delegation* names the working pattern underneath, a loop of question, correction and evidence in which the person stays able to explain the result.
+
 ## Start every session by reading it
 
 The instruction in the log's header is the most useful habit in this book, and the cheapest. Begin each session by asking the model to read the log and the spec, then say back what it found.
