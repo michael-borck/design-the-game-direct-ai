@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Making Atari 2600 homebrew games by directing an AI model, with game theory as the language for judging and fixing them. Open worlds are the focus; the RetroVerse cartridges are the case files.">
+<meta name="description" content="Making Atari 2600 homebrew games by directing an AI model, with game theory and design theory as the language for judging and fixing them. Open worlds are the focus; the RetroVerse cartridges are the case files.">
 
-<title>4&nbsp; The Brief – Design the Game, Direct the AI</title>
+<title>22&nbsp; ELIZA as an Engine – Design the Game, Direct the AI</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -37,8 +37,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../chapters/05-directing-the-model.html" rel="next">
-<link href="../chapters/03-why-the-2600-suits-ai.html" rel="prev">
+<link href="../chapters/23-deep-six.html" rel="next">
+<link href="../chapters/21-life-as-an-engine.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -256,7 +256,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/04-the-brief.html">The loop</a></li><li class="breadcrumb-item"><a href="../chapters/04-the-brief.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The Brief</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/20-collateral-to-long-haul.html">Case files</a></li><li class="breadcrumb-item"><a href="../chapters/22-eliza-as-an-engine.html"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">ELIZA as an Engine</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -324,6 +324,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Why the 2600 Suits Directing a Model</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-four-ways-in.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Four Ways In</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -337,26 +343,26 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/04-the-brief.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The Brief</span></span></a>
+  <a href="../chapters/05-the-brief.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Brief</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/05-directing-the-model.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Directing the Model</span></span></a>
+  <a href="../chapters/06-directing-the-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Directing the Model</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/06-checking-the-work.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Checking the Model’s Work</span></span></a>
+  <a href="../chapters/07-checking-the-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Checking the Model’s Work</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/07-play-and-diagnose.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Play and Diagnose</span></span></a>
+  <a href="../chapters/08-play-and-diagnose.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Play and Diagnose</span></span></a>
   </div>
 </li>
       </ul>
@@ -372,26 +378,26 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/08-game-theory-on-the-2600.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Game Theory on the 2600</span></span></a>
+  <a href="../chapters/09-game-theory-on-the-2600.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Game Theory on the 2600</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/09-design-theory.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Design Theory That Fits in 4K</span></span></a>
+  <a href="../chapters/10-design-theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Design Theory That Fits in 4K</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/10-why-the-hits-hit.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Why the Hits Hit</span></span></a>
+  <a href="../chapters/11-why-the-hits-hit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Why the Hits Hit</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/11-why-the-misses-missed.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Why the Misses Missed</span></span></a>
+  <a href="../chapters/12-why-the-misses-missed.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Why the Misses Missed</span></span></a>
   </div>
 </li>
       </ul>
@@ -407,26 +413,44 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/12-open-is-a-feeling.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Open Is a Feeling</span></span></a>
+  <a href="../chapters/13-open-is-a-feeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Open Is a Feeling</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/13-pillars-and-gates.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Seven Pillars and a Gate Graph</span></span></a>
+  <a href="../chapters/14-pillars-and-gates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Seven Pillars and a Gate Graph</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/14-illusion-toolkit.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">The Illusion Toolkit</span></span></a>
+  <a href="../chapters/15-illusion-toolkit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The Illusion Toolkit</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/15-the-retroverse-pattern.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">The RetroVerse Pattern</span></span></a>
+  <a href="../chapters/16-a-world-at-every-size.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">A World at Every Size</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-story-text-and-sound.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Story, Text and Sound</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-where-the-game-will-be-played.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Where the Game Will Be Played</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-the-retroverse-pattern.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">The RetroVerse Pattern</span></span></a>
   </div>
 </li>
       </ul>
@@ -442,44 +466,44 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/16-collateral-to-long-haul.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Collateral to Long Haul</span></span></a>
+  <a href="../chapters/20-collateral-to-long-haul.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Collateral to Long Haul</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/17-life-as-an-engine.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Life as an Engine</span></span></a>
+  <a href="../chapters/21-life-as-an-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Life as an Engine</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/18-eliza-as-an-engine.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">ELIZA as an Engine</span></span></a>
+  <a href="../chapters/22-eliza-as-an-engine.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">ELIZA as an Engine</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/19-deep-six.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Six Cartridges, One Journey</span></span></a>
+  <a href="../chapters/23-deep-six.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Six Cartridges, One Journey</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/20-wake-diver.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Wake Diver</span></span></a>
+  <a href="../chapters/24-wake-diver.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Wake Diver</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/21-stellas-evolution.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Stella’s Evolution</span></span></a>
+  <a href="../chapters/25-stellas-evolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Stella’s Evolution</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/22-worlds-that-teach.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Worlds That Teach</span></span></a>
+  <a href="../chapters/26-worlds-that-teach.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Worlds That Teach</span></span></a>
   </div>
 </li>
       </ul>
@@ -495,20 +519,26 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/23-a-studio-of-one.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">A Studio of One</span></span></a>
+  <a href="../chapters/27-a-studio-of-one.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">A Studio of One</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/24-after-the-awards.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">After the Awards</span></span></a>
+  <a href="../chapters/28-the-world-outside-the-cartridge.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">The World Outside the Cartridge</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/25-new-filters.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">New Filters for Quality</span></span></a>
+  <a href="../chapters/29-after-the-awards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">After the Awards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/30-new-filters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">New Filters for Quality</span></span></a>
   </div>
 </li>
       </ul>
@@ -548,6 +578,18 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../appendices/e-tools-and-setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Tools and Setup</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-where-each-format-runs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Where Each Format Runs</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../acknowledgments.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Acknowledgments</span></a>
   </div>
@@ -570,21 +612,24 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#where-the-brief-sits" id="toc-where-the-brief-sits" class="nav-link active" data-scroll-target="#where-the-brief-sits"><span class="header-section-number">4.1</span> Where the brief sits</a></li>
-  <li><a href="#start-from-a-genre-card" id="toc-start-from-a-genre-card" class="nav-link" data-scroll-target="#start-from-a-genre-card"><span class="header-section-number">4.2</span> Start from a genre card</a></li>
-  <li><a href="#what-a-brief-must-contain" id="toc-what-a-brief-must-contain" class="nav-link" data-scroll-target="#what-a-brief-must-contain"><span class="header-section-number">4.3</span> What a brief must contain</a>
+  <li><a href="#what-was-asked-for" id="toc-what-was-asked-for" class="nav-link active" data-scroll-target="#what-was-asked-for"><span class="header-section-number">22.1</span> What was asked for</a>
   <ul class="collapse">
-  <li><a href="#the-game-in-a-paragraph" id="toc-the-game-in-a-paragraph" class="nav-link" data-scroll-target="#the-game-in-a-paragraph"><span class="header-section-number">4.3.1</span> The game in a paragraph</a></li>
-  <li><a href="#what-is-settled-and-why" id="toc-what-is-settled-and-why" class="nav-link" data-scroll-target="#what-is-settled-and-why"><span class="header-section-number">4.3.2</span> What is settled, and why</a></li>
-  <li><a href="#what-exists-already" id="toc-what-exists-already" class="nav-link" data-scroll-target="#what-exists-already"><span class="header-section-number">4.3.3</span> What exists already</a></li>
-  <li><a href="#how-to-prove-it-works" id="toc-how-to-prove-it-works" class="nav-link" data-scroll-target="#how-to-prove-it-works"><span class="header-section-number">4.3.4</span> How to prove it works</a></li>
-  <li><a href="#open-questions-and-the-next-step" id="toc-open-questions-and-the-next-step" class="nav-link" data-scroll-target="#open-questions-and-the-next-step"><span class="header-section-number">4.3.5</span> Open questions and the next step</a></li>
+  <li><a href="#why-a-limited-engine-makes-a-good-witness" id="toc-why-a-limited-engine-makes-a-good-witness" class="nav-link" data-scroll-target="#why-a-limited-engine-makes-a-good-witness"><span class="header-section-number">22.1.1</span> Why a limited engine makes a good witness</a></li>
   </ul></li>
-  <li><a href="#the-constraint-is-part-of-the-spec" id="toc-the-constraint-is-part-of-the-spec" class="nav-link" data-scroll-target="#the-constraint-is-part-of-the-spec"><span class="header-section-number">4.4</span> The constraint is part of the spec</a></li>
-  <li><a href="#what-to-leave-out" id="toc-what-to-leave-out" class="nav-link" data-scroll-target="#what-to-leave-out"><span class="header-section-number">4.5</span> What to leave out</a></li>
-  <li><a href="#a-worked-example-collateral" id="toc-a-worked-example-collateral" class="nav-link" data-scroll-target="#a-worked-example-collateral"><span class="header-section-number">4.6</span> A worked example: Collateral</a></li>
-  <li><a href="#when-the-brief-goes-stale" id="toc-when-the-brief-goes-stale" class="nav-link" data-scroll-target="#when-the-brief-goes-stale"><span class="header-section-number">4.7</span> When the brief goes stale</a></li>
-  <li><a href="#checklist" id="toc-checklist" class="nav-link" data-scroll-target="#checklist"><span class="header-section-number">4.8</span> Checklist</a></li>
+  <li><a href="#what-the-model-built" id="toc-what-the-model-built" class="nav-link" data-scroll-target="#what-the-model-built"><span class="header-section-number">22.2</span> What the model built</a>
+  <ul class="collapse">
+  <li><a href="#making-text-work-on-a-2600" id="toc-making-text-work-on-a-2600" class="nav-link" data-scroll-target="#making-text-work-on-a-2600"><span class="header-section-number">22.2.1</span> Making text work on a 2600</a></li>
+  </ul></li>
+  <li><a href="#what-the-theory-said-was-wrong" id="toc-what-the-theory-said-was-wrong" class="nav-link" data-scroll-target="#what-the-theory-said-was-wrong"><span class="header-section-number">22.3</span> What the theory said was wrong</a>
+  <ul class="collapse">
+  <li><a href="#decision-21-the-words-a-player-reaches-for" id="toc-decision-21-the-words-a-player-reaches-for" class="nav-link" data-scroll-target="#decision-21-the-words-a-player-reaches-for"><span class="header-section-number">22.3.1</span> Decision 21: the words a player reaches for</a></li>
+  <li><a href="#decision-29-an-answer-to-the-first-question" id="toc-decision-29-an-answer-to-the-first-question" class="nav-link" data-scroll-target="#decision-29-an-answer-to-the-first-question"><span class="header-section-number">22.3.2</span> Decision 29: an answer to the first question</a></li>
+  <li><a href="#decision-20-a-number-nobody-could-see" id="toc-decision-20-a-number-nobody-could-see" class="nav-link" data-scroll-target="#decision-20-a-number-nobody-could-see"><span class="header-section-number">22.3.3</span> Decision 20: a number nobody could see</a></li>
+  <li><a href="#decision-26-one-stray-word" id="toc-decision-26-one-stray-word" class="nav-link" data-scroll-target="#decision-26-one-stray-word"><span class="header-section-number">22.3.4</span> Decision 26: one stray word</a></li>
+  </ul></li>
+  <li><a href="#what-changed" id="toc-what-changed" class="nav-link" data-scroll-target="#what-changed"><span class="header-section-number">22.4</span> What changed</a></li>
+  <li><a href="#what-to-carry-forward" id="toc-what-to-carry-forward" class="nav-link" data-scroll-target="#what-to-carry-forward"><span class="header-section-number">22.5</span> What to carry forward</a></li>
+  <li><a href="#diagnosis" id="toc-diagnosis" class="nav-link" data-scroll-target="#diagnosis"><span class="header-section-number">22.6</span> Diagnosis</a></li>
   </ul>
 <div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://2600.retroverse.studio/"><i class="bi bi-globe2"></i>RetroVerse 2600</a></li><li><a href="https://books.borck.education"><i class="bi bi-collection"></i>All Books</a></li></ul></div></nav>
     </div>
@@ -592,9 +637,9 @@ ul.task-list li input[type="checkbox"] {
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/04-the-brief.html">The loop</a></li><li class="breadcrumb-item"><a href="../chapters/04-the-brief.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The Brief</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/20-collateral-to-long-haul.html">Case files</a></li><li class="breadcrumb-item"><a href="../chapters/22-eliza-as-an-engine.html"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">ELIZA as an Engine</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-the-brief" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The Brief</span></span></h1>
+<h1 class="title"><span id="sec-eliza-as-an-engine" class="quarto-section-identifier"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">ELIZA as an Engine</span></span></h1>
 </div>
 
 
@@ -612,137 +657,191 @@ ul.task-list li input[type="checkbox"] {
 
 
 <blockquote class="blockquote">
-<p>A model builds what you ask for. The brief is where the design happens.</p>
+<p>The first chatbot makes a good witness, because it never tells you more than you ask.</p>
 </blockquote>
-<p>Every RetroVerse cartridge starts with a file called <code>BRIEF.md</code> at the top of its folder. It is a page or two of plain prose. The Collateral brief runs to about 1,700 words and Wake Diver’s to about 1,400. Neither holds a line of code. Each one says what the game is, what is already settled and why, what the machine allows, how the game will be proved to work, and what is still open.</p>
-<p>This chapter is about writing that page. The next one, <a href="05-directing-the-model.html" class="quarto-xref"><span>Chapter 5</span></a>, is about what happens once the conversation starts. The two depend on each other. A brief with no record of what was decided after it goes stale within a day. A decision log with no brief has nothing to measure its choices against.</p>
-<section id="where-the-brief-sits" class="level2" data-number="4.1">
-<h2 data-number="4.1" class="anchored" data-anchor-id="where-the-brief-sits"><span class="header-section-number">4.1</span> Where the brief sits</h2>
-<p>The brief sits between an idea and a specification. In the RetroVerse repos the order is the same each time. An idea note comes first, often covering several games at once: Collateral and Wake Diver both began in one <code>docs/00-original-concept.md</code> that described three. The brief picks one game out of the note and makes the choices that shape it. Then comes a spec (<code>docs/01-spec.md</code>) and a decision log (<code>docs/decisions.md</code>). After that, test ROMs and a Python model.</p>
-<p>Each step is written for a reader who was not there for the step before. The Collateral spec opens by saying so: “Written 2026-11-30, for a session that has not seen the conversation it came from.” The brief’s last section says why that matters: “Another model may write the code, so the spec has to stand alone.”</p>
-<p>That is the brief’s real reader. You will talk to the model across many sessions. Each new session starts empty. Sometimes a different model does the coding. The brief and the log are what carry the design from one to the next, so they have to make sense with no chat history behind them.</p>
-<p><em>The Deep Six</em>, a series of six 4K games, shows the fuller version of this chain. Its <code>docs</code> folder holds a concept note, a feasibility review, a series bible, an engine spec, a verification spec and a handoff brief addressed “For whoever writes the code, person or model.” Six games needed that much paper. A single cartridge needs one brief to start.</p>
-</section>
-<section id="start-from-a-genre-card" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="start-from-a-genre-card"><span class="header-section-number">4.2</span> Start from a genre card</h2>
-<p>A blank page invites a wish list. A genre card gives you the questions instead. Appendix A has one for open worlds (<a href="../appendices/a-genre-cards.html" class="quarto-xref"><span>Appendix A</span></a>), and the lab kit’s manual now tells anyone starting a game to “start a game’s brief from the matching genre card”. The card ends with a brief starter: a block of text with brackets to fill, meant to be pasted into the first conversation with the model.</p>
-<p>Each bracket asks for a decision a model cannot make for you.</p>
-<p><strong>The horizon goal, in one sentence.</strong> If it will not fit in one sentence, the game is not yet one game. Collateral’s could be put as: pay off the ship before the bank or a rival gets the better of you. Wake Diver’s, in its later form, is to find each wreck’s salvage and bring it back to the hatch.</p>
-<p><strong>The signature rule.</strong> One rule that makes this game its own. This is the line most worth arguing over. Collateral’s brief names its rule outright (old news, of which more below) and says to keep it above everything else.</p>
-<p><strong>The verbs.</strong> Move, plus one or two more. The 2600 has one button, so every verb past the first competes for it. Wake Diver settles this in its decision log: a tap of fire waits a turn, or shoots if a harpoon is aboard, and a held press opens the map.</p>
-<p><strong>The cartridge tier.</strong> 4K, 8K, or a 3E cartridge up to 256K. Pure 6507 or not. This line is a design choice as much as a technical one, and the next section explains why.</p>
-<p>The starter also asks for regions, gates, a wandering agent, how travel feels on one screen, and how the game saves. For a game that is not an open world, some of these will not apply. Leave them out. The card’s own instruction covers the rest: “Leave anything you are unsure of as a question for the model.”</p>
-<p>The starter closes by telling the model what to do first: propose the gate graph and a RAM budget before any code, and record what is settled in <code>docs/decisions.md</code>. That last instruction is what turns a one-off prompt into a project.</p>
-</section>
-<section id="what-a-brief-must-contain" class="level2" data-number="4.3">
-<h2 data-number="4.3" class="anchored" data-anchor-id="what-a-brief-must-contain"><span class="header-section-number">4.3</span> What a brief must contain</h2>
-<p>The five RetroVerse briefs quoted in this chapter (Collateral, Wake Diver, Still Life, Please Go On and Agar) share a shape. The headings vary a little. The parts do not.</p>
-<section id="the-game-in-a-paragraph" class="level3" data-number="4.3.1">
-<h3 data-number="4.3.1" class="anchored" data-anchor-id="the-game-in-a-paragraph"><span class="header-section-number">4.3.1</span> The game in a paragraph</h3>
-<p>The brief opens with one paragraph a stranger could read and picture the game from. Please Go On’s begins: “A detective game for the Atari 2600 that you play by talking.” Wake Diver’s: “A first-person maze game for the Atari 2600. You walk a grid of corridors one step at a time, turn in quarter turns, and meet things that hunt you.” Both name the machine, the genre and what the player does with their hands in the first two sentences.</p>
-<p>A dated status line follows. “<strong>Status, 2026-11-29:</strong> this brief and nothing else. No spec, no code.” It tells a model reading the file in a later session where the project stands before it reads anything else.</p>
-</section>
-<section id="what-is-settled-and-why" class="level3" data-number="4.3.2">
-<h3 data-number="4.3.2" class="anchored" data-anchor-id="what-is-settled-and-why"><span class="header-section-number">4.3.2</span> What is settled, and why</h3>
-<p>Every brief has a table headed “What is settled”, with two columns: the choice and the reason. The Collateral brief says who settled them and when: “Michael settled these on 2026-11-29.”</p>
+<p><em>Please Go On</em> is a detective game you play by talking. Every witness answers the way ELIZA, Joseph Weizenbaum’s 1966 program, answered, and you build your questions from a list of words you hold. This case file has the same four parts as <a href="20-collateral-to-long-haul.html" class="quarto-xref"><span>Chapter 20</span></a>. <a href="08-play-and-diagnose.html" class="quarto-xref"><span>Chapter 8</span></a> used the four decisions from its first playtest as an example of naming a problem. This chapter asks why each of those problems came from putting ELIZA behind a word list, and why the fixes took the shape they did.</p>
+<section id="what-was-asked-for" class="level2" data-number="22.1">
+<h2 data-number="22.1" class="anchored" data-anchor-id="what-was-asked-for"><span class="header-section-number">22.1</span> What was asked for</h2>
+<p>Michael settled the first two choices on 2026-11-29: a cartridge of its own and a full game (decision 1), and an interview detective game (decision 2). The plain ELIZA was already a room in Hands-on AI Lab, and that room was to stay a demo. Its first setting, shared with Collateral, was dropped on 2026-12-01 for a world of its own (decision 9). The same day brought the shape that stuck. The title screen is a bookshelf, and each book is a case set in its own year (decision 10). ELIZA is the librarian, an old terminal at the end of the shelf and the one character in every book (decision 11). A case has two acts, “find out what happened, then who and why”, which the log records as Michael’s idea (decision 12).</p>
+<p>The brief opens: “A detective game for the Atari 2600 that you play by talking.” It then splits the game into three layers, and only one of them is ELIZA.</p>
 <table class="caption-top table">
-<caption>Two rows from the Collateral brief.</caption>
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Choice</th>
-<th>Reason</th>
+<th>Layer</th>
+<th>What it is</th>
+<th>Is it ELIZA?</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>One ship and a crew, not fleets</td>
-<td>It suits the setting, puts the ROM into story, and needs no clever computer player</td>
+<td>You</td>
+<td>A sentence builder. You pick words from the ones you hold</td>
+<td>No.&nbsp;A menu of words</td>
 </tr>
 <tr class="even">
-<td>No ARM chip</td>
-<td>With one, the cartridge does the thinking and the Atari only drives the screen. Extra ROM and RAM are fine, because the console’s 6507 still does every sum</td>
+<td>Them</td>
+<td>Each witness is an ELIZA script: keywords, ranks, patterns, I swapped for YOU, replies taken in turn</td>
+<td>Yes, ELIZA’s own rules</td>
+</tr>
+<tr class="odd">
+<td>The case</td>
+<td>A reply can hand you a new word, set a flag, or change how far a witness trusts you</td>
+<td>No.&nbsp;This is the game</td>
 </tr>
 </tbody>
 </table>
-<p>The reason column is what makes the table useful. A model that knows only the choice will reopen it the first time it looks inconvenient. A model that knows the reason can see when a new idea collides with it, and can say so. When the reason stops being true, the choice can be revisited on purpose.</p>
-</section>
-<section id="what-exists-already" class="level3" data-number="4.3.3">
-<h3 data-number="4.3.3" class="anchored" data-anchor-id="what-exists-already"><span class="header-section-number">4.3.3</span> What exists already</h3>
-<p>Each brief checks the 2600 library before it claims anything. Wake Diver’s lists <em>Tunnel Runner</em>, <em>Escape from the Mindmaster</em>, <em>Crypts of Chaos</em> and the homebrew <em>Skeleton+</em>, then concludes: “So the genre is not empty. That is fine. The aim is a good game in it.” Still Life turned down a plain falling block game because <em>Fightris</em> already does that well on the 2600.</p>
-<p>These sections are also honest about how far the search went. The Collateral brief says: “Two web searches prove little. Search AtariAge properly before the spec claims this is a first.” A model asked “is this new?” will often say yes. Writing down how thin the evidence is stops that guess from turning into a claim on the box.</p>
-</section>
-<section id="how-to-prove-it-works" class="level3" data-number="4.3.4">
-<h3 data-number="4.3.4" class="anchored" data-anchor-id="how-to-prove-it-works"><span class="header-section-number">4.3.4</span> How to prove it works</h3>
-<p>Every brief says how the game will be checked, before any code exists. The pattern repeats across them: write the rules as a Python model in whole numbers, drive the ROM with the joystick, and compare the two exactly. <a href="06-checking-the-work.html" class="quarto-xref"><span>Chapter 6</span></a> covers how this works.</p>
-<p>What belongs in the brief is the promise and its limit. Collateral’s says: “add no flag or rule the model cannot check.” Wake Diver’s says: “Add no door or key rule the solver cannot check.” That one sentence shapes everything the model proposes afterwards. It rules out clever features that nobody can prove the game survives.</p>
-</section>
-<section id="open-questions-and-the-next-step" class="level3" data-number="4.3.5">
-<h3 data-number="4.3.5" class="anchored" data-anchor-id="open-questions-and-the-next-step"><span class="header-section-number">4.3.5</span> Open questions and the next step</h3>
-<p>Each brief ends with numbered open questions and one next step. The questions are where the brief admits what it does not know. Some carry a lean: “Which story lines go in the first build? I would start with the loan, the war that ended, and the rival.” Some point at a test: “How clever is Sable? Start with ‘take the best-paid job in reach’ and measure.”</p>
-<p>The next step is a single action. For Collateral it was to write the spec and start the decision log. For Still Life it was to play the Python version and answer five questions. A brief that ends with a list of ten things to do next will get all ten half done.</p>
+<p>The brief describes ELIZA in five steps: find the highest-ranked keyword, try its patterns of fixed words and gaps, swap I for YOU in the words that fell in a gap, drop them into the next of several replies, and with no keyword say PLEASE GO ON. Its verdict is short: “It is table lookup with a little string matching. Nothing is worked out.” The game adds three things to that and no more: a reply can teach a word, a reply can set a flag, and a witness has one number for trust.</p>
+<section id="why-a-limited-engine-makes-a-good-witness" class="level3" data-number="22.1.1">
+<h3 data-number="22.1.1" class="anchored" data-anchor-id="why-a-limited-engine-makes-a-good-witness"><span class="header-section-number">22.1.1</span> Why a limited engine makes a good witness</h3>
+<p>ELIZA’s famous weakness is that it understands nothing. It finds a keyword and hands your words back. DOCTOR got away with that because a therapist of Carl Rogers’ school can know nothing about the world and still sound right. A witness in a detective story gets away with it for a different reason. A witness is meant to hold back. A person who answers a question with a question, who changes the subject, who says nothing until you name the ledger, is a person with something to hide.</p>
+<p>So the engine’s limits map onto characters. The brief lists six kinds of talker (decision 13), each one ELIZA with its script written a certain way. The mirror turns everything back into a question. The clerk says nothing useful until you name the right thing; in <em>The Dark Light</em> that is Mr Fenwick, the inspector, who opens up at LOGBOOK or OIL. The suspicious one, credited to Kenneth Colby’s PARRY, has a trust number that a wrong word lowers. The liar, the one in the wrong year and the echo complete the set. None of them needs anything ELIZA lacks.</p>
+<p>The keyword is also the lock. A witness cannot tell you about the oil until OIL is in your sentence, and you cannot put it there until someone has taught you the word. The brief’s line for this is “A locked door in this game is a sentence you cannot yet build.” <a href="10-design-theory.html" class="quarto-xref"><span>Chapter 10</span></a> covers the information gap this makes.</p>
+<p>The limits matter for proof as well. A reply depends only on the sentence, the words held, the flags and trust, so a program can walk every state a book can reach. The brief makes that a rule: “Add no feature the solver cannot check.” ELIZA’s split between a small engine and a script also suits a cartridge. Every word of every witness is data, so a book can be rewritten and rebuilt without touching the code.</p>
+<p>The ending was to turn the limit into the point. After a case you could talk to the witnesses again with “the workings” shown: the keyword that fired, its rank, the pattern and the reply it filled in. In the brief’s words, “A player who thought a witness understood them finds it read one word. Weizenbaum spent years telling people the same about his program.”</p>
 </section>
 </section>
-<section id="the-constraint-is-part-of-the-spec" class="level2" data-number="4.4">
-<h2 data-number="4.4" class="anchored" data-anchor-id="the-constraint-is-part-of-the-spec"><span class="header-section-number">4.4</span> The constraint is part of the spec</h2>
-<p>On the 2600 the machine is the first line of the design. The brief starter opens with it: the cartridge, 128 bytes of RAM, two sprites, two missiles, a ball, a playfield, one joystick and one button. That opening is a set of facts the model can check its own proposals against.</p>
-<p>The RetroVerse briefs go further. They treat each limit as a choice with a reason, and then follow it into the design. “No ARM chip” appears in every one, always with the same reason. With an ARM chip in the cartridge, the cartridge does the thinking and the Atari only draws. The briefs want the console’s own 6507 to do every sum. Extra ROM and RAM are allowed because they do not change that.</p>
-<p>Follow that rule into Wake Diver and the whole game bends around it. The first row of its settled table reads: “Step movement and quarter turns | Smooth turning needs an ARM chip.” Step movement then means the view redraws only when the player moves, so a table of wall shapes by depth can do the drawing with no ray casting. It also means enemies can move on the player’s step instead of a clock, which keeps the game fair when a full picture takes several frames to draw. The game’s rhythm comes from that one constraint and its reason.</p>
-<p>The Deep Six concept note puts its constraint as a design rule borrowed from the classics: “never store a level.” Worlds come from a small seed, as <em>River Raid</em>’s river and <em>Pitfall!</em>’s jungle do, and the 4K goes on play instead of data. A model told “never store a level” will propose generators. A model told “make six levels” will propose tables, and fill the ROM.</p>
-<p>A constraint in the brief also makes the brief testable. “Make me a dungeon game” has no wrong answer. “A 3E cartridge, the lab kit’s 96 by 80 picture, no processor in the cartridge, 262 lines every frame” has many, and a test can catch each one. <a href="03-why-the-2600-suits-ai.html" class="quarto-xref"><span>Chapter 3</span></a> makes the longer argument. In the brief, the practical rule is simple. Write the limits as facts, give each one a reason, and let the model tell you what they cost.</p>
+<section id="what-the-model-built" class="level2" data-number="22.2">
+<h2 data-number="22.2" class="anchored" data-anchor-id="what-the-model-built"><span class="header-section-number">22.2</span> What the model built</h2>
+<p>Most of the game was built on 2026-12-01, the day the shape was settled.</p>
+<p><strong>The model came first.</strong> Decision 19 records an engine, a book checker, a solver and a terminal player in Python, with <em>The Dark Light</em> written in full as one data file. The solver’s first run found a road to an ending that skipped Nell’s lie, which decision 24 closed (<a href="07-checking-the-work.html" class="quarto-xref"><span>Chapter 7</span></a>). After the fix the solver reported about 24,000 states, all three endings reachable, no state that leaves the player stuck, and all 100 rules firing. The shortest road was 10 sentences, and a written walkthrough with mistakes took 31.</p>
+<p><strong>The cartridge followed within hours.</strong> Decision 25, Michael’s, reversed the plan to play the story in a terminal first: “the terminal did not give the feel.” The model stayed the authority. The cartridge’s tests build sentences with the joystick in a 6507 emulator and compare every reply with the model’s, letter for letter.</p>
+<p><strong>Then the shelf.</strong> <em>One Passenger Short</em> (1909), the shelf with its spinning date and <em>The Night Operator</em> (1966) followed the same day (decisions 32, 33 and 36). On 2026-12-02 Michael asked for a book spoken in signs, with a language barrier as the reason (decision 38). In <em>Signs of Life</em> (2190) you wake on a ship where nobody speaks as you do now, and every witness talks in sixteen signs. The hand is I and the ring is you, “turned round as ELIZA turns I and YOU.”</p>
+<section id="making-text-work-on-a-2600" class="level3" data-number="22.2.1">
+<h3 data-number="22.2.1" class="anchored" data-anchor-id="making-text-work-on-a-2600"><span class="header-section-number">22.2.1</span> Making text work on a 2600</h3>
+<p>Please Go On uses the lab kit’s 96 by 80 dot picture. Text in it is 24 characters a line and 13 lines, in capitals 3 dots by 5. The font has no lower case, “which suits a teletype”, in the spec’s words. Characters are drawn in pairs, so every string has an even length, and M and W are two cells wide so they do not look like H. The spec divides the 13 lines:</p>
+<pre><code> 1  TOM PARDOE
+ 2  NO STORM. FOG, THICK AS
+ 3  WOOL.
+ 4  &gt;WHO SAW THE LIGHT
+ 5  NOBODY SAW NOTHING BUT
+ 6  FOG.
+ 7  &gt;I SAW THE BOAT_
+ 8  ------------------------
+ 9  NEW WORD: FOG
+10  FOLK [ASK] THING DO TALK
+11   WHO   WHAT  &gt;WHERE&lt;
+12   WHEN  WHY    HOW
+13   DID   WAS    WERE</code></pre>
+<p>The build changed the bottom half after Michael chose from three designs (decision 31): words two to a row, with arrows when there are more.</p>
+<p>The deeper choice is that the cartridge never handles letters from the player. Every way in, from the joystick to a future voice dongle, hands the engine a word number (decision 7). Each book has up to 112 words, numbered <code>$10</code> to <code>$7F</code> (decision 14), so the words a player holds fit in 14 bytes of RAM. Every reply is known when the cartridge is built, so a desktop compiler wraps the text and the book checker holds each page to the lines it has (decision 36). Replies print a letter at a time, with a click for each pair, and fire prints the rest at once.</p>
+<p>The left difficulty switch picks the picture (decision 27): scanlines and no flicker at B, or solid letters twice as tall that flicker at A, which some prefer on a television. ROM is mostly words. A book takes about 20K, which is why the cartridge grew from 32K to 128K, still plain 3E bank switching with no ARM chip (decision 28). The signs book pushed the font from 64 characters to 96. Sixteen signs is the limit, because a code of 128 or more marks a gap in a reply (decision 38).</p>
 </section>
-<section id="what-to-leave-out" class="level2" data-number="4.5">
-<h2 data-number="4.5" class="anchored" data-anchor-id="what-to-leave-out"><span class="header-section-number">4.5</span> What to leave out</h2>
-<p>A brief should leave out anything the model, or a first build, will settle better than you can at the start. The RetroVerse briefs mark these things clearly instead of guessing at them.</p>
-<p><strong>Numbers that have not been measured.</strong> The Collateral brief estimates that an event card is about 100 bytes and that a few hundred might fit in 128K, then adds: “That is an estimate until a build measures it.” The handoff brief for The Deep Six makes it a rule: “Cycle numbers in the specs are targets. The harness decides what is true.” Put a rough figure in if it helps the model plan. Label it as a target.</p>
-<p><strong>Setting material you have not chosen from.</strong> Both Collateral and Wake Diver had a long file of setting ideas: places, crew, story lines, wrecks. The briefs point at the file and say: “Treat that file as material to choose from. The spec decides how much of it fits.” Pasting the whole setting into the brief would tell the model all of it is wanted.</p>
-<p><strong>Layouts you have not seen.</strong> The Collateral brief does the arithmetic on the concept note’s four-panel screen and finds it holds. It still does not choose a layout. It says: “Draw the layouts as pictures in Python before any assembly. Compare the note’s two by two against a full-width map with a strip under it, and pick by eye.” Decision 7 in its log records the choice that followed, made from the mock-ups.</p>
-<p><strong>Rules that only play can settle.</strong> Still Life is a falling block game where landed cells obey Conway’s Life. Its brief records the worry plainly: “A good rule can still make a poor game.” The brief left the rules for when Life moves, the size of the well and how a game is lost as open questions, and built a Python version to answer them before any spec. Agar’s brief says the same of its living jar. Too easy is a screen saver and too hard is a chore. “Nobody can tell that from numbers. Michael has to play the Python version for a few days.”</p>
-<p><strong>Comparisons that set the wrong hope.</strong> Wake Diver’s idea note called it “simplified Doom”. The brief has a section headed “It is not Doom” that drops the comparison: “Doom is someone else’s game. This one takes no name, monster, level or look from it.” It adds that the comparison sets a hope the machine cannot meet, since a 2600 with no processor in the cartridge cannot turn the view smoothly. “Call it a maze game and give it its own setting.” A famous name in a brief pulls the model towards that game’s look, and towards copying it.</p>
-<p>What stays in is the reasoning a model could not reconstruct: why this game, why this rule, why this limit, what would make it fail.</p>
 </section>
-<section id="a-worked-example-collateral" class="level2" data-number="4.6">
-<h2 data-number="4.6" class="anchored" data-anchor-id="a-worked-example-collateral"><span class="header-section-number">4.6</span> A worked example: Collateral</h2>
-<p>The Collateral brief is a good one to read whole, partly because the game it led to has a known weakness. Appendix A calls it the warning on the open-world card: “it played well, but hopping square to square on a chart felt like a board game.”</p>
-<p>It opens with the game in a paragraph: a turn-based strategy game where you captain one mortgaged ship on an 8 by 8 map of sectors, take jobs, and try to pay off the loan. Then it gives a status line, the settled table, and a short section headed “Why this one first”. The answer there is a fact about the machine: “Nothing on the screen moves by itself.” A game where the picture changes only when the player acts suits the lab kit’s display, which already carried SwipeVerse.</p>
-<p>Then comes the signature rule, given a section of its own:</p>
+<section id="what-the-theory-said-was-wrong" class="level2" data-number="22.3">
+<h2 data-number="22.3" class="anchored" data-anchor-id="what-the-theory-said-was-wrong"><span class="header-section-number">22.3</span> What the theory said was wrong</h2>
+<p>The solver could prove that <em>The Dark Light</em> could be finished. It could not say whether a new player could start it. Four decisions in the log are marked “from the first playtest”, all dated 2026-12-01: 20, 21, 26 and 29. The log does not say who played. Its numbering shows that 20 and 21 were written before the cartridge existed (decision 25), so they came from the terminal player, and 26 and 29 came after. <!-- CHECK: who played the first Please Go On playtest, and whether 26 and 29 came from the terminal or the cartridge --></p>
+<p>All four problems sit at the entrance to the case, and the reason is in how the solver works. To the solver, a rule can fire whenever the player holds every word its pattern needs. So it tries the sentences the rules need, with every witness, and never a sentence that no rule needs. A new player does the opposite. They start with what anyone would say to a stranger, and only later learn what the script wants. The solver searched the book from the inside. The playtest came at it from outside, where the script had nothing written.</p>
+<section id="decision-21-the-words-a-player-reaches-for" class="level3" data-number="22.3.1">
+<h3 data-number="22.3.1" class="anchored" data-anchor-id="decision-21-the-words-a-player-reaches-for"><span class="header-section-number">22.3.1</span> Decision 21: the words a player reaches for</h3>
+<p>Every book starts the player with the same plain words: I, YOU, WHAT, WHO, WHY, WHERE, SAW, HEARD and so on, about twenty. The player could not say WHO ARE YOU or WHAT HAPPENED, because ARE and HAPPENED were not on the list. Decision 21 added twelve: IS, ARE, IT, THAT, THERE, A, TO, IN, AT, KEPT, HAPPENED and OUT. The book went to 70 words, 49 of them held from the start.</p>
+<p>The list held question words and the verbs of a witness, such as SAW, HEARD and SAID. It lacked the small words that join them. In 1966 that gap did not exist. A person at a teletype could type any word, and ELIZA ignored the ones it did not know. Put ELIZA behind a word list and both sides of the conversation are narrow. The player can only say what the designer thought to offer. Words like IS and A will rarely fire a rule, and that is why the designer left them out. They are still what a person needs to make a sentence that sounds like a question.</p>
+</section>
+<section id="decision-29-an-answer-to-the-first-question" class="level3" data-number="22.3.2">
+<h3 data-number="22.3.2" class="anchored" data-anchor-id="decision-29-an-answer-to-the-first-question"><span class="header-section-number">22.3.2</span> Decision 29: an answer to the first question</h3>
+<p>With HAPPENED on the list, a player could ask WHAT HAPPENED. The reply was “EH? SPEAK UP.”, which is what Abel Rusk, the keeper, says when no rule fits. The first question anyone would ask got a shrug.</p>
+<p>Decision 29 gave every witness an answer to HAPPENED, and Fenwick an answer to YOU, and made each reply name something the player already holds to ask about next. The book file shows the pattern.</p>
 <blockquote class="blockquote">
-<p>News travels at the speed of a ship. A report from eight sectors away is eight turns old. The job board, prices and distress calls are all stale by distance, and news is a cargo you can carry and sell. […] This rule is what makes the game its own. Keep it if anything has to go.</p>
+<p>NOTHING HAPPENS ON THIS ROCK BUT WEATHER. ASK ME ABOUT THE LAMP, IF YOU MUST ASK.</p>
+<p>THE BOAT’S ON THE REEF. THAT’S WHAT HAPPENED. ASK ME ABOUT THE BOAT IF YOU LIKE.</p>
+<p>WHAT HAPPENED IS WHAT THE RECORDS SAY. A KEEPER KEEPS A LOGBOOK. FIND IT, AND COME BACK.</p>
 </blockquote>
-<p>That last sentence is worth copying into any brief. It tells every future session which rule outranks the others. When the decision log later chose a layout, the rejected option was turned down “because it hides the stale news, which is the game’s main rule” (decision 7). The brief had already said what to protect.</p>
-<p>The brief’s section on the rival, Captain Ferro Sable, shows a brief settling architecture through a design goal. It asks for Sable’s turn to produce “the same moves a joystick would”, applied through the player’s own code. Three things follow, and the brief lists them. Sable cannot cheat. The Python model can play both ships, which is how the game gets tested. A second player can take Sable’s ship later by reading the other joystick. One instruction gave fairness, testing and a two-player mode at once.</p>
-<p>Measured against the genre card, the gap is just as clear. The brief describes a turn as “Move a sector, scan, dock, trade, or take a job.” Nothing in it asks what crossing a sector should feel like. The card’s line “How travel feels on a single screen” and its checklist item “Crossing a screen is a small skill or timing problem, not a menu choice” would have raised the question on day one. Collateral got a good economy and the feel of moving a counter. <a href="16-collateral-to-long-haul.html" class="quarto-xref"><span>Chapter 16</span></a> follows what came next.</p>
-<p>So the worked example teaches both ways. The brief protected the rule it named. It said nothing about a quality it never named, and the model did not supply it.</p>
+<p>These are Abel, Tom and Fenwick, and each stays in character. Abel deflects, Tom is curt and Fenwick wants paper. Each also points to the next step. In <a href="10-design-theory.html" class="quarto-xref"><span>Chapter 10</span></a> terms, the information gap now comes with a visible way across.</p>
+<p>ELIZA’s ranking does part of the work. Every one of these rules has rank 1, near the bottom. A case keyword such as LAMP or OIL ranks higher, so if the sentence holds one, its rule fires instead. The safety net catches a sentence that would otherwise fall through, and changes little for a player who already knows what to ask.</p>
+<p>Decisions 21 and 29 are a pair. The first made the obvious question sayable. The second made it worth saying. With only one of them the player could either not ask or not get an answer.</p>
+<p>Here is the shape of the request, using the book’s own terms:</p>
+<pre><code>Playtest: WHAT HAPPENED to Abel got EH? SPEAK UP.
+Give every witness in The Dark Light a rule for HAPPENED at rank 1,
+so any case keyword in the same sentence still wins. Each reply must
+stay in the witness's voice and name a word the player already holds.
+Run the checker and the solver again, and report any rule that no
+longer fires.</code></pre>
 </section>
-<section id="when-the-brief-goes-stale" class="level2" data-number="4.7">
-<h2 data-number="4.7" class="anchored" data-anchor-id="when-the-brief-goes-stale"><span class="header-section-number">4.7</span> When the brief goes stale</h2>
-<p>A brief is written once. By the second day of building, some of it is out of date. The RetroVerse repos handle this the same way each time. They leave the brief as it was and put a dated note at the top pointing elsewhere.</p>
-<p>Wake Diver’s reads: “<strong>Since 2026-11-30:</strong> there is a play test, and <code>docs/decisions.md</code> holds later choices. Where it differs from this brief, it is newer.” Agar’s records that the game was renamed and that its direction changed, then says the brief “still describes that first culture.” Please Go On moved its old setting to <code>docs/archive/</code> and kept it.</p>
-<p>This is worth copying. A brief that is rewritten every time the plan changes loses the record of why the game started where it did. A brief left untouched, with no pointer, misleads the next session. The note at the top costs one line and solves both. From then on, the decision log is the live record, and <a href="05-directing-the-model.html" class="quarto-xref"><span>Chapter 5</span></a> is about keeping it.</p>
+<section id="decision-20-a-number-nobody-could-see" class="level3" data-number="22.3.3">
+<h3 data-number="22.3.3" class="anchored" data-anchor-id="decision-20-a-number-nobody-could-see"><span class="header-section-number">22.3.3</span> Decision 20: a number nobody could see</h3>
+<p>Tom Pardoe, the assistant keeper, is the suspicious one. His trust starts at 2 of 7. Calm words such as HOME, BOAT and WEATHER raise it. Hard words such as WATCH, LAMP and LIGHT lower it while it is under 4, and he says nothing about the watch or the oil below that. In the playtest, Tom went cold after one question about the light, and nothing on the screen said so.</p>
+<p>The kind of talker existed only for the designer. Order was meant to matter with Tom, and a player had no way to learn that. Decision 20 gave every witness whose trust can move a warmer and a cooler line, shown under a reply when trust rises or falls. Tom’s are “TOM LOOKS A LITTLE EASIER.” and “TOM’S FACE CLOSES LIKE A DOOR.” On the cartridge each is one more line under the reply.</p>
+<p>The fix also became a rule. The spec’s list of what the book checker enforces includes “A witness whose trust can move has its warmer and cooler lines.” Every later book obeys it. The steward in <em>One Passenger Short</em> gets “DANNY GOES QUIET AND POLISHES A SPOON.” The gardener in <em>Signs of Life</em>, a book told in signs, gets her lines in English: “THE GARDENER TURNS AWAY.”</p>
 </section>
-<section id="checklist" class="level2" data-number="4.8">
-<h2 data-number="4.8" class="anchored" data-anchor-id="checklist"><span class="header-section-number">4.8</span> Checklist</h2>
-<p>Before the first session with the model, check the brief against this list.</p>
-<ul class="task-list">
-<li><label><input type="checkbox">The game fits in one paragraph a stranger could picture.</label></li>
-<li><label><input type="checkbox">There is a dated status line.</label></li>
-<li><label><input type="checkbox">The horizon goal fits in one sentence.</label></li>
-<li><label><input type="checkbox">One signature rule is named, with “keep it if anything has to go”.</label></li>
-<li><label><input type="checkbox">The verbs are listed, and there are no more than the button can carry.</label></li>
-<li><label><input type="checkbox">The cartridge tier and the machine’s limits are stated as facts, each with a reason.</label></li>
-<li><label><input type="checkbox">Every settled choice has a reason beside it.</label></li>
-<li><label><input type="checkbox">The 2600 library has been checked, and the brief says how far the search went.</label></li>
-<li><label><input type="checkbox">It says how the game will be proved to work, and that no rule goes in that the proof cannot check.</label></li>
-<li><label><input type="checkbox">Unmeasured numbers are marked as targets.</label></li>
-<li><label><input type="checkbox">Setting material is pointed to, not pasted in.</label></li>
-<li><label><input type="checkbox">No famous game is named as the thing to copy.</label></li>
-<li><label><input type="checkbox">Open questions are numbered, with a lean where you have one.</label></li>
-<li><label><input type="checkbox">There is one next step.</label></li>
-<li><label><input type="checkbox">It makes sense to a reader who has never seen the conversation it came from.</label></li>
-</ul>
+<section id="decision-26-one-stray-word" class="level3" data-number="22.3.4">
+<h3 data-number="22.3.4" class="anchored" data-anchor-id="decision-26-one-stray-word"><span class="header-section-number">22.3.4</span> Decision 26: one stray word</h3>
+<p>Typing in the terminal, a player used a word they did not hold, and the whole sentence stopped. Decision 26 changed that. A word the player does not hold is dropped and shown as NOT HEARD, and the rest of the sentence goes to the witness.</p>
+<p>The log’s reason is ELIZA’s own: it “passed over a word with no keyword.” The engine had been stricter than its 1966 model, and the fix took it back. The input roadmap adds care. Before dropping a word the game tries it without punctuation or a plural S, and a book word the player has not learned yet is dropped the same way, “so typing gives nothing away.” Decision 30 then mapped everyday words to the book’s own, so LIGHTHOUSE is heard as LIGHT. On the joystick none of this arises, since the picker offers only words the player holds. It matters for every input still to come.</p>
+</section>
+</section>
+<section id="what-changed" class="level2" data-number="22.4">
+<h2 data-number="22.4" class="anchored" data-anchor-id="what-changed"><span class="header-section-number">22.4</span> What changed</h2>
+<p>Every change from the playtest went into the book’s data and reached the cartridge by rebuilding, as decision 25 intended, and the cartridge’s tests held it to the model again. Two of the fixes became part of how a book is written. Every later book starts with IS, ARE and HAPPENED among its plain words, and every witness with a trust number has a warmer and a cooler line, because the checker will not build a book without them.</p>
+<p>Decision 22 belongs to the same lesson. ELIZA’s patterns were ordered, and the first spec allowed any order only for the last sentence of a case. Decision 22 opened it to every rule, because “players build sentences from a list and should not have to guess a rule’s word order.” A typist writes in English order. A player picking from groups on a joystick may not.</p>
+<p>The word-number rule paid off in <em>Signs of Life</em>. The engine never sees letters, so a sign is a word like any other (decision 37). The book needed new glyphs and a date that spins forward, and nothing new in how a reply is chosen.</p>
+<p>Decision 39 stopped the shelf at four books and left 20 slices free for the librarian and the workings. It sent one idea to a sibling project, “since it needs a different engine”: a game where you play ELIZA’s part. The note <code>ideas/eliza-games.md</code> calls it <em>Earlier You Said</em> and marks it as Michael’s next. A person talks to you at a terminal, and you can only hand their words back. Its rule is the witness rule turned round: “you can never use a word they have not said.”</p>
+<p>As of the README and logs in early December 2026, four books play on a 128K cartridge in Stella and in a terminal, and the tests play every book against the model. The librarian is a terminal on the shelf that says NOT WIRED UP YET, and the workings screen is not built. The two features that put ELIZA itself on show are both still to come. Whether the librarian may use Weizenbaum’s own DOCTOR wording waits on a licence file (open item C). One playtest is recorded, on <em>The Dark Light</em>. Open item E, on how long a book takes, gives the solver’s shortest road and a walkthrough for three of the books and ends “Only people playing them will say.” Nobody outside has reported on the game through the kit in <a href="../appendices/c-playtest-kit.html" class="quarto-xref"><span>Appendix C</span></a>.</p>
+</section>
+<section id="what-to-carry-forward" class="level2" data-number="22.5">
+<h2 data-number="22.5" class="anchored" data-anchor-id="what-to-carry-forward"><span class="header-section-number">22.5</span> What to carry forward</h2>
+<p>Choose an engine whose limits suit the part. ELIZA cannot understand anything, and a witness who holds back is a character a player believes. Writing each witness to a kind of talker turned one engine into six manners, each written as data.</p>
+<p>Keep the engine simple enough to prove. Because a reply depends only on words, flags and trust, the solver could walk every state and find the road that skipped Nell’s lie.</p>
+<p>Remember what the solver tries. It says every sentence a rule needs, and nothing else. A new player says what people say. The first playtest found its four problems in the gap between those two, at the entrance, where the script was thinnest.</p>
+<p>When play finds a problem, fix the book and then fix the checker. Warmer and cooler lines started as one complaint about Tom. As a checker rule, they appear in every book written since.</p>
+<p>Give every input the same small thing. Because the engine sees only word numbers, the joystick, typing, signs and a future voice dongle all reach it the same way, and the fix for stray words was written once for all of them.</p>
+</section>
+<section id="diagnosis" class="level2" data-number="22.6">
+<h2 data-number="22.6" class="anchored" data-anchor-id="diagnosis"><span class="header-section-number">22.6</span> Diagnosis</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What you notice</th>
+<th>The theory behind it</th>
+<th>What to tell the model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“I asked what happened and got a shrug.”</td>
+<td>The first questions fall through to a nothing-fits reply (Please Go On decision 29)</td>
+<td>Give every character a low-ranked answer to the first questions a stranger asks, in their own voice, naming one thing to ask about next.</td>
+</tr>
+<tr class="even">
+<td>“All the witnesses sound alike.”</td>
+<td>One engine with scripts written the same way</td>
+<td>Write each character to one kind of talker. For each, list what it holds back and the word that opens it.</td>
+</tr>
+<tr class="odd">
+<td>“I tried every word on everyone.”</td>
+<td>A keyword lock with no clue to the key</td>
+<td>Have the checker list every word that opens a rule and the replies that teach it. Flag any word no reply names.</td>
+</tr>
+<tr class="even">
+<td>“One wrong word and it ignored my whole sentence.”</td>
+<td>Input stricter than the engine needs (Please Go On decision 26)</td>
+<td>Drop the words the engine cannot use, show which ones were dropped, and answer the rest.</td>
+</tr>
+<tr class="odd">
+<td>“I had to guess what order it wanted.”</td>
+<td>Ordered patterns behind a word picker (Please Go On decision 22)</td>
+<td>Let a rule match its words in any order unless the order changes the meaning.</td>
+</tr>
+<tr class="even">
+<td>“The solver says it can be finished, but nobody finishes it.”</td>
+<td>The solver tries only what the rules need</td>
+<td>Keep the sentences new players tried in each playtest as a script, and play it against every book in the tests.</td>
+</tr>
+<tr class="odd">
+<td>“Half the reply ran off the screen.”</td>
+<td>Text not measured against the lines it has</td>
+<td>Have the checker work out the longest reply each rule can make with its gaps filled, and warn when it would overflow the lines set aside.</td>
+</tr>
+</tbody>
+</table>
 
 
 </section>
@@ -1163,13 +1262,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/03-why-the-2600-suits-ai.html" class="pagination-link" aria-label="Why the 2600 Suits Directing a Model">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Why the 2600 Suits Directing a Model</span></span>
+      <a href="../chapters/21-life-as-an-engine.html" class="pagination-link" aria-label="Life as an Engine">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Life as an Engine</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/05-directing-the-model.html" class="pagination-link" aria-label="Directing the Model">
-        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Directing the Model</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/23-deep-six.html" class="pagination-link" aria-label="Six Cartridges, One Journey">
+        <span class="nav-page-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Six Cartridges, One Journey</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
