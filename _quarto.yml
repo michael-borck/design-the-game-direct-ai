@@ -6,11 +6,12 @@ project:
 
 book:
   title: "Design the Game, Direct the AI"
-  subtitle: "Making Atari 2600 Games with Game Theory as the Guide"
+  subtitle: "Making Atari 2600 Games with AI, and Telling Whether They Are Any Good"
   author: "Michael Borck"
+  cover-image: cover-web.jpg
   date: "last-modified"
   license: "CC BY 4.0 International"
-  description: "Making Atari 2600 homebrew games by directing an AI model, with game theory as the language for judging and fixing them. Open worlds are the focus; the RetroVerse cartridges are the case files."
+  description: "Making Atari 2600 homebrew games by directing an AI model, with game theory and design theory as the language for judging and fixing them. Open worlds are the focus; the RetroVerse cartridges are the case files."
   site-url: https://michael-borck.github.io/design-the-game-direct-ai
   repo-url: https://github.com/michael-borck/design-the-game-direct-ai
   chapters:
@@ -21,43 +22,46 @@ book:
         - chapters/01-the-machine.qmd
         - chapters/02-standing-on-shoulders.qmd
         - chapters/03-why-the-2600-suits-ai.qmd
+        - chapters/04-four-ways-in.qmd
     - part: "The loop"
       chapters:
-        - chapters/04-the-brief.qmd
-        - chapters/05-directing-the-model.qmd
-        - chapters/06-checking-the-work.qmd
-        - chapters/07-play-and-diagnose.qmd
+        - chapters/05-the-brief.qmd
+        - chapters/06-directing-the-model.qmd
+        - chapters/07-checking-the-work.qmd
+        - chapters/08-play-and-diagnose.qmd
     - part: "Theory as diagnosis"
       chapters:
-        - chapters/08-game-theory-on-the-2600.qmd
-        - chapters/09-design-theory.qmd
-        - chapters/10-why-the-hits-hit.qmd
-        - chapters/11-why-the-misses-missed.qmd
+        - chapters/09-game-theory-on-the-2600.qmd
+        - chapters/10-design-theory.qmd
+        - chapters/11-why-the-hits-hit.qmd
+        - chapters/12-why-the-misses-missed.qmd
     - part: "Open worlds"
       chapters:
-        - chapters/12-open-is-a-feeling.qmd
-        - chapters/13-pillars-and-gates.qmd
-        - chapters/14-illusion-toolkit.qmd
-        - chapters/15-the-retroverse-pattern.qmd
+        - chapters/13-open-is-a-feeling.qmd
+        - chapters/14-pillars-and-gates.qmd
+        - chapters/15-illusion-toolkit.qmd
+        - chapters/16-the-retroverse-pattern.qmd
     - part: "Case files"
       chapters:
-        - chapters/16-collateral-to-long-haul.qmd
-        - chapters/17-life-as-an-engine.qmd
-        - chapters/18-eliza-as-an-engine.qmd
-        - chapters/19-deep-six.qmd
-        - chapters/20-wake-diver.qmd
-        - chapters/21-stellas-evolution.qmd
-        - chapters/22-worlds-that-teach.qmd
+        - chapters/17-collateral-to-long-haul.qmd
+        - chapters/18-life-as-an-engine.qmd
+        - chapters/19-eliza-as-an-engine.qmd
+        - chapters/20-deep-six.qmd
+        - chapters/21-wake-diver.qmd
+        - chapters/22-stellas-evolution.qmd
+        - chapters/23-worlds-that-teach.qmd
     - part: "The scene"
       chapters:
-        - chapters/23-a-studio-of-one.qmd
-        - chapters/24-after-the-awards.qmd
-        - chapters/25-new-filters.qmd
+        - chapters/24-a-studio-of-one.qmd
+        - chapters/25-the-world-outside-the-cartridge.qmd
+        - chapters/26-after-the-awards.qmd
+        - chapters/27-new-filters.qmd
   appendices:
     - appendices/a-genre-cards.qmd
     - appendices/b-diagnosis-table.qmd
     - appendices/c-playtest-kit.qmd
     - appendices/d-provenance-card.qmd
+    - appendices/e-tools-and-setup.qmd
     - acknowledgments.qmd
     - about-author.qmd
   other-links:

@@ -14,9 +14,17 @@ So this book puts theory to work. Each idea is tied to a step in making a game: 
 
 The 2600 gives a designer two sprites, two missiles, a ball, a playfield and one button. With art cut that far back, what is left to judge is the game itself, and one person can judge all of it. The limits also make good prompts. The machine has not changed since 1977. Only the ways of getting a game onto it have.
 
+I have asked myself why not something later. The 7800, the NES, the Nintendo 64 or the first Xbox would each give more room, and Godot or Unreal would give more still. Good books on all of them already exist. A bigger machine also brings a different problem. It holds a bigger world, players expect that world to be filled to the standard of a large studio, and filling it takes a team. On the 2600 one person with an idea can finish a game.
+
+The machine also teaches design by pushing back. A block of its background is four times as wide as a dot of its sprites. Moving the world up and down is cheap and moving it sideways is dear, so a 2600 world tends to flip from room to room where a later game would scroll. Facts like these decide what kind of game you can make, and @sec-the-machine sets them out. You need to understand them. You do not need to be able to program them.
+
+Most of the theory in Parts III and IV applies to any engine, and a reader who works in Godot can take it there. The 2600 is where this book shows it, because here the whole game is small enough to see.
+
+The ambition does not have to shrink with the hardware. *Last Spur*, one of the RetroVerse games, is my attempt at the feel of *Red Dead Redemption 2* on a cartridge. Part IV asks what a feel like that is made of, and how much of it survives two sprites and a playfield.
+
 ## What this book is not
 
-This book does not teach assembly. Others already do it well. The *Stella Programmer's Guide* is the original reference. Steven Hugg's *Making Games for the Atari 2600* and Andrew Davie's *Atari 2600 Programming for Newbies* teach the kernel step by step. *Racing the Beam* explains what the hardware made possible. This book sits beside them (@sec-standing-on-shoulders).
+This book does not teach assembly. Others already do it well. The *Stella Programmer's Guide* is the original reference. Steven Hugg's *Making Games for the Atari 2600* and Andrew Davie's *Atari 2600 Programming for Newbies* teach the kernel step by step. *Racing the Beam* explains what the hardware made possible. This book sits beside them (@sec-standing-on-shoulders). It does not survey AI tools either. They change too fast for a chapter, and @sec-tools-and-setup keeps a short dated list.
 
 It is not a defence of unreviewed output either. Vibe coding in its first sense meant not reading the code. This book keeps the speed and adds a discipline: a brief, a decision log, a model to check against, and play. The last part of the book takes the scene's concerns seriously. It asks what new filters for quality could look like now that a polished-looking cartridge no longer proves anyone cared (@sec-new-filters).
 
@@ -24,8 +32,12 @@ It is not a defence of unreviewed output either. Vibe coding in its first sense 
 
 Part V draws on the RetroVerse Studios cartridges: open-world traders, Game of Life engines, an ELIZA detective game, six 4K games that make one journey, and more. Each one was made by directing a model, and each has a decision log. The case files set what was asked for against what the theory says, and show what changed. Most of these games have been played by few people so far. They will change as playtests come in (@sec-playtest-kit).
 
+The games are mine, and this book is not an advertisement for them. I use them for two reasons. The first is rights. I own them, so I can show their code, their logs, their screens and their mistakes without asking anyone, which I could not do with a commercial cartridge. The second is that I know what went wrong. A case file is only useful if it shows the bad decisions beside the good ones, and several of these games are unfinished or not yet fun. Where a classic game makes a point better, the book uses the classic (@sec-why-the-hits-hit, @sec-why-the-misses-missed). The RetroVerse games are there to be taken apart.
+
 ## Who this is for
 
-Atari 2600 homebrew developers, whether you write every cycle by hand, use a visual tool or direct a model, and anyone in the scene who wants to talk about why a game works.
+Anyone with an idea for a game and the patience to play it until it is good. You do not need to know assembly, and you do not need anything installed. @sec-four-ways-in starts from a browser and works up.
+
+It is also for Atari 2600 homebrew developers, whether you write every cycle by hand, use a visual tool or direct a model, and for anyone in the scene who wants to talk about why a game works.
 
 The book belongs to a series with a trunk: *Conversation, Not Delegation* for method and *The Human Edge* for professional judgement. This book is the branch for making games. It applies the same habits of briefing, checking and keeping a person in the loop to a 2600 cartridge. You do not need the trunk books to read it.

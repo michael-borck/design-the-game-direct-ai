@@ -1,0 +1,130 @@
+# Four Ways In {#sec-four-ways-in}
+
+> Start with the route that gets a game on the screen tonight. Move up when the game asks for more.
+
+Part II describes the full method: a brief, a decision log, a Python model of the rules, tests that count every scanline, and play. That is how the case files were made, and it is more than anyone needs on their first evening. This chapter is for the reader who has an idea for a game and nothing installed.
+
+There are four routes. Two need nothing but a browser. Two need tools on your own computer and give you more control in return. All four end in the same thing, a ROM file that plays in an emulator, in a web page or on a console through a flash cartridge.
+
+| Route | You install | Who writes the code | Who checks it | Good for |
+|---|---|---|---|---|
+| 1. Cartwright | Nothing | Cartwright, from your drawings and rule cards | Cartwright | A first game with no code at all |
+| 2. 8bitworkshop and a chat model | Nothing | A model, in a chat window | You, by eye | Seeing code and picture side by side |
+| 3. A coding agent with dasm and Stella | An assembler, an emulator, an agent | A model that can run the tools itself | The assembler, a frame check and you | A whole 4K game of your own design |
+| 4. The lab kit | The same, with Python | The same | A Python model and tests on every build | Large cartridges and the full method of this book |
+
+: The four routes, from least to most setup.
+
+The routes are steps on one path, and you can change route without starting again. Cartwright shows you the code it wrote. That code runs in 8bitworkshop. Anything that runs in 8bitworkshop builds on your own machine.
+
+## Two kinds of AI help
+
+Before the routes, one distinction saves a lot of confusion. AI coding tools come in two kinds, and they suit different routes.
+
+A **chat model** answers in a window. You describe the game, it writes code, and you copy that code somewhere else to run it. When the code fails, you copy the error back. You are the link between the model and the machine, and the model never sees whether its code worked unless you tell it.
+
+A **coding agent** works in a folder on your computer. It writes the files, runs the assembler, reads the errors and tries again, and it can run a test and read the result. You watch, approve and direct. Claude Code, OpenAI's Codex and Google's Antigravity are agents of this kind, and the list will have changed by the time you read this. @sec-tools-and-setup keeps a dated table.
+
+The difference matters on the 2600 more than on most machines. A model's 2600 code is often nearly right: a frame of 263 lines where 262 are needed, or a write to the picture that lands a few cycles late (@sec-why-the-2600-suits-ai). A chat model cannot find that out. An agent can, if you give it a check to run. Routes 1 and 2 work with a chat model or none. Routes 3 and 4 are built round an agent.
+
+## Route 1: Cartwright
+
+Cartwright is RetroVerse's own tool, and it is the shortest way from an idea to a ROM. It runs in a browser with nothing to install. The compiler and the emulator run in the browser too.
+
+You draw two sprites, paint a background, and build the game from "when ... then ..." rule cards with score, lives and sound. Press Play and the game runs on an emulated 2600 beside the editor. Download ROM gives you a standard 4K cartridge file, or an 8K one when the game outgrows that.
+
+A first session fits in an evening. Draw a player and one thing to avoid. Add three rules: the stick moves the player, touching the other sprite costs a life, and reaching the far side scores a point. Play it. Then change one rule and play it again. That evening teaches the main lesson of this book in small: the game you described and the game you are playing are different, and the gap only shows when you play.
+
+Cartwright keeps the hard timing out of your way. It writes batari Basic and uses that language's standard display routine, so your rules run in the quiet time between frames and cannot break the picture. When an idea will not fit, it says what ran out, cartridge space, memory or time, and what to do about it. Its AI helper is optional and works the way this book recommends. You describe a game in your own words, the model fills in a game description and never writes code, and Cartwright checks and repairs that description before it runs (@sec-why-the-2600-suits-ai).
+
+Know its limits before you start. Cartwright's README calls it an early prototype. It gives you two sprites and the shapes batari Basic's standard routine can draw, and it has no step-by-step debugger. The desktop app is released for macOS, Windows and Linux and has been tried on a Mac only. The games in Part V could not be made in it.
+
+**Move up when** you want something the rule cards cannot say. Open "See the code Cartwright wrote", copy it to the Code tab, and you are writing batari Basic. That is the door to route 2.
+
+## Route 2: 8bitworkshop and a chat model
+
+8bitworkshop is Steven Hugg's browser IDE, the one his book is written around (@sec-standing-on-shoulders). Code goes in one pane and the game runs in the next. It takes batari Basic or assembly for the 2600, and there is nothing to install. <!-- CHECK: 8bitworkshop's current 2600 language list and the VS Code extension its site announced in October 2026 -->
+
+With a chat model beside it, the loop is simple. Describe the game to the model. Paste what it writes into 8bitworkshop. Watch what happens. Tell the model what you saw.
+
+Start in batari Basic. Its standard display routine draws the picture for you, as it does under Cartwright, so most of a model's mistakes show up as a wrong game and not as a broken picture. A program that does too much work in one frame can still make the picture roll. A first prompt can be this plain:
+
+```
+Write a batari Basic program for the Atari 2600, standard kernel, 4K.
+One player sprite the joystick moves left and right along the bottom.
+One enemy sprite that falls from the top at a random column.
+Touching it costs one of three lives. Each one that reaches the
+bottom scores a point. Use only commands in the batari Basic manual.
+Give me the whole program each time, not a fragment.
+```
+
+Three habits make this route work. Ask for one change at a time, because a model asked for five will break two. Paste the compiler's error back word for word. And describe what you see on the screen in plain terms, such as "the enemy sprite is upside down" or "the score counts up when it should not", because the model has no eyes and yours are the only test there is.
+
+That last point is the route's weakness. Nothing checks the game except you. A chat model will tell you its code is correct in the same confident voice whether it is or not (@sec-checking-the-work). In batari Basic the standard routine looks after most of the timing. In assembly nothing does, and a frame that is one line too long can look fine in a browser and roll on a real television.
+
+**Move up when** you are tired of copying and pasting, when you want assembly and need the timing checked, or when the game has grown past what you can test by looking.
+
+## Route 3: a coding agent with dasm and Stella
+
+This is the first route with tools on your own machine. You need three things, and @sec-tools-and-setup says how to get each: dasm, the assembler nearly all 2600 homebrew uses; Stella, the emulator the scene treats as the reference; and a coding agent.
+
+The agent closes the loop that route 2 left open. It writes the source, runs dasm, reads the errors and fixes them without you carrying anything. What it still cannot do is look at the game. So the first job in a new folder is to give it a check it can run. The most useful single check on this machine is that every frame is exactly 262 lines (@sec-checking-the-work). Stella shows the line count on screen for your own eyes. <!-- CHECK: the name and key of Stella's frame statistics display in the current release --> For the agent, you need an emulator that runs without a window and prints the count. RetroVerse uses two: the Python 6507 that ships in the lab kit, and Gopher2600.
+
+A first session can start like this:
+
+```
+This folder will hold a 4K Atari 2600 game in 6502 assembly, built
+with dasm. Before any game code:
+1. Write a Makefile with `make` to build game.bin and `make run` to
+   open it in Stella.
+2. Write the smallest program that shows a stable picture: 3 lines of
+   VSYNC, 37 of VBLANK, 192 visible, 30 of overscan.
+3. Add `make test`, which runs the ROM for 600 frames in a headless
+   emulator and fails if any frame is not 262 lines.
+Show me the test failing on a deliberately broken build, then passing.
+Do not start the game until I say so.
+```
+
+The last two lines carry the method. A test that has never failed has not been shown to work, and Part II returns to that more than once. The instruction to stop is how you keep the design in your hands. An agent left alone will build a game, and it will be the average of every game it has seen.
+
+From here the route is the loop of Part II at small scale. Write a one-page brief (@sec-the-brief). Ask for one change at a time and keep a note of what you decided (@sec-directing-the-model). Run the check on every build. Play after every change (@sec-play-and-diagnose).
+
+You do not need to write assembly to take this route. You will do better if you can read a little, enough to follow the agent when it explains why a sprite tears. @sec-standing-on-shoulders says which books teach that and in what order.
+
+**Move up when** 4K is too small for the world you want, or when the game has rules you cannot test by playing, such as an economy, a generated map or an ending that takes an hour to reach.
+
+## Route 4: the lab kit
+
+The fourth route is the one the case files took. The atari-lab-kit is the shared framework under most RetroVerse cartridges (@sec-a-studio-of-one). It gives a cartridge a picture of 96 by 80 dots, text, a cursor, the joystick, a clock that keeps every frame at 262 lines, and a way to be tested against a Python model of itself. Its cartridge format, 3E, allows far more ROM than 4K and up to 32K of RAM (@sec-the-retroverse-pattern).
+
+It needs dasm and Python 3 with Pillow. The kit's `example/` folder is a whole cartridge in about 300 lines with its test, and the README's advice is to copy it to start a new one. `tools/run_rom.py` runs a cartridge frame by frame in a cycle-exact 6507 and reports every frame that is not 262 lines, which is the headless check route 3 asked for.
+
+What this route adds is the Python model. You write the game's rules in Python first, play them over hundreds of seeds, and only then ask for 6502. The cartridge is then tested against the model step by step. That is how a rule you cannot check by playing gets checked. It is also a real cost: two versions of every rule, and a build order with a gate at each step. Part II explains each piece, and @sec-the-retroverse-pattern gives the order.
+
+Take this route when the game needs it and not before. A falling-rocks game gains nothing from a Python model. A trading game with stale news across 64 sectors cannot be trusted without one (@sec-collateral-to-long-haul).
+
+## Choosing
+
+Most readers should start one route lower than they think. The point of a first game is to finish it, play it and find out what is wrong with it, and that happens sooner in Cartwright than anywhere else.
+
+| If you want to | Start with |
+|---|---|
+| See your idea move tonight, with no code | Route 1 |
+| Learn what the code looks like and watch it run | Route 2 |
+| Make a complete small game of your own design | Route 3 |
+| Build a world larger than 4K, or rules too big to test by hand | Route 4 |
+| Write every cycle yourself | The books in @sec-standing-on-shoulders. Parts III and IV still apply |
+
+Whatever the route, three things carry over, and they are the subject of the rest of the book. Write down what the game is before you ask for it. Change one thing at a time. Play what you get, and say what is wrong in words precise enough to act on.
+
+## A first weekend
+
+Here is one plan, whichever route you take.
+
+On the first evening, write the game in five sentences: who the player is, what they do, what stops them, how it ends, and what would make someone play again. Keep it to one screen. A genre card helps if you are stuck for a shape (@sec-genre-cards).
+
+On the first day, get it running. Ask for the smallest version that can be won or lost. Leave out the title screen, the music and the second level.
+
+On the second day, play it twenty times and write down three things that are wrong. Use the diagnosis table to put names to them (@sec-diagnosis-table). Fix one. Then hand the game to someone who has not seen it, say nothing, and watch (@sec-playtest-kit).
+
+Leave three things for later: a real console, a cartridge larger than 4K, and a box. The first two have chapters of their own. The third comes last, for the reasons @sec-outside-the-cartridge gives.

@@ -1,0 +1,13 @@
+version: 1
+style: editorial-c
+art: cover-art.png
+family: ATARI 2600 / GAME DESIGN
+accent: '#F08A24'
+background: '#1F1A17'
+title_lines:
+- Design the Game,
+- Direct the AI
+dark: true
+pixel: false
+scene: screens
+art_origin: Wall of nine frames from RetroVerse Atari 2600 cartridges, built by tools/make_cover_art.py from the 2600 hub screenshots. Own work; no commercial game art.

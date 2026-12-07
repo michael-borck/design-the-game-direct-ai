@@ -84,6 +84,10 @@ Put these facts together and the 2600's genres follow. @sec-why-the-hits-hit sho
 
 **Board games and text are hard.** Eight chess pieces across a row is eight shapes on one line, and the TIA has two. *Video Chess* managed it with tricks. Some RetroVerse cartridges fight it on purpose, with a picture held in cartridge RAM, and pay for it in flicker or in dark lines between rows (@sec-the-retroverse-pattern).
 
+**The world is made of wide blocks.** A line of picture is 160 dots across. A player's dot is one of them wide. A playfield block is four, so the walls, floors and coastlines of a 2600 world are drawn at a quarter of the detail of the things that move in front of them. A designer plans the world on a grid 40 blocks wide, and half of that is a copy of the other half unless the kernel pays to change it.
+
+**Up and down is cheap, and sideways is dear.** The playfield is drawn a row at a time from a table. To scroll the world vertically, the kernel starts reading the table a row later, which costs almost nothing. To scroll it sideways, every row's 20 bits have to be shifted through three registers that do not even store their bits in the same direction, and the world then moves a whole block at a time, four dots in one jump. This is why *River Raid* runs up the screen, and why *Adventure* and *Pitfall!* cut from one room to the next where a later console would scroll. A room that flips costs one new table. Smooth sideways scrolling is possible, and it is one of the harder things to ask a kernel for.
+
 Homebrew developers have put most kinds of game on the 2600. Each genre has a price on this machine, and a designer who knows the price can choose where to spend.
 
 ## One stick, one button, five switches

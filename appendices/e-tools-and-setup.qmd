@@ -1,0 +1,96 @@
+# Tools and Setup {#sec-tools-and-setup}
+
+This appendix lists the tools @sec-four-ways-in refers to and how to get them. Tools change faster than chapters. Everything here was checked in December 2026, and each project's own page is the authority when the two disagree.
+
+## What each route needs
+
+| Route | Needs |
+|---|---|
+| 1. Cartwright | A current browser |
+| 2. 8bitworkshop and a chat model | A current browser and any chat model |
+| 3. A coding agent with dasm and Stella | dasm, Stella, a coding agent, a headless emulator for the frame check |
+| 4. The lab kit | dasm, Python 3 with Pillow, a coding agent, Stella |
+
+## Browser tools
+
+**Cartwright.** <https://retroverse-studios.github.io/cartwright/> has the project page and the app. Status: early prototype. The desktop app is released for macOS, Windows and Linux and has been tried on a Mac only. To run it from source you need Node.js 20 or later, then `npm install` and `npm run dev`. The AI helper is optional and takes your own key, for Claude or for any service that speaks the OpenAI chat format.
+
+**8bitworkshop.** <https://8bitworkshop.com/> is Steven Hugg's browser IDE. Choose the Atari 2600 platform. It assembles with dasm and has supported batari Basic since its release 3.2.1. <!-- CHECK: batari Basic is still offered on the 2600 platform in the current release --> Its site announced a VS Code extension in October 2026 that bundles most of the IDE's compilers and emulators. <!-- CHECK: the extension's name and whether the 2600 platform is included -->
+
+## The emulator: Stella
+
+Stella is the reference emulator for the 2600, free under the GPL, for Windows, macOS and Linux. Download it from <https://stella-emu.github.io/>. The release current when this was checked is 7.0, from October 2024. <!-- CHECK: latest Stella release -->
+
+On a Mac, take the download from the Stella site. Homebrew's cask for Stella was disabled on 1 September 2026 because the app does not pass Apple's Gatekeeper check. On Debian and Ubuntu, `sudo apt install stella` installs the distribution's package, which may be older. <!-- CHECK: package name and version in current Debian and Ubuntu --> Flathub carries a community build.
+
+Three things to learn in Stella on the first day: how to load a ROM from the command line (`stella game.bin`), where the debugger is, and how to show the frame's line count on screen. <!-- CHECK: the keys for the debugger and for frame statistics in the current release -->
+
+## The assembler: dasm
+
+dasm is the macro assembler nearly all 2600 homebrew uses. Its home is <https://dasm-assembler.github.io/>, with downloads for Windows, macOS and Linux.
+
+| System | Install |
+|---|---|
+| macOS with Homebrew | `brew install dasm` |
+| Debian and Ubuntu | `sudo apt install dasm` <!-- CHECK: dasm package in current Debian and Ubuntu --> |
+| Windows | Download the release from the dasm site and put `dasm.exe` on your path |
+
+Homebrew's version when this was checked was 2.20.18. You also need two small include files, `vcs.h` and `macro.h`, which name the console's registers. They come with dasm's 2600 support files, and a coding agent will fetch or write them if you ask. <!-- CHECK: where the current dasm release keeps vcs.h and macro.h -->
+
+To assemble a 4K game:
+
+```
+dasm game.asm -f3 -ogame.bin -lgame.lst -sgame.sym
+```
+
+`-f3` writes a plain ROM image. The listing and symbol files are worth keeping, because test tools read them.
+
+## batari Basic
+
+batari Basic is Fred Quimby's BASIC for the 2600. It compiles to assembly and then uses dasm. Cartwright and 8bitworkshop both include it, so you only need your own copy on route 3 or 4. The easiest local install is Atari Dev Studio, a VS Code extension that bundles batari Basic, dasm and an emulator. <!-- CHECK: Atari Dev Studio's current contents and maintainer -->
+
+The versions differ. The dialect Cartwright runs in the browser is older than the 1.x releases the current manual describes, and a program written for one may not build in the other. Tell the model which one you are using.
+
+## A headless emulator for the frame check
+
+Stella opens a window, so an agent cannot use it to count lines. Two tools can.
+
+**The lab kit's 6507.** `tools/vcs.py` in the atari-lab-kit is a cycle-exact 6507 in Python with the 3E cartridge format, and `tools/run_rom.py` runs a ROM frame by frame and reports every frame that is not 262 lines. The kit is at <https://github.com/retroverse-studios/atari-lab-kit>.
+
+**Gopher2600.** A 2600 emulator written in Go that can run without a window. *The Deep Six* builds it from source at a pinned version, because on a Mac the release download is rejected by Gatekeeper. <!-- CHECK: current Gopher2600 release and whether the macOS download now opens -->
+
+Whichever you use, check the checker once. Break the build on purpose and confirm the test fails (@sec-checking-the-work).
+
+## AI tools
+
+The distinction that matters is in @sec-four-ways-in: a chat model you copy from, or a coding agent that runs the tools itself. This table names the agents in use when this was written. Expect it to be out of date.
+
+| Tool | Maker | Kind | Notes, December 2026 |
+|---|---|---|---|
+| Claude Code | Anthropic | Coding agent | Terminal, desktop app, web and editor extensions. The RetroVerse cartridges were made with it |
+| Codex | OpenAI | Coding agent | Open-source terminal tool, editor extensions, a desktop app and a cloud agent <!-- CHECK: current Codex forms and plans --> |
+| Antigravity | Google | Coding agent | Desktop app and terminal tool. It replaced Gemini CLI for individual users in June 2026 <!-- CHECK: Antigravity's current forms; Gemini CLI's status --> |
+| Any chat model | Various | Chat | Enough for route 2. Claude, ChatGPT and Gemini all write batari Basic and 6502 |
+
+: Coding tools, with the date they were checked.
+
+The Gemini CLI row is the reason this table lives in an appendix. It was a current tool at the start of 2026 and was retired for most individual users by the middle of the year.
+
+Three points apply to every tool on the list. The model remembers the 2600 roughly, whichever company made it, so the checks matter more than the choice of model. An agent needs your permission to run commands, and it is worth reading what it asks for. And a paid plan or a key is usually needed for long sessions, so check the cost before a weekend of work.
+
+## A real console
+
+None of the four routes needs one to start. When the game is ready, the ROM goes onto a flash cartridge. @sec-the-retroverse-pattern has the table of which cartridges run which formats, and @sec-a-studio-of-one says how little hardware testing one person can do.
+
+## Check your setup
+
+For routes 3 and 4, these four commands should all work before the first session:
+
+```
+dasm                      # prints its version and options
+stella                    # opens the emulator
+python3 --version         # 3.x, for the frame check
+make --version            # for the build
+```
+
+Then build the smallest stable picture, the first job in @sec-four-ways-in, and see 262 lines counted by something other than your own eyes.
