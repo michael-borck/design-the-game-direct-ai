@@ -66,6 +66,7 @@ book:
     - appendices/d-provenance-card.qmd
     - appendices/e-tools-and-setup.qmd
     - appendices/f-where-each-format-runs.qmd
+    - appendices/g-two-checklists.qmd
     - acknowledgments.qmd
     - about-author.qmd
   other-links:

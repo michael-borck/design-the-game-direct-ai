@@ -133,7 +133,7 @@ This is worth copying. A brief that is rewritten every time the plan changes los
 
 ## Checklist
 
-Before the first session with the model, check the brief against this list.
+Before the first session with the model, check the brief against this list. Appendix G (@sec-checklists) has the lists for the rest of the work: one for building and one for judging the result.
 
 - [ ] The game fits in one paragraph a stranger could picture.
 - [ ] There is a dated status line.

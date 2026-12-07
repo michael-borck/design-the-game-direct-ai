@@ -1,0 +1,168 @@
+# Two Checklists {#sec-checklists}
+
+> A list cannot tell you the game is good. It can stop you shipping a fault you already knew how to find.
+
+The book has checklists in several places: for the brief (@sec-the-brief), for a session with the model (@sec-directing-the-model) and on the open-world genre card (@sec-genre-cards). This appendix gathers the rest of the book into two more. The first is for building, in the order the work happens. The second is for judging a build you can play.
+
+Both are opinions. They are this book's opinions, drawn from the classic games and the RetroVerse case files, and a good game may break several lines on purpose. So treat an unticked box as a question to answer. If the answer is "we chose that, and here is why", write the reason in the decision log and move on.
+
+Three rules for using them.
+
+- Tick a box only when you can point at what proves it: a file, a test result, a screen, a playtest form.
+- "Not yet" is an allowed answer. Write it beside the line with a date.
+- Do not add up the ticks. Thirty ticks and a dull game is still a dull game. The only test of that is play (@sec-play-and-diagnose).
+
+## The build checklist
+
+### Before the first session
+
+- [ ] The brief passes its own checklist (@sec-the-brief).
+- [ ] You have picked a route in: a browser tool, a coding agent with an assembler, or the lab kit (@sec-four-ways-in).
+- [ ] The tools are installed and the setup check passes (@sec-tools-and-setup).
+- [ ] A genre card is beside you, or you have written down the test your kind of game must pass (@sec-genre-cards).
+
+### Before any code
+
+- [ ] The world's memory is counted in bits and bytes, and the count fits the RAM you have (@sec-a-world-at-every-size).
+- [ ] The cartridge size and format are chosen, each with a reason, and the brief says who can no longer play because of them.
+- [ ] The brief has three lines for reach: needs, better with, tested on (@sec-where-it-plays).
+- [ ] Text has a byte budget, and the long telling is assigned to the manual (@sec-story-text-and-sound).
+- [ ] Every limit you set has its cost to the player written down (@sec-why-the-misses-missed).
+- [ ] For an open world, the gate graph is drawn and passes the six rules (@sec-pillars-and-gates).
+- [ ] For an open world, the model has walked the three-part test at one minute, ten minutes and the first gate (@sec-open-is-a-feeling).
+- [ ] The three loops are described, and the moment loop would stand alone as a small arcade game (@sec-design-theory).
+- [ ] The rules exist as a model you can run, and simulated play shows the game can be finished (@sec-checking-the-work).
+- [ ] The screens are mocked at the 2600's proportions and you have looked at them from across a room.
+
+### Every session
+
+- [ ] The session checklist in @sec-directing-the-model, start to end.
+
+### Every build
+
+- [ ] Size: the ROM is the size the format expects, and you know the bytes free.
+- [ ] Frame: every frame is 262 lines on NTSC, over a scripted run and over random input.
+- [ ] Cycles: no frame's logic outlasts its timer, and every kernel write lands where it should.
+- [ ] Memory: a start from random RAM plays the same as a start from cleared RAM.
+- [ ] The checker has been tested against faults put in on purpose (@sec-checking-the-work).
+- [ ] The cartridge still matches the model of the rules.
+- [ ] You played it. A change you have not played is not finished (@sec-play-and-diagnose).
+
+### Every milestone
+
+- [ ] It runs in a second emulator, and in the browser player if your page has one (@sec-where-it-plays).
+- [ ] It runs on a real console through a flash cartridge, or the log says "not yet".
+- [ ] Someone who is not you has played it with the playtest kit, without the manual (@sec-playtest-kit).
+- [ ] What play changed is in the decision log with the player's words beside it.
+- [ ] Each sound has been heard by you, away from the cartridge and in it (@sec-story-text-and-sound).
+- [ ] The brief still describes the game. If it does not, fix the brief first.
+
+### Before release
+
+- [ ] The file is named with its format's extension.
+- [ ] The box line says the size, the format, the controller, the devices tested and the date (@sec-where-it-plays).
+- [ ] The television standard is stated: NTSC, PAL or both, and which were tested.
+- [ ] Every "better with" item can be unplugged and the game is still whole.
+- [ ] A long game has a password, and the password works on every target.
+- [ ] The manual and the page are made from the game, need nothing the cartridge hides, and are not needed to start (@sec-outside-the-cartridge).
+- [ ] The provenance card is filled in, with blanks left blank (@sec-provenance-card).
+- [ ] Device claims are checked against current documentation and not against this book (@sec-format-compatibility).
+
+## The quality checklist
+
+Use this on a build that plays from start to end. Answer from play, yours and other people's. Where a line fails, the diagnosis table gives the name of the problem and what to tell the model (@sec-diagnosis-table).
+
+### The first two minutes
+
+- [ ] A new player knows what to do without the manual.
+- [ ] The main verb is clear at a glance and feels good to repeat (@sec-why-the-hits-hit).
+- [ ] The first thing the player tries pays off, in information if nothing else.
+- [ ] Every rule the player needs is taught in play, in the first room or two.
+
+### Choices
+
+- [ ] There is at least one choice with a cost, made often.
+- [ ] No option is always best. If one is, the others are decoration (@sec-game-theory-on-the-2600).
+- [ ] One resource is under pressure, and the rewards connect to it.
+- [ ] What the game hides, it hides on purpose, and the player has a way to find it out.
+
+### The curve
+
+- [ ] Difficulty rises one thing at a time (@sec-design-theory).
+- [ ] A death feels fair. The player saw or heard the danger first.
+- [ ] A mistake costs minutes at most.
+- [ ] A skilled player and a new one both have something to do.
+
+### The world
+
+For an open world, the genre card's checklist is the full version (@sec-genre-cards). These five are the short one.
+
+- [ ] At any moment the player has two or more next moves, can tell them apart, and expects each to pay (@sec-open-is-a-feeling).
+- [ ] A player can draw a rough map from memory after twenty minutes.
+- [ ] Crossing a screen is something to play.
+- [ ] Detours pay.
+- [ ] Something in the world changes without the player.
+
+### Story and sound
+
+- [ ] Any scene can be skipped, and skipping costs story only (@sec-story-text-and-sound).
+- [ ] Each card of text makes sense alone.
+- [ ] The text can be read on a television from a sofa.
+- [ ] The player can tell the warning sound from the reward sound with their eyes shut.
+- [ ] The tune is in tune, and you have heard it for ten minutes without wanting it off.
+
+### The machine
+
+- [ ] The picture is steady on a real television.
+- [ ] Nothing the player watches most flickers (@sec-why-the-misses-missed).
+- [ ] The game plays the same on every device the box names.
+- [ ] One joystick is enough.
+
+### Honesty
+
+- [ ] The box claims only what was tested.
+- [ ] The provenance card says who or what made each part.
+- [ ] The count of outside playtests is stated, even when it is zero.
+
+### The last question
+
+- [ ] A stranger who played it for twenty minutes wanted to play again, and could say why.
+
+That line outranks the others. If it fails, go back to the playtest form and read the player's exact words.
+
+## What a model can tick
+
+A model can do the clerical work on both lists. It can find the evidence for a line, and it can tell you which lines have none. It cannot tick anything that needs a television, a controller or a stranger.
+
+```
+Go through the build checklist in appendix G for this game. For each
+line, answer one of three ways:
+  met, with the file, test or log entry that proves it;
+  not met, with what is missing;
+  cannot tell, if it needs play, sound or hardware.
+Use only what is in this repository. Do not mark a line met because
+the brief says it will be. List the "cannot tell" lines at the end.
+Those are mine to do.
+```
+
+Expect the "cannot tell" list to be long for the quality checklist. Most of that list is about what a person feels with a joystick in their hand, and @sec-new-filters argues that those lines are the ones a judge should care about.
+
+## A one-page version
+
+For the wall above the desk.
+
+```
+BUILD                                 QUALITY
+Brief passes its checklist            Goal clear without the manual
+RAM counted, size chosen with reason  Main verb good to repeat
+Needs / better with / tested on       A choice with a cost
+Gate graph drawn, two routes open     No option always best
+Rules run as a model                  Deaths feel fair
+262 lines, every frame, every build   Two next moves, told apart
+Random RAM start plays the same       Scenes skip, rules taught in play
+Played after every change             Warning and reward sound different
+Second emulator, then a real console  Steady picture on a television
+A stranger has played it              Box claims only what was tested
+Box line written, with a date         A stranger wants to play again
+Provenance card filled in
+```
