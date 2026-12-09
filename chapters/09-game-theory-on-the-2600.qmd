@@ -10,7 +10,7 @@ This chapter covers four ideas: duels where one player's gain is the other's los
 
 ## Duels: one player's gain is the other's loss
 
-In *Combat*, a hit scores a point for one tank and nothing for the other. Game theorists call this a **zero-sum** game: add the two players' results together and the total never changes, so the only question is how it is split.
+In *Combat*, a hit scores a point for one tank and nothing for the other. Game theorists call this a **zero-sum** game. Add the two players' results together and the total never changes, so the only question is how it is split.
 
 A careful player in a zero-sum game can ask "what is the worst that can happen to me if I do this?" and pick the move whose worst case is least bad. This is called **minimax**. In *Combat* it looks like a player who never parks in the open. The game makes this fair by giving both players the same ground. The playfield on the 2600 is drawn from 20 bits of pattern, repeated or mirrored across the screen, so a symmetric arena is the cheapest thing the hardware can draw. Neither tank starts with the better side.
 
@@ -40,19 +40,19 @@ RetroVerse met this in *Undercut*, one of the Deep Six games. After a second pla
 | **Dig straight down** | Fastest and safest. Best in every case | Every cell costs stamina. A digger taking no gems wears out at row 219 |
 | **Detour for a gem** | Some points, more time near hazards | A gem gives back 24 stamina or more |
 
-Before the change, the top row won outright. The stamina bar gave the detour something the straight dig could not get, and the model checked it. Its careful digger, allowed to go up to three columns aside for a gem, broke through on its own stamina. The same digger taking no gems ran dry. That test is the dominant-strategy check written as code, and it is worth asking for whenever you add a cost.
+Before the change, the top row won outright. The stamina bar gave the detour something the straight dig could not get, and the model checked it. Its careful digger, allowed to go up to three columns aside for a gem, broke through on its own stamina. The same digger taking no gems ran dry. That test is the dominant-strategy check written as code. Ask for it whenever you add a cost.
 
 ### Commitment and the six-shooter
 
 David Crane's *Outlaw* (1978) adds time to the duel. Two gunfighters face each other across a screen of cacti, stagecoaches or walls. In the Six-Shooter games, each gun holds six bullets, and the bullets left are drawn on screen. A gun reloads only when both guns are empty and no shot is still in the air. Manuel Polik's reverse-engineered source shows the rule in a few lines.
 
-That rule turns each shot into a commitment. A player who empties the gun early has handed the next few seconds to the other player, who can walk up and choose the moment. Because the bullet counts are on screen, both players know exactly who holds the advantage. Game theorists call this a **sequential** game: moves happen in order, and a sensible player looks ahead to what each move allows the other to do next. Six bullets and a shared reload make a duel where patience is a skill.
+That rule turns each shot into a commitment. A player who empties the gun early has handed the next few seconds to the other player, who can walk up and choose the moment. Because the bullet counts are on screen, both players know who holds the advantage. Game theorists call this a **sequential** game: moves happen in order, and a sensible player looks ahead to what each move allows the other to do next. Six bullets and a shared reload make a duel where patience is a skill.
 
-*Last Spur*, a RetroVerse Western still at the spec stage, plans its showdown in this family. "Draw before the opponent twitches and you lose honour (or draw early against a bluff); wait too long and you take lead." That is a timing duel with a tell, and the next section is about tells.
+*Last Spur*, a RetroVerse Western still at the spec stage, plans its showdown in this family. "Draw before the opponent twitches and you lose honour (or draw early against a bluff); wait too long and you take lead." That is a timing duel with a tell. The next section is about tells.
 
 ### Asking the model
 
-A model can draw a payoff table for your design before any code exists, and it is good at finding the row that always wins. Ask for both, and keep the options to things a player can do with one stick and one button.
+A model can draw a payoff table for your design before any code exists. It is also good at finding the row that always wins. Ask for both, and keep the options to things a player can do with one stick and one button.
 
 ```
 Here is the duel in docs/brief.md. Before any code, write it as a
@@ -66,11 +66,11 @@ Then tell me:
 3. Which console switch or game variation could change one cell?
 ```
 
-Treat the table as a sketch. It leaves out timing and most of the options, and its job is to catch the obvious failure before you build.
+Treat the table as a sketch. It leaves out timing and most of the options. Its job is to catch the obvious failure before you build.
 
 ## Hidden information and signals
 
-When each player can see everything, the game has **perfect information**. Chess is the standard example. Hide something and the game changes character, because now each player must guess, and every action may give something away.
+When each player can see everything, the game has **perfect information**. Chess is the standard example. Hide something and the game changes character. Now each player must guess, and every action may give something away.
 
 ### The tank that shows itself by firing
 
@@ -90,7 +90,7 @@ Hiding information creates play only if revealing it has a price and a reason. W
 | Sometimes | Weighs the twitch against the opponent's habits | A reading game |
 | Usually | Ignores the twitch | A reaction test with a distraction |
 
-Only the middle row asks the player to read the opponent, and "sometimes" covers a range. That makes the bluff rate a number to tune, and a model can measure it once the game has a Python model. A prompt for that stage, whose last line stops the model from moving something you did not ask it to touch:
+Only the middle row asks the player to read the opponent. "Sometimes" covers a range, so the bluff rate is a number to tune, and a model can measure it once the game has a Python model. The last line of this prompt for that stage stops the model from moving something you did not ask it to touch:
 
 ```
 In the showdown model, make the bluff rate one constant, BLUFF_PCT.
@@ -107,7 +107,7 @@ Atari's *Casino* brought blackjack and poker to the console for paddle players. 
 
 Against a person on the couch, hidden cards are fair because neither of you can see them. Against the machine, the player has to take the fairness on trust, and the game fails if they believe the dealer cheats.
 
-RetroVerse built the answer into *Collateral* from its first day. The rival captain, Ferro Sable, makes its moves through the player's own code, so Sable cannot cheat (decision 2, @sec-collateral-to-long-haul). That is a rule you can tell players, and it gives them a reason to believe the computer plays fair. If your game hides information from the player and gives a computer opponent the same kind of hand, ask the model how the player will know the opponent obeys the same rules, and put the answer on screen or in the manual.
+RetroVerse built the answer into *Collateral* from its first day. The rival captain, Ferro Sable, makes its moves through the player's own code, so Sable cannot cheat (decision 2, @sec-collateral-to-long-haul). You can tell players that rule, and it gives them a reason to believe the computer plays fair. If your game hides information from the player and gives a computer opponent the same kind of hand, ask the model how the player will know the opponent obeys the same rules, and put the answer on screen or in the manual.
 
 ## More than two players: coalitions and kingmaking
 
@@ -115,7 +115,7 @@ With two players, one person's loss is the other's gain. Add a third and that st
 
 *Warlords* (Atari, 1981) puts four castles in the corners of the screen, each defended by a paddle-controlled shield, with a fireball bouncing between them. <!-- CHECK: the 2600 conversion's programmer (the source names Carla Meninsky) and its sales figure (the source says 1.79 million). --> The last castle standing wins. A player can catch the fireball on the shield and release it at a chosen rival, so every throw shows intent. <!-- CHECK: how catching works on the 2600 version (fire button, and whether it is a game variation). -->
 
-Four players and one winner produce a pattern every living room discovers. Whoever looks strongest gets hit by everyone. The weaker players cooperate without saying so, until the leader falls, and then the alliance ends at once. Nothing in the code asks for any of this. It comes from the payoff: with one winner, the player most likely to win is everyone else's problem.
+Four players and one winner produce a pattern every living room discovers. Whoever looks strongest gets hit by everyone. The weaker players cooperate without saying so, until the leader falls, and then the alliance ends at once. Nothing in the code asks for any of this. It comes from the payoff. With one winner, the player most likely to win is everyone else's problem.
 
 There is a darker side, called **kingmaking**. A player who can no longer win can still decide which of the others does, by choosing whom to hit. In a five-minute party game, this is part of the fun and part of the arguing. In a long game it can feel unfair, because the winner was chosen by someone with nothing at stake.
 
@@ -123,7 +123,7 @@ A designer has levers. A shorter game means nobody waits long out of contention.
 
 Single-player games inherit this logic when they have factions. *Long Haul* tracks the player's standing with two powers, the Concord and the Drift, separately, and its spec says what follows: "Help one and the other may close its ports or send raiders." That is a three-sided game with the player as one corner. Ask whether siding with one power ever costs too little to be a choice, or too much to be worth trying.
 
-A model can play four seats far faster than four friends, so ask it to.
+A model can play four seats faster than four friends, so ask it to.
 
 ```
 Four-player castle game, last castle standing wins. In the model, give
@@ -151,7 +151,7 @@ Carol Shaw's *River Raid* (Activision, 1982) is the clearest case on the console
 
 Neither row wins in both columns, so the depot is a real choice. What decides it is risk: how likely is the next depot to come before the gauge runs out? A player who shoots depots on a low gauge is taking a gamble, and the game makes the gamble harder as it goes, because depots grow scarcer further up the river. <!-- CHECK: that depots grow scarcer with distance, and the points a depot is worth (often given as 80). -->
 
-There is a second layer. The river is the same every game, because it comes from a fixed seed rather than a stored map. <!-- CHECK: confirm the river repeats exactly from game to game. --> A new player faces risk: they do not know where the next depot is. An experienced player has learned the river and faces a plan: they know, and the only question is whether they can fly it. It helps to keep two kinds of not knowing apart: chance that no amount of play removes, and gaps that memory fills. *River Raid*'s depots are the second kind. The game is a gamble for a beginner and a plan for an expert, which is one reason people keep playing it. *Pitfall!*'s tunnels, where one screen underground covers three above (@sec-pillars-and-gates), work the same way.
+There is a second layer. The river is the same every game, because it comes from a fixed seed rather than a stored map. <!-- CHECK: confirm the river repeats exactly from game to game. --> A new player faces risk, because they do not know where the next depot is. An experienced player has learned the river and faces a plan. They know, and the only question is whether they can fly it. It helps to keep two kinds of not knowing apart: chance that no amount of play removes, and gaps that memory fills. *River Raid*'s depots are the second kind. The game is a gamble for a beginner and a plan for an expert, which is one reason people keep playing it. *Pitfall!*'s tunnels, where one screen underground covers three above (@sec-pillars-and-gates), work the same way.
 
 When you build a resource like this, the model can test it by playing simple habits against each other.
 

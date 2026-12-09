@@ -10,19 +10,19 @@ The pattern is not meant to make every game play like Long Haul. It records the 
 
 The house target is a 3E cartridge with 256K of ROM and 32K of RAM, and no ARM code in the game. 3E is the Tigervision 3F scheme with RAM added. ROM comes in 2K slices and RAM in 1K banks, up to 32 of them. 256K is a chosen size, not the format's limit. 3E can address 512K in 2K banks, and the commonly supported limit is about 480K of ROM. <!-- CHECK: 512K and 480K figures, AtariAge, via Volume III -->
 
-The reasons for 3E need stating honestly, because the first version of the argument was wrong. My ideas notebook made the case on RAM: 32K of cartridge RAM for a living world, against 32K of ROM on a CDFJ cartridge. That comparison was against the wrong scheme. CDFJ+ also offers 32K of RAM at 256K and 512K, together with an ARM coprocessor. <!-- CHECK: CDFJ+ RAM at 256K and 512K, AtariAge CDFJ+ overview --> So RAM is not the difference. That leaves two reasons.
+The first version of the argument for 3E was wrong. My ideas notebook made the case on RAM: 32K of cartridge RAM for a living world, against 32K of ROM on a CDFJ cartridge. That comparison was against the wrong scheme. CDFJ+ also offers 32K of RAM at 256K and 512K, together with an ARM coprocessor. <!-- CHECK: CDFJ+ RAM at 256K and 512K, AtariAge CDFJ+ overview --> So RAM is not the difference. That leaves two reasons.
 
 The first is identity. A 3E game runs on the 6507 alone, in the spirit of the console as it shipped. The homebrew scene treats an ARM cartridge, with its fast processor, C code and kilobytes of RAM, as a different platform from a classic bank-switched one, and players and awards often treat the two differently. <!-- CHECK: community view cited to AtariAge in Volume I --> I want the RetroVerse cartridges to sit on the classic side of that line.
 
 The second is emulation. A pure 6507 cartridge needs no ARM emulation, which keeps it simple for Stella, for Gopher2600 and for browser players such as 6502.ts. A game that runs in a web page beside its manual reaches more people than one that needs a particular emulator build.
 
-One caveat belongs with the claim. The flash cartridges that run 3E, such as the Harmony, UnoCart and PlusCart, are themselves built on ARM chips. "No ARM" describes the game's code, not the hardware it plays on.
+The flash cartridges that run 3E, such as the Harmony, UnoCart and PlusCart, are themselves built on ARM chips. "No ARM" describes the game's code, not the hardware it plays on.
 
 There is a case for leaving the standard. CDFJ+ at 256K with 32K of RAM suits a concept whose core is heavy simulation every frame. Driftwood, an idea in the notebook, keeps a live terrain grid where fire spreads downwind and water finds new courses. A 6507 cannot update that grid fast enough while also drawing the screen. The test is whether ARM time would change the design or only make it easier. If it changes the design, choose CDFJ+ and accept that the larger CDFJ+ games need newer Melody boards. If it only makes it easier, stay with 3E.
 
 ### The window
 
-The most important technical rule in the whole pattern comes from how 3E maps memory. It shapes the design, so it belongs in the brief and not only in the code.
+The most important technical rule in the pattern comes from how 3E maps memory. It shapes the design, so it belongs in the brief and not only in the code.
 
 A 3E cartridge has one switchable window of 2K, at `$F000` to `$F7FF`, and a fixed slice at `$F800` to `$FFFF` that never moves. Writing a slice number to `$3F` puts that ROM slice in the window. Writing a bank number to `$3E` puts a RAM bank there instead, read at `$F000` to `$F3FF` and written at `$F400` to `$F7FF`. A RAM bank is 1K because 1K of RAM needs 2K of address space, one half for reading and one for writing. The window holds ROM or RAM, never both.
 
@@ -71,7 +71,7 @@ Rules:
 
 The rows come from the review of 6 December 2026, which read manuals and source code and tested nothing on hardware. @sec-format-compatibility has the full table, and @sec-where-it-plays explains the devices.
 
-Two of the specs got this wrong before the review. Long Haul's said "Stella and the Harmony run it". The original Harmony stops at 32K, so the claim had to name the Encore and test it. Last Spur listed Gopher2600 as a 256K target. A claim like that travels from one spec to the next unless someone checks it, which is a good reason to keep this table in one place and point every spec at it.
+Two of the specs got this wrong before the review. Long Haul's said "Stella and the Harmony run it". The original Harmony stops at 32K, so the claim had to name the Encore and test it. Last Spur listed Gopher2600 as a 256K target. A claim like that travels from one spec to the next unless someone checks it, so keep this table in one place and point every spec at it.
 
 ## Two layers of world: the sea and the islands
 
@@ -79,7 +79,7 @@ Never hand-author every square, and never leave the whole world to the generator
 
 The sea is generated on the fly from a 16-bit shift register stepped from the game's seed and mixed with each sector's coordinates. *Pitfall!* used an 8-bit register, and for a grid that is too small. While drafting Long Haul, a mock-up tool showed the galaxy's top-left and bottom-right quadrants coming out alike, because an 8-bit register repeats after 255 steps and a 16-by-16 grid has 256 squares. A 16-bit register gives two bytes per sector. In Long Haul the first byte holds the star, the number of worlds, a station, a nebula and a danger level. The second holds each world's kind and tech level. In Last Spur the two bytes hold the biome, a terrain hazard, a water source, whether a telegraph wire runs through, and how likely an encounter is.
 
-Mixing in the coordinates makes sectors rarely repeat. It cannot guarantee they never do, and both specs first said "no two sectors repeat". The review changed it to "rarely". It is a small word, and getting it right is part of checking a model's work (@sec-checking-the-work).
+Mixing in the coordinates makes sectors rarely repeat. It cannot guarantee they never do, and both specs first said "no two sectors repeat". The review changed it to "rarely". Getting a small word like that right is part of checking a model's work (@sec-checking-the-work).
 
 Nothing about an untouched sector is stored. Cartridge RAM holds only the deltas, meaning what the player or the simulation changed: in Long Haul, prices that drift, shortages and where the raiders are; in Last Spur, cut and mended poles, bounty heat, witness riders on the move, and campfires.
 
@@ -91,9 +91,9 @@ The islands are 20 to 24 fixed landmarks at known coordinates, in three tiers.
 | Wild places | 10 to 12 | Wrecks, dark beacons, salvage | Ranchsteads, dry wells, outlaw canyons, burnt relay shacks |
 | The edge | 2 to 4 | The approach to the blind spot | The Dead Line, Mercer's broken poles into the Salt Reach |
 
-The edge places are clues, not destinations. Each one says something about the mystery without solving it.
+The edge places are clues. Each one says something about the mystery without solving it.
 
-One rule governs every island: each has at least one thing that can be found or done only there. No two islands are the same screen with a different label. This is the authored-override idea from @sec-illusion-toolkit with a test attached. A model asked for 24 places will produce 24 places, and some of them may be the same room renamed. The one-thing rule gives you a check to run on its list before anything is drawn. In Long Haul each written world costs a picture of about 300 bytes plus its cards, so a renamed duplicate wastes real space as well as the player's time.
+One rule governs every island: each has at least one thing that can be found or done only there. No two islands are the same screen with a different label. This is the authored-override idea from @sec-illusion-toolkit with a test attached. A model asked for 24 places will produce 24 places, and some of them may be the same room renamed. The one-thing rule gives you a check to run on its list before anything is drawn. In Long Haul each written world costs a picture of about 300 bytes plus its cards, so a renamed duplicate wastes space as well as the player's time.
 
 ## One signature rule, and a mystery that breaks it
 
@@ -125,7 +125,7 @@ The pattern borrows six ways to grow from the commercial open worlds that let pl
 | Gear as reach | Upgrades open places already on the map but not yet safe to cross | Gates (ability), traversal |
 | Side work and the player's own goals | Endless generated jobs, hand-written stories, and self-set goals counted on the ending screen | Goals |
 
-The split between rank and reputation does a lot of work. Rank is what you can handle. Reputation is who will let you in. Because the two powers own different infrastructure, information becomes political. In Long Haul the Concord runs the beacons, so its space is lit and its news is a day or two old. Lighting a dark beacon the Concord put out costs reputation with them. In Last Spur the Iron Line owns the wires, and cutting one moves you toward the Open Range.
+Rank is what you can handle, and reputation is who will let you in. Because the two powers own different infrastructure, information becomes political. In Long Haul the Concord runs the beacons, so its space is lit and its news is a day or two old. Lighting a dark beacon the Concord put out costs reputation with them. In Last Spur the Iron Line owns the wires, and cutting one moves you toward the Open Range.
 
 "None forced" is a claim you can test. The Long Haul model runs two captains over the same galaxies. One follows the story. The other only trades and never touches the story, and still ends rich. If the second captain had stalled, the side tracks would have been decoration on a corridor.
 
@@ -158,7 +158,7 @@ The first pattern put that at 150 to 180 bits. The review found that too long to
 
 Long Haul's log was 169 bits in 52 digits, and the opening paragraph of its spec still promised 20 letters. Last Spur's was 134 bits in 44 digits. The corrected target is 80 bits or fewer, checksum included. Getting there means storing coarse values: rank as a tier, money in steps, reputation in a few levels. Save only flags that cannot be worked out from other flags. Keep the full save for a SaveKey in the second port, and treat the password as a lighter checkpoint. Accept the 12-key keypad as a faster way to type it.
 
-This is a place where the model and the designer pull in different directions. The safe engineering answer is to save everything, and that is the answer a model is likely to give. The player has to type every digit, and the designer is the one who has to say so.
+Here the model and the designer pull in different directions. A model is likely to give the safe engineering answer and save everything. But the player has to type every digit, and the designer is the one who has to say so.
 
 ## Build order: M0 to M7
 
@@ -171,7 +171,7 @@ The pattern builds in a fixed order, the lockstep method this book uses througho
 | M2 to M6 | The cartridge built step by step to match the model | Headless 6507 tests check state, 262-line frames and that the story can be reached |
 | M7 | Sound, password log, printed manual, site and browser player, real console | Tested on every target in the compatibility table |
 
-M0 is where taste gets settled, before any game logic exists. Long Haul's first test ROM was the jump between quadrants. I looked at grey rings, a rainbow, a grid and rays, and chose the grey rings because they kept the darkness of space. M1 is where the design gets proved. Long Haul's model finished the main story from all 500 seeds it tried, with a median of 106 days.
+M0 settles taste before any game logic exists. Long Haul's first test ROM was the jump between quadrants. I looked at grey rings, a rainbow, a grid and rays, and chose the grey rings because they kept the darkness of space. M1 proves the design. Long Haul's model finished the main story from all 500 seeds it tried, with a median of 106 days.
 
 M1 is also where the playtest checklist can run before anyone plays (@sec-playtest-kit). Some of its checks, such as two open routes at every stage and no order of play that cannot be won, can be automated over the seed runs. The review added one more for both games: a softlock test for being stranded, without fuel far from a port in Long Haul, or without water in the flats in Last Spur.
 

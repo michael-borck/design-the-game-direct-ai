@@ -2,7 +2,7 @@
 
 This appendix is dated **6 December 2026**. It condenses a review RetroVerse made on that day of which cartridge formats run on which devices. It is here, and not in a chapter, because firmware and emulator releases change it every few months.
 
-Read it knowing how it was made. The review read manuals, firmware source code, emulator source code and forum threads. It did not test on hardware. "Unconfirmed" means no reliable source was found either way, and it is the most common answer for the Atari 2600+. Before you rely on a cell, check the device's current documentation. <!-- CHECK: the whole appendix against current firmware and emulator releases before print. Source: retroverse/atari-game-design/report-card-2026-12-06/compatibility.md -->
+Read it knowing how it was made. The review read manuals, firmware source code, emulator source code and forum threads. It did not test on hardware. "Unconfirmed" means no reliable source was found either way. It is the most common answer for the Atari 2600+. Before you rely on a cell, check the device's current documentation. <!-- CHECK: the whole appendix against current firmware and emulator releases before print. Source: retroverse/atari-game-design/report-card-2026-12-06/compatibility.md -->
 
 @sec-where-it-plays explains the devices. @sec-a-world-at-every-size explains the sizes.
 
@@ -106,7 +106,7 @@ These are the review's conclusions for a game that must run in as many places as
 
 : Recommended formats by need.
 
-Nothing above 32K with several K of RAM runs everywhere. That is the main finding, and it is why @sec-a-world-at-every-size treats 32K as a boundary.
+The main finding is that nothing above 32K with several K of RAM runs everywhere, which is why @sec-a-world-at-every-size treats 32K as a boundary.
 
 ## Other traps the review found
 

@@ -22,7 +22,7 @@ The brief describes ELIZA in five steps: find the highest-ranked keyword, try it
 
 ELIZA's famous weakness is that it understands nothing. It finds a keyword and hands your words back. DOCTOR got away with that because a therapist of Carl Rogers' school can know nothing about the world and still sound right. A witness in a detective story gets away with it for a different reason. A witness is meant to hold back. A person who answers a question with a question, who changes the subject, who says nothing until you name the ledger, is a person with something to hide.
 
-So the engine's limits map onto characters. The brief lists six kinds of talker (decision 13), each one ELIZA with its script written a certain way. The mirror turns everything back into a question. The clerk says nothing useful until you name the right thing; in *The Dark Light* that is Mr Fenwick, the inspector, who opens up at LOGBOOK or OIL. The suspicious one, credited to Kenneth Colby's PARRY, has a trust number that a wrong word lowers. The liar, the one in the wrong year and the echo complete the set. None of them needs anything ELIZA lacks.
+So the engine's limits map onto characters. The brief lists six kinds of talker (decision 13), each one ELIZA with its script written a certain way. The mirror turns everything back into a question. The clerk says nothing useful until you name the right thing. In *The Dark Light* that is Mr Fenwick, the inspector, who opens up at LOGBOOK or OIL. The suspicious one, credited to Kenneth Colby's PARRY, has a trust number that a wrong word lowers. The liar, the one in the wrong year and the echo complete the set. None of them needs anything ELIZA lacks.
 
 The keyword is also the lock. A witness cannot tell you about the oil until OIL is in your sentence, and you cannot put it there until someone has taught you the word. The brief's line for this is "A locked door in this game is a sentence you cannot yet build." @sec-design-theory covers the information gap this makes.
 
@@ -62,7 +62,7 @@ Please Go On uses the lab kit's 96 by 80 dot picture. Text in it is 24 character
 
 The build changed the bottom half after Michael chose from three designs (decision 31): words two to a row, with arrows when there are more.
 
-The deeper choice is that the cartridge never handles letters from the player. Every way in, from the joystick to a future voice dongle, hands the engine a word number (decision 7). Each book has up to 112 words, numbered `$10` to `$7F` (decision 14), so the words a player holds fit in 14 bytes of RAM. Every reply is known when the cartridge is built, so a desktop compiler wraps the text and the book checker holds each page to the lines it has (decision 36). Replies print a letter at a time, with a click for each pair, and fire prints the rest at once.
+The more basic choice is that the cartridge never handles letters from the player. Every way in, from the joystick to a future voice dongle, hands the engine a word number (decision 7). Each book has up to 112 words, numbered `$10` to `$7F` (decision 14), so the words a player holds fit in 14 bytes of RAM. Every reply is known when the cartridge is built, so a desktop compiler wraps the text and the book checker holds each page to the lines it has (decision 36). Replies print a letter at a time, with a click for each pair, and fire prints the rest at once.
 
 The left difficulty switch picks the picture (decision 27): scanlines and no flicker at B, or solid letters twice as tall that flicker at A, which some prefer on a television. ROM is mostly words. A book takes about 20K, which is why the cartridge grew from 32K to 128K, still plain 3E bank switching with no ARM chip (decision 28). The signs book pushed the font from 64 characters to 96. Sixteen signs is the limit, because a code of 128 or more marks a gap in a reply (decision 38).
 
@@ -76,7 +76,7 @@ All four problems sit at the entrance to the case, and the reason is in how the 
 
 Every book starts the player with the same plain words: I, YOU, WHAT, WHO, WHY, WHERE, SAW, HEARD and so on, about twenty. The player could not say WHO ARE YOU or WHAT HAPPENED, because ARE and HAPPENED were not on the list. Decision 21 added twelve: IS, ARE, IT, THAT, THERE, A, TO, IN, AT, KEPT, HAPPENED and OUT. The book went to 70 words, 49 of them held from the start.
 
-The list held question words and the verbs of a witness, such as SAW, HEARD and SAID. It lacked the small words that join them. In 1966 that gap did not exist. A person at a teletype could type any word, and ELIZA ignored the ones it did not know. Put ELIZA behind a word list and both sides of the conversation are narrow. The player can only say what the designer thought to offer. Words like IS and A will rarely fire a rule, and that is why the designer left them out. They are still what a person needs to make a sentence that sounds like a question.
+The list held question words and the verbs of a witness, such as SAW, HEARD and SAID. It lacked the small words that join them. In 1966 that gap did not exist. A person at a teletype could type any word, and ELIZA ignored the ones it did not know. Put ELIZA behind a word list and both sides of the conversation are narrow. The player can only say what the designer thought to offer. The designer left out words like IS and A because they will rarely fire a rule. A person still needs them to make a sentence that sounds like a question.
 
 ### Decision 29: an answer to the first question
 
@@ -94,7 +94,7 @@ These are Abel, Tom and Fenwick, and each stays in character. Abel deflects, Tom
 
 ELIZA's ranking does part of the work. Every one of these rules has rank 1, near the bottom. A case keyword such as LAMP or OIL ranks higher, so if the sentence holds one, its rule fires instead. The safety net catches a sentence that would otherwise fall through, and changes little for a player who already knows what to ask.
 
-Decisions 21 and 29 are a pair. The first made the obvious question sayable. The second made it worth saying. With only one of them the player could either not ask or not get an answer.
+Decisions 21 and 29 are a pair. The first made the obvious question sayable, and the second gave it an answer. With only one of them the player could either not ask or not get an answer.
 
 Here is the shape of the request, using the book's own terms:
 

@@ -4,7 +4,7 @@
 
 This book does not teach assembly. It will not show you how to count cycles, position a sprite or write a kernel. Other people have done that work well, some of them over decades, and most of them gave it away. This chapter says where to find it, what each source is for, and when you should put the model aside and write the code yourself.
 
-It also says thank you. Every check in this book, from 262 lines a frame to where a write to the TIA has to land, was found by someone who wrote the code by hand and then wrote down what they learned. Directing a model works on the 2600 because that record exists. @sec-why-the-2600-suits-ai traces the tools that came before this one. This chapter is about the books.
+It also says thank you. Every check in this book, from 262 lines a frame to where a write to the TIA has to land, was found by someone who wrote the code by hand and then wrote down what they learned. Directing a model works on the 2600 because that record exists. @sec-why-the-2600-suits-ai traces the tools that came before this one, and this chapter covers the books.
 
 ## What you need, and what you do not
 
@@ -26,31 +26,31 @@ That is a smaller goal than learning to write a game in assembly, and the books 
 
 Steve Wright wrote this guide at Atari in 1979 for the company's own programmers. It describes the TIA and the RIOT register by register: what each one does, which bits matter, how the frame is laid out, and how many cycles a line allows. When @sec-the-machine quotes Atari on the kernel being "the essence or kernel of the game", this is the source.
 
-It is a reference, not a course. It assumes you already know the 6502. Read it once to see the whole machine, then go back to it whenever a register does something you did not expect. It is free to read on AtariAge and the Internet Archive.
+It is a reference, and it assumes you already know the 6502. Read it once to see the whole machine, then go back to it whenever a register does something you did not expect. It is free to read on AtariAge and the Internet Archive.
 
 For a designer directing a model, it is also the tie-breaker. When a model says a register works a certain way and the game disagrees, this is where you check.
 
 ### Making Games for the Atari 2600
 
-Steven Hugg's book is the modern way in. It is written alongside 8bitworkshop, his browser IDE, where you write code in one pane and watch the game run in the next. You change a number and see the result in a second, with no tools to install. That loop is close to the one this book uses with a model, and it makes the machine's rules visible fast.
+Steven Hugg's book is the modern way in. It is written alongside 8bitworkshop, his browser IDE, where you write code in one pane and watch the game run in the next. You change a number and see the result in a second, with no tools to install. That loop is close to the one this book uses with a model. It makes the machine's rules visible fast.
 
 The book builds from a first stable picture up to the techniques real games depend on, including kernels that draw several sprites and bank switching for games larger than 4K. If you mean to follow the code a model writes, this is the book to work through from start to finish.
 
 ### Atari 2600 Programming for Newbies
 
-Andrew Davie wrote these lessons as a series of posts on the AtariAge forums, answering questions as readers asked them. The revised edition collects them into a book. The forum origin shows, and it helps. The lessons are patient, they go back over the points beginners get stuck on, and they explain why as well as how.
+Andrew Davie wrote these lessons as a series of posts on the AtariAge forums, answering questions as readers asked them. The revised edition collects them into a book. The forum origin shows, and the lessons are better for it. They are patient, they go back over the points beginners get stuck on, and they explain why as well as how.
 
-Davie is the right second book. Hugg gets you making things quickly. Davie fills in what you skipped, and he is especially good on timing and on how a kernel is put together line by line.
+Davie is the right second book. Hugg gets you making things quickly. Davie fills in what you skipped and is especially good on timing and on how a kernel is put together line by line.
 
 ### 6502 Assembly-Language Programming
 
 Christopher Lampton's book is about the processor, not the console. <!-- CHECK: exact title, publisher and edition of Lampton's book before print --> The 6507 runs the 6502's instructions, so everything here carries over. It covers what the 2600 books assume: how the registers and flags work, how addressing modes differ, and how loops and tables are built.
 
-You do not need it first. You need it when the 2600 books mention an instruction or an addressing mode in passing and you want to know what it does. It is the grounding under the other three.
+You do not need it first, only when the 2600 books mention an instruction or an addressing mode in passing and you want to know what it does. It is the grounding under the other three.
 
 ### Racing the Beam
 
-Nick Montfort and Ian Bogost's *Racing the Beam* (MIT Press, 2009) teaches no programming at all. It takes a handful of games, among them *Combat*, *Adventure*, *Pitfall!* and *Yars' Revenge*, and shows how each one came out of the hardware. <!-- CHECK: the full list of games Racing the Beam covers --> It explains why *Adventure*'s rooms look the way they do, why *Pitfall!*'s jungle is made by a rule, and how the 2600's limits became a style.
+Nick Montfort and Ian Bogost's *Racing the Beam* (MIT Press, 2009) teaches no programming. It takes a handful of games, among them *Combat*, *Adventure*, *Pitfall!* and *Yars' Revenge*, and shows how each one came out of the hardware. <!-- CHECK: the full list of games Racing the Beam covers --> It explains why *Adventure*'s rooms look the way they do, why *Pitfall!*'s jungle is made by a rule, and how the 2600's limits became a style.
 
 This is the closest ancestor of the book you are reading. Both are about design, and both treat the machine's limits as the cause of what the games became. *Racing the Beam* looks back at how the classic games were made. This book takes the same view forward, into games being made now with a new kind of tool. If you read only one book from this list, and you never plan to write a line of assembly, read this one.
 
@@ -67,9 +67,9 @@ For someone starting from nothing who wants to understand what a model writes, t
 
 ## When to write the kernel yourself
 
-A model can write a kernel, and often a good one. There are still times when the work is worth doing by hand, or at least worth taking over from the model and finishing yourself.
+A model can write a kernel, and often a good one. There are still times to do the work by hand, or at least to take it over from the model and finish it yourself.
 
-**A signature moment.** Most games have one or two images that people remember: a jump, a ride, a sunset. The RetroVerse pattern rations its custom kernels to the two or three moments of motion that define a game, and proves each one first in a tiny test ROM judged by eye (@sec-the-retroverse-pattern). If one of those moments is the reason your game exists, it may be worth knowing every cycle in it. A model can get it close. Getting it right on a real television sometimes takes a person who can see what the last two cycles are doing.
+**A signature moment.** Most games have one or two images that people remember: a jump, a ride, a sunset. The RetroVerse pattern rations its custom kernels to the two or three moments of motion that define a game, and proves each one first in a tiny test ROM judged by eye (@sec-the-retroverse-pattern). If one of those moments is the reason your game exists, you may want to know every cycle in it. A model can get it close. Getting it right on a real television sometimes takes a person who can see what the last two cycles are doing.
 
 **A cycle-exact trick.** Some of the 2600's most famous effects come from using the hardware in ways its designers did not plan. *Yars' Revenge* draws its shimmering Neutral Zone from the bytes of its own program. These tricks depend on exactly when a write lands, sometimes on a single cycle. A model can describe them and attempt them. Debugging one usually needs someone who knows the timing well enough to read a trace and say which write came too late.
 

@@ -14,7 +14,7 @@ Michael had tried the idea before. In December 2019 he disassembled CommaVid's *
 
 The log turns that history into rules. Permission to use a program is not permission to publish it, so the 2013 code stays out of the public repository (decision 12). Michael put the test for crediting it as the inspiration simply: "If we share no code then we are safe" (decision 9). A file removed in a later commit stays readable in the earlier ones, so the public repository was started fresh and the 2013 files are in none of its commits (decision 8). They live in a private repository with a log of where each thing came from. The history file credits two ideas learned from reading the program: two colours on alternate scanlines, and sound made from the grid.
 
-One claim was withdrawn. An early draft of the feasibility review said the new engine ran "ten times" faster than the 2013 code. The figure came from reading the source, and nobody had timed it. Once a name was attached, the docs stopped claiming any speed advantage (decision 9). That is the habit the provenance card asks for (@sec-provenance-card): say what you built on, and claim only what someone else can check.
+One claim was withdrawn. An early draft of the feasibility review said the new engine ran "ten times" faster than the 2013 code. The figure came from reading the source, and nobody had timed it. Once a name was attached, the docs stopped claiming any speed advantage (decision 9). The provenance card asks for the same habit (@sec-provenance-card): say what you built on, and claim only what someone else can check.
 
 ## What was asked for
 
@@ -30,7 +30,7 @@ All three asked the rule to carry the game. One asked the player to watch it, on
 
 **B3/S23.** The model wrote a feasibility review before any game code, and its first finding changed the project. RAM limits Life on a 2600. ROM does not. The console's 128 bytes hold a 32 by 18 grid, and a bigger ROM only adds patterns. So the ladder of cartridge sizes went (decision 2), and Michael agreed to a plain 4K cartridge first: "4k is the right call" (decision 1). The ladder that matters is RAM: 576 cells in 128 bytes, 1,520 in 256, and 7,680 in 2K (decision 29).
 
-Four cartridges followed in two days. Michael wanted one "wow" binary at the highest resolution the hardware allows, and ranked an ARM chip last, as "cheating a bit" (decision 23). *Video Life* had drawn 96 by 80 with 1K of RAM in its cartridge, so the one binary moved to M-Network's E7 format: 16K of ROM, 2K of RAM, no processor (decision 26). It has a title whose logo is made of live cells, Life at 96 by 80 and at 40 by 38, Red v Blue, a four-colour game, and a settings screen worked by joystick or paddle. The log reports its misses honestly, under the heading "What is not as I told Michael before building it." The four-colour game was promised at 3.5 to 4 generations a second and runs at 2.7.
+Four cartridges followed in two days. Michael wanted one "wow" binary at the highest resolution the hardware allows, and ranked an ARM chip last, as "cheating a bit" (decision 23). *Video Life* had drawn 96 by 80 with 1K of RAM in its cartridge, so the one binary moved to M-Network's E7 format: 16K of ROM, 2K of RAM, no processor (decision 26). It has a title whose logo is made of live cells, Life at 96 by 80 and at 40 by 38, Red v Blue, a four-colour game, and a settings screen worked by joystick or paddle. The log reports its misses under the heading "What is not as I told Michael before building it." The four-colour game was promised at 3.5 to 4 generations a second and runs at 2.7.
 
 **Still Life.** A Python version came before any spec, and @sec-checking-the-work tells how it settled the loss and the score. That model became the rule book, compared with the 32K cartridge after every frame. A two-player duel followed on 2026-11-30.
 
@@ -105,7 +105,7 @@ As the READMEs and logs stood in early December 2026, none of the three had run 
 
 Decide what the player is trying to do before you admire what the rule does. A borrowed engine gives you behaviour for nothing and no goal at all. B3/S23 took its stakes from opponents, Still Life from a score that pays for risk, and Agar from a choice about where to put the light.
 
-Tune around the rule and measure every change. A simulation will find a dominant strategy like Agar's lamp left at home. It will also reach a point where its players are too weak to tell you more, and Still Life's plan stopped there and asked for people. Sliders can hand the rest of the settling to players.
+Tune around the rule and measure every change. A simulation will find a dominant strategy like Agar's lamp left at home. It will also reach a point where its players are too weak to tell you more. Still Life's plan stopped there and asked for people. Sliders can hand the rest of the settling to players.
 
 Choose the grid for what a television shows, and judge flicker with frame blending off. When space runs short, give up room before you give up the detail that tells the player what scores.
 

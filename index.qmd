@@ -6,7 +6,7 @@
 
 You can now describe an Atari 2600 game in plain words and get back a ROM that runs. People call it vibe coding. It has filled the homebrew scene with new games, and with arguments about them.
 
-Getting a game to run is no longer the hard part. The hard part is judgment: knowing what to ask for, noticing what is wrong when you play it, and saying what to change. Game theory and design theory give you the words for that. "It feels aimless" is a vibe. "No region looks different and no dead end pays off" is a problem a model can fix.
+Getting a game to run is no longer the hard part. What is hard now is judgment. You have to know what to ask for, notice what is wrong when you play, and say what to change. Game theory and design theory give you the words for that. "It feels aimless" is a vibe. "No region looks different and no dead end pays off" is a problem a model can fix.
 
 So this book puts theory to work. Each idea is tied to a step in making a game: writing the brief, directing the model, checking its work, and playing and diagnosing what you get. It spends most of its time on one question: how do you make a world feel open on a machine with 128 bytes of RAM?
 
@@ -14,15 +14,15 @@ So this book puts theory to work. Each idea is tied to a step in making a game: 
 
 The games in this book are vibe coded, and I use the word without embarrassment. I did not type their assembly. A model did.
 
-The word covers two ways of working, and this book is about only one of them. Andrej Karpathy coined it in 2025 for giving in to the model: accept what it writes, paste the errors back, and forget the code is there. <!-- CHECK: Karpathy's "vibe coding" post on X, February 2025, and the paraphrase of it --> Steven Shaw and Gideon Nave have a name for that habit wherever it turns up. They call it cognitive surrender: taking a model's answer in place of your own reasoning, often without noticing that the decision has changed hands. <!-- CHECK: Shaw and Nave, Wharton working paper on cognitive surrender, SSRN 6097646, 2026; confirm the definition against the paper -->
+The word covers two ways of working. This book is about one of them. Andrej Karpathy coined it in 2025 for giving in to the model: accept what it writes, paste the errors back, and forget the code is there. <!-- CHECK: Karpathy's "vibe coding" post on X, February 2025, and the paraphrase of it --> Steven Shaw and Gideon Nave have a name for that habit wherever it turns up. They call it cognitive surrender: taking a model's answer in place of your own reasoning, often without noticing that the decision has changed hands. <!-- CHECK: Shaw and Nave, Wharton working paper on cognitive surrender, SSRN 6097646, 2026; confirm the definition against the paper -->
 
-The other way hands over the typing and keeps the thinking. That is the way these games were made. Each one has a decision log that records who chose what, and marks the choices a model made that nobody has agreed yet (@sec-directing-the-model). A model's work is held against a second copy of the rules before anyone believes it (@sec-checking-the-work). Then the game is played, by me and by other people, and what play finds goes back into the log (@sec-play-and-diagnose).
+The other way hands over the typing and keeps the thinking. I made these games that way. Each one has a decision log that records who chose what, and marks the choices a model made that nobody has agreed yet (@sec-directing-the-model). A model's work is held against a second copy of the rules before anyone believes it (@sec-checking-the-work). Then the game is played, by me and by other people, and what play finds goes back into the log (@sec-play-and-diagnose).
 
-It is slow. Typing a prompt gets you a ROM that runs, and that is all it gets you. The RetroVerse games have taken me hundreds of hours of deciding, testing and telling a model "no, that's not right". The one thing I skipped was typing the code.
+It is slow. Typing a prompt gets you a ROM that runs and nothing more. The RetroVerse games have taken me hundreds of hours of deciding, testing and telling a model "no, that's not right". The one thing I skipped was typing the code.
 
-Four lessons came out of those hours, and Part II is built on them.
+Part II is built on four lessons from those hours.
 
-- Write every decision down. A model forgets between sessions and a decision log does not. A huge instructions file does not do the same job, and I have found one close to useless (@sec-directing-the-model).
+- Write every decision down. A model forgets between sessions and a decision log does not. A huge instructions file does not do the same job. I have found one close to useless (@sec-directing-the-model).
 - Make the model prove what it says. A report that a change works is a claim. A picture of the frame and the output of a test are evidence (@sec-checking-the-work).
 - Playtest, then playtest again. Play every build yourself, and put it in front of someone who has never seen it (@sec-play-and-diagnose).
 - Keep briefs small and specific. One named change with a check gets built. A long, vague wish gets the average of every game the model has seen (@sec-the-brief).
@@ -49,9 +49,19 @@ It is not a defence of unreviewed output either. The last part of the book takes
 
 Part V draws on the RetroVerse Studios cartridges: open-world traders, Game of Life engines, an ELIZA detective game, six 4K games that make one journey, and more. Each one was made by directing a model, and each has a decision log. The case files set what was asked for against what the theory says, and show what changed. Most of these games have been played by few people so far. They will change as playtests come in (@sec-playtest-kit).
 
-The games are mine, and this book is not an advertisement for them. I use them for two reasons. The first is rights. I own them, so I can show their code, their logs, their screens and their mistakes without asking anyone, which I could not do with a commercial cartridge. The second is that I know what went wrong. A case file is only useful if it shows the bad decisions beside the good ones, and several of these games are unfinished or not yet fun. Where a classic game makes a point better, the book uses the classic (@sec-why-the-hits-hit, @sec-why-the-misses-missed). The RetroVerse games are there to be taken apart.
+The games are mine. This book is not an advertisement for them. I use them for two reasons. The first is rights. I own them, so I can show their code, their logs, their screens and their mistakes without asking anyone, which I could not do with a commercial cartridge. The second is that I know what went wrong. A case file is only useful if it shows the bad decisions beside the good ones, and several of these games are unfinished or not yet fun. Where a classic game makes a point better, the book uses the classic (@sec-why-the-hits-hit, @sec-why-the-misses-missed). The RetroVerse games are there to be taken apart.
 
-The last case file is about tools, and the same holds for them. Cartwright is a workshop I am building for making 2600 games, with an AI helper you can switch off, use as a tutor, or let build. It is in the book because it shows the argument as a setting (@sec-the-workbench). Other people's tools do parts of its job better, and the chapter names them.
+The same holds for the last case file, which is about tools. Cartwright is a workshop I am building for making 2600 games, with an AI helper you can switch off, use as a tutor, or let build. It is in the book because it shows the argument as a setting (@sec-the-workbench). Other people's tools do parts of its job better, and the chapter names them.
+
+## How this book was made
+
+This book asks you to say how your game was made (@sec-provenance-card). Here is the same card for the book.
+
+The idea, the argument, the structure and every decision about what goes in are mine. So are the games, their decision logs and the mistakes the case files report. The prose was drafted with Claude, an AI model made by Anthropic, working from my notes, the decision logs and the game repositories. I directed each chapter, read it, and sent it back until it said what I meant. <!-- CHECK: author to confirm this account of how the text was drafted and revised, and to add how facts were checked once the CHECK pass is done -->
+
+Some of the research notes behind Parts III and VI were also drafted with AI help. Claims taken from them were checked against their sources before release. <!-- CHECK: true only once the open CHECK comments are cleared; reword or cut if any remain -->
+
+Any errors that remain are mine. If you find one, the book's repository takes corrections.
 
 ## Who this is for
 

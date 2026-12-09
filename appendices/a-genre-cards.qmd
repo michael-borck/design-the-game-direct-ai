@@ -2,7 +2,7 @@
 
 > One page per kind of game: the test, the habits, the traps and the cost on a 2600.
 
-Each card is meant to be kept beside you while you write a brief. The card says what the genre must do, not how to code it. Tick a box only when you can point at the screen that proves it. Each card ends with a brief starter to paste into your first conversation with the model, and its problems are collected in the diagnosis table (@sec-diagnosis-table).
+Keep a card beside you while you write a brief. The card says what the genre must do, not how to code it. Tick a box only when you can point at the screen that proves it. Each card ends with a brief starter to paste into your first conversation with the model. The diagnosis table (@sec-diagnosis-table) collects each card's problems.
 
 Cards to come: arena duel, endless runner, maze, single-screen puzzle, conversation game, lab cartridge, 4K series.
 

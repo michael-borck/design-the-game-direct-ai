@@ -12,13 +12,13 @@ Inside the console are three chips. The 6507 is the processor. The TIA draws the
 
 ### The 6507: a cut-down processor that keeps its own time
 
-The 6507 is a cheaper version of the 6502, the processor family behind the Apple II, the Commodore 64 and the NES. It runs the same instructions at about 1.19 MHz. To save pins, it can only reach 8K of addresses, and the cartridge gets 4K of that. A game larger than 4K has to switch pieces of the cartridge in and out of that window, which is where bank switching comes from.
+The 6507 is a cheaper version of the 6502, the processor family behind the Apple II, the Commodore 64 and the NES. It runs the same instructions at about 1.19 MHz. To save pins, it can only reach 8K of addresses, and the cartridge gets 4K of that. A game larger than 4K has to use bank switching, which swaps pieces of the cartridge in and out of that window.
 
 The 6507 also has no interrupt lines. On most machines a timer can tap the processor on the shoulder and say "the screen needs you now". On the 2600 nothing does. The program has to know where the television's beam is at every moment, because the program is what keeps the picture running.
 
 ### The TIA: what a picture is made of
 
-The TIA (Television Interface Adaptor) is Atari's own chip, and it is the part that gives the 2600 its look. It draws six things and a background:
+The TIA (Television Interface Adaptor) is Atari's own chip. It gives the 2600 its look. The chip draws six things and a background:
 
 - two **players**, each a strip 8 dots wide that the program can colour, flip, stretch and copy up to three times across the line;
 - two **missiles**, each a single line 1, 2, 4 or 8 dots wide, sharing the colour of its player;
@@ -37,7 +37,7 @@ Sound is two channels, each with a volume, a pitch from a small set, and a choic
 
 The RIOT (RAM, I/O and Timer, a MOS 6532) holds the console's only memory: 128 bytes. The processor's stack lives in the same 128 bytes, growing down from the top while the game's variables grow up from the bottom. Every score, position, timer, inventory and map change has to fit in what the stack leaves. The timer lets the program count off the time it spends on game logic between pictures, and the I/O ports read the joysticks and the console switches.
 
-128 bytes means a 2600 world cannot store a map of tiles. A level is made by a rule, as in *Pitfall!*, or held in ROM and never changed, and every change the player makes to the world is packed into bits. @sec-illusion-toolkit works through a whole RAM budget for an open world, and it is a short table.
+128 bytes means a 2600 world cannot store a map of tiles. A level is made by a rule, as in *Pitfall!*, or held in ROM and never changed, and every change the player makes to the world is packed into bits. @sec-illusion-toolkit works through a whole RAM budget for an open world in one short table.
 
 ## No frame buffer
 
@@ -49,7 +49,7 @@ So the picture has to be rebuilt, line by line, sixty times a second, by the pro
 
 ## Racing the beam
 
-The television draws a frame from the top down in 262 lines on NTSC. Each line takes 76 of the 6507's cycles: the beam crosses 228 colour clocks, and one processor cycle lasts three of them. Of those 228 clocks, 160 are the visible line and 68 are the beam flying back to the left edge.
+The television draws a frame from the top down in 262 lines on NTSC. Each line takes 76 of the 6507's cycles, because the beam crosses 228 colour clocks and one processor cycle lasts three of them. Of those 228 clocks, 160 are the visible line and 68 are the beam flying back to the left edge.
 
 Atari's guide lays out the frame like this:
 
@@ -64,7 +64,7 @@ That leaves 70 lines, or 5,320 cycles, for everything that is not drawing: readi
 
 Inside the picture, every line is paid for in cycles. A simple instruction takes two or three. Writing a new playfield byte, a new player shape and a new colour, and counting down to the next line, can use most of the 76 before the beam reaches the far edge. Many kernels update the TIA only every second line to make room, which is why so many 2600 sprites move in steps of two lines. A kernel that wants two players, both missiles, the ball, a changing playfield and colour bands on every line will not fit. Someone has to choose.
 
-That choice is the design force. On a frame-buffer machine, drawing more is a matter of memory and speed. On the 2600 it is a matter of what the game shows on each line, and it is settled when the kernel is written, so a game's look and its rules are decided together.
+On a frame-buffer machine, drawing more is a matter of memory and speed. On the 2600 it is a choice about what the game shows on each line. The choice is settled when the kernel is written, so a game's look and its rules are decided together.
 
 The same rule helps the player. A 2600 game that keeps its timing cannot slow down. If the logic runs long, the frame runs long, and the picture rolls or tears on the television. So a working 2600 game either runs at the full frame rate or visibly breaks. Players feel this as the console's quick, exact control. Developers feel it as a hard test that every build must pass: exactly 262 lines, every frame. @sec-checking-the-work makes that one of the checks a model's work has to clear.
 
@@ -74,7 +74,7 @@ Put these facts together and the 2600's genres follow. @sec-why-the-hits-hit sho
 
 **Two players make a duel.** *Combat* came in the box and used the machine exactly as named: two tanks or two planes, a shot each, a symmetrical arena. The mirrored playfield gave both players the same ground for free. Two-player duels and one hero against one enemy are the 2600's native shape.
 
-**Two players can be reused down the screen.** A player is only ever one shape at a time, but the kernel can change that shape and its position partway down the screen. Player 1 can be one enemy near the top and a different enemy lower down. Games that put their enemies in horizontal bands, one row at a time, can show many of them without strain. This is why wave shooters and *Frogger*-style lanes suit the machine.
+**Two players can be reused down the screen.** A player is only ever one shape at a time, but the kernel can change that shape and its position partway down the screen. Player 1 can be one enemy near the top and a different enemy lower down. Games that put their enemies in horizontal bands, one row at a time, can show many of them without strain, so wave shooters and *Frogger*-style lanes suit the machine.
 
 **More than two on one line means flicker.** A maze chase with four ghosts needs more than two shapes on the same lines. The usual answer is to draw some of them on one frame and the rest on the next, so each one appears only part of the time. On a television this looks like a flicker that tires the eyes. @sec-why-the-misses-missed takes the 2600 *Pac-Man* apart on exactly this point.
 
@@ -86,7 +86,7 @@ Put these facts together and the 2600's genres follow. @sec-why-the-hits-hit sho
 
 **The world is made of wide blocks.** A line of picture is 160 dots across. A player's dot is one of them wide. A playfield block is four, so the walls, floors and coastlines of a 2600 world are drawn at a quarter of the detail of the things that move in front of them. A designer plans the world on a grid 40 blocks wide, and half of that is a copy of the other half unless the kernel pays to change it.
 
-**Up and down is cheap, and sideways is dear.** The playfield is drawn a row at a time from a table. To scroll the world vertically, the kernel starts reading the table a row later, which costs almost nothing. To scroll it sideways, every row's 20 bits have to be shifted through three registers that do not even store their bits in the same direction, and the world then moves a whole block at a time, four dots in one jump. This is why *River Raid* runs up the screen, and why *Adventure* and *Pitfall!* cut from one room to the next where a later console would scroll. A room that flips costs one new table. Smooth sideways scrolling is possible, and it is one of the harder things to ask a kernel for.
+**Up and down is cheap, and sideways is dear.** The playfield is drawn a row at a time from a table. To scroll the world vertically, the kernel starts reading the table a row later, which costs almost nothing. To scroll it sideways, every row's 20 bits have to be shifted through three registers that do not even store their bits in the same direction, and the world then moves a whole block at a time, four dots in one jump. So *River Raid* runs up the screen, and *Adventure* and *Pitfall!* cut from one room to the next where a later console would scroll. A room that flips costs one new table. Smooth sideways scrolling is possible, but it is one of the harder things to ask a kernel for.
 
 Homebrew developers have put most kinds of game on the 2600. Each genre has a price on this machine, and a designer who knows the price can choose where to spend.
 
@@ -102,7 +102,7 @@ The console itself has switches the program can read: two difficulty switches, a
 
 ## Cartridges, briefly
 
-The console has not changed since 1977. The cartridge has changed a great deal, and it is now the main way a 2600 game gets more of anything.
+The console has not changed since 1977. The cartridge has changed a great deal and is now the main way a 2600 game gets more of anything.
 
 The first cartridges held 2K, and *Combat* fits in that. 4K became the common size, and *Adventure* and *Pitfall!* both live there. Bank switching then let a cartridge hold several 4K banks and swap them through the 6507's single 4K window, which opened up 8K, 16K and 32K games. Some cartridges added RAM of their own, such as Atari's Superchip, which gives 128 more bytes. *Pitfall II* carried a chip of its own design that helped draw the picture and play its music.
 
@@ -114,7 +114,7 @@ More ROM buys variety, more RAM buys a world that remembers, and a coprocessor b
 
 Atari's later consoles fixed most of what this chapter has described. The 7800 can draw many objects on a line, from lists the program keeps in memory, and the hardware turns those lists into a picture. The program no longer has to stay one step ahead of the beam. Home computers and later consoles went further, with tile maps and full frame buffers.
 
-That is better hardware, and it is why this book stays with the 2600. Once a machine holds the picture for you, it joins a large family where a game is art in memory and what to draw is mostly a question of how much art there is. The 2600 is the clearest case of a machine whose picture is made of timing. Its look, with wide blocks, bands of colour, two shapes per line and a mirrored world, comes straight from that, and nothing else looks like it.
+That is better hardware, and the improvement is the reason this book stays with the 2600. Once a machine holds the picture for you, it joins a large family where a game is art in memory and what to draw is mostly a question of how much art there is. The 2600 is the clearest case of a machine whose picture is made of timing. Its look, with wide blocks, bands of colour, two shapes per line and a mirrored world, comes straight from that, and nothing else looks like it.
 
 A game built from six objects and a playfield also has so little art that the design is what remains to judge, and its limits make instructions a model can be held to. @sec-why-the-2600-suits-ai takes up that argument.
 

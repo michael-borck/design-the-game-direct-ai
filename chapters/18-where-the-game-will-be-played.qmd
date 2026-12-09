@@ -32,7 +32,7 @@ The larger difference is the television standard. An American console draws 262 
 
 ### The Atari 7800
 
-The 7800 plays 2600 cartridges as well as its own. It decides which kind it has been given by looking at the cartridge, and the review found that European units do this by guesswork where American ones check a signature. <!-- CHECK: 7800 detection of 2600 cartridges, NTSC and PAL --> Flash cartridges for the 2600 work in it. This book is about the 2600, and a 7800 is one more place a 2600 game may be played.
+The 7800 plays 2600 cartridges as well as its own. It decides which kind it has been given by looking at the cartridge, and the review found that European units do this by guesswork where American ones check a signature. <!-- CHECK: 7800 detection of 2600 cartridges, NTSC and PAL --> Flash cartridges for the 2600 work in it. For this book, a 7800 is one more place a 2600 game may be played.
 
 ### Clones and adapters
 
@@ -40,9 +40,7 @@ Other companies made machines that take 2600 cartridges. Coleco sold the Gemini,
 
 ### Consoles that copy the cartridge
 
-This is the group that changes design decisions.
-
-The **Atari 2600+** and **7800+** are new consoles from Atari with a cartridge slot and a modern television output. Hyperkin's **RetroN 77** is an older machine of the same kind. None of them runs the cartridge the way a 1977 console does. Each one reads the cartridge's contents once, at the start, and hands the copy to an emulator inside.
+This group changes design decisions. The **Atari 2600+** and **7800+** are new consoles from Atari with a cartridge slot and a modern television output. Hyperkin's **RetroN 77** is an older machine of the same kind. None of them runs the cartridge the way a 1977 console does. Each one reads the cartridge's contents once, at the start, and hands the copy to an emulator inside.
 
 Three things follow from that.
 
@@ -58,7 +56,7 @@ If you want your game played on a 2600+, stay at 32K or below and test on one.
 
 ### Flash cartridges
 
-A flash cartridge plugs into a real console and plays files from a memory card. It is how most homebrew is played on original hardware, and it is the cheapest way to see your own game on a real television.
+A flash cartridge plugs into a real console and plays files from a memory card. Most homebrew on original hardware is played this way, and a flash cartridge is the cheapest way to see your own game on a real television.
 
 | Cartridge | Largest plain ROM | Note |
 |---|---|---|
@@ -69,13 +67,13 @@ A flash cartridge plugs into a real console and plays files from a memory card. 
 
 : Flash cartridges, from RetroVerse's review of 6 December 2026. <!-- CHECK: each row against current firmware before print -->
 
-The four disagree about the large formats, and the disagreements are in @sec-format-compatibility. They agree on everything up to 32K.
+The four agree on everything up to 32K and disagree about the large formats. @sec-format-compatibility lists the disagreements.
 
 ### Emulators
 
-**Stella** is the reference. It supports every format in this book, and most other players are compared with it. **Gopher2600** is the second opinion, with a different author and different code. A game that runs in both is less likely to lean on one emulator's habits. It stops at 128K for 3E.
+**Stella** is the reference. It supports every format in this book, and most other players are compared with it. **Gopher2600** is the second opinion, with a different author and different code. A game that runs in both is less likely to lean on one emulator's habits. Gopher2600 stops at 128K for 3E.
 
-**Browser players** let a game be played from a link, which is how most people will first meet it. Javatari, which 8bitworkshop uses, and Stellerator both handle the classic sizes and large 3E. Neither handles every modern format. If your landing page plays the game (@sec-outside-the-cartridge), the page's player is a device like any other, and it needs testing.
+**Browser players** let a game be played from a link, which is how most people will first meet it. Javatari, which 8bitworkshop uses, and Stellerator both handle the classic sizes and large 3E. Neither handles every modern format. If your landing page plays the game (@sec-outside-the-cartridge), the page's player is a device like any other and needs testing.
 
 **RetroArch** has several cores named after Stella, of different ages. A player with an old one may see a game fail that works in current Stella.
 
@@ -83,7 +81,7 @@ Hardware re-creations such as the MiSTer rebuild the console's chips in programm
 
 ## Controllers
 
-The controller is a design decision before it is a hardware one. It sets the verbs the player has.
+The controller is a design decision before it is a hardware one, because it sets the verbs the player has.
 
 | Controller | What it gives | What it costs |
 |---|---|---|
@@ -100,7 +98,7 @@ The controller is a design decision before it is a hardware one. It sets the ver
 
 **Paddles** are the best controller the console has for some games. An open world is rarely one of them, since a paddle has one axis. They suit a map cursor, a dial or a menu.
 
-**The keypad** suits games of words and numbers. *Please Go On* plans it as one of several ways to choose words, and every one of them hands the game a word number, so the game plays the same whichever is used (@sec-eliza-as-an-engine). That is the pattern to copy: several ways in, one game underneath.
+**The keypad** suits games of words and numbers. *Please Go On* plans it as one of several ways to choose words, and every one of them hands the game a word number, so the game plays the same whichever is used (@sec-eliza-as-an-engine). The pattern to copy is several ways in and one game underneath.
 
 ### Four players
 
@@ -129,7 +127,7 @@ No one tests on everything. Choose a ladder and climb it at each milestone, chea
 
 *The Deep Six* keeps an order of trust for when these disagree: a real console first, then Stella, then Gopher2600 (@sec-checking-the-work).
 
-A model cannot do rungs 3 and 4, and it will not remind you that they exist. It can do something useful at rung 1, which is to hold the list of targets and object when a change breaks one.
+A model cannot do rungs 3 and 4, and it will not remind you that they exist. At rung 1 it can hold the list of targets and object when a change breaks one.
 
 ```
 Target devices for this game: Stella 7, Gopher2600, the Javatari
@@ -141,7 +139,7 @@ affects and how you know. If you are not sure, say so. Do not guess
 that a device supports a format.
 ```
 
-The last two sentences are the important ones. Device support is exactly the kind of fact a model states with confidence and gets wrong, because the truth changed after it was trained. Two RetroVerse specs carried wrong claims of this kind until a review caught them (@sec-the-retroverse-pattern).
+The last two sentences are the important ones. Device support is the kind of fact a model states with confidence and gets wrong, because the truth changed after it was trained. Two RetroVerse specs carried wrong claims of this kind until a review caught them (@sec-the-retroverse-pattern).
 
 ## What to print on the box
 
@@ -149,7 +147,7 @@ End with a line the player can trust. It should say what the game needs, what it
 
 > 16K (F6SC). One joystick. Tested December 2026 on an NTSC four-switch 2600 with a Harmony cartridge, on an Atari 2600+ with firmware 2.0.1.7, in Stella 7.0 and in the player on this page. Not tested on PAL.
 
-That line is an example and not a record of any RetroVerse game. A line like it takes an afternoon to earn. It is worth more to a player than any claim that a game "runs on real hardware", and it is the same habit as the provenance card (@sec-provenance-card): say what you did, and no more.
+That line is an example and not a record of any RetroVerse game. A line like it takes an afternoon to earn, and is worth more to a player than any claim that a game "runs on real hardware". The provenance card (@sec-provenance-card) asks for the same habit: say what you did, and no more.
 
 ## Diagnosis
 

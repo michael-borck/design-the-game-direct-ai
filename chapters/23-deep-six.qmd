@@ -12,13 +12,13 @@ The series began on 2026-11-27 as a concept note by Michael: six game ideas that
 
 Two more asks came the same day. Decision 3 records that Michael chose "a continuous story across the manuals, a web hub with a map and browser play, and a result in each cart that sets the start of the next." Decision 13 records the goal behind it. He "wants a player to feel that each cart is part of a bigger world, and wants the games polished to feel modern."
 
-So the brief had three parts that pull against each other. Each game must fit in 4K on its own. The six must feel like one work. And each must play like a game made now.
+So the brief had three parts that pull against each other. Each game must fit in 4K on its own, the six must feel like one work, and each must play like a game made now.
 
 ## What the model built
 
 The first thing the model produced was a feasibility review, before any code. It searched for prior art game by game and found that two of the ideas already existed in 4K. *Ping*, a 2013 homebrew, revealed an invisible cave with a sonar ping, and *Dwarf* (2022) dug downward with no boulders. Four of the six working titles collided with existing games. The review also measured the concept's scaffold. It did not assemble as written. It came to 551 bytes where the note said 450 to 500, drew sprite 1 a line late on the left of the screen, and could show two moving things where five of the six games needed more. Decision 6 replaced it with three kernels, called Band, Cave and Grid (@sec-checking-the-work has the harness that measured it).
 
-The review's line on claims is worth keeping beside any 4K brief. The honest pitch, it said, is "closer to 'the versions people said would fit but nobody built, with proof that they work' than to 'what nobody thought possible'." It also advised releasing one game at a time, finished properly (@sec-after-the-awards).
+Keep the review's line on claims beside any 4K brief. The honest pitch, it said, is "closer to 'the versions people said would fit but nobody built, with proof that they work' than to 'what nobody thought possible'." It also advised releasing one game at a time, finished properly (@sec-after-the-awards).
 
 Then came a series bible, engine and verification specs, six game specs and a handoff brief. The bible wrote decision 3's link as a carry. Each cart would grade a finished run with a mark of one to four pips, and each manual would tell the player to start the next cart on the game number that matched their mark. Two RAM addresses, `$80` for the mark and `$81` for the game number, would be the same in all six. The build started at the centre with *Piton*, because no grapple game with momentum turned up on the 2600 at any size, and its kernel was the least risky (decision 4).
 
@@ -67,7 +67,7 @@ Playing *Rail Ghost*, Michael said "it currently feels like I'm sitting on a sta
 
 Each was a rule already on the list, found broken by play. The first spec to be checked against the list was *Rail Ghost*'s, in its revision pass: "Decision 13's rules, applied for the first time to an older spec" (decision 63). That pass moved the ghost from player 1 to player 0, because sharing player 1 "would have made gaps and beams flicker, against decision 13." It gave the line a teaching opening: plain rail to segment 7, gaps from 8, beams from 24, the first junction alone at 40 and barricades from 56 (decision 65), and let a press count a few frames early. Only *Cloudbase*'s spec was written with the rules in mind from the start.
 
-A rule list given to a model is worth as much as the check that goes with it. Ask for the audit by name:
+A rule list given to a model needs a check to go with it. Ask for the audit by name:
 
 ```
 Check this spec against decision 13, one rule at a time. For each rule
@@ -105,9 +105,9 @@ The test now asks only that all six reach 4,000 fathoms. The spec's claim stands
 
 With the carry on hold, everything that makes the six one work has to live in each cart, or in the player.
 
-**One figure.** The same small figure, ten rows tall, is the climber in *Downclimb* and *Piton* and the digger in *Undercut*, and stands on each finished title card. He is never named. Off the screen, decision 58 fixes his look as "a yellow suit and a full yellow helmet with a dark visor", with the face never seen. Holding that rule with an image model was harder than holding it in code. Asked for a "digger", the image model painted digging machines; asked for an "explorer", it showed his face (decision 56). *Downclimb*'s first box showed the face through the visor and was painted again. Decision 58 records the lesson: "Asking the model for no face is not enough on its own."
+**One figure.** The same small figure, ten rows tall, is the climber in *Downclimb* and *Piton* and the digger in *Undercut*, and stands on each finished title card. He is never named. Off the screen, decision 58 fixes his look as "a yellow suit and a full yellow helmet with a dark visor", with the face never seen. Holding that rule with an image model was harder than holding it in code. Asked for a "digger", the image model painted digging machines. Asked for an "explorer", it showed his face (decision 56). *Downclimb*'s first box showed the face through the visor and was painted again. Decision 58 records the lesson: "Asking the model for no face is not enough on its own."
 
-**One sound.** The bible makes the two-note ping from *Soundings* the series' sound: it opens every title screen, and it carries one meaning from cart to cart. In *Piton* the pitch register was too coarse to tell distance well, so the ping gained an answer: two notes when you came in heading the shorter way, one when you did not (decision 27). *Downclimb*'s ping leads to the shovel the same way: "Two notes mean nearer than the last ping, one note further or the same, as in Piton" (decision 47). In *Soundings*, below 5,900 fathoms, a ping is answered from below. *Cloudbase*'s spec ends the series on the ping, answered. The cartridges share no memory, so the player carries the convention from one cart to the next.
+**One sound.** The bible makes the two-note ping from *Soundings* the series' sound. It opens every title screen and carries one meaning from cart to cart. In *Piton* the pitch register was too coarse to tell distance well, so the ping gained an answer: two notes when you came in heading the shorter way, one when you did not (decision 27). *Downclimb*'s ping leads to the shovel the same way: "Two notes mean nearer than the last ping, one note further or the same, as in Piton" (decision 47). In *Soundings*, below 5,900 fathoms, a ping is answered from below. *Cloudbase*'s spec ends the series on the ping, answered. The cartridges share no memory, so the player carries the convention from one cart to the next.
 
 **The relics.** Decision 13 asked that the last screen of one cart be the first of the next. Decision 57 made that concrete with an object. Michael asked whether each game could end on the thing the next one needs, with *Cloudbase* handing back to *Soundings* so that the six make a circle. He chose the lantern and the sounding lead himself on 2026-12-01.
 
@@ -120,7 +120,7 @@ With the carry on hold, everything that makes the six one work has to live in ea
 | Rail Ghost | A canopy folded at the mine mouth | Cloudbase | Planned in its spec |
 | Cloudbase | A sounding lead let down through the cloud | Soundings | In the bible; *Cloudbase*'s spec, written earlier, does not yet mention it |
 
-Nothing is carried in the cartridge. The relic is on the last screen and in the manual, and the next game starts with it the same way every time, so each game still stands alone and can be played in any order. An object is a cheap way to keep the rule: *Undercut*'s piton cost 36 bytes. *Piton*, built before the relics were chosen, still opens with the climber on a ledge in its first chamber, and the bible has him arrive hanging from a rope. *Rail Ghost*'s spec is the first to plan a literal match. Its first screen is to be *Piton*'s rail end with the lantern hanging from it, and the cart waiting underneath.
+Nothing is carried in the cartridge. The relic is on the last screen and in the manual, and the next game starts with it the same way every time, so each game still stands alone and can be played in any order. An object is a cheap way to keep the rule. *Undercut*'s piton cost 36 bytes. *Piton*, built before the relics were chosen, still opens with the climber on a ledge in its first chamber, and the bible has him arrive hanging from a rope. *Rail Ghost*'s spec is the first to plan a literal match. Its first screen is to be *Piton*'s rail end with the lantern hanging from it, and the cart waiting underneath.
 
 Under the chain runs a question the series leaves open: the pick in *Undercut*'s cavern and the cut stones in *Piton* say that someone came this way first.
 

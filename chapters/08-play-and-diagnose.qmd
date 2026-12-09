@@ -8,9 +8,9 @@ None of that was a bug. The cartridge did what the rules said, and the rules' nu
 
 ## From a feeling to a named problem
 
-What you feel while playing a weak build is vague. "It's boring." "I'm lost." "Something's off." Those are honest reports, and they are no use to a model. Tell a model "make it more fun" and it will add something: a power-up, a bigger explosion, more enemies. It cannot know which of a hundred possible changes you meant, so it guesses, and you are back to an ambiguous request with no check.
+What you feel while playing a weak build is vague. "It's boring." "I'm lost." "Something's off." Those are honest reports, but they are no use to a model. Tell a model "make it more fun" and it will add something: a power-up, a bigger explosion, more enemies. It cannot know which of a hundred possible changes you meant, so it guesses, and you are back to an ambiguous request with no check.
 
-The step that makes play useful is naming. You take the feeling, ask what the player was missing at that moment, and give it a name from design: no goal in view, no pressure, no feedback when something changes, a verb with no visible action. A named problem points at a part of the game. A part of the game can be changed and checked.
+The step that makes play useful is naming. You take the feeling, ask what the player was missing at that moment, and give it a name from design: no goal in view, no pressure, no feedback when something changes, a verb with no visible action. A named problem points at a part of the game, and that part can be changed and checked.
 
 The four complaints about *Undercut* became seven changes I approved. Read against those changes, the complaints sort like this.
 
@@ -21,7 +21,7 @@ The four complaints about *Undercut* became seven changes I approved. Read again
 | "Digging did not look like digging." | A verb with no visible action | He swings the shovel for four frames after each bite, and the bite has a sound |
 | "I did not know how to play." | Nothing to do but dig; no reason to look around | Fire pushes a boulder, so a player can aim one at the grub. The diamond became pale cyan with its own shape and the gem ruby red, so the prize reads as a prize. Sound came forward a milestone, with a low knock that keeps the roof's time |
 
-The simulation had raised the first problem before I played. The report on the model's first run said the careful digger was never close to the roof and asked whether the roof was too slow. A computer player that ignores danger cannot tell you that danger feels absent. A person can.
+The simulation had raised the first problem before I played. The report on the model's first run said the careful digger was never close to the roof and asked whether the roof was too slow. A computer player that ignores danger cannot tell you that danger feels absent, but a person can.
 
 Every one of the seven changes then went back through the checks. Gate 8 played 136,000 frames with the sound and the shovel compared as well, and the careful computer digger, which ignores the grub, was given enough lives to survive the faster one.
 
@@ -29,7 +29,7 @@ Every one of the seven changes then went back through the checks. Gate 8 played 
 
 Naming gets easier with a list of names. Appendix B (@sec-diagnosis-table) collects the rows from every theory chapter in this book. Each row has three parts. The left column is what a player says, in plain words. The middle column names the problem and the chapter that explains it. The right column is a starting point for what to tell the model.
 
-To use it, write down what you felt in your own words before you look at the table. Then find the closest row. The left column will rarely match word for word; "I keep dying and I don't know what hit me" is close enough to "I died and don't know why". Read the middle column, and if the name is new to you, read the chapter it points to. The right column is a direction, and it needs your game's numbers before it goes to a model.
+To use it, write down what you felt in your own words before you look at the table. Then find the closest row. The left column will rarely match word for word. "I keep dying and I don't know what hit me" is close enough to "I died and don't know why". Read the middle column, and if the name is new to you, read the chapter it points to. The right column is a direction and needs your game's numbers before it goes to a model.
 
 The right column for "I died and don't know why" says to show every hazard a moment before it can hurt. A request a model can check says how long that moment is, which hazards, and what must stay the same.
 
@@ -50,7 +50,7 @@ The table will not have every row you need. When a feeling matches nothing, find
 
 ## Your own play
 
-Appendix C opens with a hard fact: the designer cannot play their own game for the first time. You know where the exit is. You know which words the parser holds. You wrote the rule about the boulder. What you can still judge is feel: whether movement has weight, whether a threat is frightening, whether a number is too high. *The Deep Six*'s verification spec gives this its own gate. Gate 10 is the author playing the game and signing off on feel, and the spec says no tool can do it. To make that tuning cheap, the numbers a designer will want to change (gravity, swing strength, scroll speed) live in one include file per game, so tuning does not mean reading the kernel.
+Appendix C opens with a hard fact: the designer cannot play their own game for the first time. You know where the exit is and which words the parser holds, and you wrote the rule about the boulder. What you can still judge is feel: whether movement has weight, whether a threat is frightening, whether a number is too high. *The Deep Six*'s verification spec gives this its own gate. Gate 10 is the author playing the game and signing off on feel, and the spec says no tool can do it. To make that tuning cheap, the numbers a designer will want to change (gravity, swing strength, scroll speed) live in one include file per game, so tuning does not mean reading the kernel.
 
 ### Play the real thing
 
@@ -89,11 +89,11 @@ The exact words matter most, because they are what goes in the left column of th
 | One word the player did not hold stopped a whole sentence | Input too strict | A word not held is passed over and shown as NOT HEARD, the way ELIZA passed over a word with no keyword (decision 26) |
 | WHAT HAPPENED got EH? SPEAK UP | The first questions unanswered | Every witness answers HAPPENED, with a reply that names something to ask about next (decision 29) |
 
-None of these would show up in a solver. The solver had already proved every ending reachable and no state stuck. The book could be finished; a new player could not find the way in.
+None of these would show up in a solver. The solver had already proved every ending reachable and no state stuck. The book could be finished, but a new player could not find the way in.
 
 ### Be honest about how much play there has been
 
-Outside playtesting of the RetroVerse cartridges has barely begun. *Please Go On*'s log still lists the length of a book as open: the solver's shortest road through *The Dark Light* is 10 sentences and a walkthrough with mistakes 31, and the log says that only people playing will tell how long a book really takes. Games 1 to 3 of *Stella's Evolution* were with playtesters by early December 2026. <!-- CHECK: whether any playtest results from Stella's Evolution have been logged --> Most of the case files in Part V rest on my own play and on the checks in @sec-checking-the-work. The preface says the same.
+Outside playtesting of the RetroVerse cartridges has barely begun. *Please Go On*'s log still lists the length of a book as open. The solver's shortest road through *The Dark Light* is 10 sentences and a walkthrough with mistakes 31, and the log says that only people playing will tell how long a book really takes. Games 1 to 3 of *Stella's Evolution* were with playtesters by early December 2026. <!-- CHECK: whether any playtest results from Stella's Evolution have been logged --> Most of the case files in Part V rest on my own play and on the checks in @sec-checking-the-work. The preface says the same.
 
 The provenance card in Appendix D (@sec-provenance-card) asks for the count of outside playtests and a link to them. Fill it in with the real number, including zero. Cartographer's spec makes the same point from the other side: its measures of difficulty and replay value stay guesses until someone compares them with people playing, and nothing is yet planned to collect that data.
 
@@ -101,7 +101,7 @@ The provenance card in Appendix D (@sec-provenance-card) asks for the count of o
 
 A playtest that changes the game goes into the decision log. Appendix C asks for two things: an issue on the game's repository titled `Playtest: <game> <build> <date>` with the form pasted in, and a line in `docs/decisions.md` for anything the playtest changes, marked "from playtest" with the date.
 
-The log entry is short, and it keeps the player's words beside the change.
+The log entry is short and keeps the player's words beside the change.
 
 ```
 **[N]. [What changed, in one line].** [date], from playtest

@@ -68,9 +68,9 @@ The beam and the banks still shape the cartridge, in places only the code sees. 
 
 ### Half the cast was not playing
 
-Game 1 "felt easy", and Michael could not say why. Decision 33 found the cause: "in all eight two-character levels, at least one character's home sat on the ground floor." In every level, half the cast walked right and stopped. This is the "choice needs cost" problem from @sec-why-the-hits-hit at the scale of a cast. A level is a puzzle only for the characters who have to think to get home.
+Game 1 "felt easy", and Michael could not say why. Decision 33 found the cause: "in all eight two-character levels, at least one character's home sat on the ground floor." In every level, half the cast walked right and stopped. The "choice needs cost" problem from @sec-why-the-hits-hit applies here at the scale of a cast. A level is a puzzle only for the characters who have to think to get home.
 
-The fix became a standing check: "Every character in every level must have a route that is a climb." The decision also states the general lesson: "a level's stated intent is a hypothesis, and the solver is how you test it." Two level comments had described co-operation that the geometry did not contain. Six weeks later, when decision 35 made the rule a build failure, the log admitted the checker had never been able to fail on it. That is how three homes on the floor survived "a commit titled 'every goal in both variants is now a climb'".
+The fix became a standing check: "Every character in every level must have a route that is a climb." The decision also states the general lesson: "a level's stated intent is a hypothesis, and the solver is how you test it." Two level comments had described co-operation that the geometry did not contain. Six weeks later, when decision 35 made the rule a build failure, the log admitted the checker had never been able to fail on it. So three homes on the floor had survived "a commit titled 'every goal in both variants is now a climb'".
 
 Ask the model for the measure that would have caught it:
 
@@ -90,7 +90,7 @@ The same audit found Game 2's README claiming 11 bytes free in its main bank whe
 
 ### A new rule must not unteach an old one
 
-Decision 29 first gave Game 3 carry physics, where a rider moves with whoever is underneath. Michael caught the problem the same day: "if not in Game 1, or Game 2, then why in Game 3?" Since Game 1's sixth level, the player has learned that if the friend you stand on walks away, you fall. The amendment draws a line between adding an ability and contradicting a learned rule. The series teaches without words, so the log rules that "a silent reversal is not a teaching problem to solve". It is a design error, and it was removed.
+Decision 29 first gave Game 3 carry physics, where a rider moves with whoever is underneath. Michael caught the problem the same day: "if not in Game 1, or Game 2, then why in Game 3?" Since Game 1's sixth level, the player has learned that if the friend you stand on walks away, you fall. The amendment draws a line between adding an ability and contradicting a learned rule. The series teaches without words, so the log rules that "a silent reversal is not a teaching problem to solve". It is a design error, so it was removed.
 
 So only Flicker carries, because Flicker is half there and a rider sinks into it. A stack with Flicker in it fuses into one body, and the stack's outline becomes the puzzle piece. Decision 53 put touch through the same test. Bodies bump in Game 3 as the next step of the awareness arc: "Game 1 is blind, in Game 2 they see each other, in Game 3 they feel each other." The condition was that the first room teaches it, with a friend standing in the only corridor. Decision 65 then dropped the new abilities the brief had given the first three, a wall cling, a slide and a boost. Stella already jumps highest, Alex already goes under, and any head has been a step since Game 1.
 

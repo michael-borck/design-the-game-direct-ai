@@ -2,11 +2,11 @@
 
 > Bad patterns teach faster than good ones, because you can name the moment it went wrong.
 
-Ask a 2600 player what is wrong with *E.T.* and the answer is usually specific: "you fall in the pits when you're nowhere near them". That precision makes a famous miss useful. The hits in @sec-why-the-hits-hit share habits that are easy to admire and hard to pin down. A miss usually goes wrong at a moment you can point to, and a moment you can point to is a moment you can describe to a model.
+Ask a 2600 player what is wrong with *E.T.* and the answer is usually specific: "you fall in the pits when you're nowhere near them". That precision makes a famous miss useful. The hits in @sec-why-the-hits-hit share habits that are easy to admire and hard to pin down. A miss usually goes wrong at a moment you can point to, and you can describe that moment to a model.
 
 This chapter looks at three classic misses and one of RetroVerse's own. Each section says what the player met, names the theory behind it, and gives the fix with a prompt that asks for it.
 
-A word on fairness first. None of these games was made carelessly. They were made by skilled programmers under deadlines, cartridge sizes and company rules they did not choose, and most of them sold very well. Every anti-pattern below began as a reasonable decision about something other than the player. That is the part worth learning, because a model makes reasonable decisions about something other than the player all day long.
+None of these games was made carelessly. Skilled programmers made them under deadlines, cartridge sizes and company rules they did not choose, and most of them sold very well. Every anti-pattern below began as a reasonable decision about something other than the player. Learn from that, because a model makes reasonable decisions about something other than the player all day long.
 
 ## E.T.: the pit that catches your head
 
@@ -48,19 +48,19 @@ For the gates, ask the model to walk the gate graph from the player's side: for 
 
 Tod Frye's *Pac-Man* (1982) was the best-selling cartridge on the console. <!-- CHECK: sales figure (the source gives 8.10 million from Atari's records). --> It is also the standard example of a port that did not suit its machine.
 
-The arcade game shows a player and four ghosts at once, each ghost with its own colour and its own way of hunting. The 2600 has two player sprites. Frye used one for Pac-Man and shared the other among the four ghosts, drawing each ghost on one frame in four. On a 60 Hz screen, each ghost was lit about fifteen times a second, and the result was a heavy flicker. All four ghosts shared one colour, and their separate hunting habits gave way to simpler movement. The cartridge was 4K. <!-- CHECK: the 4K size, one frame in four, the single ghost colour and the simplified ghost movement; the source attributes these to Frye's biography and to technical write-ups. --> The maze turned sideways and the dots became small bars, which the game called video wafers. <!-- CHECK: the sideways maze and the "video wafers" name, against the manual. -->
+The arcade game shows a player and four ghosts at once, each ghost with its own colour and its own way of hunting. The 2600 has two player sprites. Frye used one for Pac-Man and shared the other among the four ghosts, drawing each ghost on one frame in four. On a 60 Hz screen, each ghost was lit about fifteen times a second, which gave a heavy flicker. All four ghosts shared one colour, and their separate hunting habits gave way to simpler movement. The cartridge was 4K. <!-- CHECK: the 4K size, one frame in four, the single ghost colour and the simplified ghost movement; the source attributes these to Frye's biography and to technical write-ups. --> The maze turned sideways and the dots became small bars, which the game called video wafers. <!-- CHECK: the sideways maze and the "video wafers" name, against the manual. -->
 
-Much of this came from decisions above Frye. The cartridge size and the promise of the arcade game were set by Atari. A year later, *Ms. Pac-Man* on an 8K cartridge cut the flicker sharply and was much better received. <!-- CHECK: Ms. Pac-Man's 8K size and the reduction in flicker. --> More ROM bought a better schedule of who gets drawn when.
+Much of this came from decisions above Frye. Atari set the cartridge size and the promise of the arcade game. A year later, *Ms. Pac-Man* on an 8K cartridge cut the flicker sharply and was much better received. <!-- CHECK: Ms. Pac-Man's 8K size and the reduction in flicker. --> More ROM bought a better schedule of who gets drawn when.
 
 ### The theory
 
-Every game asks the player to forgive something. A blocky sprite, a beep where music would be, a rule the manual has to explain. Players forgive a lot on the 2600, and they forgive most readily when the thing they are forgiving happens once, or rarely, or off to the side. Flicker on the ghosts happens every frame, on the objects the player must watch most closely. It is a cost the player pays for the whole game.
+Every game asks the player to forgive something, such as a blocky sprite, a beep where music would be, or a rule the manual has to explain. Players forgive a lot on the 2600, and they forgive most readily when the thing they are forgiving happens once, or rarely, or off to the side. Flicker on the ghosts happens every frame, on the objects the player must watch most closely, so the player pays for it through the whole game.
 
-The deeper problem is a **design mismatch**: a game built around one machine's strengths, ported to a machine with different ones. The arcade *Pac-Man* is a game about reading four hunters at once. The 2600 is good at a few objects, spread down the screen in bands. The two pull in opposite directions, and no amount of skill in the kernel fully closes the gap.
+The underlying problem is a **design mismatch**: a game built around one machine's strengths, ported to a machine with different ones. The arcade *Pac-Man* is a game about reading four hunters at once. The 2600 is good at a few objects, spread down the screen in bands. The two pull in opposite directions, and no amount of skill in the kernel fully closes the gap.
 
 Warshaw's own career has the counterexample. He started *Yars' Revenge* as a port of the arcade game *Star Castle*, found it would not fit the machine, and made a new game around what the machine did well. <!-- CHECK: confirm the Star Castle origin of Yars' Revenge. --> The fixed shooters that thrived on the console did the same thing in a different way: enemies in horizontal bands, so the same two sprites could be reused down the screen without flicker.
 
-RetroVerse treats flicker as a cost to declare. The house lab kit draws its 96 by 80 picture by default with half its strips on each frame, so it flickers at 30 Hz. The pattern notes say to default to the scanline mode instead, where every dot is lit every frame with a dark line under each row, offer flicker as a choice on a console switch, and document the behaviour honestly. *Last Spur*'s spec promises "60fps zero-flicker" colour kernels for riding, town streets and duels, and a promise in writing is one a playtest can check.
+RetroVerse treats flicker as a cost to declare. The house lab kit draws its 96 by 80 picture by default with half its strips on each frame, so it flickers at 30 Hz. The pattern notes say to default to the scanline mode instead, where every dot is lit every frame with a dark line under each row, offer flicker as a choice on a console switch, and document the behaviour honestly. *Last Spur*'s spec promises "60fps zero-flicker" colour kernels for riding, town streets and duels, which a playtest can check.
 
 ### The fix, and the prompt
 
@@ -93,13 +93,13 @@ It is fair to remember the period. Manuals were part of the game in 1982, and ma
 
 ### The theory
 
-Both problems are knowledge gates without clues. @sec-pillars-and-gates defines the knowledge gate as one that opens when the player understands something, and warns that a knowledge gate needs a fair, findable clue or it becomes a wall. *Swordquest* is the usual warning. *Raiders* shows the same failure at the scale of a single item. The two-controller scheme is a knowledge gate too, placed at the very start: before the player can solve anything, they have to learn an input nobody else on the console used.
+Both problems are knowledge gates without clues. @sec-pillars-and-gates defines the knowledge gate as one that opens when the player understands something, and warns that a knowledge gate needs a fair, findable clue or it becomes a wall. *Swordquest* is the usual warning. *Raiders* shows the same failure at the scale of a single item. The two-controller scheme is a knowledge gate too, placed at the start. Before the player can solve anything, they have to learn an input nobody else on the console used.
 
-There is a design lesson in the input itself. On the 2600, players arrive with one expectation: one stick, one button. Everything beyond that has to be taught, in the game, early.
+On the 2600, players arrive expecting one stick and one button. Everything beyond that has to be taught, in the game, early.
 
 ### The fix, and the prompt
 
-Put the clue before the lock, in the world. If an item opens something, show the player the item and the thing it opens in a way that suggests the link, even crudely: a key shape on a door, a picture on a wall, a character who says it. Prefer verbs that work by touch and context, as *Adventure*'s do: carry the key to the gate and the gate opens. If you need an inventory, put it on one controller: hold the button to open it, push to choose, release to use. Then test whether a player who has never seen the manual can find the first use within a few minutes.
+Put the clue before the lock, in the world. If an item opens something, show the player the item and the thing it opens in a way that suggests the link, even crudely: a key shape on a door, a picture on a wall, a character who says it. Prefer verbs that work by touch and context, as *Adventure*'s do, where you carry the key to the gate and the gate opens. If you need an inventory, put it on one controller. Hold the button to open it, push to choose, release to use. Then test whether a player who has never seen the manual can find the first use within a few minutes.
 
 ```
 For every item in docs/brief.md, list: what it does, the first lock
@@ -129,7 +129,7 @@ which ones keep our signature rule.
 
 ## The pattern behind the misses
 
-Set the four side by side and one habit stands out. Each miss started with a limit that was decided for a reason unrelated to play: a deadline, a cartridge size, a controller count, a display mode. Each limit was reasonable. Each then cost the player something, and nobody wrote down what.
+Set the four side by side and one habit stands out. Each miss started with a limit that was decided for a reason unrelated to play: a deadline, a cartridge size, a controller count, a display mode. Each limit was reasonable, but it cost the player something and nobody wrote down what.
 
 A model works the same way. Tell it to fit in 4K and it will fit in 4K, and spend player experience to get there without saying so. It will use the free collision report, share a sprite among four enemies, or add a second controller for verbs. So when you set a limit, ask what it costs the player, in the same breath.
 

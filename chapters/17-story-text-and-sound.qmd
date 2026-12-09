@@ -12,19 +12,19 @@ It covers four things in turn: where a story can live, words on the screen, cut 
 
 Narration is the dearest of the four in ROM and the one players skip soonest. It is also the only one that can say something exact. A dark room can make a player uneasy. It cannot tell them that the lighthouse keeper was their brother. So the working rule is to let the world carry the mood and keep the words for the facts that nothing else can carry.
 
-*Stella's Evolution* made this choice in its decision log, and the entry is a good model. The question was how the story reaches the player. The options were text screens between levels, a world with no text at all, a hybrid that starts small and grows through the series, and a story told only in a booklet. The log chose the hybrid, and set a number: the 4K game's "five key narrative moments" are "its entire text budget". The manual carries the longer telling, and @sec-outside-the-cartridge covers that side.
+*Stella's Evolution* made this choice in its decision log, in an entry that makes a good model. The question was how the story reaches the player. The options were text screens between levels, a world with no text at all, a hybrid that starts small and grows through the series, and a story told only in a booklet. The log chose the hybrid, and set a number: the 4K game's "five key narrative moments" are "its entire text budget". The manual carries the longer telling, and @sec-outside-the-cartridge covers that side.
 
 ## What words cost
 
 The 2600 has no text mode. Every letter is a small picture drawn by the same hardware that draws sprites. That gives two costs.
 
-**The routine and the font.** Before the first word appears, the cartridge needs a font and a routine to draw it. In *Stella Was Alone* the text routine, a font of letters three dots wide and five tall, and the five lines of script came to between 650 and 850 bytes together, when a level cost 73. Text was worth nine or ten levels. The log weighed exactly that, and ruled that "levels win any remaining space fight".
+**The routine and the font.** Before the first word appears, the cartridge needs a font and a routine to draw it. In *Stella Was Alone* the text routine, a font of letters three dots wide and five tall, and the five lines of script came to between 650 and 850 bytes together, when a level cost 73. Text was worth nine or ten levels. The log weighed that trade and ruled that "levels win any remaining space fight".
 
 **The letters.** Stored plainly, a letter is a byte. A 4K bank filled with nothing but text holds about 4,000 letters, or 700 words. This paragraph and the one before it would take a tenth of a cartridge.
 
-How much fits on screen depends on the routine. A common one uses the trick that draws a six-digit score, which gives a strip 48 dots wide and about twelve small letters to a line. <!-- CHECK: twelve characters per line for a 48-dot text strip with a 3-dot font --> The lab kit draws 24 letters to a line across 96 dots, and its help pages are seven lines long (@sec-the-retroverse-pattern). Seven lines of 24 is 168 letters, about thirty words. That is one page on the best text display in the case files, and a writer should feel how small it is.
+How much fits on screen depends on the routine. A common one uses the trick that draws a six-digit score, which gives a strip 48 dots wide and about twelve small letters to a line. <!-- CHECK: twelve characters per line for a 48-dot text strip with a 3-dot font --> The lab kit draws 24 letters to a line across 96 dots, and its help pages are seven lines long (@sec-the-retroverse-pattern). Seven lines of 24 is 168 letters, about thirty words. That is one page on the best text display in the case files. A writer should feel how small it is.
 
-Three ways to make words cheaper are worth knowing, in order of effort.
+There are three ways to make words cheaper, listed here in order of effort.
 
 - **Write less.** "STELLA WAS ALONE." is three words and the whole of a screen. Short lines are also the ones players read.
 - **Reuse words.** Store each word once and build sentences from word numbers. *Please Go On* gives each of its books a list of up to 112 words, and every sentence in the game is made from that list (@sec-eliza-as-an-engine). A reply then costs a byte a word.
@@ -69,11 +69,11 @@ Make each card stand alone. It cannot assume the player saw the one before. Thre
 
 Let the main story wait. In the RetroVerse pattern the story is a line of six to eight places, to follow now, later or never (@sec-the-retroverse-pattern). Each place has its scene. Nothing else in the world stops while the player ignores it.
 
-Use what the player finds. A torn log, a sign, a grave. *Long Haul*'s first story step is a dealer with a lost cartographer's log. Found text is narration the player chose to read, and they read it more closely for that.
+Use what the player finds: a torn log, a sign, a grave. *Long Haul*'s first story step is a dealer with a lost cartographer's log. Found text is narration the player chose to read, so they read it more closely.
 
 ### Decks of cards
 
-When a game has many short scenes, treat them as a deck. *Collateral* has 27 cards and ten endings across four story lines. Each card is a small picture, three lines of words and two answers. Because the cards are data, a program can check them: the build plays the game with a captain for each story line and stops if any card is never shown or any ending never reached (@sec-collateral-to-long-haul).
+When a game has many short scenes, treat them as a deck. *Collateral* has 27 cards and ten endings across four story lines. Each card is a small picture, three lines of words and two answers. Because the cards are data, a program can check them. The build plays the game with a captain for each story line and stops if any card is never shown or any ending never reached (@sec-collateral-to-long-haul).
 
 That check is the main reason to keep narration as data. Text scattered through the code cannot be counted, proofread or tested. Text in one file can be all three, and a model can be asked to keep it there.
 
@@ -95,7 +95,7 @@ This follows the sizes in @sec-a-world-at-every-size.
 
 The console has two sound channels. Each has a volume, a kind of tone, and a pitch chosen from 32 steps. The steps do not fall on a musical scale, so most notes are a little sharp or flat, and a melody has to be written around the few that sound right together (@sec-the-machine). The Deep Six's engine notes put the consequence in one line: a pure tone on this chip cannot be moved to another key and stay in tune.
 
-That limit is real, and it also helps. A tune made from five or six notes is easy to remember, and there is no room to write a bad long one.
+The limit also helps. A tune made from five or six notes is easy to remember, and there is no room to write a bad long one.
 
 ### What sound is for
 
@@ -104,7 +104,7 @@ In a game with little text, sound does much of the telling. It has five jobs, an
 1. **Confirm.** A short sound when a thing is picked up, a door opens or a shot lands. Without it the player doubts the game.
 2. **Warn.** A sound before the danger, so a death feels fair.
 3. **Place.** A different drone or pattern for each region. The player knows where they are with their eyes shut.
-4. **Guide.** A sound that changes as the goal gets nearer. *Mountain King* hides its prize and plays music that grows louder near it (@sec-illusion-toolkit). That is wayfinding at no cost in screen space.
+4. **Guide.** A sound that changes as the goal gets nearer. *Mountain King* hides its prize and plays music that grows louder near it (@sec-illusion-toolkit). The wayfinding costs no screen space.
 5. **Reward.** A phrase of melody when something is won. *Pitfall II* goes further and changes the mood of its music with the player's fortunes. <!-- CHECK: Pitfall II's music changes on treasure and on injury, and uses the DPC chip's extra voices -->
 
 ### Two channels, shared
@@ -132,7 +132,7 @@ ones you chose. Write a script that renders each sound to a WAV file
 so I can listen before anything goes in the ROM.
 ```
 
-TIATracker is the tool most of the scene uses to write 2600 music by hand, and it is worth knowing if music matters to your game. <!-- CHECK: TIATracker's author (Andre Wichmann) and current availability -->
+TIATracker is the tool most of the scene uses to write 2600 music by hand. Learn it if music matters to your game. <!-- CHECK: TIATracker's author (Andre Wichmann) and current availability -->
 
 ## Speech
 
@@ -140,7 +140,7 @@ The AtariVox is a small box for the right-hand controller port with a speech chi
 
 Two facts decide how to use it. Few players own one, and it takes the second controller port. So speech is an extra. The game must be complete in silence, and the cartridge must check whether the device is there.
 
-*Please Go On* plans for it and has not built it. The plan is worth copying. Every word the game can say is known when the cartridge is built, so each is stored ready as the chip's codes, and nothing has to be worked out from spelling while the game runs. One voice setting for each character makes the librarian sound unlike the witnesses.
+*Please Go On* plans for it and has not built it. The plan is a good one to copy. Every word the game can say is known when the cartridge is built, so each is stored ready as the chip's codes, and nothing has to be worked out from spelling while the game runs. One voice setting for each character makes the librarian sound unlike the witnesses.
 
 Speech in emulators is changing. Gopher2600 speaks through a desktop speech program, and Stella's unreleased next version adds speech of its own (@sec-format-compatibility). Until those are common, a browser page can read the reply from the game's memory and speak it, which is what the *Spell Caster* page does.
 

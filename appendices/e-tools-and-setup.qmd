@@ -1,6 +1,6 @@
 # Tools and Setup {#sec-tools-and-setup}
 
-This appendix lists the tools @sec-four-ways-in refers to and how to get them. Tools change faster than chapters. Everything here was checked in December 2026, and each project's own page is the authority when the two disagree.
+This appendix lists the tools @sec-four-ways-in refers to and how to get them. Tools change faster than chapters. Everything here was checked in December 2026. When it disagrees with a project's own page, the page is the authority.
 
 ## What each route needs
 
@@ -13,7 +13,7 @@ This appendix lists the tools @sec-four-ways-in refers to and how to get them. T
 
 ## Browser tools
 
-**Cartwright.** <https://cartwright.retroverse.studio/> has the project page, and the app is at <https://cartwright.retroverse.studio/app/>. It is new and changes most weeks, and the browser version always has the newest features. The desktop app is released for macOS, Windows and Linux and has been tried on a Mac only. To run it from source you need Node.js 20 or later, then `npm install` and `npm run dev`. The AI helper is off unless you set it up, and one setting says how much it may do: Off, Tutor, Suggest or Build. You bring the model, with your own key for Claude or another service in the Anthropic or OpenAI format, or a model on your own computer through Ollama or LM Studio. @sec-the-workbench describes the ideas behind it.
+**Cartwright.** <https://cartwright.retroverse.studio/> has the project page, and the app is at <https://cartwright.retroverse.studio/app/>. It is new and changes most weeks. The browser version always has the newest features. The desktop app is released for macOS, Windows and Linux and has been tried on a Mac only. To run it from source you need Node.js 20 or later, then `npm install` and `npm run dev`. The AI helper is off unless you set it up. One setting says how much it may do: Off, Tutor, Suggest or Build. You bring the model, with your own key for Claude or another service in the Anthropic or OpenAI format, or a model on your own computer through Ollama or LM Studio. @sec-the-workbench describes the ideas behind it.
 
 **8bitworkshop.** <https://8bitworkshop.com/> is Steven Hugg's browser IDE. Choose the Atari 2600 platform. It assembles with dasm and has supported batari Basic since its release 3.2.1. <!-- CHECK: batari Basic is still offered on the 2600 platform in the current release --> Its site announced a VS Code extension in October 2026 that bundles most of the IDE's compilers and emulators. <!-- CHECK: the extension's name and whether the 2600 platform is included -->
 
@@ -43,7 +43,7 @@ To assemble a 4K game:
 dasm game.asm -f3 -ogame.bin -lgame.lst -sgame.sym
 ```
 
-`-f3` writes a plain ROM image. The listing and symbol files are worth keeping, because test tools read them.
+`-f3` writes a plain ROM image. Keep the listing and symbol files, because test tools read them.
 
 ## batari Basic
 
@@ -57,7 +57,7 @@ Stella opens a window, so an agent cannot use it to count lines. Two tools can.
 
 **The lab kit's 6507.** `tools/vcs.py` in the atari-lab-kit is a cycle-exact 6507 in Python with the 3E cartridge format, and `tools/run_rom.py` runs a ROM frame by frame and reports every frame that is not 262 lines. The kit is at <https://github.com/retroverse-studios/atari-lab-kit>.
 
-**Gopher2600.** A 2600 emulator written in Go that can run without a window. *The Deep Six* builds it from source at a pinned version, because on a Mac the release download is rejected by Gatekeeper. <!-- CHECK: current Gopher2600 release and whether the macOS download now opens -->
+**Gopher2600.** A 2600 emulator written in Go that can run without a window. *The Deep Six* builds it from source at a pinned version, because on a Mac Gatekeeper rejects the release download. <!-- CHECK: current Gopher2600 release and whether the macOS download now opens -->
 
 Whichever you use, check the checker once. Break the build on purpose and confirm the test fails (@sec-checking-the-work).
 
@@ -77,9 +77,9 @@ The distinction that matters is in @sec-four-ways-in: a chat model you copy from
 
 The Gemini CLI row is the reason this table lives in an appendix. It was a current tool at the start of 2026 and was retired for most individual users by the middle of the year.
 
-Three points apply to every tool on the list. The model remembers the 2600 roughly, whichever company made it, so the checks matter more than the choice of model. An agent needs your permission to run commands, and it is worth reading what it asks for. And a paid plan or a key is usually needed for long sessions with an agent, so check the cost before a weekend of work.
+Three points apply to every tool on the list. The model remembers the 2600 roughly, whichever company made it, so the checks matter more than the choice of model. An agent needs your permission to run commands. Read what it asks for. Long sessions with an agent usually need a paid plan or a key, so check the cost before a weekend of work.
 
-If the cost is too much, the book still works. Cartwright with its AI helper off costs nothing. Routes 1 and 2 need no paid plan. A free chat model or a local one can brainstorm, list options and read a brief, which is where most of the design happens. What a smaller model changes is the size of each step: ask for less at a time, and check more.
+If the cost is too much, the book still works. Cartwright with its AI helper off costs nothing. Routes 1 and 2 need no paid plan. A free chat model or a local one can brainstorm, list options and read a brief, which is where most of the design happens. A smaller model changes the size of each step. Ask for less at a time, and check more.
 
 ## A real console
 

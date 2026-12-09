@@ -4,7 +4,7 @@
 
 A 2600 game was never only a ROM. It came in a box with a painting on the front, a booklet inside and a label on the cartridge, and a few came with a comic or a poster. @sec-design-theory gives the reason this mattered more on the 2600 than on later machines. The screen could show a square and a few bands of colour, so the manual and the box had to supply the world those shapes stood for. @sec-illusion-toolkit counts them among the tools that make a small game feel large, and they cost no ROM.
 
-A homebrew can do the same, and a model makes it cheap. That cheapness is the problem @sec-new-filters raises. A manual with a backstory, a box in the old catalogue style and a landing page with a map each once took weeks, so each was a fair sign of care. A model now produces all three in an afternoon, and they tell a judge nothing about the game.
+A homebrew can do the same, and a model makes it cheap. That cheapness is the problem @sec-new-filters raises. A manual with a backstory, a box in the old catalogue style and a landing page with a map each once took weeks, so each was a fair sign of care. A model now produces all three in an afternoon, so they tell a judge nothing about the game.
 
 This chapter accepts that and asks what the extras are still good for. The answer it works from is that they serve the player who already has the game. A judge deciding whether the game is worth playing should look at the playtest record. A player who has decided, and likes it, wants more of the world, and the extras are where that goes. The chapter covers what RetroVerse has made, the rules those pieces follow, and what nobody has made yet.
 
@@ -18,13 +18,13 @@ The cartridges arrived at these one decision at a time. They are gathered here b
 
 **Spoil nothing the game hides.** Anything outside the ROM can be read before the game is played. Long Haul's spec says a poster "shows only what is the same in every galaxy" and "does not mark the blind spot or the waypoints, which would spoil the search." Deep Six's manuals "keep to one page of story each and hint."
 
-**Log how it was made.** Every painting, model and page has a record of the tool, the prompt and where the result missed. This is the same habit as the decision log (@sec-directing-the-model), applied to art. It also fills in most of a provenance card (@sec-provenance-card).
+**Log how it was made.** Every painting, model and page has a record of the tool, the prompt and where the result missed. It is the decision log's habit (@sec-directing-the-model) applied to art. It also fills in most of a provenance card (@sec-provenance-card).
 
 ## The page
 
 @sec-a-studio-of-one describes the machinery: the browser player the kit supplies, the check that it boots, and the hub that gathers the games. What goes on the page is a design question.
 
-A landing page has four jobs, and the order matters. It says what the game is in a paragraph a stranger can picture. It plays the cartridge. It offers the ROM and the manual. Then it gives the world: the story, the chart, the things to print. A visitor should be able to play before reading any fiction, because the game has to stand without it.
+A landing page has four jobs, in this order. It says what the game is in a paragraph a stranger can picture. It plays the cartridge. It offers the ROM and the manual. Then it gives the world: the story, the chart, the things to print. A visitor should be able to play before reading any fiction, because the game has to stand without it.
 
 Two smaller rules have held up. The hub shows a frame from the game on every card and never the box painting, so a visitor sees what they will play. A series page also says where each cartridge sits. Every Deep Six manual and game page has a section called "Where this cartridge fits", with the six in order and what comes before and after (@sec-deep-six).
 
@@ -38,7 +38,7 @@ The first half is reference: the controls, the switches, what the score means. G
 
 The second half is the fiction, and a person should write it. Wake Diver's manual gives the frame the cartridge has no room for: Ruth Calder, a salvage diver, left a chart of six wrecks and did not come back from the last. The cartridge then pays that story off with objects the player finds (@sec-design-theory). The manual sets a question and the game answers it. A manual that answered it too would leave the cartridge with nothing to say.
 
-One page of fiction is enough. Deep Six holds its manuals to that and sends everything longer to a planned book. Stella's Evolution adds a page to each manual on how the games were made with AI models and checked with tools that never ship (@sec-stellas-evolution). That page is fiction's opposite, and it sits comfortably beside it.
+One page of fiction is enough. Deep Six holds its manuals to that and sends everything longer to a planned book. Stella's Evolution adds a page to each manual on how the games were made with AI models and checked with tools that never ship (@sec-stellas-evolution). That page is the opposite of fiction and sits comfortably beside it.
 
 ## The box, the label and the poster
 
@@ -52,7 +52,7 @@ The model does not paint what was asked. The same log records that "the model le
 
 The model does not keep a character the same. Deep Six's hero is never named and his face is never shown. Downclimb's first box showed the face clearly through the visor. Decision 58 records the repair: sixteen paintings from four prompts, of which only the two that showed no face were kept, and a rule for everything after. The hero wears "a yellow suit and a full yellow helmet with a dark visor", and "the 3D figure, the comics and the boxes still to come keep to it, so a hero who appears in several places looks like one person." A series needs that rule written down before the second box, because the model will not remember the first.
 
-The box back is where the game itself appears. Wake Diver's carries six views taken from the cartridge. Activision did the same on the front, with a real screenshot where Atari printed a painting (@sec-why-the-hits-hit). A buyer in 1982 and a visitor now have the same question, which is what the thing looks like when it runs.
+The box back is where the game itself appears. Wake Diver's carries six views taken from the cartridge. Activision did the same on the front, with a real screenshot where Atari printed a painting (@sec-why-the-hits-hit). A buyer in 1982 and a visitor now both want to know what the thing looks like when it runs.
 
 A poster needs a subject the screen cannot hold. Wake Diver's is Calder's chart: the world on old folded paper, her six marks in red with her notes in pencil, and each wreck painted along the foot. The coastlines are Natural Earth's, which are public domain, drawn by a script on a painted sheet of blank chart paper. It is A3 at 300 dots an inch. It works as a poster because it is an object from inside the fiction, the chart she left behind, and the player holds what the diver held.
 
@@ -64,7 +64,7 @@ The answer is the Astronomy Book. `tools/atlas.py` reads the same Python model t
 
 Three things about it are worth copying. It is generated, so it shows the galaxy the cartridge builds and cannot disagree with it. It began as a working tool, "the reference while the chart is built and the manual's chart is drawn", and became a thing for players afterwards. The best extras often start as something the designer needed. And it keeps the game's secret. Point at the blind spot and the page says, "Nothing is generated here: the chart shows only static."
 
-The spec is firm that there is no printed chart, because "the sea changes with the seed." A poster may show only what every galaxy shares. That is a rule any procedurally built game needs. Decide which facts are true of every play and print only those.
+The spec is firm that there is no printed chart, because "the sea changes with the seed." A poster may show only what every galaxy shares. Any procedurally built game needs the same rule. Decide which facts are true of every play and print only those.
 
 Deep Six's hub does a smaller version of the same job. Its map is one circle, the world cut in half and drawn in the 2600's palette, with the path of all six games running through it. A place whose cartridge is not released yet is dark. Six separate ROMs share no memory, and the map is the one place where a player sees them as a single journey.
 
@@ -72,25 +72,25 @@ Deep Six's hub does a smaller version of the same job. Its map is one circle, th
 
 Wake Diver's page offers twelve models to print: each of Calder's six ships as she was, a waterline model on a plinth with her name on a plaque, and as a wreck, listing and half sunk in sand. They print plinth down with no supports, up to 172 mm long.
 
-A model made these too, by a route worth knowing. Asking an image model for a 3D shape gives a picture of one. Asking a coding model for a script gives a shape. `tools/ship_models.py` builds each ship from simple solids, joins them into one closed mesh and writes the STL. The lettering on each plaque is raised in the game's own font. The script's notes say what it guarantees: each model is one closed mesh, nothing overhangs more than a short span, and each ship fits a 180 mm bed. Those are claims a build can test. The notes are also honest about sources. "Nothing in the game says how they looked, so they follow the paintings and Calder's notes."
+A model made these too. Asking an image model for a 3D shape gives a picture of one. Asking a coding model for a script gives a shape. `tools/ship_models.py` builds each ship from simple solids, joins them into one closed mesh and writes the STL. The lettering on each plaque is raised in the game's own font. The script's notes say what it guarantees: each model is one closed mesh, nothing overhangs more than a short span, and each ship fits a 180 mm bed. Those are claims a build can test. The notes are also honest about sources. "Nothing in the game says how they looked, so they follow the paintings and Calder's notes."
 
 A second script goes further. `tools/wreck_models.py` makes a model of each wreck from its maze. The two decks print as plates that stack, with the ladder's hole through both in the same place and the salvage as a block on the hold's floor. This model is the game's own data in plastic. It is also a complete map of the wreck, so it breaks the third rule for anyone who has not finished. The page should say so beside the download.
 
 Deep Six plans the same for its relics. Each game ends on the object the next one needs: a hatch, a shovel, a rope tied to a piton. The series bible plans a print file for each, to download from each game's page, and the author "will also print them for anyone at cost and postage." Nothing is modelled yet, and the licence for the files is still an open item in the log.
 
-A printed object suits an open world for a plain reason. The player has spent hours picturing a thing that is eight pixels wide on screen. Handing them the thing at full size completes what the manual started.
+A printed object suits an open world because the player has spent hours picturing a thing that is eight pixels wide on screen. Handing them the thing at full size completes what the manual started.
 
 ## What nobody has made yet
 
-The honest list is longer than the list of what exists.
+The list of what is missing is longer than the list of what exists.
 
-Comics are on it. *Yars' Revenge* and the *Swordquest* games shipped with them (@sec-design-theory), and Deep Six's decision 58 names comics among the places its hero will appear, but no RetroVerse comic exists. The faceless hero is partly a response to what image models are bad at. A character with no face is far easier to keep the same across thirty panels.
+Comics are on it. *Yars' Revenge* and the *Swordquest* games shipped with them (@sec-design-theory), and Deep Six's decision 58 names comics among the places its hero will appear, but no RetroVerse comic exists. The faceless hero is partly a response to what image models are bad at. A character with no face is easier to keep the same across thirty panels.
 
 The patch is on it. Activision mailed a cloth patch to anyone who sent a photo of a high score (@sec-why-the-hits-hit). Deep Six grades each run from one to four pips, and its bible suggests "a small embroidered-patch design, shown in the manual, for a four-pip run." Nobody has drawn one. A printable badge costs an afternoon and gives a score somewhere to go, which is where these cartridges are weakest.
 
-So are the smaller paper things. The ELIZA notebook describes a keyword hunt in which a card "ticks each reply off as you find it", which is a feelie that also teaches how the program works (@sec-eliza-as-an-engine). A chart to fill in by hand would suit Long Haul, since each seed's galaxy is the player's own. A soundtrack is missing everywhere. The only audio in any repo outside a ROM is one tune preview for *Stella Was Alone*.
+So are the smaller paper things. The ELIZA notebook describes a keyword hunt in which a card "ticks each reply off as you find it". That card is a feelie that also teaches how the program works (@sec-eliza-as-an-engine). A chart to fill in by hand would suit Long Haul, since each seed's galaxy is the player's own. A soundtrack is missing everywhere. The only audio in any repo outside a ROM is one tune preview for *Stella Was Alone*.
 
-Six games have no box at all: Long Haul, Last Spur, Collateral, Phosphor Deep, Still Life and Agar. Long Haul has no manual. That is the right order. Those games are still being played into shape, and a box painted now would promise a game that may change.
+Six games have no box at all: Long Haul, Last Spur, Collateral, Phosphor Deep, Still Life and Agar. Long Haul has no manual. That is the right order, because those games are still being played into shape and a box painted now would promise a game that may change.
 
 ## Letting players add to the world
 
@@ -108,7 +108,7 @@ Generate what can be generated and say which parts were. A manual whose pictures
 
 Put the provenance card above the lore. The page should answer "who has played this?" before it answers "who was Ruth Calder?"
 
-Spend the human hours on fit. A model can produce a poster in an afternoon. It cannot decide that the poster should be the chart the missing diver left behind. That choice came from knowing what the game is about, and it is the part a player notices.
+Spend the human hours on fit. A model can produce a poster in an afternoon. It cannot decide that the poster should be the chart the missing diver left behind. The choice a player notices came from knowing what the game is about.
 
 **Using it with a model.** Ask for the plan before any picture or page, and make the model sort every proposed extra against the four rules.
 

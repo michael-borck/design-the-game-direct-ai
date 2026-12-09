@@ -4,7 +4,7 @@
 
 Game theory, in @sec-game-theory-on-the-2600, is about strategy: what a player should do when the payoffs are known. Design theory asks why one game holds a person for an evening and another for a minute. The research behind this book draws on dozens of frameworks. Eight of them earn a place on a homebrew designer's desk, because each names a problem you can see in a build and points to a change a model can make.
 
-Each section gives the idea, one classic cartridge that shows it, one RetroVerse cartridge that used it or needed it, and how to put it to work when you direct a model. Kevin Lynch's elements of a city belong on the list too, and @sec-pillars-and-gates already covers them with the gate graph.
+Each section gives the idea, one classic cartridge that shows it, one RetroVerse cartridge that used it or needed it, and how to put it to work when you direct a model. Kevin Lynch's elements of a city belong on the list too, but @sec-pillars-and-gates already covers them with the gate graph.
 
 | Framework | The question it answers |
 |---|---|
@@ -17,7 +17,7 @@ Each section gives the idea, one classic cartridge that shows it, one RetroVerse
 | Four layers | Which part of the game is out of step with the one beside it? |
 | Embedded and emergent narrative | Where does the story live? |
 
-One caution before using any of them with a model. Ask a model to "apply flow theory" and you will get a paragraph that sounds right and changes nothing. Each section here ends with a request that ties the theory to something on the screen, such as a number, a frame count, a colour or a switch.
+Take care when you use any of them with a model. Ask a model to "apply flow theory" and you will get a paragraph that sounds right and changes nothing. Each section here ends with a request that ties the theory to something on the screen, such as a number, a frame count, a colour or a switch.
 
 ## MDA: rules, behaviour, feeling
 
@@ -106,7 +106,7 @@ console switch if one is free. Do not change any timing.
 
 ## Curiosity and the information gap
 
-George Loewenstein's information-gap theory says curiosity rises when a person notices a specific piece of knowledge they lack. <!-- CHECK: Loewenstein, "The Psychology of Curiosity: A Review and Reinterpretation", Psychological Bulletin, 1994 --> Total mystery does not motivate. A partial view does. A locked door, a gap in a wall, an item seen and out of reach: each makes a small, definite question the player wants to close.
+George Loewenstein's information-gap theory says curiosity rises when a person notices a specific piece of knowledge they lack. <!-- CHECK: Loewenstein, "The Psychology of Curiosity: A Review and Reinterpretation", Psychological Bulletin, 1994 --> Total mystery does not motivate, but a partial view does. A locked door, a gap in a wall, an item seen and out of reach: each makes a small, definite question the player wants to close.
 
 *Adventure*'s bat makes gaps by itself. It flies through the kingdom carrying whatever it has grabbed, and a player who sees it cross the screen with the key now has a precise question about where it is going. *Swordquest* shows the gap gone wrong. Its puzzles were cryptic enough that players needed outside help, and a gap too wide to reason across stops being a question. @sec-pillars-and-gates calls this a knowledge gate with no fair clue.
 
@@ -120,7 +120,7 @@ Every open world runs three loops at once. The moment loop lasts seconds and ask
 
 *Adventure* has all three in 4K. The moment is a dragon on the screen and the sword in your hand. The excursion is a trip out from the gold castle to fetch a key. The campaign is getting the chalice home. Most of the console's hits have only the first loop, which is why an open world on the 2600 should still be built on an arcade-grade moment.
 
-*The Deep Six* stretches the campaign loop across six cartridges. Decision 13 makes the link "one person, one world and one trip", and the last screen of one cart is the first screen of the next, with the same colours, shapes and sound. Inside that trip, *Downclimb* keeps an excursion loop the rest of the series lacks. The trip never goes back, and *Downclimb* is built around going back. You follow a ping down a shaft to an abandoned beacon lying beside a shovel, and carry the shovel out, past the ropes you hung on the way down (decision 14). The log calls ropes that stay where you hang them "the best idea in the game". A one-way descent would have fitted the trip better and lost them, so the author kept the return and the story gave it a reason.
+*The Deep Six* stretches the campaign loop across six cartridges. Decision 13 makes the link "one person, one world and one trip", and the last screen of one cart is the first screen of the next, with the same colours, shapes and sound. Inside that trip, *Downclimb* keeps an excursion loop the rest of the series lacks. The trip never goes back, but *Downclimb* is built around going back. You follow a ping down a shaft to an abandoned beacon lying beside a shovel, and carry the shovel out, past the ropes you hung on the way down (decision 14). The log calls ropes that stay where you hang them "the best idea in the game". A one-way descent would have fitted the trip better and lost them, so the author kept the return and the story gave it a reason.
 
 **Using it with a model.** Ask for each loop separately, with its length.
 
@@ -134,11 +134,11 @@ would not stand as a small arcade game on one screen, say so.
 
 ## Four layers, and failure as shear
 
-The notebook behind this book reads an open world as four stacked layers, adapted from MDA. Rules are at the bottom: contact rules, agents, timers, flags. Space sits on the rules: the screen graph, regions and gates. The interface shows the space through colour, sound and sprites. Motivation is at the top: why the player cares, which on the 2600 means a horizon goal and a signature rule. The designer builds from the bottom up, and the player feels the game from the top down. This is the notebook's own synthesis, not a published model, and its use is in what it says about failure.
+The notebook behind this book reads an open world as four stacked layers, adapted from MDA. Rules are at the bottom: contact rules, agents, timers, flags. Space sits on the rules: the screen graph, regions and gates. The interface shows the space through colour, sound and sprites. Motivation is at the top: why the player cares, which on the 2600 means a horizon goal and a signature rule. The designer builds from the bottom up, and the player feels the game from the top down. This is the notebook's own synthesis and not a published model. Its use is in what it says about failure.
 
-Most open-world failures, the notes argue, are a mismatch between neighbouring layers, called shear. Rules and space shear apart when a large map rests on rules that do not react, so the world is a stage set: many screens, and no agent or changing state. *Adventure* avoids this with one bat that moves things around a thirty-screen kingdom. Space and interface shear apart when unreadable space is patched with markers and checklists. That is rare on a 2600, which has no room for markers, and the risk here runs the other way: unreadable space with no help at all. Interface and motivation shear apart when the story's urgency fights the play, such as a nagging timer laid over a world built for wandering.
+Most open-world failures, the notes argue, are a mismatch between neighbouring layers, called shear. Rules and space shear apart when a large map rests on rules that do not react, so the world is a stage set: many screens, and no agent or changing state. *Adventure* avoids this with one bat that moves things around a thirty-screen kingdom. Space and interface shear apart when unreadable space is patched with markers and checklists. That is rare on a 2600, which has no room for markers. The risk here runs the other way, towards unreadable space with no help at all. Interface and motivation shear apart when the story's urgency fights the play, such as a nagging timer laid over a world built for wandering.
 
-The 2600's limits help in the interface layer. *Enduro*'s sky tells you how much of the day is left, with no clock on screen. The notes point out that large studios now work hard to get this kind of wayfinding, and the 2600 forces it. *The Deep Six*'s rule that colour follows depth does the same for a trip, so the interface reports the campaign without a single digit. Shear also tells you where to look: when the rules check out and the build still feels wrong, look at the layer above.
+The 2600's limits help in the interface layer. *Enduro*'s sky tells you how much of the day is left, with no clock on screen. The notes point out that large studios now work hard to get this kind of wayfinding, and the 2600 forces it. *The Deep Six*'s rule that colour follows depth does the same for a trip, so the interface reports the campaign without a single digit. Shear also tells you where to look. When the rules check out and the build still feels wrong, look at the layer above.
 
 **Using it with a model.** Ask the model to describe the build one layer at a time, then check each pair of neighbours.
 
@@ -156,7 +156,7 @@ data behind each answer.
 
 Henry Jenkins's essay "Game Design as Narrative Architecture" (2004) treats designers as architects of spaces that tell stories, and names four ways a space does it. <!-- CHECK: Jenkins, 2004, and his four modes --> Evoked story calls up a world the player already knows. Enacted story happens as the player travels. Embedded story is placed in the world to be read, such as a ruin or an object left where it fell. Emergent story is what the systems produce, the tale a player tells afterwards that nobody wrote. With no room for cutscenes, the 2600 leans on the last two.
 
-*Adventure* has both. The castle colours and the hidden room with Warren Robinett's name are embedded. The bat that steals the sword at the worst moment makes emergent stories, and those are the ones players remember (@sec-open-is-a-feeling).
+*Adventure* has both. The castle colours and the hidden room with Warren Robinett's name are embedded. The bat that steals the sword at the worst moment makes the emergent stories, the ones players remember (@sec-open-is-a-feeling).
 
 Michael Nitsche's *Video Game Spaces* (2008) adds a plane that matters more on this console than almost any other: fictional space, the world the player builds in their head. <!-- CHECK: Nitsche 2008 and his five planes --> On the 2600, the manual and the box art fill it. *Adventure*'s manual supplies the premise, an evil magician who has stolen an enchanted chalice, <!-- CHECK: wording of Adventure's premise in the manual --> and the screen never mentions it. *Yars' Revenge* and the *Swordquest* games came with comic books. The trap is a manual that carries the rules instead of the fiction. *Raiders of the Lost Ark* needed its manual to be played at all. A good manual deepens a game the player can already work out.
 

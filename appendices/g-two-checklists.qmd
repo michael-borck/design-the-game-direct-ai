@@ -4,7 +4,7 @@
 
 The book has checklists in several places: for the brief (@sec-the-brief), for a session with the model (@sec-directing-the-model) and on the open-world genre card (@sec-genre-cards). This appendix gathers the rest of the book into two more. The first is for building, in the order the work happens. The second is for judging a build you can play.
 
-Both are opinions. They are this book's opinions, drawn from the classic games and the RetroVerse case files, and a good game may break several lines on purpose. So treat an unticked box as a question to answer. If the answer is "we chose that, and here is why", write the reason in the decision log and move on.
+Both are this book's opinions, drawn from the classic games and the RetroVerse case files. A good game may break several lines on purpose, so treat an unticked box as a question to answer. If the answer is "we chose that, and here is why", write the reason in the decision log and move on.
 
 Three rules for using them.
 
@@ -132,7 +132,7 @@ That line outranks the others. If it fails, go back to the playtest form and rea
 
 ## What a model can tick
 
-A model can do the clerical work on both lists. It can find the evidence for a line, and it can tell you which lines have none. It cannot tick anything that needs a television, a controller or a stranger.
+A model can do the clerical work on both lists. It can find the evidence for a line and tell you which lines have none. It cannot tick anything that needs a television, a controller or a stranger.
 
 ```
 Go through the build checklist in appendix G for this game. For each
@@ -145,7 +145,7 @@ the brief says it will be. List the "cannot tell" lines at the end.
 Those are mine to do.
 ```
 
-Expect the "cannot tell" list to be long for the quality checklist. Most of that list is about what a person feels with a joystick in their hand, and @sec-new-filters argues that those lines are the ones a judge should care about.
+Expect the "cannot tell" list to be long for the quality checklist. Most of that list is about what a person feels with a joystick in their hand. @sec-new-filters argues that those lines are the ones a judge should care about.
 
 ## A one-page version
 

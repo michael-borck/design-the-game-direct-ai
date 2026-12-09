@@ -2,7 +2,7 @@
 
 > Cut a first-person shooter's gun down to a spare harpoon and what is left is salvage and a mystery.
 
-*Wake Diver* is a first-person maze on a grid. You board six sunken wrecks with a lamp and a tank of air, find what you were sent for and bring it back to the hatch, listening all the way for what lives aboard. This case file has the same four parts as @sec-collateral-to-long-haul. One thing sets it apart from Collateral and Please Go On. Wake Diver has a brief, a decision log and a play test cartridge that grew into the whole game, and no spec. The README says so in two words: "No spec."
+*Wake Diver* is a first-person maze on a grid. You board six sunken wrecks with a lamp and a tank of air, find what you were sent for and bring it back to the hatch, listening all the way for what lives aboard. This case file has the same four parts as @sec-collateral-to-long-haul. Unlike Collateral and Please Go On, Wake Diver has no spec, only a brief, a decision log and a play test cartridge that grew into the whole game. The README says so in two words: "No spec."
 
 ## What was asked for
 
@@ -58,7 +58,7 @@ tell me whether to keep it, move it, or give it fewer spears.
 
 ### A maze needs a reason and a second way round
 
-The brief's maze had things that hunt you and nothing to go in for. Decisions 2 and 5, from the first play, fixed both halves. The goal is salvage: find it, then get back to a hatch you can see. Michael added decision 14 after playing the two-deck Kittiwake: "No going home empty-handed. The hatch takes you aboard only with the salvage." That is the horizon goal from @sec-pillars-and-gates, stated in one sentence.
+The brief's maze had things that hunt you and nothing to go in for. Decisions 2 and 5, from the first play, fixed both halves. The goal is salvage: find it, then get back to a hatch you can see. Michael added decision 14 after playing the two-deck Kittiwake: "No going home empty-handed. The hatch takes you aboard only with the salvage." Decision 14 states the horizon goal from @sec-pillars-and-gates.
 
 Decision 2 also turned the creatures from enemies into obstacles, each a small pattern to read. The jellyfish moves every second turn. The eel keeps a three-turn beat: its hole is quiet, then eyes show, then it is out. The shark circles its own water and comes for you only down a straight line. These are timing problems on a turn clock, the kind of pattern @sec-design-theory says players enjoy learning. Each needs a way round, so the log asks for "mazes with loops" (decision 2) and, for the Plenty, a maze "that has loops, so there is always a second way round" (decision 25).
 
@@ -104,7 +104,7 @@ Decision 28 adds a backup. In the Evensong "The current is seen as well as heard
 
 Wake Diver has no score (@sec-why-the-hits-hit). A dive ends with "ABOARD! PRESS FIRE" and the title screen. Two wrecks vary from dive to dive. The Plenty grows a random set of weed each dive. The last wreck rewires its doorways and changes its depth, "so neither Calder's notes nor your memory of the last dive can be trusted." The rest play the same each time. Calder's trail and the three endings are a first draft "for Michael to rewrite", and the lost diver to bring home from decision 5 is not built.
 
-The look test lists what nobody has checked: how the 30 Hz picture looks on a television, a real console and PAL, and "Whether it is fun, whether the three levels feel different, and whether the shark and the eel can be read without this page." It also lists sound, because "The emulator shows only what is sent to the sound chip." So the tests cannot check the sense the game leans on most. As of the README and logs in early December 2026, all six wrecks play in Stella and in the browser, the only play the logs record is Michael's own, and no outside player has been through the kit in @sec-playtest-kit.
+The look test lists what nobody has checked: how the 30 Hz picture looks on a television, a real console and PAL, and "Whether it is fun, whether the three levels feel different, and whether the shark and the eel can be read without this page." It also lists sound, because "The emulator shows only what is sent to the sound chip." So the tests cannot check the sense the game leans on most. As of the README and logs in early December 2026, all six wrecks play in Stella and in the browser. The only play the logs record is Michael's own, and no outside player has been through the kit in @sec-playtest-kit.
 
 The missing spec had a cost and a benefit. Without one, the decisions were made by playing, and the first eight came within a day of the brief. The cost is that the game's rules are spread across the log's "Chosen while building" section, `look-test.md` and the manual, and the brief says "Where it differs from this brief, it is newer." A new session, or another model, has three files to reconcile before it knows what the game is.
 

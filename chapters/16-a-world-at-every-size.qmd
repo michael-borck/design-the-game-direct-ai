@@ -4,7 +4,7 @@
 
 @sec-illusion-toolkit ended with a table of cartridge sizes, one line each. This chapter takes that table a size at a time. For each size it says what shape of open world fits, what to spend the space on, what to leave out, and how many places the game will play.
 
-Read it with one fact in mind. The size printed on a cartridge is its ROM, and ROM is the last thing an open world runs out of. The first is RAM. The console has 128 bytes, and the stack and the display take a share before the world gets any. A world that changes has to remember the change somewhere.
+The size printed on a cartridge is its ROM, and ROM is the last thing an open world runs out of. RAM is the first. The console has 128 bytes, and the stack and the display take a share before the world gets any. A world that changes has to remember the change somewhere.
 
 ## Three budgets
 
@@ -16,7 +16,7 @@ Every size below is a trade between three things.
 
 **Reach is how many people can play it.** A plain 4K game runs on every console, flash cartridge and emulator there is. Each step up in size or cleverness drops some of them. @sec-where-it-plays explains why, and @sec-format-compatibility has the table.
 
-A fourth budget sits outside the cartridge, and it is yours. Somebody has to make what fills the ROM. That limit arrives sooner than most people expect, and this chapter comes back to it at the end.
+A fourth budget sits outside the cartridge and belongs to you. Somebody has to make what fills the ROM. That limit arrives sooner than most people expect, and the end of this chapter comes back to it.
 
 ## Count before you choose
 
@@ -49,7 +49,7 @@ display's and the stack's needs. Give me the total in bytes, and tell
 me what you would cut first if it had to fit in 128.
 ```
 
-The last line matters. A model asked only for a total will give a comfortable one. Asked what it would cut, it shows you which parts of the world it thinks are optional, and you can disagree.
+The last line is there because a model asked only for a total will give a comfortable one. Asked what it would cut, it shows you which parts of the world it thinks are optional, and you can disagree.
 
 ## 4K: one idea, and no memory to spare
 
@@ -61,7 +61,7 @@ The last line matters. A model asked only for a total will give a comfortable on
 
 **Leave out.** Text beyond a line or two. A map screen. Rooms that remember what you did to them. A second kind of display, since each new one costs several hundred bytes.
 
-**From the case files.** *Stella Was Alone* is 4K and uses 87 of the 128 bytes of RAM. Its ten levels cost 73 bytes each, and the whole of its story text, with the font and the routine that draws it, costs between 650 and 850 bytes (@sec-story-text-and-sound). Those two numbers are the kind you need before you promise a world of a given size.
+**From the case files.** *Stella Was Alone* is 4K and uses 87 of the 128 bytes of RAM. Its ten levels cost 73 bytes each, and the whole of its story text, with the font and the routine that draws it, costs between 650 and 850 bytes (@sec-story-text-and-sound). You need numbers of that kind before you promise a world of a given size.
 
 **Tell the model.** "The world is a function of the room number. Store nothing about a room after the player leaves it." Or: "Thirty rooms as a table. The only state is where the objects and creatures are."
 
@@ -81,7 +81,7 @@ The last line matters. A model asked only for a total will give a comfortable on
 
 ## 16K: a region is a kind of picture
 
-16K is four banks (F6, or F6SC with the Superchip). There is a second 16K format worth knowing, E7, which was Mattel's. It carries 2K of RAM, sixteen times the console's own. <!-- CHECK: E7 RAM layout (1K plus four 256-byte pages) and its M-Network origin -->
+16K is four banks (F6, or F6SC with the Superchip). A second 16K format, E7, was Mattel's. It carries 2K of RAM, sixteen times the console's own. <!-- CHECK: E7 RAM layout (1K plus four 256-byte pages) and its M-Network origin -->
 
 **The shape.** Regions that look different because they are drawn differently. At 4K and 8K a region is a colour. At 16K it can be a kernel of its own: an overworld seen from above, a cave seen from the side, water with a moving surface. The player feels they have gone somewhere, because the rules of the picture changed.
 
@@ -97,7 +97,7 @@ The last line matters. A model asked only for a total will give a comfortable on
 
 ## 32K: the last size that runs everywhere
 
-32K is eight banks (F4, or F4SC). It matters for a reason that has nothing to do with design. The original Harmony cartridge stops at 32K, and many players still own one. Above this size the audience starts to shrink.
+32K is eight banks (F4, or F4SC). It matters because the original Harmony cartridge stops at 32K, and many players still own one. Above this size the audience starts to shrink.
 
 **The shape.** A full authored adventure: *Adventure* several times over, with a map screen, an inventory, a title, an ending and story cards. At 32K you can afford to write a world by hand and still generate the ground between its places.
 
@@ -128,7 +128,7 @@ Above 32K the formats multiply and so do the caveats.
 
 **Spend on.** RAM first. Then a full-screen picture or text display, which needs RAM to draw into. Then written content: cards, logs, endings.
 
-**The reach problem.** The RetroVerse house standard is 3E at 256K with 32K of RAM (@sec-the-retroverse-pattern). The December 2026 review found that it runs in Stella and in the browser players, and on an UnoCart with one of its two firmwares according to that firmware's source. It does not run on a PlusCart, which stops at 64K for this format, or on any Harmony. So the honest size for a 3E game that PlusCart owners can play is 64K of ROM with 32K of RAM. That is still a great deal of memory, and it is a design fact worth knowing before the world is drawn and not after.
+**The reach problem.** The RetroVerse house standard is 3E at 256K with 32K of RAM (@sec-the-retroverse-pattern). The December 2026 review found that it runs in Stella and in the browser players, and on an UnoCart with one of its two firmwares according to that firmware's source. It does not run on a PlusCart, which stops at 64K for this format, or on any Harmony. So the honest size for a 3E game that PlusCart owners can play is 64K of ROM with 32K of RAM. That is still a great deal of memory, but you need to know the limit before the world is drawn.
 
 **The ARM formats.** DPC+ and CDFJ put a second processor in the cartridge. It can compute while the 6507 draws, which buys smoother pictures and bigger simulations. This book's case files avoid it, for two reasons. The game then depends on a chip the 1977 console never had, and the same file does not run across flash cartridges without conversion. Champ Games ships physical cartridges this way and lists the 2600+ firmware each one needs, which is the right way to do it.
 

@@ -2,7 +2,7 @@
 
 > Start with the route that gets a game on the screen tonight. Move up when the game asks for more.
 
-Part II describes the full method: a brief, a decision log, a Python model of the rules, tests that count every scanline, and play. That is how the case files were made, and it is more than anyone needs on their first evening. This chapter is for the reader who has an idea for a game and nothing installed.
+Part II describes the full method: a brief, a decision log, a Python model of the rules, tests that count every scanline, and play. The case files were made that way, but it is more than anyone needs on their first evening. This chapter is for the reader who has an idea for a game and nothing installed.
 
 There are four routes. Two need nothing but a browser. Two need tools on your own computer and give you more control in return. All four end in the same thing, a ROM file that plays in an emulator, in a web page or on a console through a flash cartridge.
 
@@ -19,7 +19,7 @@ The routes are steps on one path, and you can change route without starting agai
 
 ## Two kinds of AI help
 
-Before the routes, one distinction saves a lot of confusion. AI coding tools come in two kinds, and they suit different routes.
+AI coding tools come in two kinds that suit different routes, and telling them apart before you choose saves a lot of confusion.
 
 A **chat model** answers in a window. You describe the game, it writes code, and you copy that code somewhere else to run it. When the code fails, you copy the error back. You are the link between the model and the machine, and the model never sees whether its code worked unless you tell it.
 
@@ -33,7 +33,7 @@ If directing an agent is new to you, *Speak Software* is the general introductio
 
 ## Route 1: Cartwright
 
-Cartwright is RetroVerse's own tool, and it is the shortest way from an idea to a ROM. It runs in a browser with nothing to install. The compiler and the emulator run in the browser too.
+Cartwright, RetroVerse's own tool, is the shortest way from an idea to a ROM. It runs in a browser with nothing to install. The compiler and the emulator run in the browser too.
 
 You draw two sprites, paint a background, and build the game from "when ... then ..." rule cards with score, lives and sound. Press Play and the game runs on an emulated 2600 beside the editor. Download ROM gives you a standard 4K cartridge file, or an 8K one when the game outgrows that.
 
@@ -72,7 +72,7 @@ That last point is the route's weakness. Nothing checks the game except you. A c
 
 This is the first route with tools on your own machine. You need three things, and @sec-tools-and-setup says how to get each: dasm, the assembler nearly all 2600 homebrew uses; Stella, the emulator the scene treats as the reference; and a coding agent.
 
-The agent closes the loop that route 2 left open. It writes the source, runs dasm, reads the errors and fixes them without you carrying anything. What it still cannot do is look at the game. So the first job in a new folder is to give it a check it can run. The most useful single check on this machine is that every frame is exactly 262 lines (@sec-checking-the-work). Stella shows the line count on screen for your own eyes. <!-- CHECK: the name and key of Stella's frame statistics display in the current release --> For the agent, you need an emulator that runs without a window and prints the count. RetroVerse uses two: the Python 6507 that ships in the lab kit, and Gopher2600.
+The agent closes the loop that route 2 left open. It writes the source, runs dasm, reads the errors and fixes them without you carrying anything. It still cannot look at the game. So the first job in a new folder is to give it a check it can run. The most useful single check on this machine is that every frame is exactly 262 lines (@sec-checking-the-work). Stella shows the line count on screen for your own eyes. <!-- CHECK: the name and key of Stella's frame statistics display in the current release --> For the agent, you need an emulator that runs without a window and prints the count. RetroVerse uses two: the Python 6507 that ships in the lab kit, and Gopher2600.
 
 A first session can start like this:
 
@@ -89,7 +89,7 @@ Show me the test failing on a deliberately broken build, then passing.
 Do not start the game until I say so.
 ```
 
-The last two lines carry the method. A test that has never failed has not been shown to work, and Part II returns to that more than once. The instruction to stop is how you keep the design in your hands. An agent left alone will build a game, and it will be the average of every game it has seen.
+The last two lines carry the method. A test that has never failed has not been shown to work, and Part II returns to that more than once. The instruction to stop is how you keep the design in your hands. An agent left alone will build a game that is the average of every game it has seen.
 
 From here the route is the loop of Part II at small scale. Write a one-page brief (@sec-the-brief). Ask for one change at a time and keep a note of what you decided (@sec-directing-the-model). Run the check on every build. Play after every change (@sec-play-and-diagnose).
 
@@ -103,7 +103,7 @@ The fourth route is the one the case files took. The atari-lab-kit is the shared
 
 It needs dasm and Python 3 with Pillow. The kit's `example/` folder is a whole cartridge in about 300 lines with its test, and the README's advice is to copy it to start a new one. `tools/run_rom.py` runs a cartridge frame by frame in a cycle-exact 6507 and reports every frame that is not 262 lines, which is the headless check route 3 asked for.
 
-What this route adds is the Python model. You write the game's rules in Python first, play them over hundreds of seeds, and only then ask for 6502. The cartridge is then tested against the model step by step. That is how a rule you cannot check by playing gets checked. It is also a real cost: two versions of every rule, and a build order with a gate at each step. Part II explains each piece, and @sec-the-retroverse-pattern gives the order.
+What this route adds is the Python model. You write the game's rules in Python first, play them over hundreds of seeds, and only then ask for 6502. The cartridge is then tested against the model step by step, so a rule you cannot check by playing still gets checked. It costs two versions of every rule, and a build order with a gate at each step. Part II explains each piece, and @sec-the-retroverse-pattern gives the order.
 
 Take this route when the game needs it and not before. A falling-rocks game gains nothing from a Python model. A trading game with stale news across 64 sectors cannot be trusted without one (@sec-collateral-to-long-haul).
 
@@ -119,7 +119,7 @@ Most readers should start one route lower than they think. The point of a first 
 | Build a world larger than 4K, or rules too big to test by hand | Route 4 |
 | Write every cycle yourself | The books in @sec-standing-on-shoulders. Parts III and IV still apply |
 
-Whatever the route, three things carry over, and they are the subject of the rest of the book. Write down what the game is before you ask for it. Change one thing at a time. Play what you get, and say what is wrong in words precise enough to act on.
+Whatever the route, the rest of the book is about three things that carry over. Write down what the game is before you ask for it. Change one thing at a time. Play what you get, and say what is wrong in words precise enough to act on.
 
 ## A first weekend
 

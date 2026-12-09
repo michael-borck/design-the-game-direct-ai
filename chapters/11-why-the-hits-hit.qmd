@@ -2,11 +2,11 @@
 
 > The best-selling cartridges share ten habits, and most cost almost nothing.
 
-The best-selling cartridge on the 2600 was *Pac-Man*, and it was widely panned as worse than the arcade game. Its ghosts flickered, and its maze and sounds had changed. It sold more than 8 million copies anyway. <!-- CHECK: Pac-Man 2600 sales; the hits notes say over 8 million, the game theory notes say 8.10 million. Both cite Wikipedia's list from Atari's records. -->
+The best-selling cartridge on the 2600, *Pac-Man*, was widely panned as worse than the arcade game. Its ghosts flickered, and its maze and sounds had changed. It sold more than 8 million copies anyway. <!-- CHECK: Pac-Man 2600 sales; the hits notes say over 8 million, the game theory notes say 8.10 million. Both cite Wikipedia's list from Atari's records. -->
 
-So "popular" needs two measures, and they disagree. Sales show what people bought, and buying was driven by arcade licences and marketing. Lasting acclaim shows what people kept playing and still recommend, which is closer to good design. The games that score on both, such as *Pitfall!*, *Space Invaders* and *River Raid*, are the ones most worth studying. Some of the most admired games do not show up in sales at all. *Combat* came in the box, so it never sold as a cartridge of its own, and *Enduro* and *H.E.R.O.* are often ranked among the best games on the system without being on the list of million-sellers. <!-- CHECK: that Enduro and H.E.R.O. are not on the million-seller list. -->
+So "popular" needs two measures that disagree. Sales show what people bought, and buying was driven by arcade licences and marketing. Lasting acclaim shows what people kept playing and still recommend, which is closer to good design. The games that score on both, such as *Pitfall!*, *Space Invaders* and *River Raid*, are the best ones to study. Some of the most admired games do not show up in sales at all. *Combat* came in the box, so it never sold as a cartridge of its own, and *Enduro* and *H.E.R.O.* are often ranked among the best games on the system without being on the list of million-sellers. <!-- CHECK: that Enduro and H.E.R.O. are not on the million-seller list. -->
 
-This chapter looks first at why the hits sold, briefly, because some of those reasons are out of your reach. Then it sets out the ten design patterns the lasting hits share. Those are in your reach, and each one can be asked for in a sentence.
+This chapter looks first at why the hits sold, briefly, because some of those reasons are out of your reach. Then it sets out the ten design patterns the lasting hits share. Those are in your reach, and you can ask for each one in a sentence.
 
 ## Why they sold
 
@@ -14,7 +14,7 @@ This chapter looks first at why the hits sold, briefly, because some of those re
 
 Of the 24 games that sold a million or more, 14 came from Atari itself, and 11 were arcade ports. <!-- CHECK: 24 million-sellers, 14 from Atari, 11 arcade ports, per Wikipedia's list of best-selling 2600 games. The game theory notes also say "11 of the top 14 sellers", which contradicts this; verify. --> Five of the six best-sellers were ports, and *Pitfall!* was the only original among them. <!-- CHECK: five of the top six were arcade ports. --> A licence lowered the risk of buying. A family paying for a cartridge already knew the game it was getting.
 
-*Space Invaders* was the console's first killer app. It was the first video game to sell a million copies and went on to more than 6 million. <!-- CHECK: Space Invaders sales; the hits notes say more than 6 million, the game theory notes say 6.25 million. Also check "first video game to sell a million copies". --> *E.T.* shows the limit of a licence. It sold about 2.6 million in 1982, and at least 670,000 came back as returns in 1983. <!-- CHECK: E.T. sales and returns; the game theory notes give 2.74 million sold and 669,733 returned. --> The licence sold the first copy. The design decided whether anyone kept it.
+*Space Invaders* was the console's first killer app. It was the first video game to sell a million copies and went on to more than 6 million. <!-- CHECK: Space Invaders sales; the hits notes say more than 6 million, the game theory notes say 6.25 million. Also check "first video game to sell a million copies". --> *E.T.* shows the limit of a licence. It sold about 2.6 million in 1982, and at least 670,000 came back as returns in 1983. <!-- CHECK: E.T. sales and returns; the game theory notes give 2.74 million sold and 669,733 returned. --> The licence sold the first copy, but the design decided whether anyone kept it.
 
 ### The pack-in
 
@@ -34,13 +34,13 @@ None of these forces comes from a prompt. A model cannot get you an arcade licen
 
 The lasting hits are easy to learn and hard to master. That phrase is often credited to Nolan Bushnell as a rule for arcade design, and the 2600's best games follow it almost without exception. <!-- CHECK: the Bushnell attribution; it is widely repeated but the original source is unclear. --> Under the phrase sit ten habits that recur. For each, this section gives what it means, the classics that show it, the theory behind it, what it costs on a 2600, a RetroVerse cartridge where one fits, and a line you could give a model.
 
-The theory is not repeated here. @sec-design-theory covers flow, Koster's idea of fun as learning a pattern, and MDA. @sec-game-theory-on-the-2600 covers choice under cost, duels and coalitions. This chapter points at them.
+The theory is not repeated here. @sec-design-theory covers flow, Koster's idea of fun as learning a pattern, and MDA. @sec-game-theory-on-the-2600 covers choice under cost, duels and coalitions.
 
 ### One verb, readable at a glance
 
-A single action, and a goal the player understands within seconds, with no manual. *Kaboom!* is catch. *Freeway* is cross. *Breakout* is bounce. A player walking past the television knows what the game is before they hold the controller.
+A single action, and a goal the player understands within seconds, with no manual. *Kaboom!* is catch, *Freeway* is cross and *Breakout* is bounce. A player walking past the television knows what the game is before they hold the controller.
 
-The theory is the cost of learning. If fun is the pleasure of mastering a pattern, the first pattern has to be visible at once, or the player quits before the learning starts (@sec-design-theory). The 2600 cost is negative: one verb is less code than three. The cost lands in the brief, because a model given a vague idea will add verbs to fill it.
+The theory is the cost of learning. If fun is the pleasure of mastering a pattern, the first pattern has to be visible at once, or the player quits before the learning starts (@sec-design-theory). The 2600 cost is negative, since one verb is less code than three. The cost lands in the brief, because a model given a vague idea will add verbs to fill it.
 
 The Deep Six series is built this way. Each of its six 4K cartridges has a verb, and the manual heads each game's play section with it: dive, climb, dig, swing. *Piton* is the clearest. It has no jump button. Fire throws a piton into the roof, the player swings, and fire again lets go. Walking, climbing and sliding down the rope all exist, and each serves the swing.
 
@@ -54,7 +54,7 @@ Difficulty climbs as skill grows, smoothly enough that the player rarely feels a
 
 This is flow, the channel between boredom and anxiety (@sec-design-theory). The 2600 cost is a speed byte and a small table indexed by level. Getting the slope right takes playtesting.
 
-*Still Life* raises its curve by level. Every ten pieces the level goes up, to level 12, and each level the pieces fall faster and Life runs faster. A piece falls a row every 0.67 seconds at level 1 and every 0.13 at level 12, and the whole screen changes colour with each level. The Deep Six series chose the other shape on purpose. Its rules say every cart ends and none loops back with faster enemies, and the first part of every world teaches each rule alone before combining it with another. That is a curve built by sequence, the way progression games build one.
+*Still Life* raises its curve by level. Every ten pieces the level goes up, to level 12, and each level the pieces fall faster and Life runs faster. A piece falls a row every 0.67 seconds at level 1 and every 0.13 at level 12, and the whole screen changes colour with each level. The Deep Six series chose the other shape on purpose. Its rules say every cart ends and none loops back with faster enemies, and the first part of every world teaches each rule alone before combining it with another. The curve there is built by sequence, the way progression games build one.
 
 ```
 Raise one variable at a time across the levels, and give me the table of values so I can tune it.
@@ -62,7 +62,7 @@ Raise one variable at a time across the levels, and give me the table of values 
 
 ### One resource under pressure
 
-A meter that forces the player to trade speed against safety. *River Raid* has fuel. *H.E.R.O.* has power. *Enduro* has its quota of cars to pass before the day ends. Each turns a run of reflexes into a run of small decisions: refuel now and slow down, or push on and hope.
+A meter that forces the player to trade speed against safety. *River Raid* has fuel, *H.E.R.O.* has power, and *Enduro* has its quota of cars to pass before the day ends. Each turns a run of reflexes into a run of small decisions: refuel now and slow down, or push on and hope.
 
 The theory is choice through cost. A choice with no price attached is a preference, and the player stops thinking about it (@sec-game-theory-on-the-2600). The 2600 cost is one byte of RAM and a bar, which the playfield can draw cheaply.
 
@@ -74,7 +74,7 @@ Add one resource that drains with time and with risk. Every shortcut should cost
 
 ### Pacing as skill
 
-The best players manage tempo as well as reflexes. They know when to go slowly. *Enduro*'s manual advises driving only as fast as the quota needs, which tells the player the game rewards judgment over raw speed. <!-- CHECK: confirm this advice in the Enduro manual (Activision, 1983) and quote it if exact. -->
+The best players manage tempo as well as reflexes. They know when to go slowly. *Enduro*'s manual advises driving only as fast as the quota needs, which tells the player the game rewards judgement over raw speed. <!-- CHECK: confirm this advice in the Enduro manual (Activision, 1983) and quote it if exact. -->
 
 The theory is mastery beyond reaction time. A game whose only skill is reflex has a ceiling set by the player's nerves. A game with tempo has a ceiling set by understanding, which keeps rising. The 2600 cost is nothing extra. Pacing comes from a resource and a curve already in place, plus a reason to hold back.
 
@@ -102,7 +102,7 @@ Two to four players at one television. *Combat* is a two-player duel. *Warlords*
 
 The theory is competition, Caillois's agon, and the fellowship that MDA lists among its aesthetics (@sec-design-theory). *Warlords* adds the game theory of coalitions and kingmaking, covered in @sec-game-theory-on-the-2600. The hardware cost is low. The second joystick is read from the same port register as the first, and the 2600 already has two player sprites. The real cost is balance, because two humans find a dominant strategy faster than any test.
 
-*B3/S23*'s Red v Blue plays Immigration, Don Woods's two-colour Life from 1971: each player places ten cells, then the board runs for 240 generations with drops. Its four-colour game puts the console in charge of the colours no human holds. *Still Life*'s duel stands two wells side by side and turns score into attacks: every forty points sends a glider into the rival's well. The honest record is thinner than the feature list. Red v Blue has been tried only by Michael, never as a contest between two people; nobody has played the four-colour game, and four people on paddles is still to come.
+*B3/S23*'s Red v Blue plays Immigration, Don Woods's two-colour Life from 1971. Each player places ten cells, then the board runs for 240 generations with drops. Its four-colour game puts the console in charge of the colours no human holds. *Still Life*'s duel stands two wells side by side and turns score into attacks: every forty points sends a glider into the rival's well. The honest record is thinner than the feature list. Red v Blue has been tried only by Michael, never as a contest between two people. Nobody has played the four-colour game, and four people on paddles is still to come.
 
 ```
 Add a two-player mode on the second joystick that reuses the main kernel. List what changes and what stays.
@@ -110,11 +110,11 @@ Add a two-player mode on the second joystick that reuses the main kernel. List w
 
 ### A score worth showing
 
-The score is something to show another person. Activision's patches made a solo score public: you photographed the screen, mailed it in and wore the result. In 2025 David Crane's new cartridge *Rescue from Poseidon's Gate* revived the idea with an online leaderboard and patches for high scores. <!-- CHECK: the Time Extension report, October 2025, on Rescue from Poseidon's Gate and its patches. -->
+The score is something to show another person. Activision's patches made a solo score public. You photographed the screen, mailed it in and wore the result. In 2025 David Crane's new cartridge *Rescue from Poseidon's Gate* revived the idea with an online leaderboard and patches for high scores. <!-- CHECK: the Time Extension report, October 2025, on Rescue from Poseidon's Gate and its patches. -->
 
 The theory is recognition from outside for mastery won inside. A score gives a good player a reason to play again and a way to tell someone. The 2600 cost is a digit font and a score kernel, a few hundred bytes at most, and a fixed starting state so scores can be compared.
 
-This is where the RetroVerse cartridges are weakest. *Still Life* comes closest. It has a score, and a game number from 1 to 999 gives the same pieces in the same order, so two people can play the same number and compare. Its manual also says high scores are lost when the console is switched off. The Deep Six carts grade a finished run with a mark of one to four pips, and the series bible suggests a patch design in each manual for a four-pip run, but nobody has drawn one. *Wake Diver* has no score at all. *Long Haul* plans to show the player's own goals on its ending screen, such as charting the whole galaxy or reaching the top rank, which is the nearest an open world gets.
+The RetroVerse cartridges are weakest here. *Still Life* comes closest. It has a score, and a game number from 1 to 999 gives the same pieces in the same order, so two people can play the same number and compare. Its manual also says high scores are lost when the console is switched off. The Deep Six carts grade a finished run with a mark of one to four pips, and the series bible suggests a patch design in each manual for a four-pip run, but nobody has drawn one. *Wake Diver* has no score at all. *Long Haul* plans to show the player's own goals on its ending screen, such as charting the whole galaxy or reaching the top rank, which is the nearest an open world gets.
 
 ```
 Show a final tally and the game number on the ending screen, so a player can photograph it and someone else can try to beat it.

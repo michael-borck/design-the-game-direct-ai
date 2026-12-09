@@ -2,21 +2,21 @@
 
 > A game feels open when the player holds several credible next moves, can tell them apart, and expects each to pay off.
 
-Ask someone who played *Adventure* as a child to describe it. They will talk about a kingdom: three castles, a maze, a dragon guarding the way, a bat that stole the sword at the worst moment. The cartridge holds about thirty screens, and almost nobody remembers it that way.
+Ask someone who played *Adventure* as a child to describe it. They will talk about a kingdom: three castles, a maze, a dragon guarding the way, a bat that stole the sword at the worst moment. The cartridge holds about thirty screens, but almost nobody remembers it that way.
 
-An open world is a game where the player decides what to do next and where to go, and the game honours the decision. Size is a side effect of that decision. A thirty-screen map can feel open. A huge map with one forced route does not. This chapter turns that feeling into a test you can run on a build, and a set of words you can give a model when the test fails.
+An open world is a game where the player decides what to do next and where to go, and the game honours the decision. Size is a side effect of that decision. A thirty-screen map can feel open, while a huge map with one forced route does not. This chapter turns that feeling into a test you can run on a build, and a set of words you can give a model when the test fails.
 
 ## Three parts of one feeling
 
-The thesis above has three parts, and each can be checked separately.
+The thesis above has three parts, and you can check each separately.
 
-The first is **several credible next moves**. At any moment the player has more than one thing they could reasonably do. A single path is a corridor, however wide it is and however many screens it crosses. "Credible" matters here. A move the player cannot yet make, or has no reason to make, does not count. In *Adventure*, a player leaving the gold castle might head for a maze, try a locked castle gate, or go back for an item they passed two screens ago. All three make sense.
+The first is **several credible next moves**. At any moment the player has more than one thing they could reasonably do. A single path is a corridor, however wide it is and however many screens it crosses. A move the player cannot yet make, or has no reason to make, is not credible and does not count. In *Adventure*, a player leaving the gold castle might head for a maze, try a locked castle gate, or go back for an item they passed two screens ago. All three make sense.
 
-The second is **distinguishable**. The player can tell the options apart. The black castle looks different from the white one, and the mazes have different shapes. If every exit leads to a screen that looks like the last one, the player is choosing at random, and a random choice does not feel like a choice at all.
+The second is **distinguishable**. The player can tell the options apart. The black castle looks different from the white one, and the mazes have different shapes. If every exit leads to a screen that looks like the last one, the player is choosing at random, and a random choice does not feel like a choice.
 
-The third is **expected to pay off**. The player believes that going somewhere will give them something: an item, a view, a shortcut, a fact. This belief is built by the game. Each detour that paid teaches the player that the next one probably will. Each detour that paid nothing teaches the opposite, and the player stops leaving the path.
+The third is **expected to pay off**. The player believes that going somewhere will give them something: an item, a view, a shortcut, a fact. The game builds this belief. Each detour that paid teaches the player that the next one probably will. Each detour that paid nothing teaches the opposite, and the player stops leaving the path.
 
-Fail any one of the three and the world feels like a corridor, whatever the map says. Fail the first and there is nothing to choose. Fail the second and the choice is blind. Fail the third and the choice is not worth making. This is why "make the world bigger" so rarely fixes a game that feels closed. Size touches none of the three parts directly.
+Fail any one of the three and the world feels like a corridor, whatever the map says. Fail the first and there is nothing to choose. Fail the second and the choice is blind. Fail the third and the choice is not worth making. Size touches none of the three parts directly, so "make the world bigger" rarely fixes a game that feels closed.
 
 ## Real space and perceived space
 
@@ -28,15 +28,15 @@ The craft of a small open world is raising perceived space faster than real spac
 
 *Haunted House* shows that perceived space can be raised with a rule. The mansion is dark. The player sees a small lit circle when they strike a match, and otherwise only their own eyes. Rooms the player has crossed many times still feel uncertain, because they have never seen one whole. The mansion feels larger than it is because the player never gets to look at all of it.
 
-A RetroVerse cartridge went the wrong way first. *Collateral* has an 8 by 8 chart of sectors at the edge of settled space, and the player moves a ship one sector a turn. It played well. It also felt like a board game, and the reasons are easy to state in this chapter's terms. The whole chart was in view, every square looked like a square, and moving between them was a menu choice. Perceived space was exactly real space: 64 squares, all visible, none of them a place you crossed. @sec-collateral-to-long-haul tells that story in full.
+A RetroVerse cartridge went the wrong way first. *Collateral* has an 8 by 8 chart of sectors at the edge of settled space, and the player moves a ship one sector a turn. It played well, but it felt like a board game, for reasons that are easy to state in this chapter's terms. The whole chart was in view, every square looked like a square, and moving between them was a menu choice. Perceived space was exactly real space: 64 squares, all visible, none of them a place you crossed. @sec-collateral-to-long-haul tells that story in full.
 
 *Long Haul* is what the fix looks like. Its galaxy is 16 by 16 quadrants made from a seed, with 24 worlds written by hand. The chart starts with only the quadrants the Concord has charted, and the rest fills in as the player jumps, lights beacons or hears of a place on a card. In the middle of everything sits the blind spot, a dark patch the chart can never fill. The player sees it in the first minute and cannot reach it for hours. Between quadrants, the stars stream past and each day of travel may draw a card: a hail, a distress call, a drive fault, raiders. The chart now holds more than the player can see, and the trip between two points has things in it.
 
-@sec-illusion-toolkit lists the techniques that raise perceived space, with their cost on the 2600. For now the point is the measure. When a build feels small, count how many places a player can name after twenty minutes. The number of screens in the ROM tells you much less.
+@sec-illusion-toolkit lists the techniques that raise perceived space, with their cost on the 2600. When a build feels small, count how many places a player can name after twenty minutes. The number of screens in the ROM tells you much less.
 
 ## A spectrum, not a switch
 
-Most 2600 games are not open worlds, and that is fine. It still helps to say what they are, because "make it more open" means something different for each kind. Run the three-part test and four kinds appear.
+Most 2600 games are not open worlds. It still helps to say what they are, because "make it more open" means something different for each kind. Run the three-part test and four kinds appear.
 
 | Kind | What the player chooses | 2600 examples | Passes the test? |
 |---|---|---|---|
@@ -63,11 +63,11 @@ Two rows deserve a closer look. *Superman*, which John Dunn built on code from *
 
 ## Opening an endless game
 
-*Enduro* is the clearest endless case. There is one road, and the only decision is how to pass the next car. It fails the test at the first part. Yet it does one thing better than almost any open world on the console. Its day passes through dusk, night, snow and fog, using colour and visibility alone, so one straight road feels like a long journey. That is the pillar this book calls rhythm and identity (@sec-pillars-and-gates), and it costs almost nothing.
+*Enduro* is the clearest endless case. There is one road, and the only decision is how to pass the next car. It fails the test at the first part. Yet it does one thing better than almost any open world on the console. Its day passes through dusk, night, snow and fog, using colour and visibility alone, so one straight road feels like a long journey. This book calls that pillar rhythm and identity (@sec-pillars-and-gates), and *Enduro* gets it for almost nothing.
 
 An endless game can be opened with three additions.
 
-**Forks** give the player a choice of route at intervals, each with a different hazard or reward. *River Raid* has the start of this: the river splits around islands, and the player picks a channel. But the channels rejoin a moment later and lead to the same river. A fork only counts toward openness if the branches differ in what they cost and what they lead to.
+**Forks** give the player a choice of route at intervals, each with a different hazard or reward. *River Raid* has the start of this. The river splits around islands, and the player picks a channel. But the channels rejoin a moment later and lead to the same river. A fork only counts toward openness if the branches differ in what they cost and what they lead to.
 
 **Destinations** are places worth reaching, such as a town, a garage or a finish line, instead of an infinite road. A destination gives the player something to aim at and a reason to choose one fork over another.
 
@@ -81,7 +81,7 @@ When a model hands you an endless game and you wanted an open one, these three w
 
 ## Testing a design before you play it
 
-The three-part test works on paper too, which makes it useful before any code exists. Give the model the design and ask it to walk the test at fixed moments.
+The three-part test works on paper too, so you can use it before any code exists. Give the model the design and ask it to walk the test at fixed moments.
 
 ```
 Here is the design in docs/brief.md. Walk the open-world test at
@@ -100,7 +100,7 @@ that look the same, and any move with no expected payoff. Do not
 write code. Do not propose fixes yet.
 ```
 
-The last two lines matter. A model asked to check a design will often start improving it in the same breath, and then you cannot tell which problems it found from which ones it solved without saying so. Keep the finding and the fixing in separate turns.
+A model asked to check a design will often start improving it in the same breath, and then you cannot tell which problems it found from which ones it solved without saying so. The last two lines of the prompt stop that. Keep the finding and the fixing in separate turns.
 
 Read the answer against the cartridge's limits. A model may claim the player tells two regions apart "by their architecture", which on a 2600 means nothing unless the regions have different playfield tables or hues. Push back with what the machine has: colour, playfield shape, a sprite, a sound. @sec-checking-the-work covers the habit of reading model output this way.
 
@@ -108,7 +108,7 @@ The same walk works on a build. Play to each of the three moments, write down yo
 
 ## Trust is built early
 
-The third part of the test has a history inside each game. The player expects a detour to pay because earlier detours did. That makes the opening matter more than its length suggests.
+The third part of the test has a history inside each game. The player expects a detour to pay because earlier detours did, so the opening matters more than its length suggests.
 
 *Adventure* builds this into its game select. Game 1 is a smaller version of the map, so the first things a player finds are close together and each one pays. Game 3 scatters the objects at random, so a player who already trusts the kingdom has to explore it again. *Pitfall II* protects trust another way. When the player dies, they go back to the last checkpoint instead of losing the game, so a risky detour costs a walk back and some points. The game never punishes the player for looking.
 

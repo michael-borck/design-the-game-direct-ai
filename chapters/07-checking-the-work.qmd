@@ -6,7 +6,7 @@ In *Undercut*, one of the six cartridges of *The Deep Six*, a grub crawls throug
 
 A check found it. The check played the same inputs into the cartridge and into a Python copy of the rules, and stopped on the first frame where the two disagreed. This chapter is about building checks like that one, and about the second kind of check, simulation, that answers design questions before anyone plays.
 
-The habit behind it is general, and two books in this series give it room. *Speak Software* has a chapter called "Trust, Then Verify", whose rule is that you may accept the model's account of what it did as a hypothesis, and that verifying is the separate act of running the thing and seeing. Its chapter "The Demo Illusion" explains why one working run proves little: a demo is one path, walked once, by someone who knows where to step. *The Human Edge* opens on the same warning, that fluent is not the same as correct. On the 2600 the lesson comes with a number attached, 262 lines, which is one reason the machine is a good place to learn it.
+The habit behind it is general, and two books in this series give it room. *Speak Software* has a chapter called "Trust, Then Verify", whose rule is that you may accept the model's account of what it did as a hypothesis, and that verifying is the separate act of running the thing and seeing. Its chapter "The Demo Illusion" explains why one working run proves little: a demo is one path, walked once, by someone who knows where to step. *The Human Edge* opens on the same warning, that fluent is not the same as correct. The 2600 is a good place to learn the lesson, partly because it comes with a number attached: 262 lines.
 
 ## Three kinds of check
 
@@ -66,7 +66,7 @@ If the script that writes the cartridge's data reads the same data the model pla
 
 ### Run the cartridge in lockstep
 
-This is the step that gives the method its name. A cycle-exact 6507 written in Python runs the ROM with no screen. It is the lab kit's `tools/vcs.py`, and copies of it live in *B3/S23* and *The Deep Six*. It models the processor, the RAM, the RIOT timer and the bank switching, and logs every write to the TIA with its scanline and cycle. It draws nothing.
+This step gives the method its name. A cycle-exact 6507 written in Python runs the ROM with no screen. It is the lab kit's `tools/vcs.py`, and copies of it live in *B3/S23* and *The Deep Six*. It models the processor, the RAM, the RIOT timer and the bank switching, and logs every write to the TIA with its scanline and cycle.
 
 A test drives the ROM with the joystick, as a player would, and reads its variables by name from the symbol file. It plays the model to the same point and compares memory, and where it can, the picture. *Please Go On*'s test says sentences to the cartridge and to the model and compares the replies. *Phosphor Deep*'s reads each level's seed from the cartridge, builds the level in the model, and compares every tile. *The Deep Six* calls this gate 8. By the time *Undercut* had sound, gate 8 had played 136,000 frames with every byte of the game's state the same in both.
 
@@ -107,7 +107,7 @@ frame from the last build. Paste the test output under it. If you
 could not make the picture, say so.
 ```
 
-A picture has limits too. It is one frame, and it cannot show movement, sound or whether the change was worth making. The status line on decision 30 keeps the two apart: "The author has seen the picture in the report and has not yet seen it in play." A picture settles whether the thing was built. Whether it is any good waits for play (@sec-play-and-diagnose).
+A picture has limits too. One frame cannot show movement, sound or whether the change was worth making. The status line on decision 30 keeps the two apart: "The author has seen the picture in the report and has not yet seen it in play." A picture settles whether the thing was built. Whether it is any good waits for play (@sec-play-and-diagnose).
 
 ### A build order with checks in it
 
@@ -126,15 +126,15 @@ M1 is the cheapest place to find out the game does not work, because no 6502 has
 
 "It looked fine in the emulator" is not evidence. *The Deep Six*'s verification spec says so in its first lines, and adds that timing is where AI-written 2600 games have failed in public. <!-- CHECK: the spec gives no source for this claim; find a public example or soften -->
 
-An emulator is kinder than a console in ways that matter.
+An emulator is kinder than a console in several ways.
 
 **Frames of the wrong length.** Many emulators draw a 263-line frame without complaint. A television may roll. Count lines with a tool, every build.
 
 **Memory at power-on.** An emulator may start with RAM and registers cleared. A console starts with whatever was there. A game that forgets to clear a byte works every time in the emulator and fails some of the time on hardware. *The Deep Six*'s gate 3 boots each build with random RAM and requires it to run exactly as it does from zeroed RAM.
 
-**Saving.** Emulators save state for you. Consoles do not. A long open-world game that relies on save states has no save on a real 2600, which is why the RetroVerse pattern uses a password or a SaveKey.
+**Saving.** Emulators save state for you and consoles do not. A long open-world game that relies on save states has no save on a real 2600, which is why the RetroVerse pattern uses a password or a SaveKey.
 
-**The picture.** A sharp emulator shows every pixel hard-edged. A television blurs and blends. The lab kit's scanline text has a slight wave in a sharp emulator that hardly shows on a television. Colour differs too: in *Undercut*, white was tried for the diamond, but the emulator drew it the same as a nearby grey.
+**The picture.** A sharp emulator shows every pixel hard-edged. A television blurs and blends. The lab kit's scanline text has a slight wave in a sharp emulator that hardly shows on a television. Colour differs too. In *Undercut*, white was tried for the diamond, but the emulator drew it the same as a nearby grey.
 
 **Each other.** Emulators disagree. *The Deep Six*'s first scaffold raised VSYNC late in a line. A review counted 262 lines a frame, the harness 261 and Gopher2600 260. Gate 4 now fails any frame whose VSYNC lands after cycle 10 of its line, so every tool counts the same frame.
 
@@ -156,7 +156,7 @@ Simulation also showed when a feature did nothing. Sable, a rival captain, was f
 
 ### *Please Go On*: every ending, and no way to get stuck
 
-A conversation game cannot be tested with a random player; the space of sentences is too large. *Please Go On* has a solver instead. A state is the words held, the flags, each witness's trust and the act. From each state the solver tries every sentence that a rule needs, with every witness, and runs the real chooser from the engine on each one. It reports every ending with the fewest sentences that reach it, every state from which no ending can be reached, and every rule that never fires.
+A conversation game cannot be tested with a random player, because the space of sentences is too large. *Please Go On* has a solver instead. A state is the words held, the flags, each witness's trust and the act. From each state the solver tries every sentence that a rule needs, with every witness, and runs the real chooser from the engine on each one. It reports every ending with the fewest sentences that reach it, every state from which no ending can be reached, and every rule that never fires.
 
 Its first run on *The Dark Light* found a nine-sentence road to an ending that skipped Nell's lie, the turn the whole case was built on. Now Nell's handwriting confession needs her to have said she was asleep, and every road to an ending goes through the lie (decision 24). A player could have found it and finished the case without ever meeting the lie.
 
@@ -168,7 +168,7 @@ Its first run on *The Dark Light* found a nine-sentence road to an ending that s
 
 *Still Life* drops pieces into a well where Conway's Life runs. The question was whether it was the reverse of Tetris. The Python model answered it before any spec existed. A careless player filled the well in 16 to 21 pieces. A careful player, looking at every landing for the lowest result, never lost in 300 pieces, and with Life running fast it emptied the well over 100 times a game. The same careful player with Life switched off lost after about 42 pieces.
 
-So topping out was a real danger and could not be the way to win, and an empty well was too easy to be the goal. The loss stayed as in Tetris and the score became the reverse: points for live cells in stable shapes. A second script tried 18 Life-like rules. Two that played most unlike Conway and still made a game, MAZE and CITIES, became settings.
+So topping out was a real danger and could not be the way to win. An empty well was too easy to be the goal. The loss stayed as in Tetris and the score became the reverse: points for live cells in stable shapes. A second script tried 18 Life-like rules. Two that played most unlike Conway and still made a game, MAZE and CITIES, became settings.
 
 ### Asking for a simulation
 
@@ -187,9 +187,9 @@ Without the last line, a model asked to meet a target will change whatever it ca
 
 ## What the checks cannot see
 
-Checks are only as good as what they look at. In Game 3 of *Stella's Evolution*, one room's ceiling was never solid: the code that read its list of solid boxes stopped early on a box number above 127, so a stack of characters could rise through it and skip the puzzle. The solver proved the room on the same ROM, and nothing caught the bug until the rules were ported to C for Game 4 (decision 109).
+Checks are only as good as what they look at. In Game 3 of *Stella's Evolution*, one room's ceiling was never solid. The code that read its list of solid boxes stopped early on a box number above 127, so a stack of characters could rise through it and skip the puzzle. The solver proved the room on the same ROM, and nothing caught the bug until the rules were ported to C for Game 4 (decision 109).
 
-A check can also pass a room that nobody would want to play. A draft of floor 1 in *Stella's Evolution*'s second game was provably solvable and miserable to play. The solver counted its "ways in" at 6, against 92 for the floor that replaced it. That count hints at something a person felt, and it is a single data point.
+A check can also pass a room that nobody would want to play. A draft of floor 1 in *Stella's Evolution*'s second game was provably solvable and miserable to play. The solver counted its "ways in" at 6, against 92 for the floor that replaced it. That count hints at something a person felt, but it is a single data point.
 
 A simulation can point at a problem without settling it. *Undercut*'s model reported that its careful digger was never close to the creeping roof, and the report asked the author to judge whether the roof was too slow. The numbers raised the question. My first play in Stella answered it, as @sec-play-and-diagnose shows.
 
@@ -197,4 +197,4 @@ A simulation can point at a problem without settling it. *Undercut*'s model repo
 
 Every check above needs a model of the game. Cartographer is a planned tool that would not. It would play any 2600 ROM by itself in an emulator, thousands of times, saving and reloading the machine's state, and map what it found: every room it can reach, where a player gets stuck, the fastest route, and any frame that is not 262 lines. Its search follows Go-Explore, the method that solved *Montezuma's Revenge*: keep a list of the situations reached so far, go back to one, and explore from there.
 
-It is a spec with no code yet. Two of its decisions are worth borrowing now. Generative AI does not play the games; the search uses older methods that need no learning. And its measures of difficulty, findability and replay value are reported as numbers whose meanings stay guesses until someone compares them with people playing. That is the limit of everything in this chapter. The checks say the cartridge is correct and the rules are balanced. Whether a person can tell what to do, and wants to keep going, is the subject of @sec-play-and-diagnose.
+It is a spec with no code yet. Two of its decisions can be borrowed now. Generative AI does not play the games. The search uses older methods that need no learning. Its measures of difficulty, findability and replay value are reported as numbers whose meanings stay guesses until someone compares them with people playing. Everything in this chapter has the same limit. The checks say the cartridge is correct and the rules are balanced. Whether a person can tell what to do, and wants to keep going, is the subject of @sec-play-and-diagnose.

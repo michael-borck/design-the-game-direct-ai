@@ -2,7 +2,7 @@
 
 > When polish is cheap, show how the game was made.
 
-The 2026 Atari Homebrew Awards were suspended because the organisers could find no fair rule for which games should qualify (@sec-after-the-awards). A provenance card does not settle that argument. It gives a judge, a reviewer or a player the facts to decide for themselves. It goes in the game's README and on its landing page.
+The 2026 Atari Homebrew Awards were suspended because the organisers could find no fair rule for which games should qualify (@sec-after-the-awards). A provenance card does not settle that argument, but it gives a judge, a reviewer or a player the facts to decide for themselves. It goes in the game's README and on its landing page.
 
 Most of it can be filled in from the game's decision log.
 

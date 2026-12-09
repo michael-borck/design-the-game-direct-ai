@@ -2,7 +2,7 @@
 
 > Three tools came out of the games. One of them lets you choose how much the model does.
 
-The last case file is about tools. Cartwright is a workshop for making 2600 games, and a reader can open it today. Lockstep and Cartographer are its sisters: a method that is being written down, and a tool that is still a spec. Both sisters grew out of the games, and all three hold one of this book's ideas in a form other people can use.
+The last case file is about tools. Cartwright is a workshop for making 2600 games, and a reader can open it today. Its sisters are Lockstep, a method that is being written down, and Cartographer, a tool that is still a spec. Both sisters grew out of the games, and all three hold one of this book's ideas in a form other people can use.
 
 A warning about dates comes first. Cartwright changes most weeks, and more than a dozen changes went into it on the day this chapter was drafted. The screens will have moved on by the time you read this. So the chapter describes the ideas and the order of work, and leaves the buttons to the tool's own Help tab. @sec-tools-and-setup has the address and the dated details.
 
@@ -18,7 +18,7 @@ The reason for wanting it at all is in Cartwright's credits page, in my own word
 
 ## What the model built
 
-Work started the next day, and what came out was not an assembly generator. It was a visual game maker in a browser. You draw two sprites, paint a screen, and fill in rule cards that read "When ... then ...". Cartwright writes batari Basic from those, compiles it, and plays the cartridge beside the editor. @sec-four-ways-in describes a first evening with it.
+Work started the next day, and what came out was a visual game maker in a browser instead of an assembly generator. You draw two sprites, paint a screen, and fill in rule cards that read "When ... then ...". Cartwright writes batari Basic from those, compiles it, and plays the cartridge beside the editor. @sec-four-ways-in describes a first evening with it.
 
 The notes record why the plan changed. Writing assembly directly gives any screen layout and tighter code. The price is that "we would write and debug the display code ourselves, which is the hardest part of the 2600." batari Basic's standard display routine was already written and already trusted, so a first tool could stand on it. The assembly generator moved down the list, to be picked up when a specific game will not fit.
 
@@ -40,7 +40,7 @@ Cartwright also stands on those tools. It runs batari Basic by Fred Quimby and c
 
 ### The work, whatever the screens look like
 
-The buttons will change. The order of work is steadier, and it is this book's loop at small scale.
+The buttons will change, but the order of work is steadier. It is this book's loop at small scale.
 
 1. **Draw, and play at once.** There is no build step to wait for. The game you described and the game you are playing differ from the first minute, and you find out by playing (@sec-play-and-diagnose).
 2. **Say what happens with cards.** Each blank in a card is a list, and the list offers only what makes sense in this design. A card cannot be put together wrong.
@@ -77,9 +77,9 @@ The dial does not make Build safe for the design. The description it produces al
 
 There is less play behind this chapter than behind any other in Part V, and the faults below are the ones the tool's own notes admit.
 
-**The higher level has a cost.** A visual game with about 16 rules of six steps each already runs frames longer than 262 lines. The time limit arrives at about the same point as the 4K space limit, so a bigger cartridge mostly buys room for the tune (@sec-why-the-2600-suits-ai). The tool can say this plainly to the person. It cannot make it untrue.
+**The higher level has a cost.** A visual game with about 16 rules of six steps each already runs frames longer than 262 lines. The time limit arrives at about the same point as the 4K space limit, so a bigger cartridge mostly buys room for the tune (@sec-why-the-2600-suits-ai). The tool can say this plainly to the person, but it cannot make it untrue.
 
-**The checker caught its author.** The code side counts the lines of every frame after each build. The notes record that it "caught two of my own templates (263 and 261 lines) while I was writing them." That is @sec-checking-the-work in one sentence. The examples a tool ships are code like any other.
+**The checker caught its author.** The code side counts the lines of every frame after each build. The notes record that it "caught two of my own templates (263 and 261 lines) while I was writing them." As @sec-checking-the-work argues, the examples a tool ships are code like any other.
 
 **A check on numbers is not a check on feel.** The music grid's tests read what each tune sends to the sound chip. The notes are blunt about what that proves: "Not checked: nobody has listened to it." The right notes are asked for in the right order. Whether a tune sounds good is unknown.
 
