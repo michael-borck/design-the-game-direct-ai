@@ -18,3 +18,4 @@ venv/
 llm.txt
 rag-documents/
 .anythingllm.yml
+chatbot.html
