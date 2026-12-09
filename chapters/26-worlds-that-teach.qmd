@@ -2,7 +2,7 @@
 
 > A map of islands makes an algorithm feel like a place to visit.
 
-The last case file in Part V follows three cartridges that set out to teach. *Hands-on AI Lab*, *Hands-on Algorithms Lab* and *Hands-on Security Lab* are lab cartridges: each is a set of rooms, every room holds one idea you can play with, and all three are built on a shared framework called the lab kit. Michael is plain about what they are. They are not great games and were never meant to be. They take the mystery out of AI, security and computer science algorithms by running them on the console's own processor, they use world maps to make exploring them more fun, and they push the 6507 further than it usually goes. The chapter follows the four parts of @sec-collateral-to-long-haul. The three decision logs number separately, so each decision is quoted with its lab.
+This case file follows three cartridges that set out to teach. *Hands-on AI Lab*, *Hands-on Algorithms Lab* and *Hands-on Security Lab* are lab cartridges: each is a set of rooms, every room holds one idea you can play with, and all three are built on a shared framework called the lab kit. Michael is plain about what they are. They are not great games and were never meant to be. They take the mystery out of AI, security and computer science algorithms by running them on the console's own processor, they use world maps to make exploring them more fun, and they push the 6507 further than it usually goes. The chapter follows the four parts of @sec-collateral-to-long-haul. The three decision logs number separately, so each decision is quoted with its lab.
 
 ## What was asked for
 

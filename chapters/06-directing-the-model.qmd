@@ -44,6 +44,14 @@ The reply is a check. If the model says the loan is 1,500 credits and decision 2
 
 The same habit works at the end of a session. Ask the model to add what was decided today to the log, with the date and the reason, and read what it wrote before you close the session. A decision that only exists in the chat is lost.
 
+## Keep the standing instructions short
+
+A coding agent reads a file of standing instructions at the start of every session. Its name depends on the agent. The one I use reads `CLAUDE.md`, and several others read `AGENTS.md`. It is tempting to put everything there: every rule, every decision, every mistake already made. I have tried it, and a huge instructions file is close to useless. Everything in it arrives with the same weight, so the rule that matters today sits among fifty that do not. It also goes stale, and nothing in it carries a date to show which lines have.
+
+The RetroVerse files are short. Hands-on Security Lab's `CLAUDE.md` is about 200 words. Its one line in bold is "Read `docs/HANDOVER.md` before doing anything." Six points follow: never edit the copy of the kit, where the kit's manual is, the order of work for a room, the commands that build and test, where decisions are recorded, and to ask before pushing. Lockstep's is shorter, and its first point is "Read `docs/decisions.md` first".
+
+That is the job of the file. It says where things are and what must never happen. The decisions stay in the log, where each one has a number, a date and a reason, and where the model has just been asked to read them and say them back.
+
 ## Settled and open
 
 The line between settled and open is the main tool in the log. A settled item tells the model to stop proposing. An open item tells it where proposals are welcome.
@@ -94,7 +102,7 @@ That example follows Deep Six decision 40, whose log entry quotes the author's o
 
 ## Ask for options before you choose
 
-A model asked for a solution gives you one, and it will be the most likely one. Asked for three, it has to show you the space. You then choose by eye, by play or by measure, and the log records what was turned down and why.
+A model asked for a solution gives you one, and it will be the most likely one. Asked for three, it has to show you the space. This is brainstorming with a record kept, and any model can do it, whichever one writes the code. You then choose by eye, by play or by measure, and the log records what was turned down and why.
 
 The logs are full of choices made this way. Collateral's decision 7 chose "layout A of `mocks/layouts.png`" and says why the others lost: a scrolling close view "hides the stale news, which is the game's main rule", and four panels of 48 by 40 could not hold an event card. Please Go On's decision 31 settled the look of its word list "of three designs". Agar's jar size was chosen "from three": 96 by 64 with flicker, 48 by 64 solid, or a smaller grid. The Deep Six's decision 12 put the series' new running order as a table with two columns, A and B, and the author chose A.
 
@@ -146,6 +154,7 @@ For every session with the model:
 
 - [ ] Start by having the model read `docs/decisions.md` and the spec, and say back the milestone and the open items.
 - [ ] Fix the log before the code if the model's summary shows the log is behind.
+- [ ] The agent's standing instructions file is short, and points at the log and the spec.
 - [ ] Settled items are numbered, dated, and say who decided and why.
 - [ ] Open items are lettered and carry what is known so far.
 - [ ] Changes are added under the old entry, never written over it.

@@ -20,7 +20,7 @@ Here is the split as a large studio would draw it, set against what does the sam
 | Production | Producers who keep the schedule and the milestones | The M0 to M7 build order and the dated status line |
 | Publishing | Box, manual, store page, press | `MANUAL.md`, print files, a landing page, the 2600 hub |
 
-The lab kit's README states the split between people and machine in two sentences: "Michael Borck sets the direction and decides. The code and documents were written with Claude, an AI model made by Anthropic, working in Claude Code, and are checked by the tests beside them." Hands-on AI Lab, its sister labs and *Many Worlds* carry the same credit. Direction and decision stay with a person. Engineering goes to the model. QA goes to the tests, and to play.
+The lab kit's README states the split between people and machine in two sentences: "Michael Borck sets the direction and decides. The code and documents were written with Claude, an AI model made by Anthropic, working in Claude Code, and are checked by the tests beside them." Hands-on AI Lab, its sister labs and *Many Worlds* carry the same credit. It names the model because a credit should (@sec-provenance-card). The split would be the same with any other. Direction and decision stay with a person. Engineering goes to the model. QA goes to the tests, and to play.
 
 ## Every repo has the same shape
 
@@ -83,11 +83,11 @@ A large studio's publishing team makes the box, the manual and the store page. H
 
 A large studio's tools team builds for its own designers. RetroVerse puts its tools on the hub's workbench for anyone to use. The hub's README notes that the tools "meet at the ROM file."
 
-**Cartwright** is a workshop for making 2600 games in the browser or as a desktop app. You can draw sprites and set "when ... then ..." rule cards without writing code, or write batari Basic or assembly yourself. Its tests "play the game": they run real ROMs in a headless emulator and check that walls stop sprites, rules fire and every frame takes 262 scanlines. Its status is "early prototype", and the desktop app "has been tried on a Mac only."
+**Cartwright** is a workshop for making 2600 games in the browser or as a desktop app. You can draw sprites and set "when ... then ..." rule cards without writing code, or write batari Basic or assembly yourself. Its tests "play the game": they run real ROMs in a headless emulator and check that walls stop sprites, rules fire and every frame takes 262 scanlines. The desktop app "has been tried on a Mac only." @sec-the-workbench is its case file.
 
 **Hey Stella** is a voice controller for the joystick port. Say "left" and the console sees the stick pushed left. A game profile maps spoken words to joystick actions, one small text file per game. Its README has a status table with a row per part, and most rows say what has not happened yet. The dongle firmware "compiles and passes its tests on a computer. Never run on a board."
 
-**Cartographer** is the planned QA tool. It would play any ROM by itself, thousands of times, saving and reloading the machine's state, and map every room it can reach, every place a player gets stuck, the fastest route, and any frame that is not 262 lines (@sec-checking-the-work). It grew out of *Stella's Evolution*, whose solver could not do everything Game 3 needed. Its spec also links the tools to each other: a voice input model would allow only the words in a Hey Stella profile, delivered half a second late, to ask whether a room can be finished by voice. It is still a spec with no code.
+**Cartographer** is the planned QA tool. It would play any ROM by itself, thousands of times, saving and reloading the machine's state, and map every room it can reach, every place a player gets stuck, the fastest route, and any frame that is not 262 lines (@sec-checking-the-work). It grew out of *Stella's Evolution*, whose solver could not do everything Game 3 needed. Its spec also links the tools to each other: a voice input model would allow only the words in a Hey Stella profile, delivered half a second late, to ask whether a room can be finished by voice. It is still a spec with no code, and @sec-the-workbench sets it beside Cartwright and Lockstep.
 
 Each of the three began with a game that needed it.
 
@@ -98,6 +98,8 @@ With art cut to the 2600's sprites and code handed to a model, the time goes to 
 Design means writing and ruling. The brief, the spec and the log are where the game is made, and they take hours. Ruling on an open item can take days. *Collateral*'s item K, on whether news should be a cargo, took four entries over three days to close (@sec-directing-the-model). No amount of fast code shortens that, because the question was whether the idea was worth having.
 
 Play means sitting with the cartridge after every change. Wake Diver's log opens its first agreed decisions with "Michael agreed these on 2026-11-30, after playing the first test cartridge." The order matters: play first, then agree. @sec-play-and-diagnose is about that loop.
+
+Added up, the two are most of the work. The RetroVerse games have taken me hundreds of hours, nearly all of it spent deciding, testing and telling a model that something was not right yet. The model saved the typing and none of the rest.
 
 Content is the third cost, and it grows with the cartridge. One of the research notes behind this book warns that "256K is far more than a solo developer can fill with hand-made screens. Budget content production, not ROM." That is a large studio's problem too, at a different scale. The RetroVerse pattern answers it by seeding the sea and hand-writing only the islands (@sec-the-retroverse-pattern).
 

@@ -10,6 +10,23 @@ Getting a game to run is no longer the hard part. The hard part is judgment: kno
 
 So this book puts theory to work. Each idea is tied to a step in making a game: writing the brief, directing the model, checking its work, and playing and diagnosing what you get. It spends most of its time on one question: how do you make a world feel open on a machine with 128 bytes of RAM?
 
+## Vibe coding, without the surrender
+
+The games in this book are vibe coded, and I use the word without embarrassment. I did not type their assembly. A model did.
+
+The word covers two ways of working, and this book is about only one of them. Andrej Karpathy coined it in 2025 for giving in to the model: accept what it writes, paste the errors back, and forget the code is there. <!-- CHECK: Karpathy's "vibe coding" post on X, February 2025, and the paraphrase of it --> Steven Shaw and Gideon Nave have a name for that habit wherever it turns up. They call it cognitive surrender: taking a model's answer in place of your own reasoning, often without noticing that the decision has changed hands. <!-- CHECK: Shaw and Nave, Wharton working paper on cognitive surrender, SSRN 6097646, 2026; confirm the definition against the paper -->
+
+The other way hands over the typing and keeps the thinking. That is the way these games were made. Each one has a decision log that records who chose what, and marks the choices a model made that nobody has agreed yet (@sec-directing-the-model). A model's work is held against a second copy of the rules before anyone believes it (@sec-checking-the-work). Then the game is played, by me and by other people, and what play finds goes back into the log (@sec-play-and-diagnose).
+
+It is slow. Typing a prompt gets you a ROM that runs, and that is all it gets you. The RetroVerse games have taken me hundreds of hours of deciding, testing and telling a model "no, that's not right". The one thing I skipped was typing the code.
+
+Four lessons came out of those hours, and Part II is built on them.
+
+- Write every decision down. A model forgets between sessions and a decision log does not. A huge instructions file does not do the same job, and I have found one close to useless (@sec-directing-the-model).
+- Make the model prove what it says. A report that a change works is a claim. A picture of the frame and the output of a test are evidence (@sec-checking-the-work).
+- Playtest, then playtest again. Play every build yourself, and put it in front of someone who has never seen it (@sec-play-and-diagnose).
+- Keep briefs small and specific. One named change with a check gets built. A long, vague wish gets the average of every game the model has seen (@sec-the-brief).
+
 ## Why the 2600
 
 The 2600 gives a designer two sprites, two missiles, a ball, a playfield and one button. With art cut that far back, what is left to judge is the game itself, and one person can judge all of it. The limits also make good prompts. The machine has not changed since 1977. Only the ways of getting a game onto it have.
@@ -26,7 +43,7 @@ The ambition does not have to shrink with the hardware. *Last Spur*, one of the 
 
 This book does not teach assembly. Others already do it well. The *Stella Programmer's Guide* is the original reference. Steven Hugg's *Making Games for the Atari 2600* and Andrew Davie's *Atari 2600 Programming for Newbies* teach the kernel step by step. *Racing the Beam* explains what the hardware made possible. This book sits beside them (@sec-standing-on-shoulders). It does not survey AI tools either. They change too fast for a chapter, and @sec-tools-and-setup keeps a short dated list.
 
-It is not a defence of unreviewed output either. Vibe coding in its first sense meant not reading the code. This book keeps the speed and adds a discipline: a brief, a decision log, a model to check against, and play. The last part of the book takes the scene's concerns seriously. It asks what new filters for quality could look like now that a polished-looking cartridge no longer proves anyone cared (@sec-new-filters).
+It is not a defence of unreviewed output either. The last part of the book takes the scene's concerns seriously. It asks what new filters for quality could look like now that a polished-looking cartridge no longer proves anyone cared (@sec-new-filters).
 
 ## The case files
 
@@ -34,9 +51,13 @@ Part V draws on the RetroVerse Studios cartridges: open-world traders, Game of L
 
 The games are mine, and this book is not an advertisement for them. I use them for two reasons. The first is rights. I own them, so I can show their code, their logs, their screens and their mistakes without asking anyone, which I could not do with a commercial cartridge. The second is that I know what went wrong. A case file is only useful if it shows the bad decisions beside the good ones, and several of these games are unfinished or not yet fun. Where a classic game makes a point better, the book uses the classic (@sec-why-the-hits-hit, @sec-why-the-misses-missed). The RetroVerse games are there to be taken apart.
 
+The last case file is about tools, and the same holds for them. Cartwright is a workshop I am building for making 2600 games, with an AI helper you can switch off, use as a tutor, or let build. It is in the book because it shows the argument as a setting (@sec-the-workbench). Other people's tools do parts of its job better, and the chapter names them.
+
 ## Who this is for
 
 Anyone with an idea for a game and the patience to play it until it is good. You do not need to know assembly, and you do not need anything installed. @sec-four-ways-in starts from a browser and works up.
+
+You do not need a particular model either, or a paid one. I have worked almost entirely with one company's models, with others now and then and a local one for pictures. Which model writes the code matters less than what you do with it: brainstorm, ask for options, try one, play it, and say what to change. Expect a smaller or free model to need smaller steps and more checking. The method is the same. So the book says "a model" throughout, and names a product only where a setup step or a credit needs one (@sec-tools-and-setup).
 
 It is also for Atari 2600 homebrew developers, whether you write every cycle by hand, use a visual tool or direct a model, and for anyone in the scene who wants to talk about why a game works.
 

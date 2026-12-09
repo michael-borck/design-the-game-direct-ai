@@ -53,12 +53,13 @@ book:
         - chapters/24-wake-diver.qmd
         - chapters/25-stellas-evolution.qmd
         - chapters/26-worlds-that-teach.qmd
+        - chapters/27-the-workbench.qmd
     - part: "The scene"
       chapters:
-        - chapters/27-a-studio-of-one.qmd
-        - chapters/28-the-world-outside-the-cartridge.qmd
-        - chapters/29-after-the-awards.qmd
-        - chapters/30-new-filters.qmd
+        - chapters/28-a-studio-of-one.qmd
+        - chapters/29-the-world-outside-the-cartridge.qmd
+        - chapters/30-after-the-awards.qmd
+        - chapters/31-new-filters.qmd
   appendices:
     - appendices/a-genre-cards.qmd
     - appendices/b-diagnosis-table.qmd

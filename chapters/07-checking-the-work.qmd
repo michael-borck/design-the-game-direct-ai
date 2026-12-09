@@ -46,7 +46,7 @@ The same habit works for balance. *Collateral*, a space trading game about payin
 
 ## Lockstep
 
-Every RetroVerse 2600 game from *Stella's Evolution* on was built with a Python model beside it. The method has a name, Lockstep, and its own repository. The guide there is still an outline, so what follows is drawn from the games. There are five steps. The third, asking the model questions, is simulation, and has its own section below.
+Every RetroVerse 2600 game from *Stella's Evolution* on was built with a Python model beside it. The method has a name, Lockstep, and its own repository. The guide there is still an outline, so what follows is drawn from the games. @sec-the-workbench says where the guide stands. There are five steps. The third, asking the model questions, is simulation, and has its own section below.
 
 ### Mock the screens
 
@@ -91,6 +91,23 @@ These checks catch what play almost never does. In *Piton*, another *Deep Six* g
 ### The checker can be wrong too
 
 A checker is code, and a model may have written it. *The Deep Six*'s first harness charged `PHA`, `PHP`, `PLA` and `PLP` two cycles each, and `JMP` absolute four. They are three, three, four, four and three. Now a self-test runs all 151 opcodes against the 6502 data sheet's cycle table, and builds a test ROM with three faults put in on purpose (a late write, a 263-line frame and logic that outlasts its timer). Each gate has to catch its fault.
+
+### A report is not a result
+
+A model ends each piece of work with a report, and the report reads as well when the work is wrong as when it is right. "Done, the cave now turns grey" is a claim until something backs it. *The Deep Six*'s handoff brief makes that a rule for whoever writes the code: "A milestone is done when its gates pass. Paste the gate output into the report. 'Should work' is not a result."
+
+For anything on the screen, the backing is a picture. Gate 6 of the same series has a full emulator render named moments of each game: the title, the first screen, each kind of object, the worst case for flicker, the ending. A scene is a seed and an input script, so it can be made again. Each picture is compared with an approved copy, and the spec says what happens when one is meant to differ: "When the picture changes on purpose, a person looks at the new image and approves it." When I asked for *Piton*'s cave to turn grey at the end of a run, gate 6 found every other picture the same as its approved copy. The end-of-run picture had changed, and it came to me in the report (decision 30).
+
+You do not need gates to work this way. Ask for the frame with every change you can see.
+
+```
+Before you tell me it is done: run the ROM to the frame where the run
+ends, save that frame as a PNG, and show it to me beside the same
+frame from the last build. Paste the test output under it. If you
+could not make the picture, say so.
+```
+
+A picture has limits too. It is one frame, and it cannot show movement, sound or whether the change was worth making. The status line on decision 30 keeps the two apart: "The author has seen the picture in the report and has not yet seen it in play." A picture settles whether the thing was built. Whether it is any good waits for play (@sec-play-and-diagnose).
 
 ### A build order with checks in it
 

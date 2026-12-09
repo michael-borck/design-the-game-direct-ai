@@ -113,9 +113,9 @@ The third is a warning that turns out to be a reason. Models remember the 2600 r
 
 ## A route with no code and no AI
 
-Not everyone who wants to make a 2600 game wants to direct a model. For readers who want neither code nor AI, Cartwright offers another way. It runs in a browser or as a desktop app. You draw sprites, paint the background and build the game from "when ... then ..." rule cards, with score, lives and sound. Press Play and the game runs on an emulated 2600 beside the editor. Download ROM gives you a real 4K cartridge file, or an 8K one when the game outgrows 4K. When a design will not fit, Cartwright says what ran out, cartridge space, memory or time, and what to do about it. It writes batari Basic for you, and you can open that code and carry on by hand. It is an early prototype.
+Not everyone who wants to make a 2600 game wants to direct a model. Cartwright offers another way. You draw sprites, paint the background and build the game from "when ... then ..." rule cards, and it writes batari Basic for you. Its AI helper is off unless you set it up.
 
-Its AI helper is optional, and the way it works is this chapter's argument at small scale. You describe a game in your own words. The model never writes code. It fills in a game description, Cartwright checks it and repairs what is wrong (sprites stuck in walls, rules that do not exist), and then tells you what it changed. The model's output is checked before it is used.
+When the helper is on, it works the way this chapter argues for. The model never writes code. It fills in a game description, and Cartwright checks and repairs that description before it is used. One setting also says how much the model may do, from answering questions to building the whole game. @sec-four-ways-in has a first evening with the tool, and @sec-the-workbench is its case file.
 
 ## Into the loop
 

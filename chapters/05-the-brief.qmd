@@ -103,6 +103,8 @@ A brief should leave out anything the model, or a first build, will settle bette
 
 **Comparisons that set the wrong hope.** Wake Diver's idea note called it "simplified Doom". The brief has a section headed "It is not Doom" that drops the comparison: "Doom is someone else's game. This one takes no name, monster, level or look from it." It adds that the comparison sets a hope the machine cannot meet, since a 2600 with no processor in the cartridge cannot turn the view smoothly. "Call it a maze game and give it its own setting." A famous name in a brief pulls the model towards that game's look, and towards copying it.
 
+**Length.** Collateral's brief is about 1,700 words, and it shaped a whole game. A brief ten times as long would hold more wishes and settle no more choices, and the model would have to guess which lines mattered. A small, specific brief beats a big, vague one. The same holds for every request after it (@sec-directing-the-model).
+
 What stays in is the reasoning a model could not reconstruct: why this game, why this rule, why this limit, what would make it fail.
 
 ## A worked example: Collateral

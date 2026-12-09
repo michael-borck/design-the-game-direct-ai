@@ -1,0 +1,153 @@
+# The Workbench {#sec-the-workbench}
+
+> Three tools came out of the games. One of them lets you choose how much the model does.
+
+The last case file is about tools. Cartwright is a workshop for making 2600 games, and a reader can open it today. Lockstep and Cartographer are its sisters: a method that is being written down, and a tool that is still a spec. Both sisters grew out of the games, and all three hold one of this book's ideas in a form other people can use.
+
+A warning about dates comes first. Cartwright changes most weeks, and more than a dozen changes went into it on the day this chapter was drafted. The screens will have moved on by the time you read this. So the chapter describes the ideas and the order of work, and leaves the buttons to the tool's own Help tab. @sec-tools-and-setup has the address and the dated details.
+
+The chapter keeps the four parts of the other case files. Cartwright has no numbered decision log. It has a file of dated notes, `docs/IDEAS.md`, and quotations here come from that file, the README and the code.
+
+## What was asked for
+
+The first spec is dated 27 November 2026 and is still in the repository. It asked for a different program from the one that exists. It describes "a deterministic code generator that emits cycle-checked 6502 assembly". The user would write a config file and get back an assembly project to build with DASM. A model had a small part: "An LLM is an optional front end that writes the config and explains errors; it never writes timing-critical code." Among the things the spec ruled out was "Generating a whole game from a prompt".
+
+Two ideas in that page survived everything that followed. The model fills in a description and a fixed program turns the description into code. And the tool refuses to promise a whole game from a sentence.
+
+The reason for wanting it at all is in Cartwright's credits page, in my own words: "I never felt I had much to contribute, and I am not an expert on this machine." I had read AtariAge for years, played the homebrews, and tried batari Basic and a few screens in assembly. The tool is for people standing where I stood.
+
+## What the model built
+
+Work started the next day, and what came out was not an assembly generator. It was a visual game maker in a browser. You draw two sprites, paint a screen, and fill in rule cards that read "When ... then ...". Cartwright writes batari Basic from those, compiles it, and plays the cartridge beside the editor. @sec-four-ways-in describes a first evening with it.
+
+The notes record why the plan changed. Writing assembly directly gives any screen layout and tighter code. The price is that "we would write and debug the display code ourselves, which is the hardest part of the 2600." batari Basic's standard display routine was already written and already trusted, so a first tool could stand on it. The assembly generator moved down the list, to be picked up when a specific game will not fit.
+
+The direction widened almost at once. An early note had said "do not become a code editor". The entry of 28 November 2026 replaced it:
+
+> Cartwright is a workshop for the Atari 2600 and nothing else: what 8bitworkshop is for many machines, for this one. The person chooses how to work.
+
+The rules that follow from it are short. "Every feature has to work with no AI and with no code." Explanations in plain words belong to each feature. Something small that teaches one idea is as welcome as a whole game.
+
+### One window where there were five
+
+A person making a 2600 game without Cartwright gathers a kit. batari Basic or DASM turns the program into a cartridge. Stella plays it. A sprite editor draws the pictures and a tracker writes the tune, and the scene's own tracker is TIATracker. A title screen is often a separate program. Then come a page to share the game from and a manual. Steven Hugg's 8bitworkshop puts the editor, the compilers and an emulator in one browser tab, for the 2600 and many other machines. Haroldo O. Pinheiro's VCS Game Maker makes 2600 games in a browser with no code at all. <!-- CHECK: VCS Game Maker's current maintainer and licence before saying more about it -->
+
+Cartwright puts a small version of each of these in one window, for one machine. There are editors for sprites and screens. A grid for music offers only the notes the console can play. A title screen has a menu. A code editor takes batari Basic and assembly. There is a way to open any cartridge and see what it draws. One step makes a single web page with the game and its emulator inside.
+
+Each specialist tool is better at its own job. 8bitworkshop has a debugger that steps through a frame, and Cartwright has none. TIATracker's songs are what the scene shares, and Cartwright cannot read them yet. The claim for one window is narrower. A beginner does not have to learn five tools before finding out whether the game is any good.
+
+Cartwright also stands on those tools. It runs batari Basic by Fred Quimby and contributors, the DASM assembler, the browser build of both that Pinheiro packaged, and Christian Speckner's 6502.ts emulator. Its credits page names them, and so should any chapter about it.
+
+### The work, whatever the screens look like
+
+The buttons will change. The order of work is steadier, and it is this book's loop at small scale.
+
+1. **Draw, and play at once.** There is no build step to wait for. The game you described and the game you are playing differ from the first minute, and you find out by playing (@sec-play-and-diagnose).
+2. **Say what happens with cards.** Each blank in a card is a list, and the list offers only what makes sense in this design. A card cannot be put together wrong.
+3. **Meet a limit, and be told which.** A game runs out of cartridge space, memory, or time in a frame. Cartwright says which one, and what to do about it.
+4. **Read what it wrote.** One click shows the batari Basic behind the cards, with comments in the cards' own words.
+5. **Take the code over when the cards run out.** The copy on the code side is yours, and anything the console can do can be written there.
+6. **Add the tune and the title.**
+7. **Share it, with credit.** A sprite borrowed from another cartridge, or a design from the AI helper, is recorded and listed in the game's credits.
+
+The notes say where the cards came from. Under "Learned from Scratch, and kept" they list blocks that cannot be put together wrong, instant play, "a low floor and a high ceiling", and sharing with credit. They also draw the cards' edge: "The line not to cross: no variables, no rules inside rules, no loops." A game that needs those has outgrown the cards. The way up has three steps, and each starts from what the one before produced: cards, then batari Basic, then assembly.
+
+### The dial
+
+The AI helper is off until you set it up, and you bring your own model. One setting then says how much it may do.
+
+| Level | What the model may do | Who makes each change |
+|---|---|---|
+| Off | Nothing. No AI anywhere in the tool, and nothing is sent | You |
+| Tutor | Answer "how do I...?" with steps in the tool's own menus, give hints, and set small tasks | You |
+| Suggest | Propose a game or a change, and show a plain list of what would differ | You, by saying yes or no |
+| Build | Make or change the whole game at once, with an undo | The model |
+
+: Cartwright's four levels, from its README, December 2026.
+
+This is the preface's argument turned into a setting. A coding agent on route 3 or 4 writes all the code, and the discipline of Part II is what keeps the design yours (@sec-four-ways-in). Cartwright lets you decide how much to hand over before you start, and change your mind halfway. A reader who wants more of the work in their own hands can leave the dial at Off or Tutor and still finish a game.
+
+At every level the model is kept away from the code of the visual side. The notes give the rule: "The AI should fill in the project data (sprites, screen, rules) and never write code, so any model's output can be checked before it is used." Cartwright then checks the description and repairs it, freeing a sprite stuck in a wall and dropping a rule that does not exist, and says what it changed. The first spec's idea survived the change of engine.
+
+The Tutor level is the part I would point a learner to. On the code side it sets one small task in the program you have open. You make the change. It then judges your try from what Cartwright measured: whether the program built, how many bytes are left, and whether every frame kept to 262 lines. The comment at the top of its source says: "It never writes the code for them." Its facts about the machine come from a fact sheet and from the editor's own notes on each word, so it does not have to remember the 2600, which @sec-why-the-2600-suits-ai says models do badly.
+
+The dial does not make Build safe for the design. The description it produces always runs, because Cartwright checks it. Whether the game is worth playing is the same question as before. A game made at Build and never played is slop by the definition in @sec-new-filters, however tidy the tool that made it.
+
+## What the theory said was wrong
+
+There is less play behind this chapter than behind any other in Part V, and the faults below are the ones the tool's own notes admit.
+
+**The higher level has a cost.** A visual game with about 16 rules of six steps each already runs frames longer than 262 lines. The time limit arrives at about the same point as the 4K space limit, so a bigger cartridge mostly buys room for the tune (@sec-why-the-2600-suits-ai). The tool can say this plainly to the person. It cannot make it untrue.
+
+**The checker caught its author.** The code side counts the lines of every frame after each build. The notes record that it "caught two of my own templates (263 and 261 lines) while I was writing them." That is @sec-checking-the-work in one sentence. The examples a tool ships are code like any other.
+
+**A check on numbers is not a check on feel.** The music grid's tests read what each tune sends to the sound chip. The notes are blunt about what that proves: "Not checked: nobody has listened to it." The right notes are asked for in the right order. Whether a tune sounds good is unknown.
+
+**The played check is short.** After each build a copy of the game is played for three seconds with the controls pressed. A rule that fires later than that can run a frame long and go unseen. The notes list it as still to do.
+
+**The compiler inside is old.** The browser build of batari Basic is an earlier dialect than the manual most people learn from. It builds about two thirds of that manual's examples, and only after Cartwright rewrites their comments. The notes say 8bitworkshop carries the same build and has the same limit. <!-- CHECK: whether 8bitworkshop still ships the same batari Basic build -->
+
+**Models differ, and one was tested.** The helper was tried for real against one model running on my own computer. It made a working coin-collecting game in about two minutes, and it refused the stricter output format, so the connection steps down to plainer ones. The notes say the connection to one of the hosted services had been tested against a stand-in server only.
+
+**Almost nobody else has used it.** The desktop app is built for three systems and has been tried on a Mac. No stranger has been watched making a first game with it. Until that happens, every claim here about what a beginner will find easy is a prediction, as it was for the labs (@sec-worlds-that-teach).
+
+## What changed
+
+The helper is the clearest change. It began as one button that made a whole game from a description, which is the Build level. The levels were added in December 2026, and Tutor and Suggest are the two that leave every change with the person. Settings saved before the levels existed keep Build, so nobody's tool changed under them.
+
+The rule cards grew in four batches, each one still made of lists and blanks: a score that reaches a number, a wall bumped, an edge reached, a goal, a shot, more screens. The cards' edge did not move.
+
+The way past the limits was settled as a direction. The roadmap's next item is called Squeeze: show where a program's cartridge space and frame time go, and suggest savings. Beyond it is a one-way "continue in assembly" from the code batari Basic generated. The first spec's assembly generator returns at the end of the list, as Cartwright's own display code, for games that need more than the standard routine gives.
+
+## The other two tools
+
+The hub's README says the RetroVerse tools "meet at the ROM file." Cartwright makes one. The other two ask whether it is right. Both are drafts, and what follows is their ideas.
+
+### Lockstep, the method
+
+Lockstep is the name for what @sec-checking-the-work describes: mock the screens, write the rules as a Python model, ask the model questions with computer players, make the cartridge's tables from the model, and run the cartridge and the model side by side until they agree. Every RetroVerse 2600 game from *Stella's Evolution* on was made this way.
+
+Its repository is a scaffold: an outline of a guide, a decision log and a list of where each step already appears in the games. No chapter of the guide is written. Its third decision explains why it is a guide and no more: "Writing first, not a framework. The models and simulations belong to each game and do not generalise." There is no Lockstep to install. There are five steps and real code to read in the games.
+
+One of its open questions is this book's subject. "The method suits an AI writing the 6502: the model is a spec that can be checked, and the lockstep test catches code that looks right and is not." How much of the guide should say so is not yet decided.
+
+### Cartographer, the explorer
+
+Lockstep needs a model of the game. Cartographer would need none. Its README calls it "the sister of Cartwright, which makes cartridges." It would play any ROM by itself, thousands of times, and map every room it can reach, each place a player gets stuck, and the routes through (@sec-checking-the-work). It is a spec with no code.
+
+Two of its decisions belong in this chapter. The third is "No generative AI as the player." The search uses older methods that need no learning. A book about directing models should say where its author chose not to use one. The fifth is "Measures are reported as numbers. Meanings are guesses." Its counts of difficulty and replay value stay guesses until someone compares them with people playing.
+
+The two sisters are meant to meet. An open item in Cartographer's log covers the small file that describes a game's memory to it, and plans the format early "because Cartwright will write these files as well as people". A game made from cards could then be handed to the explorer with no extra work.
+
+### How the three fit
+
+| Tool | What it does | What it needs from you | Status, December 2026 |
+|---|---|---|---|
+| Cartwright | Makes a cartridge from drawings and cards, or from your code | An idea, and play | In use, and changing weekly |
+| Lockstep | Holds a cartridge to a model of its rules | A Python model of the game | An outline; the method is in the games |
+| Cartographer | Plays a cartridge and maps what it finds | A ROM, and a short description of its memory | A spec, no code |
+
+None of them judges whether a game is good. Cartwright's frame check, Lockstep's comparison and Cartographer's maps all answer the first two kinds of good in @sec-why-the-2600-suits-ai. The third is still a person with a joystick.
+
+## What to carry forward
+
+Decide how much to hand over before you start. The dial is a setting in one tool, and the same choice exists with any model. A request that ends "list what you would change and wait" is Suggest. A request that ends "give me a hint, not the answer" is Tutor.
+
+Keep the model's output in a form a program can check. A description of sprites, screens and rules can be tested and repaired before anything runs. Free-form code cannot.
+
+Give a tutor measurements. Cartwright's tutor judges a try from the build, the bytes left and the frame count. A model asked to judge code by reading it will judge fluently and sometimes wrongly.
+
+Leave a way up. Cards lead to batari Basic and batari Basic leads to assembly, and each step starts from the last one's output. A tool with a ceiling and no stairs teaches people to stop.
+
+Write down what has not been checked. "Nobody has listened to it" is more use to the next person than a passing test.
+
+## Diagnosis
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "It made a whole game and I could not tell you how it works." | The whole task handed over at once (@sec-new-filters) | Ask for a list of what it would change, and accept each item or not. In Cartwright, turn the dial to Suggest. |
+| "It fixed my code and I learned nothing." | A corrected answer where a hint was wanted | Ask for the next thing to try and no corrected lines. In Cartwright, that is Tutor. |
+| "The tutor said my change was fine and the picture rolls." | Code judged by reading it (@sec-checking-the-work) | Give it the build result, the bytes free and the lines in each frame, and ask it to judge from those. |
+| "My idea will not fit the rule cards." | A higher level has a ceiling (@sec-why-the-2600-suits-ai) | Open the code the tool wrote and carry on from there. Tell the model which batari Basic you are using. |
+| "The test passes and the tune sounds wrong." | Numbers checked, feel unchecked (@sec-play-and-diagnose) | Nothing yet. Listen to it yourself, then name what is wrong. |
+| "I need five tools before I can start." | Setup standing between an idea and the first play | Start in one window that plays at once. Move to the specialist tool when you can name what you are missing. |
