@@ -506,6 +506,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Worlds That Teach</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-the-workbench.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">The Workbench</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -519,26 +525,26 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/27-a-studio-of-one.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">A Studio of One</span></span></a>
+  <a href="../chapters/28-a-studio-of-one.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">A Studio of One</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/28-the-world-outside-the-cartridge.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">The World Outside the Cartridge</span></span></a>
+  <a href="../chapters/29-the-world-outside-the-cartridge.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">The World Outside the Cartridge</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/29-after-the-awards.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">After the Awards</span></span></a>
+  <a href="../chapters/30-after-the-awards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">After the Awards</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/30-new-filters.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">New Filters for Quality</span></span></a>
+  <a href="../chapters/31-new-filters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">New Filters for Quality</span></span></a>
   </div>
 </li>
       </ul>
@@ -590,6 +596,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../appendices/g-two-checklists.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Two Checklists</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../acknowledgments.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Acknowledgments</span></a>
   </div>
@@ -624,7 +636,8 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#the-checks-every-build-owes" id="toc-the-checks-every-build-owes" class="nav-link" data-scroll-target="#the-checks-every-build-owes"><span class="header-section-number">7.4</span> The checks every build owes</a>
   <ul class="collapse">
   <li><a href="#the-checker-can-be-wrong-too" id="toc-the-checker-can-be-wrong-too" class="nav-link" data-scroll-target="#the-checker-can-be-wrong-too"><span class="header-section-number">7.4.1</span> The checker can be wrong too</a></li>
-  <li><a href="#a-build-order-with-checks-in-it" id="toc-a-build-order-with-checks-in-it" class="nav-link" data-scroll-target="#a-build-order-with-checks-in-it"><span class="header-section-number">7.4.2</span> A build order with checks in it</a></li>
+  <li><a href="#a-report-is-not-a-result" id="toc-a-report-is-not-a-result" class="nav-link" data-scroll-target="#a-report-is-not-a-result"><span class="header-section-number">7.4.2</span> A report is not a result</a></li>
+  <li><a href="#a-build-order-with-checks-in-it" id="toc-a-build-order-with-checks-in-it" class="nav-link" data-scroll-target="#a-build-order-with-checks-in-it"><span class="header-section-number">7.4.3</span> A build order with checks in it</a></li>
   </ul></li>
   <li><a href="#what-an-emulator-forgives" id="toc-what-an-emulator-forgives" class="nav-link" data-scroll-target="#what-an-emulator-forgives"><span class="header-section-number">7.5</span> What an emulator forgives</a></li>
   <li><a href="#simulation-as-early-playtesting" id="toc-simulation-as-early-playtesting" class="nav-link" data-scroll-target="#simulation-as-early-playtesting"><span class="header-section-number">7.6</span> Simulation as early playtesting</a>
@@ -670,6 +683,7 @@ ul.task-list li input[type="checkbox"] {
 </blockquote>
 <p>In <em>Undercut</em>, one of the six cartridges of <em>The Deep Six</em>, a grub crawls through the dirt towards the digger. In the first cartridge build the grub sometimes walked into a boulder’s cell as if it were open. The routine that reported what was in a cell used an old 6502 trick: a <code>bit</code> opcode placed to skip over the next instruction. The trick saves a byte. It also set the zero flag from whatever byte in memory the skipped operand happened to point at, so the grub saw a hole where a boulder sat. One more instruction fixed it (decision 53 in the series’ log).</p>
 <p>A check found it. The check played the same inputs into the cartridge and into a Python copy of the rules, and stopped on the first frame where the two disagreed. This chapter is about building checks like that one, and about the second kind of check, simulation, that answers design questions before anyone plays.</p>
+<p>The habit behind it is general, and two books in this series give it room. <em>Speak Software</em> has a chapter called “Trust, Then Verify”, whose rule is that you may accept the model’s account of what it did as a hypothesis, and that verifying is the separate act of running the thing and seeing. Its chapter “The Demo Illusion” explains why one working run proves little: a demo is one path, walked once, by someone who knows where to step. <em>The Human Edge</em> opens on the same warning, that fluent is not the same as correct. On the 2600 the lesson comes with a number attached, 262 lines, which is one reason the machine is a good place to learn it.</p>
 <section id="three-kinds-of-check" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="three-kinds-of-check"><span class="header-section-number">7.1</span> Three kinds of check</h2>
 <p><a href="03-why-the-2600-suits-ai.html" class="quarto-xref"><span>Chapter 3</span></a> made the case that English is ambiguous and that specs and tests are how software has always settled ambiguity. A model will take “make the grub chase the digger” and build something. Whether it built what you meant is a separate question, and a model’s confidence tells you nothing about the answer. A model’s code reads as fluently when it is wrong as when it is right.</p>
@@ -727,7 +741,7 @@ show me which pass.</code></pre>
 </section>
 <section id="lockstep" class="level2" data-number="7.3">
 <h2 data-number="7.3" class="anchored" data-anchor-id="lockstep"><span class="header-section-number">7.3</span> Lockstep</h2>
-<p>Every RetroVerse 2600 game from <em>Stella’s Evolution</em> on was built with a Python model beside it. The method has a name, Lockstep, and its own repository. The guide there is still an outline, so what follows is drawn from the games. There are five steps. The third, asking the model questions, is simulation, and has its own section below.</p>
+<p>Every RetroVerse 2600 game from <em>Stella’s Evolution</em> on was built with a Python model beside it. The method has a name, Lockstep, and its own repository. The guide there is still an outline, so what follows is drawn from the games. <a href="27-the-workbench.html" class="quarto-xref"><span>Chapter 27</span></a> says where the guide stands. There are five steps. The third, asking the model questions, is simulation, and has its own section below.</p>
 <section id="mock-the-screens" class="level3" data-number="7.3.1">
 <h3 data-number="7.3.1" class="anchored" data-anchor-id="mock-the-screens"><span class="header-section-number">7.3.1</span> Mock the screens</h3>
 <p>Before any kernel exists, draw the screens at the 2600’s real proportions. The screen is 160 colour clocks across, and a clock is about 1.6 times as wide as a line is tall, so a square on paper is not a square on the television. <em>Collateral</em>’s mock script draws on that grid, two TV lines to a row, in the lab kit’s 3 by 5 font. <em>Still Life</em> mocked one made-up moment of its two-player screen to see whether two wells would fit side by side and still read.</p>
@@ -792,8 +806,19 @@ show me which pass.</code></pre>
 <h3 data-number="7.4.1" class="anchored" data-anchor-id="the-checker-can-be-wrong-too"><span class="header-section-number">7.4.1</span> The checker can be wrong too</h3>
 <p>A checker is code, and a model may have written it. <em>The Deep Six</em>’s first harness charged <code>PHA</code>, <code>PHP</code>, <code>PLA</code> and <code>PLP</code> two cycles each, and <code>JMP</code> absolute four. They are three, three, four, four and three. Now a self-test runs all 151 opcodes against the 6502 data sheet’s cycle table, and builds a test ROM with three faults put in on purpose (a late write, a 263-line frame and logic that outlasts its timer). Each gate has to catch its fault.</p>
 </section>
-<section id="a-build-order-with-checks-in-it" class="level3" data-number="7.4.2">
-<h3 data-number="7.4.2" class="anchored" data-anchor-id="a-build-order-with-checks-in-it"><span class="header-section-number">7.4.2</span> A build order with checks in it</h3>
+<section id="a-report-is-not-a-result" class="level3" data-number="7.4.2">
+<h3 data-number="7.4.2" class="anchored" data-anchor-id="a-report-is-not-a-result"><span class="header-section-number">7.4.2</span> A report is not a result</h3>
+<p>A model ends each piece of work with a report, and the report reads as well when the work is wrong as when it is right. “Done, the cave now turns grey” is a claim until something backs it. <em>The Deep Six</em>’s handoff brief makes that a rule for whoever writes the code: “A milestone is done when its gates pass. Paste the gate output into the report. ‘Should work’ is not a result.”</p>
+<p>For anything on the screen, the backing is a picture. Gate 6 of the same series has a full emulator render named moments of each game: the title, the first screen, each kind of object, the worst case for flicker, the ending. A scene is a seed and an input script, so it can be made again. Each picture is compared with an approved copy, and the spec says what happens when one is meant to differ: “When the picture changes on purpose, a person looks at the new image and approves it.” When I asked for <em>Piton</em>’s cave to turn grey at the end of a run, gate 6 found every other picture the same as its approved copy. The end-of-run picture had changed, and it came to me in the report (decision 30).</p>
+<p>You do not need gates to work this way. Ask for the frame with every change you can see.</p>
+<pre><code>Before you tell me it is done: run the ROM to the frame where the run
+ends, save that frame as a PNG, and show it to me beside the same
+frame from the last build. Paste the test output under it. If you
+could not make the picture, say so.</code></pre>
+<p>A picture has limits too. It is one frame, and it cannot show movement, sound or whether the change was worth making. The status line on decision 30 keeps the two apart: “The author has seen the picture in the report and has not yet seen it in play.” A picture settles whether the thing was built. Whether it is any good waits for play (<a href="08-play-and-diagnose.html" class="quarto-xref"><span>Chapter 8</span></a>).</p>
+</section>
+<section id="a-build-order-with-checks-in-it" class="level3" data-number="7.4.3">
+<h3 data-number="7.4.3" class="anchored" data-anchor-id="a-build-order-with-checks-in-it"><span class="header-section-number">7.4.3</span> A build order with checks in it</h3>
 <p>The RetroVerse open-world pattern puts the checks into the build order itself (<a href="19-the-retroverse-pattern.html" class="quarto-xref"><span>Chapter 19</span></a>).</p>
 <table class="caption-top table">
 <colgroup>

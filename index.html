@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Michael Borck">
-<meta name="dcterms.date" content="2026-12-07">
+<meta name="dcterms.date" content="2026-12-09">
 <meta name="description" content="Making Atari 2600 homebrew games by directing an AI model, with game theory and design theory as the language for judging and fixing them. Open worlds are the focus; the RetroVerse cartridges are the case files.">
 
 <title>Design the Game, Direct the AI</title>
@@ -507,6 +507,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Worlds That Teach</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/27-the-workbench.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">The Workbench</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -520,26 +526,26 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./chapters/27-a-studio-of-one.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">A Studio of One</span></span></a>
+  <a href="./chapters/28-a-studio-of-one.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">A Studio of One</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./chapters/28-the-world-outside-the-cartridge.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">The World Outside the Cartridge</span></span></a>
+  <a href="./chapters/29-the-world-outside-the-cartridge.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">The World Outside the Cartridge</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./chapters/29-after-the-awards.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">After the Awards</span></span></a>
+  <a href="./chapters/30-after-the-awards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">After the Awards</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./chapters/30-new-filters.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">New Filters for Quality</span></span></a>
+  <a href="./chapters/31-new-filters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">New Filters for Quality</span></span></a>
   </div>
 </li>
       </ul>
@@ -591,6 +597,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./appendices/g-two-checklists.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Two Checklists</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./acknowledgments.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Acknowledgments</span></a>
   </div>
@@ -616,6 +628,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#design-the-game-direct-the-ai" id="toc-design-the-game-direct-the-ai" class="nav-link active" data-scroll-target="#design-the-game-direct-the-ai">Design the Game, Direct the AI</a>
   <ul class="collapse">
   <li><a href="#why-this-book" id="toc-why-this-book" class="nav-link" data-scroll-target="#why-this-book">Why this book</a></li>
+  <li><a href="#vibe-coding-without-the-surrender" id="toc-vibe-coding-without-the-surrender" class="nav-link" data-scroll-target="#vibe-coding-without-the-surrender">Vibe coding, without the surrender</a></li>
   <li><a href="#why-the-2600" id="toc-why-the-2600" class="nav-link" data-scroll-target="#why-the-2600">Why the 2600</a></li>
   <li><a href="#what-this-book-is-not" id="toc-what-this-book-is-not" class="nav-link" data-scroll-target="#what-this-book-is-not">What this book is not</a></li>
   <li><a href="#the-case-files" id="toc-the-case-files" class="nav-link" data-scroll-target="#the-case-files">The case files</a></li>
@@ -653,7 +666,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 7, 2026</p>
+      <p class="date">December 9, 2026</p>
     </div>
   </div>
   
@@ -677,6 +690,20 @@ ul.task-list li input[type="checkbox"] {
 <p>Getting a game to run is no longer the hard part. The hard part is judgment: knowing what to ask for, noticing what is wrong when you play it, and saying what to change. Game theory and design theory give you the words for that. “It feels aimless” is a vibe. “No region looks different and no dead end pays off” is a problem a model can fix.</p>
 <p>So this book puts theory to work. Each idea is tied to a step in making a game: writing the brief, directing the model, checking its work, and playing and diagnosing what you get. It spends most of its time on one question: how do you make a world feel open on a machine with 128 bytes of RAM?</p>
 </section>
+<section id="vibe-coding-without-the-surrender" class="level2">
+<h2 class="anchored" data-anchor-id="vibe-coding-without-the-surrender">Vibe coding, without the surrender</h2>
+<p>The games in this book are vibe coded, and I use the word without embarrassment. I did not type their assembly. A model did.</p>
+<p>The word covers two ways of working, and this book is about only one of them. Andrej Karpathy coined it in 2025 for giving in to the model: accept what it writes, paste the errors back, and forget the code is there. <!-- CHECK: Karpathy's "vibe coding" post on X, February 2025, and the paraphrase of it --> Steven Shaw and Gideon Nave have a name for that habit wherever it turns up. They call it cognitive surrender: taking a model’s answer in place of your own reasoning, often without noticing that the decision has changed hands. <!-- CHECK: Shaw and Nave, Wharton working paper on cognitive surrender, SSRN 6097646, 2026; confirm the definition against the paper --></p>
+<p>The other way hands over the typing and keeps the thinking. That is the way these games were made. Each one has a decision log that records who chose what, and marks the choices a model made that nobody has agreed yet (<a href="chapters/06-directing-the-model.html" class="quarto-xref"><span>6&nbsp; Directing the Model</span></a>). A model’s work is held against a second copy of the rules before anyone believes it (<a href="chapters/07-checking-the-work.html" class="quarto-xref"><span>7&nbsp; Checking the Model’s Work</span></a>). Then the game is played, by me and by other people, and what play finds goes back into the log (<a href="chapters/08-play-and-diagnose.html" class="quarto-xref"><span>8&nbsp; Play and Diagnose</span></a>).</p>
+<p>It is slow. Typing a prompt gets you a ROM that runs, and that is all it gets you. The RetroVerse games have taken me hundreds of hours of deciding, testing and telling a model “no, that’s not right”. The one thing I skipped was typing the code.</p>
+<p>Four lessons came out of those hours, and Part II is built on them.</p>
+<ul>
+<li>Write every decision down. A model forgets between sessions and a decision log does not. A huge instructions file does not do the same job, and I have found one close to useless (<a href="chapters/06-directing-the-model.html" class="quarto-xref"><span>6&nbsp; Directing the Model</span></a>).</li>
+<li>Make the model prove what it says. A report that a change works is a claim. A picture of the frame and the output of a test are evidence (<a href="chapters/07-checking-the-work.html" class="quarto-xref"><span>7&nbsp; Checking the Model’s Work</span></a>).</li>
+<li>Playtest, then playtest again. Play every build yourself, and put it in front of someone who has never seen it (<a href="chapters/08-play-and-diagnose.html" class="quarto-xref"><span>8&nbsp; Play and Diagnose</span></a>).</li>
+<li>Keep briefs small and specific. One named change with a check gets built. A long, vague wish gets the average of every game the model has seen (<a href="chapters/05-the-brief.html" class="quarto-xref"><span>5&nbsp; The Brief</span></a>).</li>
+</ul>
+</section>
 <section id="why-the-2600" class="level2">
 <h2 class="anchored" data-anchor-id="why-the-2600">Why the 2600</h2>
 <p>The 2600 gives a designer two sprites, two missiles, a ball, a playfield and one button. With art cut that far back, what is left to judge is the game itself, and one person can judge all of it. The limits also make good prompts. The machine has not changed since 1977. Only the ways of getting a game onto it have.</p>
@@ -688,18 +715,21 @@ ul.task-list li input[type="checkbox"] {
 <section id="what-this-book-is-not" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-book-is-not">What this book is not</h2>
 <p>This book does not teach assembly. Others already do it well. The <em>Stella Programmer’s Guide</em> is the original reference. Steven Hugg’s <em>Making Games for the Atari 2600</em> and Andrew Davie’s <em>Atari 2600 Programming for Newbies</em> teach the kernel step by step. <em>Racing the Beam</em> explains what the hardware made possible. This book sits beside them (<a href="chapters/02-standing-on-shoulders.html" class="quarto-xref"><span>2&nbsp; Standing on Shoulders</span></a>). It does not survey AI tools either. They change too fast for a chapter, and <a href="appendices/e-tools-and-setup.html" class="quarto-xref"><span>Appendix E — Tools and Setup</span></a> keeps a short dated list.</p>
-<p>It is not a defence of unreviewed output either. Vibe coding in its first sense meant not reading the code. This book keeps the speed and adds a discipline: a brief, a decision log, a model to check against, and play. The last part of the book takes the scene’s concerns seriously. It asks what new filters for quality could look like now that a polished-looking cartridge no longer proves anyone cared (<a href="chapters/30-new-filters.html" class="quarto-xref"><span>30&nbsp; New Filters for Quality</span></a>).</p>
+<p>It is not a defence of unreviewed output either. The last part of the book takes the scene’s concerns seriously. It asks what new filters for quality could look like now that a polished-looking cartridge no longer proves anyone cared (<a href="chapters/31-new-filters.html" class="quarto-xref"><span>31&nbsp; New Filters for Quality</span></a>).</p>
 </section>
 <section id="the-case-files" class="level2">
 <h2 class="anchored" data-anchor-id="the-case-files">The case files</h2>
 <p>Part V draws on the RetroVerse Studios cartridges: open-world traders, Game of Life engines, an ELIZA detective game, six 4K games that make one journey, and more. Each one was made by directing a model, and each has a decision log. The case files set what was asked for against what the theory says, and show what changed. Most of these games have been played by few people so far. They will change as playtests come in (<a href="appendices/c-playtest-kit.html" class="quarto-xref"><span>Appendix C — Playtest Kit</span></a>).</p>
 <p>The games are mine, and this book is not an advertisement for them. I use them for two reasons. The first is rights. I own them, so I can show their code, their logs, their screens and their mistakes without asking anyone, which I could not do with a commercial cartridge. The second is that I know what went wrong. A case file is only useful if it shows the bad decisions beside the good ones, and several of these games are unfinished or not yet fun. Where a classic game makes a point better, the book uses the classic (<a href="chapters/11-why-the-hits-hit.html" class="quarto-xref"><span>11&nbsp; Why the Hits Hit</span></a>, <a href="chapters/12-why-the-misses-missed.html" class="quarto-xref"><span>12&nbsp; Why the Misses Missed</span></a>). The RetroVerse games are there to be taken apart.</p>
+<p>The last case file is about tools, and the same holds for them. Cartwright is a workshop I am building for making 2600 games, with an AI helper you can switch off, use as a tutor, or let build. It is in the book because it shows the argument as a setting (<a href="chapters/27-the-workbench.html" class="quarto-xref"><span>27&nbsp; The Workbench</span></a>). Other people’s tools do parts of its job better, and the chapter names them.</p>
 </section>
 <section id="who-this-is-for" class="level2">
 <h2 class="anchored" data-anchor-id="who-this-is-for">Who this is for</h2>
 <p>Anyone with an idea for a game and the patience to play it until it is good. You do not need to know assembly, and you do not need anything installed. <a href="chapters/04-four-ways-in.html" class="quarto-xref"><span>4&nbsp; Four Ways In</span></a> starts from a browser and works up.</p>
+<p>You do not need a particular model either, or a paid one. I have worked almost entirely with one company’s models, with others now and then and a local one for pictures. Which model writes the code matters less than what you do with it: brainstorm, ask for options, try one, play it, and say what to change. Expect a smaller or free model to need smaller steps and more checking. The method is the same. So the book says “a model” throughout, and names a product only where a setup step or a credit needs one (<a href="appendices/e-tools-and-setup.html" class="quarto-xref"><span>Appendix E — Tools and Setup</span></a>).</p>
 <p>It is also for Atari 2600 homebrew developers, whether you write every cycle by hand, use a visual tool or direct a model, and for anyone in the scene who wants to talk about why a game works.</p>
-<p>The book belongs to a series with a trunk: <em>Conversation, Not Delegation</em> for method and <em>The Human Edge</em> for professional judgement. This book is the branch for making games. It applies the same habits of briefing, checking and keeping a person in the loop to a 2600 cartridge. You do not need the trunk books to read it.</p>
+<p>The book belongs to a series with a trunk: <em>Conversation, Not Delegation</em> for method and <em>The Human Edge</em> for professional judgement. This book is the branch for making games. It applies the same habits of briefing, checking and keeping a person in the loop to a 2600 cartridge.</p>
+<p>Its nearest relative is <em>Speak Software</em>, which teaches the same way of working for ordinary software, to readers who will never write code by hand. That book has the general method and this one has a single small machine to try it on. You do not need any of the three to read this book. Where a chapter here leans on an idea one of them treats at length, it says so, and each is worth reading for the part this book only touches.</p>
 
 
 </section>
