@@ -28,7 +28,7 @@ By 2026-12-02 the model had built most of the game, in four days of decisions.
 
 **The deck.** The first deck had 27 cards, ten endings and four story lines (decision 28). A compiler plays the model with a captain for each story line and stops the build if any card is never shown or any ending never reached. It found that the war story line did not pay, so the Fort's fare went from 250 to 500. Decision 30 came from Michael wanting "the world to feel like decisions have consequences": an answer can now set the patrol on you or start a shortage, and later cards remember it. The deck grew to 39 cards.
 
-**The rival.** Sable's moves go through the player's own code, so Sable cannot cheat (decision 2). The first Sable only took jobs, and the model showed it changed nothing: the careful captain paid in 76.8% of games with Sable and 77% without. Decision 29 had Sable race the player to pay its own loan.
+**The rival.** Sable's moves go through the player's own code, so Sable cannot cheat (decision 2). The first Sable only took jobs, and the model showed it changed nothing: in a later run, the careful captain paid in 76.8% of games with Sable and 77% without. Decision 29 had Sable race the player to pay its own loan.
 
 By the spec's milestone table, M0 to M6 are done, and of M7 only the real console is left, which "needs a person". Collateral was tested by simulation. The only play the logs record is Michael's own, in the browser player, and no outside player has reported on it. The spec says what its own tests cannot check: "how it looks on a real television, how the sound sounds, and whether it is fun."
 

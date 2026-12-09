@@ -18,7 +18,7 @@ Narration is the dearest of the four in ROM and the one players skip soonest. It
 
 The 2600 has no text mode. Every letter is a small picture drawn by the same hardware that draws sprites. That gives two costs.
 
-**The routine and the font.** Before the first word appears, the cartridge needs a font and a routine to draw it. In *Stella Was Alone* the text routine, a font of letters three dots wide and five tall, and the five lines of script came to between 650 and 850 bytes together, when a level cost 73. Text was worth nine or ten levels. The log weighed that trade and ruled that "levels win any remaining space fight".
+**The routine and the font.** Before the first word appears, the cartridge needs a font and a routine to draw it. In *Stella Was Alone* the text routine, a font of letters three dots wide and five tall, and the five lines of script came to between 650 and 850 bytes together, when a level cost 73. Text was worth between nine and eleven levels. The log weighed that trade and ruled that "levels win any remaining space fight".
 
 **The letters.** Stored plainly, a letter is a byte. A 4K bank filled with nothing but text holds about 4,000 letters, or 700 words. This paragraph and the one before it would take a tenth of a cartridge.
 

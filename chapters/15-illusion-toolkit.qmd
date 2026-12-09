@@ -25,7 +25,7 @@ The core toolkit has eight techniques. Each one has a classic cartridge that pro
 
 Modern games use the same eight. Skyrim reuses dungeon kits, Minecraft builds worlds from a seed, and Outer Wilds changes its places across a loop. The 2600 versions are older and smaller. They make the point more clearly because there is nothing else on screen to hide behind.
 
-Three of the eight come from *Adventure* and three from *Pitfall!*, because the two games take opposite routes to the same feeling. *Adventure* is a hand-built graph of about thirty rooms with agents that change its state. *Pitfall!* is a rule that produces a strip of rooms, each one a small timing test. Between them they cover both ways of making a 4K world feel large.
+Five of the eight come from *Adventure* and three from *Pitfall!*, because the two games take opposite routes to the same feeling. *Adventure* is a hand-built graph of about thirty rooms with agents that change its state. *Pitfall!* is a rule that produces a strip of rooms, each one a small timing test. Between them they cover both ways of making a 4K world feel large.
 
 ### Pitfall!'s world is a rule
 
@@ -121,7 +121,7 @@ The table below is a planning example for a small game in the class of *Adventur
 | Stack | about 16 | Reserved; the processor needs it |
 | Free | about 39 | Margin for what you add later |
 
-The whole changeable world fits in about 33 bytes, and the display takes more than that on its own. State is rarely what runs out first. Display time and ROM are.
+The whole changeable world fits in about 33 bytes, and the display takes more than that on its own. In a 4K game like this one, state is rarely what runs out first. Display time and ROM are. <!-- CHECK: author to confirm the scoping. This sentence and the one below about RAM running out first contradicted each other; I scoped this one to 4K and that one to bank-switched cartridges. -->
 
 From the budget come a handful of working rules. Spend ROM on rules and templates and RAM on flags, and never store state per tile. Give places identity through colour and shape first, because it is the cheapest distinction there is. Use touch as the main verb, and keep the button for one action that depends on context. Decide how many objects a screen may hold before you design any screens, then design to that number. Plan for resets, because with no save a world that is good for twenty minutes beats one that needs five hours.
 
@@ -159,7 +159,7 @@ There are two more fakes. Day and night are partly possible, because palette cha
 
 This section is the short version. @sec-a-world-at-every-size takes each size in turn, and @sec-format-compatibility lists where each format runs.
 
-Cartridge size decides which pillars you can afford, though ROM is rarely the first limit. ROM buys variety, RAM buys memory of change, and an ARM coprocessor buys processor time for systems and display. An open world usually runs out of RAM first, then display time, and only then ROM.
+Cartridge size decides which pillars you can afford, though ROM is rarely the first limit. ROM buys variety, RAM buys memory of change, and an ARM coprocessor buys processor time for systems and display. Once the cartridge is bank-switched, an open world usually runs out of RAM first, then display time, and only then ROM.
 
 | Size | Common schemes | Extra RAM | Open-world approach |
 |---|---|---|---|

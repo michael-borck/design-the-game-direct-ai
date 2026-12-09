@@ -75,7 +75,7 @@ The distinction that matters is in @sec-four-ways-in: a chat model you copy from
 
 : Coding tools, with the date they were checked.
 
-The Gemini CLI row is the reason this table lives in an appendix. It was a current tool at the start of 2026 and was retired for most individual users by the middle of the year.
+Gemini CLI, in the Antigravity row, is the reason this table lives in an appendix. It was a current tool at the start of 2026 and had been replaced for individual users by the middle of the year.
 
 Three points apply to every tool on the list. The model remembers the 2600 roughly, whichever company made it, so the checks matter more than the choice of model. An agent needs your permission to run commands. Read what it asks for. Long sessions with an agent usually need a paid plan or a key, so check the cost before a weekend of work.
 

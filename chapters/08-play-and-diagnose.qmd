@@ -23,7 +23,7 @@ The four complaints about *Undercut* became seven changes I approved. Read again
 
 The simulation had raised the first problem before I played. The report on the model's first run said the careful digger was never close to the roof and asked whether the roof was too slow. A computer player that ignores danger cannot tell you that danger feels absent, but a person can.
 
-Every one of the seven changes then went back through the checks. Gate 8 played 136,000 frames with the sound and the shovel compared as well, and the careful computer digger, which ignores the grub, was given enough lives to survive the faster one.
+Every one of the seven changes then went back through the checks. Gate 8 now played 136,000 frames, up from 132,000, with the sound and the shovel compared as well, and the careful computer digger, which ignores the grub, was given enough lives to survive the faster one.
 
 ## Using the diagnosis table
 

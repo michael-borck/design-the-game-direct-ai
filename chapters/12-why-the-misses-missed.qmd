@@ -46,7 +46,7 @@ For the gates, ask the model to walk the gate graph from the player's side: for 
 
 ## Pac-Man: flicker the player has to forgive
 
-Tod Frye's *Pac-Man* (1982) was the best-selling cartridge on the console. <!-- CHECK: sales figure (the source gives 8.10 million from Atari's records). --> It is also the standard example of a port that did not suit its machine.
+Tod Frye's *Pac-Man* (1982) was the best-selling cartridge on the console. <!-- Checked 2026-12-09 against Wikipedia's list of best-selling Atari 2600 games: 8,095,586, the highest on the list. --> It is also the standard example of a port that did not suit its machine.
 
 The arcade game shows a player and four ghosts at once, each ghost with its own colour and its own way of hunting. The 2600 has two player sprites. Frye used one for Pac-Man and shared the other among the four ghosts, drawing each ghost on one frame in four. On a 60 Hz screen, each ghost was lit about fifteen times a second, which gave a heavy flicker. All four ghosts shared one colour, and their separate hunting habits gave way to simpler movement. The cartridge was 4K. <!-- CHECK: the 4K size, one frame in four, the single ghost colour and the simplified ghost movement; the source attributes these to Frye's biography and to technical write-ups. --> The maze turned sideways and the dots became small bars, which the game called video wafers. <!-- CHECK: the sideways maze and the "video wafers" name, against the manual. -->
 

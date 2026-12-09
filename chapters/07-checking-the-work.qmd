@@ -168,7 +168,7 @@ Its first run on *The Dark Light* found a nine-sentence road to an ending that s
 
 *Still Life* drops pieces into a well where Conway's Life runs. The question was whether it was the reverse of Tetris. The Python model answered it before any spec existed. A careless player filled the well in 16 to 21 pieces. A careful player, looking at every landing for the lowest result, never lost in 300 pieces, and with Life running fast it emptied the well over 100 times a game. The same careful player with Life switched off lost after about 42 pieces.
 
-So topping out was a real danger and could not be the way to win. An empty well was too easy to be the goal. The loss stayed as in Tetris and the score became the reverse: points for live cells in stable shapes. A second script tried 18 Life-like rules. Two that played most unlike Conway and still made a game, MAZE and CITIES, became settings.
+So filling the well was a real danger, as in Tetris, and could not be made the goal. An empty well was too easy to be the goal. The loss stayed as in Tetris and the score became the reverse: points for live cells in stable shapes. A second script tried 18 Life-like rules. Two that played most unlike Conway and still made a game, MAZE and CITIES, became settings.
 
 ### Asking for a simulation
 

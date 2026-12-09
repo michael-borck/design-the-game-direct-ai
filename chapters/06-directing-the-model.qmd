@@ -70,7 +70,7 @@ Wake Diver's log splits its settled items into two sections. The first is headed
 
 > Nobody has agreed these. Change any of them.
 
-Under it sit the numbers the model picked to make the game run: 255 air, a step costing 1, the shark seeing 3, 6 or 6 squares by level. They are real decisions, and the game plays on them. The heading makes sure nobody mistakes them for the designer's.
+Under it sit the numbers the model picked to make the game run: 255 air, a step costing 1, the shark seeing 3, 6 and 6 squares on Easy, Normal and Hard. They are real decisions, and the game plays on them. The heading makes sure nobody mistakes them for the designer's.
 
 The Deep Six's log does the same work through a status line on every entry. "Accepted" means the author chose it. "Proposed" means the specs assume it and the author has not yet said yes. Later entries add "Proposed by the implementer", "Built by the implementer" and "Asked for by the author". Some say exactly which parts of a build are whose. Its decision 42, on sound, says: "Three things here are mine, and a player will hear them, so they are the author's to keep or drop."
 

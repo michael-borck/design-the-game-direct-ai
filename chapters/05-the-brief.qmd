@@ -30,7 +30,7 @@ Each bracket asks for a decision a model cannot make for you.
 
 **The verbs.** Move, plus one or two more. The 2600 has one button, so every verb past the first competes for it. Wake Diver settles this in its decision log: a tap of fire waits a turn, or shoots if a harpoon is aboard, and a held press opens the map.
 
-**The cartridge tier.** 4K, 8K, or a 3E cartridge up to 256K. Pure 6507 or not. This line is a design choice as much as a technical one, and the next section explains why.
+**The cartridge tier.** 4K, 8K, or a 3E cartridge up to 256K. Pure 6507 or not. This line is a design choice as much as a technical one, and "The constraint is part of the spec", later in this chapter, explains why.
 
 The starter also asks for regions, gates, a wandering agent, how travel feels on one screen, and how the game saves. For a game that is not an open world, some of these will not apply. Leave them out. The card's own instruction covers the rest: "Leave anything you are unsure of as a question for the model."
 

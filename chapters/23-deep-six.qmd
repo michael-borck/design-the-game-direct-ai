@@ -22,7 +22,7 @@ Keep the review's line on claims beside any 4K brief. The honest pitch, it said,
 
 Then came a series bible, engine and verification specs, six game specs and a handoff brief. The bible wrote decision 3's link as a carry. Each cart would grade a finished run with a mark of one to four pips, and each manual would tell the player to start the next cart on the game number that matched their mark. Two RAM addresses, `$80` for the mark and `$81` for the game number, would be the same in all six. The build started at the centre with *Piton*, because no grapple game with momentum turned up on the 2600 at any size, and its kernel was the least risky (decision 4).
 
-By the README and the log in early December 2026, four of the six could be played from start to finish.
+By the README and the log in early December 2026, four of the six could be played from start to finish. A fifth, *Rail Ghost*, could be ridden but was not finished.
 
 | No. | Cartridge | What you do | Kernel | Status | ROM free of 4,064 |
 |---|---|---|---|---|---|

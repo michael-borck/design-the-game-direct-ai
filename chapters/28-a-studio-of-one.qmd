@@ -89,8 +89,6 @@ A large studio's tools team builds for its own designers. RetroVerse puts its to
 
 **Cartographer** is the planned QA tool. It would play any ROM by itself, thousands of times, saving and reloading the machine's state, and map every room it can reach, every place a player gets stuck, the fastest route, and any frame that is not 262 lines (@sec-checking-the-work). It grew out of *Stella's Evolution*, whose solver could not do everything Game 3 needed. Its spec also links the tools to each other: a voice input model would allow only the words in a Hey Stella profile, delivered half a second late, to ask whether a room can be finished by voice. It is still a spec with no code, and @sec-the-workbench sets it beside Cartwright and Lockstep.
 
-Each of the three began with a game that needed it.
-
 ## Where the time goes
 
 With art cut to the 2600's sprites and code handed to a model, the time goes to two things: design and play.
