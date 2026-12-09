@@ -50,7 +50,7 @@ The table will not have every row you need. When a feeling matches nothing, find
 
 ## Your own play
 
-Appendix C opens with a hard fact: the designer cannot play their own game for the first time. You know where the exit is and which words the parser holds, and you wrote the rule about the boulder. What you can still judge is feel: whether movement has weight, whether a threat is frightening, whether a number is too high. *The Deep Six*'s verification spec gives this its own gate. Gate 10 is the author playing the game and signing off on feel, and the spec says no tool can do it. To make that tuning cheap, the numbers a designer will want to change (gravity, swing strength, scroll speed) live in one include file per game, so tuning does not mean reading the kernel.
+Appendix C opens with a hard fact: the designer cannot play their own game for the first time. You know where the exit is and which words the parser holds, and you wrote the rule about the boulder. What you can still judge is feel: whether movement has weight, whether a threat is frightening, whether a number is too high. *The Deep Six*'s verification spec gives this its own gate. Gate 10 is me playing the game and signing off on feel, and the spec says no tool can do it. To make that tuning cheap, the numbers a designer will want to change (gravity, swing strength, scroll speed) live in one include file per game, so tuning does not mean reading the kernel.
 
 ### Play the real thing
 
@@ -70,7 +70,7 @@ Write the raw words down before you translate them. They carry information the t
 
 ### Play again after every change
 
-Playing the next milestone, I asked for more forgiving lane switching, and the window for a junction press grew from 12 frames to 24. After more play of that build, and some work on it with another model in between, I asked for "fuel worth a risk, and a goal a player can find" (decision 70). Fuel now hangs at jump height, so taking it means a jump that might land in a pit. The counter on the strip now runs down from 400 to 0, so that the goal reads as a distance to the end. That build is recorded as not yet played by its author. Each round of play finds the next most visible problem, and the round after a fix is where you learn whether the fix worked.
+Playing the next milestone, I asked for more forgiving lane switching, and the window for a junction press grew from 12 frames to 24. After more play of that build, and some work on it with another model in between, I asked for "fuel worth a risk, and a goal a player can find" (decision 70). Fuel now hangs at jump height, so taking it means a jump that might land in a pit. The counter on the strip now runs down from 400 to 0, so that the goal reads as a distance to the end. That build is recorded as not yet played by me. Each round of play finds the next most visible problem, and the round after a fix is where you learn whether the fix worked.
 
 ## Other people's play
 

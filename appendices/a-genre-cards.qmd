@@ -4,7 +4,7 @@
 
 Keep a card beside you while you write a brief. The card says what the genre must do, not how to code it. Tick a box only when you can point at the screen that proves it. Each card ends with a brief starter to paste into your first conversation with the model. The diagnosis table (@sec-diagnosis-table) collects each card's problems.
 
-Cards to come: arena duel, endless runner, maze, single-screen puzzle, conversation game, lab cartridge, 4K series.
+There are eight cards: open world, arena duel, endless runner, maze, single-screen puzzle, conversation game, lab cartridge and 4K series. The open-world card is the oldest. The other seven collect what the chapters and case files already say, and no game has yet been started from one. Where the book has no classic or no RetroVerse game of a kind, the card says so.
 
 ## Open world
 
@@ -104,3 +104,711 @@ docs/decisions.md.
 | A save | 80 bits or fewer as a password (about 25 digits); the full save on a SaveKey |
 
 See @sec-open-is-a-feeling to @sec-the-retroverse-pattern for the reasoning behind each line.
+
+## Arena duel
+
+<!-- CHECK: drafted 2026-12-09 from the chapters; vet first: checklist items "shape seen is the shape hit" and "how many pairs have played" are drafted inferences; the difficulty-switch effect rests on a CHECK in chapter 9. -->
+
+**The test.** A duel stays interesting as long as no row of its payoff table wins in every column. If one move is best whatever the other player does, both players take it every round and the game stops asking them anything.
+
+**Classics.** *Combat* (27 variations on one symmetric arena, in the box with the console), *Outlaw* (six bullets drawn on screen and a shared reload), *Warlords* (four castles, one winner).
+
+**RetroVerse.** *B3/S23*'s Red v Blue and *Still Life*'s duel. Neither is proven. Red v Blue has been tried only by me and never as a contest between two people. *Still Life*'s duel was tested with a computer player that topped out in about 30 pieces whatever it did, and its plan asks for people next. *Last Spur*'s showdown is still at the spec stage.
+
+**Minimum tier.** 2K can do it (*Combat*). The two RetroVerse duels sit on 16K and 32K cartridges.
+
+### Checklist
+
+**The table**
+
+- [ ] The duel is written as a payoff table, with each player's two or three main options.
+- [ ] No row of the table wins in every column.
+- [ ] No option is always worse than another.
+- [ ] Each game variation on SELECT changes one rule and keeps the content.
+
+**Fair ground**
+
+- [ ] The right half of the arena copies or mirrors the left.
+- [ ] A difficulty switch handicaps the stronger player.
+- [ ] The shape a player sees is the shape that takes the hit.
+
+**Commitment and information**
+
+- [ ] A counted resource, such as bullets left, is drawn on screen for both players.
+- [ ] If the players are hidden, one action worth taking shows a player for a moment.
+- [ ] A tell that can bluff has its bluff rate in one named constant.
+- [ ] A computer opponent plays by the player's own rules, and the screen or the manual says so.
+
+**More than two players**
+
+- [ ] A player who loses leaves the board.
+- [ ] A trailing player can still score something of their own.
+
+**Proof**
+
+- [ ] The model's report says how well its computer player plays before it gives results.
+- [ ] Numbers nobody could settle are on a settings screen for players to change.
+- [ ] The log says how many pairs of people have played the duel, even when the answer is none.
+
+### Traps
+
+| Trap | What the player feels | Fix |
+|---|---|---|
+| One move always wins | "We both just do the same move every round." | Name the row that wins in every column. Give that move a counter or a cost. |
+| A habit that can be read | "Once I learned what my friend does, I won every time." | Add a second option that beats the first one's counter. |
+| Hiding with no signal | "Hiding the tanks just made it random." | Make one action reveal the player for a moment, and make that action worth taking. |
+| A tell that never bluffs | "The tell gives it away every time." | Test four bluff rates with two computer habits. Keep the rate where neither wins outright. |
+| Pile on the leader | "Everyone piles on the leader, then it's random." | Remove players as they lose, shorten the game, or score each castle broken. |
+| Balance by simulation alone | "The model says it's balanced, but its players are hopeless." | Stop when the model's player loses whatever it does, and ask for a playtest. |
+
+### Brief starter
+
+Paste this into the first conversation with the model, then fill in the brackets. Leave anything you are unsure of as a question for the model.
+
+```
+We are designing a two-player arena duel for the Atari 2600.
+
+Cartridge: [2K / 4K / larger, with the reason], pure 6507, 128 bytes of
+RAM plus [cartridge RAM, if any]. Two sprites, two missiles, a ball, a
+playfield whose right half copies or mirrors the left. Two joysticks,
+one button each.
+
+What each player is trying to do, in one sentence: [ ]
+Each player's two or three main options: [ ]
+What a shot commits the player to: [ammunition / a reload / a position
+given away]
+What is hidden, and the action that reveals it: [nothing / ]
+Variations on SELECT, each changing one rule: [ ]
+What the difficulty switches handicap: [ ]
+Seats with no human in them: [left empty / played by the console, by
+the players' own rules]
+
+Before any code, write the duel as a payoff table: each player's
+options down the side and across the top, and who comes out ahead in
+each cell. Name any option that is best whatever the other player
+does. Say which switch or variation changes which cell. Record what
+we settle in docs/decisions.md.
+```
+
+### 2600 cost
+
+| Feature | Cost |
+|---|---|
+| A symmetric arena | Nothing extra. The playfield's right half is a copy or a mirror of the left |
+| Hit detection | Free and exact to the dot: one collision latch for each pair of objects |
+| A second player | A second joystick read from the same port register. The two player sprites are already there |
+| A game variation | A variation byte and a few branches on it |
+| Balance | Play between two people. Two humans find a dominant strategy faster than any test |
+
+See @sec-game-theory-on-the-2600 for the reasoning behind each line, @sec-why-the-hits-hit for the costs and @sec-life-as-an-engine for the two RetroVerse duels.
+
+## Endless runner
+
+<!-- CHECK: drafted 2026-12-09 from the chapters; vet first: "same game number, same road" combines River Raid's fixed seed (CHECK in chapter 9) with the score chapter; Entombed's rule table is CHECK-flagged in chapter 15. -->
+
+**The test.** There is one road and the route chooses for the player, so the game has to turn a run of reflexes into a run of small decisions. It needs one resource that trades speed against safety and a curve that rises with the player. If going flat out costs nothing, the only skill left is reaction time.
+
+**Classics.** *River Raid* (fuel, and a river made from a fixed seed), *Enduro* (a quota of cars each day, and a road that passes through dusk, night, snow and fog), *Entombed* (an endless maze from a small rule table).
+
+**RetroVerse.** *Rail Ghost*, a mine cart on three rails by lamplight. It can be ridden to daylight but is unfinished: the ghost, the title card, the ending and most of the sound are still to come, and its latest build has not been played by its author. Like every Deep Six cart it has a last screen, so it is a long line and does not loop. *Last Spur*'s Ride follows *Enduro* and is still a spec.
+
+**Minimum tier.** A plain 4K cartridge can do it (*Rail Ghost*), as long as the road is never stored.
+
+### Checklist
+
+**The verb**
+
+- [ ] The brief names one verb, and every control serves it.
+
+**The road**
+
+- [ ] The road comes from a seed or a rule. No level is stored.
+- [ ] The same game number gives the same road, so a player can learn it.
+- [ ] Something moves under the player at the speed of travel.
+
+**The curve**
+
+- [ ] The brief holds a table of values by stage, with one variable rising at a time.
+- [ ] Each hazard appears once, alone, before it is combined with another.
+- [ ] Every hazard is on screen a moment before it can hurt.
+
+**The resource**
+
+- [ ] One meter drains with time, shown as a bar or in the world.
+- [ ] Every pickup feeds that meter.
+- [ ] The refill sits somewhere risky.
+- [ ] A computer player who always takes the risky option and one who never does get different results.
+- [ ] The player has one visible reason to slow down on purpose.
+
+**Feel**
+
+- [ ] A press a few frames early still counts.
+- [ ] Nothing the player controls flickers.
+- [ ] Playing again takes one press and under a second.
+
+**The end**
+
+- [ ] A timer, a quota, a last life or a distance counter tells the player the run is over.
+- [ ] The ending screen shows a final tally and the game number together.
+
+### Traps
+
+| Trap | What the player feels | Fix |
+|---|---|---|
+| Speed with no price | "I always go flat out, because nothing costs me." | Add a meter that drains faster in a hurry. Put a refill somewhere risky. |
+| A gauge that is decoration | "I never have to think about fuel." | Run a player who always takes the risk beside one who never does. If they last as long, make the resource scarcer with distance. |
+| Pickups that change nothing | "No gems, they mean nothing." | Tie the reward to the one resource under pressure. |
+| A flat curve | "Level 1 and level 8 feel the same." | Ask for the speed table by level. Raise one value at a time and start lower. |
+| No motion under the player | "It feels like sitting on a shelf, not riding." | Slide the ground under the player. Give the stick a fraction byte that builds and decays. |
+| An open world was wanted | "It's just a road." | Add forks that differ in hazard and reward, then one destination. Play after each. |
+
+### Brief starter
+
+Paste this into the first conversation with the model, then fill in the brackets. Leave anything you are unsure of as a question for the model.
+
+```
+We are designing a scrolling survival game for the Atari 2600: one
+road, no map.
+
+Cartridge: [4K / larger, with the reason], pure 6507, 128 bytes of RAM
+plus [cartridge RAM, if any]. Two sprites, two missiles, a ball, a
+playfield. One joystick, one button. Never store a level: the road
+comes from a seed.
+
+The one verb: [ ]
+What scrolls, and which way: [up or down the screen is cheap; sideways
+is dear]
+The one resource, what drains it and what refills it: [ ]
+Hazards, in the order the opening teaches them: [ ]
+What rises with distance: [speed / count / gap width / hazard types]
+The player's one reason to slow down: [ ]
+How a run ends: [timer / quota / last life / a distance to the end]
+Variations on SELECT, each changing one rule: [ ]
+
+Before any code, give me the table of values by stage, raising one
+variable at a time. Then describe three computer players for the
+model: one takes every risky pickup, one takes none, one takes them
+only when the meter is above half. Say what result would show that
+the resource is not a choice. Record what we settle in
+docs/decisions.md.
+```
+
+### 2600 cost
+
+| Feature | Cost |
+|---|---|
+| The road | A short generator. Nothing is stored |
+| Scrolling up or down | Almost nothing. The kernel starts reading the playfield table a row later |
+| Scrolling sideways | Every row's 20 bits shifted through three registers, and the world moves four dots at a jump |
+| The resource | One byte of RAM and a bar the playfield can draw |
+| The curve | A speed byte and a small table indexed by level |
+| A reason to slow down | Nothing extra, once the resource and the curve are in place |
+| Weight in the controls | A fraction byte that builds and decays |
+| A stepped pool of lamplight | About 170 bytes in *Rail Ghost* |
+
+See @sec-why-the-hits-hit and @sec-game-theory-on-the-2600 for the reasoning behind each line, @sec-open-is-a-feeling for opening an endless game and @sec-deep-six for *Rail Ghost*.
+
+## Maze
+
+<!-- CHECK: drafted 2026-12-09 from the chapters; vet this card hardest. The book has no top-down maze of its own and about half the card rests on Wake Diver. The test paragraph, the "chase in numbers" item, trap rows 3 and 4 and the sound-channel cost row are drafted inferences; the Pac-Man and Ms. Pac-Man facts carry CHECKs in chapter 12. -->
+
+**The test.** A maze works when the player has something to go in for, a second way round whatever hunts them, and hunters they can read. The third is the hard one on a 2600, because more than two shapes on the same lines means flicker.
+
+**Classics.** *Pac-Man* is the warning: four ghosts shared one sprite, and each was drawn on one frame in four. *Ms. Pac-Man* cut the flicker on a larger cartridge. *Adventure* gives each maze its own shape. *Entombed* builds an endless maze from a small rule table. *Escape from the Mindmaster* draws its maze in first person, so a small maze feels large.
+
+**RetroVerse.** *Wake Diver*, a first-person maze on a grid across six wrecks. All six play in Stella and in a browser. The only play on record is mine, and nobody has checked its 30 Hz picture on a television or a real console. RetroVerse has no maze seen from above.
+
+**Minimum tier.** *Pac-Man* was 4K and paid in flicker. *Wake Diver* is a 3E cartridge that grew from 32K to 128K.
+
+### Checklist
+
+**A reason to go in**
+
+- [ ] The brief says in one line what the player goes in for and where they bring it.
+- [ ] The way out is something the player can see.
+
+**Routes**
+
+- [ ] The maze has loops, so there is a second way round every hunter.
+- [ ] A solver proves at build time that every maze can be finished.
+- [ ] No door or key rule exists that the solver cannot check.
+- [ ] If there is more than one maze, each has its own shape.
+
+**Hunters**
+
+- [ ] The brief lists every moving object and the screen lines it can occupy.
+- [ ] No line holds more than two sprites, or the brief names what flickers and at what frame rate.
+- [ ] The player never flickers. Neither does the most dangerous hunter.
+- [ ] Each hunter follows one pattern a player can learn by watching.
+- [ ] "Chase" is written in numbers: how often the hunter steps and through which cells, with a check in the model.
+- [ ] The nearest hunter can be heard before it is seen.
+
+**Pressure**
+
+- [ ] One resource drains as the player moves, and every new hazard is priced in it.
+
+**The machine**
+
+- [ ] Flicker has been judged with frame blending off, or the log says "not yet".
+
+### Traps
+
+| Trap | What the player feels | Fix |
+|---|---|---|
+| Flicker on the hunters | "My eyes hurt after five minutes." | List objects per screen band. Separate them into bands first. Flicker only the least important. |
+| An arcade maze on the wrong machine | "It's the arcade game, only worse." | Name the arcade game's core skill. If the 2600 cannot show it cleanly, change the concept. |
+| Hunters and nothing to fetch | "I don't know what I'm meant to do." | Give the maze a goal to find and an exit the player can see. |
+| One way through | "There was only one way to go." | Add loops, so there is always a second way round. |
+| A weapon on a grid | "Shooting here is just pressing fire when it's in front of me." | Make the weapon a counted resource, or a tool that changes a route. |
+
+### Brief starter
+
+Paste this into the first conversation with the model, then fill in the brackets. Leave anything you are unsure of as a question for the model.
+
+```
+We are designing a maze game for the Atari 2600.
+
+Cartridge: [4K / 8K / 3E, with the reason], pure 6507, 128 bytes of RAM
+plus [cartridge RAM, if any]. Two sprites, two missiles, a ball, a
+playfield 40 blocks wide whose right half copies or mirrors the left.
+No more than two shapes on any line without flicker. One joystick, one
+button.
+
+The view: [from above / first person, in steps and quarter turns]
+What the player goes in for, and where they bring it: [ ]
+Hunters, and the one pattern each follows: [ ]
+What "chase" means for each, in numbers: [how often it steps, which
+cells it can pass through]
+How the player knows a hunter is near before seeing it: [ ]
+The one resource under pressure: [ ]
+What may flicker, if anything: [never the player]
+
+Before any code, list every moving object and the screen lines each
+can occupy. Mark any line where more than two sprites can appear at
+once, and give the frame rate each flickering object would be drawn
+at. Then say how a solver will prove that each maze can be finished
+and has a second way round every hunter. Record what we settle in
+docs/decisions.md.
+```
+
+### 2600 cost
+
+| Feature | Cost |
+|---|---|
+| A symmetric maze | Nothing extra |
+| A different right half | The playfield registers rewritten in the middle of the line, on time, every line |
+| A wall | One playfield block, four dots wide, on a grid 40 blocks across |
+| A third shape on a line | Flicker. Four ghosts on one sprite were each lit about fifteen times a second |
+| An endless maze | A small rule table (*Entombed*) |
+| Smooth turning in first person | An ARM chip. Steps and quarter turns avoid it |
+| A hunter you can hear | One of the two sound channels |
+
+See @sec-the-machine and @sec-why-the-misses-missed for the reasoning behind the flicker lines, and @sec-wake-diver for the rest.
+
+## Single-screen puzzle
+
+<!-- CHECK: drafted 2026-12-09 from the chapters; vet first: the three-part test is composed from chapter 10 and 21; calling Still Life and Stella Was Alone single-screen puzzles is this card's framing; "teaching level needs its move", "no later rule makes an earlier one false", "clock warns through the world" and "game number gives the same pieces" generalise single cases; the solver cost row is inferred. -->
+
+**The test.** A single-screen puzzle works when a new player can learn the rule from the screen alone, has something to win or lose by it, and still has a pattern left to learn after twenty minutes. Fail the first and the player needs the manual. Fail the second and the cartridge is a toy.
+
+**Classics.** The book studies no classic cartridge of this kind. Its classic puzzle lessons are warnings. *Raiders of the Lost Ark* had items whose uses only made sense once you knew them. *Swordquest*'s puzzles were cryptic enough that players needed outside help. *Adventure* shows the verb to copy: carry the key to the gate and the gate opens.
+
+**RetroVerse.** *Still Life* (a falling-block game where every landed piece obeys Conway's Life) and *Stella Was Alone* (ten levels on one sealed screen). Both are unfinished. *Still Life* has a score and no win condition, and I have played only its Python version. *Stella Was Alone* is at v1.0-rc3 and with playtesters, with no results logged. The solo game in *B3/S23* is the warning: it has no goal yet, so it is still a toy.
+
+**Minimum tier.** 4K can do it. *Stella Was Alone* fits ten levels and five narration screens in 4,096 bytes and uses 87 of the 128 bytes of RAM. *Still Life* is a 32K 3E cartridge.
+
+### Checklist
+
+**The rule**
+
+- [ ] The game has one verb, and every control serves it.
+- [ ] Every rule the player needs is taught on screen. The list of rules that need the manual is empty.
+- [ ] Each rule appears once, alone, before it is combined with another.
+- [ ] Every pattern the player must learn has a screen event that teaches it and feedback that says they have it.
+- [ ] No later rule makes an earlier one false.
+
+**Stakes**
+
+- [ ] The player has one thing to win or lose.
+- [ ] A computer player who does nothing does worse than one who plays.
+- [ ] The safe play scores nothing, and the careful computer player can still lose.
+- [ ] The careless computer player usually loses and the careful one usually wins.
+
+**Levels, if hand-built**
+
+- [ ] A solver finishes every level, and the build stops on a level it cannot finish.
+- [ ] Every character in every level has a route that is a climb. No home sits on the floor.
+- [ ] A level that teaches a move cannot be finished without that move.
+- [ ] Nothing is generated in the cartridge. Layouts generated offline are proved by the solver and chosen by hand.
+
+**Pressure and replay**
+
+- [ ] Difficulty rises one variable at a time, and the table of values is in a file.
+- [ ] A clock, if there is one, warns through the world: a sky colour or a faster tune.
+- [ ] A game number gives the same pieces in the same order.
+- [ ] Playing again takes one press and under a second.
+
+**The screen**
+
+- [ ] The screen was mocked at the 2600's proportions in the cartridge's own font and cells.
+- [ ] Every state the player must tell apart has its own pattern at the cell size drawn.
+- [ ] Nothing is told apart by hue alone.
+- [ ] Flicker was judged with frame blending off.
+
+### Traps
+
+| Trap | What the player feels | Fix |
+|---|---|---|
+| A rule with nothing at stake | "It's lovely to watch, and I put the controller down after a minute." | Give the player one thing to win or lose. |
+| The safe play is the dull play | "The safest way to play is the dullest." | Change what scores so the safe play earns nothing. |
+| A puzzle nobody could guess | "I had the item and no idea what it was for." | Put the clue on screen before the lock. |
+| A manual that carries the rules | "I needed the manual to play it." | Teach every rule on screen in the first minute. |
+| A character with no puzzle | "One of them just walks over and stands there." | Fail the build if any character reaches home without a climb. |
+| A silent reversal | "That used to work. Why doesn't it now?" | Give the new behaviour to one new character or object. |
+| State too small to read | "I can't tell which cells are holding." | Shrink the play area before the cells. |
+
+### Brief starter
+
+Paste this into the first conversation with the model, then fill in the brackets. Leave anything you are unsure of as a question for the model.
+
+```
+We are designing a single-screen puzzle game for the Atari 2600.
+
+Cartridge: [4K / F8 8K / 3E], pure 6507, 128 bytes of RAM plus
+[cartridge RAM, if any]. Two sprites, two missiles, a ball, a
+playfield. One joystick, one button.
+
+The rule, in one line: [ ]
+The one verb: [ ]
+What the player wins or loses: [ ]
+What scores: [ ]
+The states the player must tell apart, and how each is drawn: [ ]
+Levels: [hand-built / the same pieces from a game number]
+Pressure: [none / a clock / speed by level]
+Text on screen: [none / up to five one-line cards]
+
+Before any code, write the rules as a Python model in whole numbers.
+Add a careless player and a careful player, play 1,000 games of each,
+and report how long each lasts. If levels are hand-built, write a
+solver and stop the build on any level it cannot finish. List what a
+player must learn, in order, with the screen event that teaches each.
+Do not change the rules to meet a target. Tell me which number you
+would change and why. Record what we settle in docs/decisions.md.
+```
+
+### 2600 cost
+
+| Feature | Cost |
+|---|---|
+| A level (*Stella Was Alone*) | 73 bytes |
+| A text routine, a 3 by 5 font and five lines of script (*Stella Was Alone*) | 650 to 850 bytes, worth nine to eleven levels |
+| A rising curve | A speed byte and a table indexed by level |
+| A score | A digit font and a score kernel, a few hundred bytes at most |
+| A Life grid | 576 cells fill the console's 128 bytes of RAM |
+| A solver | Nothing on the cartridge. It runs at build time |
+
+See @sec-design-theory, @sec-checking-the-work, @sec-life-as-an-engine and @sec-stellas-evolution for the reasoning behind each line.
+
+## Conversation game
+
+<!-- CHECK: drafted 2026-12-09 from the chapters; vet first: the test is composed from chapter 22; the "number nobody can see" trap has no player quote; the trap label "One script written six times" may want rewording; the starter's 3E and 112-word slots are Please Go On's figures. -->
+
+**The test.** A conversation game works when a new player can say what anyone would say to a stranger, gets an answer in the character's own voice, and can see what to ask next. A solver can prove a case can be finished. It cannot say whether a new player can start it.
+
+**Classics.** The book names no classic cartridge of this kind. The engine is ELIZA, Joseph Weizenbaum's 1966 program, and the suspicious witness is credited to Kenneth Colby's PARRY. *Swordquest* and *Raiders of the Lost Ark* are the warnings for a lock with no clue.
+
+**RetroVerse.** *Please Go On*, a detective game with four books on one cartridge. It plays in Stella and in a terminal. One playtest is recorded, on *The Dark Light*, and the log does not say who played. Nobody outside has reported on it. The librarian and the workings screen, the two features that put ELIZA itself on show, are not built. Speech is planned and not built. *Earlier You Said*, where you play ELIZA's part, is a note in an ideas file.
+
+**Minimum tier.** The book gives no small version. A book of *Please Go On* takes about 20K, so the cartridge grew from 32K to 128K, plain 3E with no ARM chip.
+
+### Checklist
+
+**What the player can say**
+
+- [ ] The player picks words from a list. The engine receives word numbers and never letters.
+- [ ] The starting words include the small joining words: IS, ARE, A, IT, TO, HAPPENED.
+- [ ] WHO ARE YOU and WHAT HAPPENED can be built on the first screen.
+- [ ] A rule matches its words in any order unless the order changes the meaning.
+- [ ] With typed input, a word the player does not hold is dropped and shown as NOT HEARD, and the rest is answered.
+
+**What comes back**
+
+- [ ] Every character answers the first questions a stranger asks, in their own voice, naming a word the player already holds.
+- [ ] Those answers rank low, so a case keyword in the same sentence still wins.
+- [ ] Each character is written to one kind of talker, with what it holds back and the word that opens it listed.
+- [ ] Every word that opens a rule is taught by some reply.
+- [ ] A new word is shown brighter than the rest of the reply.
+- [ ] A character whose trust can move has a warmer and a cooler line, shown under the reply.
+
+**Proof**
+
+- [ ] The engine exists as a Python model, and the cartridge's replies match it letter for letter.
+- [ ] The solver reaches every ending, finds no state that leaves the player stuck, and reports no rule that never fires.
+- [ ] The game has no feature the solver cannot check.
+- [ ] The sentences new players tried in each playtest are kept as a script and played against every book in the tests.
+
+**Text**
+
+- [ ] Every reply, word and rule is data in one file. A book can be rebuilt without touching the code.
+- [ ] Replies are wrapped when the cartridge is built, and the checker holds each page to the lines it has.
+- [ ] Text has a byte budget in the brief.
+- [ ] A console switch offers a picture with no flicker.
+- [ ] The game is whole without a speech device. Speech repeats what the screen says.
+
+### Traps
+
+| Trap | What the player feels | Fix |
+|---|---|---|
+| The first question falls through | "I asked what happened and got a shrug." | Give every character a low-ranked answer to a stranger's first questions, naming one thing to ask about next. |
+| One script written six times | "All the witnesses sound alike." | Write each character to one kind of talker. |
+| A keyword lock with no clue | "I tried every word on everyone." | Have the checker flag any opening word that no reply names. |
+| A number nobody can see | The witness goes cold and nothing on the screen says so. | Show a warmer or cooler line when trust moves. |
+| Input stricter than the engine | "One wrong word and it ignored my whole sentence." | Drop the unusable words, show which were dropped, and answer the rest. |
+| Ordered patterns behind a word picker | "I had to guess what order it wanted." | Let a rule match its words in any order. |
+| Proved and unplayed | "The solver says it can be finished, but nobody finishes it." | Play the sentences new players tried against every book. |
+| Text not measured | "Half the reply ran off the screen." | Have the checker work out the longest reply each rule can make. |
+
+### Brief starter
+
+Paste this into the first conversation with the model, then fill in the brackets. Leave anything you are unsure of as a question for the model.
+
+```
+We are designing a conversation game for the Atari 2600.
+
+Cartridge: [3E, 32K to 128K], pure 6507, no ARM chip, 128 bytes of
+RAM plus [cartridge RAM, if any]. One joystick, one button.
+Text display: [characters a line] by [lines], capitals only.
+
+The player builds sentences from a list of words they hold.
+Each character replies by ELIZA's rules: keywords, ranks, patterns,
+I swapped for YOU, replies taken in turn. Beyond that a reply can
+teach a word, set a flag, or change one trust number. Nothing more.
+
+Who the player talks to, and why: [ ]
+The characters, and the kind of talker each is: [ ]
+What each holds back, and the word that opens it: [ ]
+The words the player starts with: [ ]
+Words in the whole case: [up to 112]
+Endings: [ ]
+Text budget in bytes: [ ]
+
+Before any code, write the engine, a checker and a solver as a
+Python model, with the case as one data file. Report every ending
+with the fewest sentences that reach it, every state with no way to
+an ending, and every rule that never fires. Add no feature the
+solver cannot check. Then list the first questions a stranger would
+ask each character and the reply each one gets. Record what we
+settle in docs/decisions.md.
+```
+
+### 2600 cost
+
+| Feature | Cost |
+|---|---|
+| The words a player holds | 14 bytes of RAM, for up to 112 words a book |
+| A word in a reply | One byte |
+| A book | About 20K of ROM |
+| Four books | A 128K cartridge, plain 3E |
+| A witness's trust | One number |
+| A warmer or cooler line | One more line under the reply |
+| A screen of text | 24 characters by 13 lines in the lab kit's 96 by 80 picture |
+| A book in signs | Sixteen signs at most, and a font of 96 characters where 64 did before |
+
+See @sec-eliza-as-an-engine, @sec-story-text-and-sound and @sec-design-theory for the reasoning behind each line.
+
+## Lab cartridge
+
+<!-- CHECK: drafted 2026-12-09 from the chapters; vet first: the Harmony and PlusCart line applies chapter 16's finding to the labs; "show how the room fits its 86 bytes" in the starter is a drafted addition. -->
+
+**The test.** A player who has read nothing presses fire and, within 90 seconds, sees the idea for themselves.
+
+**Classics.** None. The book names no classic cartridge of this kind. The house rules come from my AI Toys, a set of one-page web toys each built to break one misconception about AI.
+
+**RetroVerse.** *Hands-on AI Lab* (36 rooms), *Hands-on Algorithms Lab* (15 rooms) and *Hands-on Security Lab* (five rooms, still opening on the kit's menu). They are not great games and were never meant to be. None has been played on a real console or by an outside player, so every claim about how a player will feel is a prediction.
+
+**Minimum tier.** 3E with cartridge RAM and no ARM. The lab kit draws its picture from 1K of cartridge RAM. The three labs are 128K and 256K, and at those sizes a 3E cartridge does not run on a Harmony or a PlusCart.
+
+### Checklist
+
+**Each room**
+
+- [ ] It teaches one idea, written as one sentence at the top of its spec.
+- [ ] Fire from the help page makes something happen at once.
+- [ ] The "wait, what?" moment is named in the spec, as the push or two after which the player sees the idea.
+- [ ] It is named for what the player sees. The technical term goes in the help page.
+- [ ] The player can change something: a knob, a point, a weight.
+- [ ] The dice are seeded, so a whole class sees the same numbers.
+- [ ] When the console is slow, the screen shows that it is working.
+- [ ] When a desktop did part of the work, the help page says so.
+
+**Each proof**
+
+- [ ] A spec in `docs/rooms/`: the idea, the moment, the screen, the controls, and the numbers to reproduce.
+- [ ] A Python model in whole numbers, and a test that drives the room by joystick and matches it dot for dot.
+- [ ] A check in the model on the behaviour the room claims, beyond agreement with the cartridge.
+
+**The way in**
+
+- [ ] The lab opens on a map of its themes, four to seven rooms each, every list on one screen.
+- [ ] Rooms visited are marked.
+- [ ] One place goes to a room not yet seen, one lists every room A to Z, one holds the settings.
+- [ ] No gates and no cost to travel.
+- [ ] In the browser player, the keys and the console's switches sit beside the picture.
+
+### Traps
+
+| Trap | What the player feels | Fix |
+|---|---|---|
+| A menu at the front door | "I only ever tried the rooms at the top." | Open on a map of themes, every list on one screen, with rooms visited marked. |
+| A name from the textbook | "The name meant nothing to me." | Name the room for what is on the screen. Move the term to the help page. |
+| No named moment | "It ran and ran, and I never saw the point." | Write the moment as pushes and numbers, then tune the room until the model produces it. |
+| Slow work with no sign | "I pressed fire and nothing seemed to happen." | Show the work with a status word, a count or a sound. Start at the coarsest setting that still shows the idea. |
+| A hidden next action | "How do I do anything?" | Put the next action on the text line. |
+| A model that shares the bug | "The test passes, but the birds all end up in one corner." | Add a check on the behaviour to the model, then look for the arithmetic that biases it. |
+| The map judged as an open world | "Sailing between islands is dull." | Keep the crossing short. The rooms carry the play. |
+
+### Brief starter
+
+Paste this into the first conversation with the model, then fill in the brackets. Leave anything you are unsure of as a question for the model.
+
+```
+We are designing a lab cartridge for the Atari 2600: a set of rooms,
+each teaching one idea the player can play with.
+
+Cartridge: 3E at [size], pure 6507, nothing in the cartridge computes.
+128 bytes of RAM: 30 for the lab kit, 86 for the room that is running,
+12 for the stack. The kit gives each room a 96 by 80 picture in one
+colour, drawn from 1K of cartridge RAM, two lines of 24-character
+text, a cursor, the joystick, and 262 lines every frame.
+
+The lab's subject: [ ]
+Themes for the map, four to seven rooms each: [ ]
+The first room, named for what the player sees: [ ]
+The one sentence it teaches: [ ]
+Its "wait, what?" moment: [ ]
+What the player can change: [a knob, a point, a weight]
+Work a desktop must do first: [none / what, and why]
+
+Before any 6507 code, write docs/rooms/[name].md: the one sentence the
+room teaches, and the "wait, what?" moment as the player sees it, push
+by push, with the numbers on screen. Then write the Python model in
+whole numbers and show me that the moment comes out of it. If it does
+not, tell me what in the textbook version hides it. Then show how the
+room fits its 86 bytes. Record what we settle in docs/decisions.md.
+```
+
+### 2600 cost
+
+| Feature | Cost |
+|---|---|
+| The kit | 30 bytes of RAM, plus 12 for the stack |
+| A room's state | 86 bytes of RAM, laid over every other room's |
+| The picture | 1K of cartridge RAM |
+| A multiply | 119 cycles, from 2K of tables |
+| A room's work each frame | Two spells while the picture is off, about 3,600 and 3,200 cycles |
+| Routines that touch cartridge RAM | A place in the 2K fixed slice, which the AI lab finished with 4 bytes free |
+
+See @sec-worlds-that-teach for the reasoning behind each line, and @sec-a-studio-of-one for the kit.
+
+## 4K series
+
+<!-- CHECK: drafted 2026-12-09 from the chapters; vet first: the test is composed from chapter 23 (decision 50 quoted); the player quote in the feel trap paraphrases chapter 23; the starter slots for feel rules and claims are drafted. -->
+
+**The test.** Each cartridge fits plain 4K and plays alone, in any order. A player who finishes one meets the same figure, the same sound and the last screen's object in the next. Nothing a player carries in one game changes how the next one starts.
+
+**Classics.** The book names no classic series of linked cartridges. For 4K itself: *Pitfall!* and *River Raid* ("never store a level") and *Adventure* (about thirty rooms by hand).
+
+**RetroVerse.** *The Deep Six*, which is unfinished. In early December 2026 four of the six play from start to finish, *Rail Ghost* can be ridden but is not done, and *Cloudbase* is a spec. None has run on a real console or been played by an outsider. My own view is that none of the six is unlike everything else, and the story through them is what makes them.
+
+**Minimum tier.** Plain 4K: 4,096 bytes of ROM, 128 bytes of RAM, no bank switching, no extra chip. It runs everywhere. A collection of all six on one 32K cartridge is planned.
+
+### Checklist
+
+**Each cartridge**
+
+- [ ] It is 4,096 bytes and touches no bank switching hotspot.
+- [ ] It has one verb, and the manual heads the play section with it.
+- [ ] No level is stored. The world comes from a rule.
+- [ ] It ends on a last screen. It does not loop back with faster enemies.
+- [ ] It starts the same way whatever happened in another cartridge.
+
+**The joins**
+
+- [ ] One figure, in one colour, stands on every title card, and the cards share one style.
+- [ ] One sound opens every title screen and has one meaning in every cartridge.
+- [ ] Each last screen shows the object the next game starts with. The last game hands back to the first.
+- [ ] Every manual and game page has a section on where the cartridge fits, with the series in order.
+- [ ] SELECT and the left difficulty switch do the same job in every cartridge.
+- [ ] The result of a run is kept at the same RAM address in every cartridge.
+
+**Feel**
+
+- [ ] Each spec has been checked against the list one rule at a time: met, not met or exempt, with the spec's line quoted.
+- [ ] Nothing costs the player that they could not see coming.
+- [ ] The first part of every world teaches.
+
+**Budget and proof**
+
+- [ ] Each spec's byte estimate has been doubled.
+- [ ] The joins' bytes are in each ROM budget before the stretch list.
+- [ ] A list says what goes first if the game does not fit, and names what goes last.
+- [ ] The size, opcode, memory, frame and cycle gates pass on every build, with their output pasted into the report.
+- [ ] The cartridge matches its Python model frame by frame, and that check fails when one number in the model is changed.
+- [ ] Every claim in a manual has a test that several players pass.
+
+### Traps
+
+| Trap | What the player feels | Fix |
+|---|---|---|
+| The story dictates a mechanic | "The story makes this game do something it doesn't want to." | Change the story before the game. Ask for shapes of the trip in which every verb suits its place. |
+| A link built on saved state | "I finished the first cart and the second doesn't know." | Hand over through the last screen, an object and the manual. |
+| No shared signs | "Each cart feels like it came from a different studio." | The same figure, the same opening sound and one title card in every cartridge. |
+| A convention not held | "The same sound means something different in each cart." | One sound, one meaning: two notes for nearer, one for further. |
+| Feel rules nobody checked | "I lost a life and can't tell why." | Audit each spec against the rules, with the cheapest fix and its cost in bytes. |
+| Estimates that run low | "Half the game is still to build and the bytes are gone." | Double the estimates. Shrink first, and prove frame by frame that nothing the player can see, hear or do changed. |
+| A claim earned once | "The manual says it can be played by ear, and I can't." | Test the claim with several players and small timing changes. Call it not earned until all pass. |
+
+### Brief starter
+
+Paste this into the first conversation with the model, then fill in the brackets. Leave anything you are unsure of as a question for the model.
+
+```
+We are designing a series of [number] Atari 2600 games that make one
+journey.
+
+Each cartridge: plain 4K, 4,096 bytes of ROM, no bank switching and no
+extra chip. Pure 6507, 128 bytes of RAM. Two sprites, two missiles, a
+ball, a playfield. One joystick, one button. The console runs one
+cartridge at a time, so nothing passes from one game to the next.
+
+The journey, in one sentence: [ ]
+The games in order, each with its one verb: [ ]
+The rule that makes each world, so no level is stored: [ ]
+The one figure and its colour: [ ]
+The one sound, and what it means in every cartridge: [ ]
+The object each game ends on and the next one starts with: [ ]
+Our rules for feel: [ ]
+What each game claims: [ ]
+
+Before any code, search for prior art game by game, and say which
+ideas and titles already exist. Then say which games fit the journey
+badly, and propose three shapes for the trip where every verb suits
+its place. Don't change any game yet. Then give each game a ROM budget
+in bytes with the joins in it, and the order in which things are cut
+if it does not fit. Record what we settle in docs/decisions.md.
+```
+
+### 2600 cost
+
+| Feature | Cost |
+|---|---|
+| A world made by a rule | A few dozen bytes of code, and nothing stored |
+| A title card and name | 114 to 175 bytes in each cartridge |
+| The figure and the relic on the card | 84 to 115 bytes |
+| A relic on the ending | 36 bytes in *Undercut* |
+| A feel rule | "Tens of bytes, not hundreds", and none costed game by game |
+| The mark and the game number | Two fixed RAM addresses |
+| A second kind of display | Several hundred bytes |
+| Any spec's estimate | 1.8 to 2.0 times the figure, in every game built so far |
+
+See @sec-deep-six for the reasoning behind each line, @sec-checking-the-work for the gates and @sec-a-world-at-every-size for what 4K affords.

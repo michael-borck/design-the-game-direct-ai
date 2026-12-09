@@ -2,13 +2,13 @@
 
 > Collateral played well and felt like a board game. Long Haul is what fixing that looks like.
 
-Each case file in Part V has four parts: what was asked for, what the model built, what the theory said was wrong, and what changed. This first one follows *Collateral*, a turn-based space trader, into *Long Haul*, a second cartridge that took Collateral's best rule into a bigger world. Both games keep a decision log. This chapter quotes it by number, and credits decisions to Michael where the log does.
+Each case file in Part V has four parts: what was asked for, what the model built, what the theory said was wrong, and what changed. This first one follows *Collateral*, a turn-based space trader, into *Long Haul*, a second cartridge that took Collateral's best rule into a bigger world. Both games keep a decision log. This chapter quotes it by number. Where a quotation says Michael, that is me.
 
 ## What was asked for
 
 Collateral began as the first of three games in a concept note. You captain a single mortgaged ship and its crew on an 8 by 8 map of sectors at the edge of settled space. You take jobs, keep the ship flying and try to pay off the loan before a rival crew or the bank gets the better of you. The ship is called *Collateral* because it is.
 
-Michael settled the first choices on 2026-11-29, among them one ship and a crew rather than fleets (decision 1), a rival who plays by the player's rules (decision 2) and no ARM chip (decision 4). Pressure came from a loan due by a set turn, a patrol cutter that fines what it catches, and the rival captain, Ferro Sable.
+I settled the first choices on 2026-11-29, among them one ship and a crew rather than fleets (decision 1), a rival who plays by the player's rules (decision 2) and no ARM chip (decision 4). Pressure came from a loan due by a set turn, a patrol cutter that fines what it catches, and the rival captain, Ferro Sable.
 
 The brief held one rule above the rest:
 
@@ -22,15 +22,15 @@ The brief also explained why this game came first. "Nothing on the screen moves 
 
 By 2026-12-02 the model had built most of the game, in four days of decisions.
 
-**The chart.** Decision 7, Michael's choice from a sheet of mock layouts, made the whole map the home screen: all 64 sectors at once, with two lines of text underneath. The log records why the alternative lost. A scrolling close view was rejected "because it hides the stale news, which is the game's main rule". SELECT steps through four colour overlays on the same map (decision 9), and decision 10 made danger old news too: the danger colour spreads one sector for each turn the report is old. To move, you push the stick to put the cursor on the sector next to the ship and press fire. The ship moves, and the turn ends.
+**The chart.** Decision 7, my choice from a sheet of mock layouts, made the whole map the home screen: all 64 sectors at once, with two lines of text underneath. The log records why the alternative lost. A scrolling close view was rejected "because it hides the stale news, which is the game's main rule". SELECT steps through four colour overlays on the same map (decision 9), and decision 10 made danger old news too: the danger colour spreads one sector for each turn the report is old. To move, you push the stick to put the cursor on the sector next to the ship and press fire. The ship moves, and the turn ends.
 
 **The rules and their proof.** Every rule is written in whole numbers in a Python model, and the cartridge is driven beside it and compared turn by turn (@sec-checking-the-work). The model plays thousands of games with a careless captain, a careful one, an oracle that sees the coins to come (decision 20) and a planner meant to stand for a good player (decision 21). The model also changed the rules. With a turn for each port action, trade runs were too slow to pay the loan. Decision 15 made one port visit do everything, and over 2,000 games the careful captain went from paying in 80% of games to 86%.
 
-**The deck.** The first deck had 27 cards, ten endings and four story lines (decision 28). A compiler plays the model with a captain for each story line and stops the build if any card is never shown or any ending never reached. It found that the war story line did not pay, so the Fort's fare went from 250 to 500. Decision 30 came from Michael wanting "the world to feel like decisions have consequences": an answer can now set the patrol on you or start a shortage, and later cards remember it. The deck grew to 39 cards.
+**The deck.** The first deck had 27 cards, ten endings and four story lines (decision 28). A compiler plays the model with a captain for each story line and stops the build if any card is never shown or any ending never reached. It found that the war story line did not pay, so the Fort's fare went from 250 to 500. Decision 30 came from my wanting "the world to feel like decisions have consequences": an answer can now set the patrol on you or start a shortage, and later cards remember it. The deck grew to 39 cards.
 
 **The rival.** Sable's moves go through the player's own code, so Sable cannot cheat (decision 2). The first Sable only took jobs, and the model showed it changed nothing: in a later run, the careful captain paid in 76.8% of games with Sable and 77% without. Decision 29 had Sable race the player to pay its own loan.
 
-By the spec's milestone table, M0 to M6 are done, and of M7 only the real console is left, which "needs a person". Collateral was tested by simulation. The only play the logs record is Michael's own, in the browser player, and no outside player has reported on it. The spec says what its own tests cannot check: "how it looks on a real television, how the sound sounds, and whether it is fun."
+By the spec's milestone table, M0 to M6 are done, and of M7 only the real console is left, which "needs a person". Collateral was tested by simulation. The only play the logs record is my own, in the browser player, and no outside player has reported on it. The spec says what its own tests cannot check: "how it looks on a real television, how the sound sounds, and whether it is fun."
 
 ## What the theory said was wrong
 
@@ -38,15 +38,15 @@ Two diagnoses came at two scales. The first came during the build, from inside t
 
 ### The middle had no choice
 
-On 2026-12-01 Michael asked what earlier trading games could teach this one. The model's answer, `prior-art.md`, set Collateral beside *Taipan!*, *Drug Wars*, *Elite* and others, and found a gap:
+On 2026-12-01 I asked what earlier trading games could teach this one. The model's answer, `prior-art.md`, set Collateral beside *Taipan!*, *Drug Wars*, *Elite* and others, and found a gap:
 
 > The middle of a trading game goes flat when money only piles up. Collateral today has nothing to spend on except fuel, repairs and the loan.
 
-The reasoning came from feedback loops. More money buys more cargo, which makes more money, so the loop runs away. Interest pulls the other way. A hold capped at 16 units cuts the runaway loop. That keeps the game even but can flatten the middle. Proposal 1 was an upgrade that puts the loop back slowly. Michael took it as decision 17: a bigger hold and a bigger tank at Tonne's Yard, once each. The log names the point: "Credit spent on them is credit not paid to the bank, which is the choice the middle of the game was missing."
+The reasoning came from feedback loops. More money buys more cargo, which makes more money, so the loop runs away. Interest pulls the other way. A hold capped at 16 units cuts the runaway loop. That keeps the game even but can flatten the middle. Proposal 1 was an upgrade that puts the loop back slowly. I took it as decision 17: a bigger hold and a bigger tank at Tonne's Yard, once each. The log names the point: "Credit spent on them is credit not paid to the bank, which is the choice the middle of the game was missing."
 
 The model's own numbers added a second half to the "choice needs cost" idea from @sec-why-the-hits-hit. In the model's notes, "Nobody buys the bigger hold, even at 75 credits." The careful captain makes about 1.6 trade runs a game, so eight more units do not pay for the trip to the Yard in the corner. Decision 17 named the right problem, and the model showed that an option on a menu is still short of a choice. A choice needs a cost and a payoff some player can reach. The careful captain is a heuristic, so a better player might buy the hold. Only players can settle that.
 
-Decision K is the same lesson from the other side. News as cargo was in the brief, and the model found it was trade at half the pay. Michael argued for keeping it a while: "a weak option still asks the player to judge what matters." It was dropped on 2026-12-02, because "it asked for no decision the goods did not already ask." News stayed as what the player sees, and as cards with a decision inside them.
+Decision K is the same lesson from the other side. News as cargo was in the brief, and the model found it was trade at half the pay. I argued for keeping it a while: "a weak option still asks the player to judge what matters." It was dropped on 2026-12-02, because "it asked for no decision the goods did not already ask." News stayed as what the player sees, and as cards with a decision inside them.
 
 When you want the model to test a fix like decision 17 before it reaches the cartridge, ask for the measure as well as the feature:
 
@@ -71,7 +71,7 @@ Start with the test from @sec-open-is-a-feeling. Does the player hold several cr
 
 **Goals.** The loan is due by turn 40. `prior-art.md` praised exactly that: a clock "gives every turn a cost, so a detour is a real choice." For a trader that is right. The open-world card asks for the opposite: "The main story waits."
 
-Put together, the diagnosis is that Collateral is a sound game of another genre, a trading race on a board, and nobody had asked it to be an open world. When Michael wanted the feeling of a large universe, a patch could not deliver it. Travel, scale, gates and goals had all been set by the first page of the brief, so the answer was a new cartridge.
+Put together, the diagnosis is that Collateral is a sound game of another genre, a trading race on a board, and nobody had asked it to be an open world. When I wanted the feeling of a large universe, a patch could not deliver it. Travel, scale, gates and goals had all been set by the first page of the brief, so the answer was a new cartridge.
 
 Here is one way to put the board-game feeling to a model, so it reasons from the pillar and not from a wish list:
 
@@ -85,7 +85,7 @@ stale-news rule. No code yet.
 
 ## What changed
 
-Long Haul started as a question in its README: "can an Atari 2600 cartridge give the feeling of travelling through a large universe and trading in it? Plot a course, watch space go by, see a world come up, then dock." The spec's first draft, written on 2026-12-02, was revised the same day with Michael's first answers: "a search with side quests, rank and reputation, an open world, a new galaxy, a crew with a robot, the keypad as an option". Fights as cards and the name followed.
+Long Haul started as a question in its README: "can an Atari 2600 cartridge give the feeling of travelling through a large universe and trading in it? Plot a course, watch space go by, see a world come up, then dock." The spec's first draft, written on 2026-12-02, was revised the same day with my first answers: "a search with side quests, rank and reputation, an open world, a new galaxy, a crew with a robot, the keypad as an option". Fights as cards and the name followed.
 
 Set beside each other, the two designs differ pillar by pillar:
 
@@ -100,11 +100,11 @@ Set beside each other, the two designs differ pillar by pillar:
 
 **Space.** The galaxy is 16 by 16 quadrants, each made from two bytes of a 16-bit shift register mixed with the quadrant's x and y. The trick is Pitfall!'s, with a fix. An 8-bit register like Pitfall!'s repeats after 255 steps, and the mock-up tool showed A-1 and P-16 coming out alike. Nothing about a generated quadrant is stored. Over that sea sit 24 hand-written worlds, each with one thing that can only be done there. This is the two-layer world of @sec-the-retroverse-pattern, built from the illusion toolkit of @sec-illusion-toolkit. Since 2026-12-03 the chart starts with only the Concord's quadrants, and a jump or a lit beacon charts more. The beacons freshen the news and reveal the map.
 
-**Traversal.** Long Haul spent its first test ROM on the trip. Test ROM 1 was the jump. Michael chose grey rings over rainbow colours, a grid and rays. In his words, the grey "still has the darkness of space feel as you travel". In test ROM 2 he then preferred no tunnel at all: the stars part, a second of deep space, a flash, and the new star grows. Of that ROM he said the jump "feels good" and the quadrants "feel different enough". In transit each day draws a coin for a card: a hail, a distress call, a drive fault, raiders. The signature rule gives travel its risk, since what you see of where you are going is as old as the trip there. In the spec's words, "A long jump is a bet that the prices, the shortage and the quiet will still be there."
+**Traversal.** Long Haul spent its first test ROM on the trip. Test ROM 1 was the jump. I chose grey rings over rainbow colours, a grid and rays. In my words, the grey "still has the darkness of space feel as you travel". In test ROM 2 I then preferred no tunnel at all: the stars part, a second of deep space, a flash, and the new star grows. Of that ROM I said the jump "feels good" and the quadrants "feel different enough". In transit each day draws a coin for a card: a hail, a distress call, a drive fault, raiders. The signature rule gives travel its risk, since what you see of where you are going is as old as the trip there. In the spec's words, "A long jump is a bet that the prices, the shortage and the quiet will still be there."
 
 **Gates.** The drive reaches 4 quadrants at the start, then 6 and 8 with upgrades. Shields let the ship cross a dangerous nebula, and a scanner finds what is hidden. The spec puts it in pillar terms: "The map has places you cannot reach yet, and that is the pull to come back." Rank opens the scholar at waypoint 5. The pattern notes behind @sec-the-retroverse-pattern flag that gate as one route only, Concord rank, and ask for a Drift-side alternative. The request applies the two-open-routes rule from @sec-pillars-and-gates and has not been answered yet.
 
-**Goals and the mystery.** The main story is a search for a lost cartographer across six to eight waypoints, to follow now, later or never. On 2026-12-03 Michael settled "Finding a world, three ways, none forced": by the price heard for a good, by marks that jobs and clues put on the chart, or by roaming. The player's own goals appear on the ending screen. The search leads to a blind spot on every chart, the one place where news comes from ahead, so the rule the player has lived with becomes the clue.
+**Goals and the mystery.** The main story is a search for a lost cartographer across six to eight waypoints, to follow now, later or never. On 2026-12-03 I settled "Finding a world, three ways, none forced": by the price heard for a good, by marks that jobs and clues put on the chart, or by roaming. The player's own goals appear on the ending screen. The search leads to a blind spot on every chart, the one place where news comes from ahead, so the rule the player has lived with becomes the clue.
 
 Long Haul reuses Collateral's delay rule, deck compiler, ship's log and sound, and its spec has a section headed "What went wrong in Collateral, and why it does not here". Decision K becomes one line: "Here news is what you see, never cargo." A bug from decision 30, where a lamp lit by a card left the delay map stale until the next turn, becomes a pattern to design out: "work the map out again whenever a beacon changes."
 
@@ -124,7 +124,7 @@ Treat a feature and a choice as different things. Decision 17 added an upgrade, 
 
 Keep the signature rule when you start again. Long Haul threw out Collateral's board and kept its one idea, then made the mystery break that idea. Its spec lists news at the speed of ships first among the things that make it its own game.
 
-Remember what the simulations cannot tell you. Thousands of model games proved that the loan could be paid and every card could be shown. They could not say that the chart felt like a board game. Michael found that by playing the cartridge himself, and outside players will find the next thing.
+Remember what the simulations cannot tell you. Thousands of model games proved that the loan could be paid and every card could be shown. They could not say that the chart felt like a board game. I found that by playing the cartridge myself, and outside players will find the next thing.
 
 ## Diagnosis
 

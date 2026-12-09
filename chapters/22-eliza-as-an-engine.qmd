@@ -6,7 +6,7 @@
 
 ## What was asked for
 
-Michael settled the first two choices on 2026-11-29: a cartridge of its own and a full game (decision 1), and an interview detective game (decision 2). The plain ELIZA was already a room in Hands-on AI Lab, and that room was to stay a demo. Its first setting, shared with Collateral, was dropped on 2026-12-01 for a world of its own (decision 9). The same day brought the shape that stuck. The title screen is a bookshelf, and each book is a case set in its own year (decision 10). ELIZA is the librarian, an old terminal at the end of the shelf and the one character in every book (decision 11). A case has two acts, "find out what happened, then who and why", which the log records as Michael's idea (decision 12).
+I settled the first two choices on 2026-11-29: a cartridge of its own and a full game (decision 1), and an interview detective game (decision 2). The plain ELIZA was already a room in Hands-on AI Lab, and that room was to stay a demo. Its first setting, shared with Collateral, was dropped on 2026-12-01 for a world of its own (decision 9). The same day brought the shape that stuck. The title screen is a bookshelf, and each book is a case set in its own year (decision 10). ELIZA is the librarian, an old terminal at the end of the shelf and the one character in every book (decision 11). A case has two acts, "find out what happened, then who and why", which the log records as my idea (decision 12).
 
 The brief opens: "A detective game for the Atari 2600 that you play by talking." It then splits the game into three layers, and only one of them is ELIZA.
 
@@ -36,9 +36,9 @@ Most of the game was built on 2026-12-01, the day the shape was settled.
 
 **The model came first.** Decision 19 records an engine, a book checker, a solver and a terminal player in Python, with *The Dark Light* written in full as one data file. The solver's first run found a road to an ending that skipped Nell's lie, which decision 24 closed (@sec-checking-the-work). After the fix the solver reported about 24,000 states, all three endings reachable, no state that leaves the player stuck, and all 100 rules firing. The shortest road was 10 sentences, and a written walkthrough with mistakes took 31.
 
-**The cartridge followed within hours.** Decision 25, Michael's, reversed the plan to play the story in a terminal first: "the terminal did not give the feel." The model stayed the authority. The cartridge's tests build sentences with the joystick in a 6507 emulator and compare every reply with the model's, letter for letter.
+**The cartridge followed within hours.** Decision 25, mine, reversed the plan to play the story in a terminal first: "the terminal did not give the feel." The model stayed the authority. The cartridge's tests build sentences with the joystick in a 6507 emulator and compare every reply with the model's, letter for letter.
 
-**Then the shelf.** *One Passenger Short* (1909), the shelf with its spinning date and *The Night Operator* (1966) followed the same day (decisions 32, 33 and 36). On 2026-12-02 Michael asked for a book spoken in signs, with a language barrier as the reason (decision 38). In *Signs of Life* (2190) you wake on a ship where nobody speaks as you do now, and every witness talks in sixteen signs. The hand is I and the ring is you, "turned round as ELIZA turns I and YOU."
+**Then the shelf.** *One Passenger Short* (1909), the shelf with its spinning date and *The Night Operator* (1966) followed the same day (decisions 32, 33 and 36). On 2026-12-02 I asked for a book spoken in signs, with a language barrier as the reason (decision 38). In *Signs of Life* (2190) you wake on a ship where nobody speaks as you do now, and every witness talks in sixteen signs. The hand is I and the ring is you, "turned round as ELIZA turns I and YOU."
 
 ### Making text work on a 2600
 
@@ -60,7 +60,7 @@ Please Go On uses the lab kit's 96 by 80 dot picture. Text in it is 24 character
 13   DID   WAS    WERE
 ```
 
-The build changed the bottom half after Michael chose from three designs (decision 31): words two to a row, with arrows when there are more.
+The build changed the bottom half after I chose from three designs (decision 31): words two to a row, with arrows when there are more.
 
 The more basic choice is that the cartridge never handles letters from the player. Every way in, from the joystick to a future voice dongle, hands the engine a word number (decision 7). Each book has up to 112 words, numbered `$10` to `$7F` (decision 14), so the words a player holds fit in 14 bytes of RAM. Every reply is known when the cartridge is built, so a desktop compiler wraps the text and the book checker holds each page to the lines it has (decision 36). Replies print a letter at a time, with a click for each pair, and fire prints the rest at once.
 
@@ -129,7 +129,7 @@ Decision 22 belongs to the same lesson. ELIZA's patterns were ordered, and the f
 
 The word-number rule paid off in *Signs of Life*. The engine never sees letters, so a sign is a word like any other (decision 37). The book needed new glyphs and a date that spins forward, and nothing new in how a reply is chosen.
 
-Decision 39 stopped the shelf at four books and left 20 slices free for the librarian and the workings. It sent one idea to a sibling project, "since it needs a different engine": a game where you play ELIZA's part. The note `ideas/eliza-games.md` calls it *Earlier You Said* and marks it as Michael's next. A person talks to you at a terminal, and you can only hand their words back. Its rule is the witness rule turned round: "you can never use a word they have not said."
+Decision 39 stopped the shelf at four books and left 20 slices free for the librarian and the workings. It sent one idea to a sibling project, "since it needs a different engine": a game where you play ELIZA's part. The note `ideas/eliza-games.md` calls it *Earlier You Said* and marks it as my next. A person talks to you at a terminal, and you can only hand their words back. Its rule is the witness rule turned round: "you can never use a word they have not said."
 
 As of the README and logs in early December 2026, four books play on a 128K cartridge in Stella and in a terminal, and the tests play every book against the model. The librarian is a terminal on the shelf that says NOT WIRED UP YET, and the workings screen is not built. The two features that put ELIZA itself on show are both still to come. Whether the librarian may use Weizenbaum's own DOCTOR wording waits on a licence file (open item C). One playtest is recorded, on *The Dark Light*. Open item E, on how long a book takes, gives the solver's shortest road and a walkthrough for three of the books and ends "Only people playing them will say." Nobody outside has reported on the game through the kit in @sec-playtest-kit.
 

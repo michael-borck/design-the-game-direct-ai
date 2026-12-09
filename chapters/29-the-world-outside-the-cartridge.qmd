@@ -76,7 +76,7 @@ A model made these too. Asking an image model for a 3D shape gives a picture of 
 
 A second script goes further. `tools/wreck_models.py` makes a model of each wreck from its maze. The two decks print as plates that stack, with the ladder's hole through both in the same place and the salvage as a block on the hold's floor. This model is the game's own data in plastic. It is also a complete map of the wreck, so it breaks the third rule for anyone who has not finished. The page should say so beside the download.
 
-Deep Six plans the same for its relics. Each game ends on the object the next one needs: a hatch, a shovel, a rope tied to a piton. The series bible plans a print file for each, to download from each game's page, and the author "will also print them for anyone at cost and postage." Nothing is modelled yet, and the licence for the files is still an open item in the log.
+Deep Six plans the same for its relics. Each game ends on the object the next one needs: a hatch, a shovel, a rope tied to a piton. The series bible plans a print file for each, to download from each game's page, and I "will also print them for anyone at cost and postage." Nothing is modelled yet, and the licence for the files is still an open item in the log.
 
 A printed object suits an open world because the player has spent hours picturing a thing that is eight pixels wide on screen. Handing them the thing at full size completes what the manual started.
 

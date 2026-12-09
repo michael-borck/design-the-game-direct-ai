@@ -33,7 +33,7 @@ You do not need to do this arithmetic yourself. A duel stays interesting as long
 
 The failure this table warns you about has a name. A **dominant strategy** is an option that is best whatever the other side does. When a game has one, a sensible player takes it every time, and the game stops asking them anything.
 
-RetroVerse met this in *Undercut*, one of the Deep Six games. After a second play, the author "found the game repetitive, with no strategy beyond digging down and taking the odd gem" (decision 55, quoted in @sec-directing-the-model). Gems paid only points. Written as a table, the problem is plain:
+RetroVerse met this in *Undercut*, one of the Deep Six games. After a second play, I "found the game repetitive, with no strategy beyond digging down and taking the odd gem" (decision 55, quoted in @sec-directing-the-model). Gems paid only points. Written as a table, the problem is plain:
 
 | | Before decision 55 | After decision 55 |
 |---|---|---|

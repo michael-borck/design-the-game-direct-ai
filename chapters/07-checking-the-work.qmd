@@ -191,7 +191,7 @@ Checks are only as good as what they look at. In Game 3 of *Stella's Evolution*,
 
 A check can also pass a room that nobody would want to play. A draft of floor 1 in *Stella's Evolution*'s second game was provably solvable and miserable to play. The solver counted its "ways in" at 6, against 92 for the floor that replaced it. That count hints at something a person felt, but it is a single data point.
 
-A simulation can point at a problem without settling it. *Undercut*'s model reported that its careful digger was never close to the creeping roof, and the report asked the author to judge whether the roof was too slow. The numbers raised the question. My first play in Stella answered it, as @sec-play-and-diagnose shows.
+A simulation can point at a problem without settling it. *Undercut*'s model reported that its careful digger was never close to the creeping roof, and the report asked me to judge whether the roof was too slow. The numbers raised the question. My first play in Stella answered it, as @sec-play-and-diagnose shows.
 
 ### A planned tool: Cartographer
 

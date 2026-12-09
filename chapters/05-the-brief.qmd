@@ -20,7 +20,7 @@ The brief is written for that reader. You will talk to the model across many ses
 
 ## Start from a genre card
 
-A blank page invites a wish list. A genre card gives you the questions instead. Appendix A has one for open worlds (@sec-genre-cards), and the lab kit's manual now tells anyone starting a game to "start a game's brief from the matching genre card". The card ends with a brief starter: a block of text with brackets to fill, meant to be pasted into the first conversation with the model.
+A blank page invites a wish list. A genre card gives you the questions instead. Appendix A has eight, from open worlds to a 4K series (@sec-genre-cards), and the lab kit's manual now tells anyone starting a game to "start a game's brief from the matching genre card". Each card ends with a brief starter: a block of text with brackets to fill, meant to be pasted into the first conversation with the model.
 
 Each bracket asks for a decision a model cannot make for you.
 

@@ -2,15 +2,15 @@
 
 > A map of islands makes an algorithm feel like a place to visit.
 
-This case file follows three cartridges that set out to teach. *Hands-on AI Lab*, *Hands-on Algorithms Lab* and *Hands-on Security Lab* are lab cartridges. Each is a set of rooms, every room holds one idea you can play with, and all three are built on a shared framework called the lab kit. Michael is plain that they are not great games and were never meant to be. They take the mystery out of AI, security and computer science algorithms by running them on the console's own processor, they use world maps to make exploring them more fun, and they push the 6507 further than it usually goes. The chapter follows the four parts of @sec-collateral-to-long-haul. The three decision logs number separately, so each decision is quoted with its lab.
+This case file follows three cartridges that set out to teach. *Hands-on AI Lab*, *Hands-on Algorithms Lab* and *Hands-on Security Lab* are lab cartridges. Each is a set of rooms, every room holds one idea you can play with, and all three are built on a shared framework called the lab kit. I am plain that they are not great games and were never meant to be. They take the mystery out of AI, security and computer science algorithms by running them on the console's own processor, they use world maps to make exploring them more fun, and they push the 6507 further than it usually goes. The chapter follows the four parts of @sec-collateral-to-long-haul. The three decision logs number separately, so each decision is quoted with its lab.
 
 ## What was asked for
 
-The idea arrived sideways on 2026-11-29, while *B3/S23* (@sec-life-as-an-engine) was being built. Michael asked whether to "extend this to 'AI' on the atari or something". His list was a Mandelbrot set, a Monte Carlo simulation, Bayesian statistics, an early ELIZA, and a bird simulation he remembered, where simple rules make a flock. He also asked whether all of that would need the ARM version, "which feels a bit like cheating" (decision 2).
+The idea arrived sideways on 2026-11-29, while *B3/S23* (@sec-life-as-an-engine) was being built. I asked whether to "extend this to 'AI' on the atari or something". The list was a Mandelbrot set, a Monte Carlo simulation, Bayesian statistics, an early ELIZA, and a bird simulation I remembered, where simple rules make a flock. I also asked whether all of that would need the ARM version, "which feels a bit like cheating" (decision 2).
 
-Within the day the brief had three firm parts. Decision 8 set the rule for the hardware, in Michael's words: "so long as not using ARM, let's give this the best experience." Any bank switching and any amount of cartridge RAM were allowed, and nothing in the cartridge may compute. Decision 6 set the scope: "I want the complete set of all the AI ideas, so a menu system etc. Where possible some way to set parameters or weights, so not just sit and watch." Decision 17 took four house rules from Michael's AI Toys, a set of one-page web toys each built to break one misconception about AI. A room teaches one idea, is playable in 90 seconds by someone who read no instructions, has a named "wait, what?" moment, and has a spec.
+Within the day the brief had three firm parts. Decision 8 set the rule for the hardware, in my words: "so long as not using ARM, let's give this the best experience." Any bank switching and any amount of cartridge RAM were allowed, and nothing in the cartridge may compute. Decision 6 set the scope: "I want the complete set of all the AI ideas, so a menu system etc. Where possible some way to set parameters or weights, so not just sit and watch." Decision 17 took four house rules from my AI Toys, a set of one-page web toys each built to break one misconception about AI. A room teaches one idea, is playable in 90 seconds by someone who read no instructions, has a named "wait, what?" moment, and has a spec.
 
-The two siblings came out of the same conversation. Michael pointed at his Security Toys and asked for "a defence-in-depth game (simplified if needed, there were three levels, basic, budget, budget_risk)". The security lab's decision 6 records the shape he wanted: "Not python, but 6502 game. Some menu systems to select the various Security related stuff and go." For algorithms he wanted something "cooler" than a computer science course, and the algorithms lab's decision 3 makes each room an everyday problem first and its algorithm second. In his words the labs are "to showcase with some light interactions" (algorithms decision 16).
+The two siblings came out of the same conversation. I pointed at my Security Toys and asked for "a defence-in-depth game (simplified if needed, there were three levels, basic, budget, budget_risk)". The security lab's decision 6 records the shape I wanted: "Not python, but 6502 game. Some menu systems to select the various Security related stuff and go." For algorithms I wanted something "cooler" than a computer science course, and the algorithms lab's decision 3 makes each room an everyday problem first and its algorithm second. In my words the labs are "to showcase with some light interactions" (algorithms decision 16).
 
 Two of those briefs name a menu at the front door, and the third assumed one. As @sec-the-brief warns, a model builds what it is asked for.
 
@@ -40,7 +40,7 @@ The AI lab's manual notes that no cartridge sold in the console's lifetime went 
 
 ### The list hid the middle
 
-The kit's menu shows four rooms at a time, in pages. By decision 52 the AI lab had more than twenty rooms on it. Michael saw the problem from the player's chair: "A fixed list means the ones at the top, and perhaps the bottom if they scroll backwards, get discovered most. So it is hard to discover things in the middle or back of the menu." He asked to "break the AI stuff into themes to explore, like a map", so that "it feels like we are an explorer, not just scrolling a list."
+The kit's menu shows four rooms at a time, in pages. By decision 52 the AI lab had more than twenty rooms on it. I saw the problem from the player's chair: "A fixed list means the ones at the top, and perhaps the bottom if they scroll backwards, get discovered most. So it is hard to discover things in the middle or back of the menu." I asked to "break the AI stuff into themes to explore, like a map", so that "it feels like we are an explorer, not just scrolling a list."
 
 Run the test from @sec-open-is-a-feeling on a menu. Does the player hold several credible next moves? Yes, about two dozen. Can they tell them apart? Barely. A column of names gives each the same weight, and a name like "Dividing line" does not say what kind of idea is behind it. Does the player expect each to pay off? Only for the rooms they reach, and the list's order decides which those are. A menu is a corridor with doors along one wall, and the doors at the ends get opened.
 
@@ -50,7 +50,7 @@ The same theory says what to leave out. The labs have no gates, on purpose, beca
 
 ### Names from the textbook
 
-Decision 29 renamed a room on the day it was built. It had been called One neuron. Michael: "'One neuron' I think will confuse people. It looks more like linear regression, which is confusing, but 'neuron' feels like a neural network or something." It became Dividing line, and the log drew a rule from it: name a room for what the player sees and does, and put the technical word in the help page. Shortest route became Every town, which Michael thought "more approachable" (decision 40). The algorithms lab started with the rule in place, so hashing is Cloakroom and optimal stopping is When to stop. A name is readable space at the scale of a word. A term the player does not know tells them nothing about what fire will do.
+Decision 29 renamed a room on the day it was built. It had been called One neuron. I said: "'One neuron' I think will confuse people. It looks more like linear regression, which is confusing, but 'neuron' feels like a neural network or something." It became Dividing line, and the log drew a rule from it: name a room for what the player sees and does, and put the technical word in the help page. Shortest route became Every town, which I thought "more approachable" (decision 40). The algorithms lab started with the rule in place, so hashing is Cloakroom and optimal stopping is When to stop. A name is readable space at the scale of a word. A term the player does not know tells them nothing about what fire will do.
 
 ### Lessons the textbook version hides
 
@@ -66,7 +66,7 @@ model and show me that the moment comes out of it. If it does not, tell
 me what in the textbook version hides it.
 ```
 
-The 90-second rule did the same work on time. Mandelbrot's plain picture at every dot takes four minutes, so DETAIL starts at LOW, where it takes 59 seconds and the shortcuts 18 (decision 37). Fair shuffle needs 36 seconds for a run. Michael said "I am okay with slow" and asked for some sign that the console was working, so the status line says SHUFFLING and a riffle of noise plays (algorithms decision 13). Michael's first question on playing Defence in Depth was "How do I add a defence", and the text lines now say `DOWN:DEFEND` and `FIRE: PLUG` (security decision 7).
+The 90-second rule did the same work on time. Mandelbrot's plain picture at every dot takes four minutes, so DETAIL starts at LOW, where it takes 59 seconds and the shortcuts 18 (decision 37). Fair shuffle needs 36 seconds for a run. I said "I am okay with slow" and asked for some sign that the console was working, so the status line says SHUFFLING and a riffle of noise plays (algorithms decision 13). My first question on playing Defence in Depth was "How do I add a defence", and the text lines now say `DOWN:DEFEND` and `FIRE: PLUG` (security decision 7).
 
 ### A model that agrees with a bug
 
@@ -99,11 +99,11 @@ Set beside the open-world card, the map takes some pillars and drops others on p
 | Gates | None; the harbour reaches every room |
 | Traversal | A dot a push; the crossing is never the content |
 
-The algorithms lab asked for the same thing a day later. Michael wanted a map with regions such as mountains and lakes, and a record of what had been seen. Asked whether to keep the password he had floated for the end, he answered "Forgotten" (algorithms decision 24). The same decision moved the map into the kit, and the algorithms lab became its first user. A walker crosses a town, a market, mountains and a lake, with a station for the A to Z list and a signpost to somewhere new. A lab now describes its map once, in Python, and the kit checks it: every room on one region, every list on a page, every line 24 characters. The security lab still opens on the kit's menu.
+The algorithms lab asked for the same thing a day later. I wanted a map with regions such as mountains and lakes, and a record of what had been seen. Asked whether to keep the password I had floated for the end, I answered "Forgotten" (algorithms decision 24). The same decision moved the map into the kit, and the algorithms lab became its first user. A walker crosses a town, a market, mountains and a lake, with a station for the A to Z list and a signpost to somewhere new. A lab now describes its map once, in Python, and the kit checks it: every room on one region, every list on a page, every line 24 characters. The security lab still opens on the kit's menu.
 
 ### The lab card
 
-The kit's manual now carries the rules every lab follows, under "Designing a lab". They are about the player, so they are checked in review. Appendix A lists a lab cartridge among its cards to come (@sec-genre-cards). Here it is in the same form.
+The kit's manual now carries the rules every lab follows, under "Designing a lab". They are about the player, so they are checked in review. Appendix A has them as a genre card, with traps and costs added (@sec-genre-cards). Here they are in the same form.
 
 **The test.** A player who has read nothing presses fire and, within 90 seconds, sees the idea for themselves.
 
@@ -133,7 +133,7 @@ The kit's manual now carries the rules every lab follows, under "Designing a lab
 
 ### Where the labs stand
 
-As of their READMEs in December 2026, Hands-on AI Lab is at build 1.0, with every room its plan had. Hands-on Algorithms Lab has all fifteen rooms built, with sound, and each has been seen running in at least one emulator. Hands-on Security Lab has five rooms, with Defence in Depth built to the first of its three levels. None of the three has been played on a real console or by an outside player. Michael's tests on his own flash cartridges are still to come, and the AI lab's decision 53 notes forum reports that the Harmony has trouble with 3E past 32K. Until the playtest kit in @sec-playtest-kit has been run, every claim here about how a player will feel is a prediction.
+As of their READMEs in December 2026, Hands-on AI Lab is at build 1.0, with every room its plan had. Hands-on Algorithms Lab has all fifteen rooms built, with sound, and each has been seen running in at least one emulator. Hands-on Security Lab has five rooms, with Defence in Depth built to the first of its three levels. None of the three has been played on a real console or by an outside player. My tests on my own flash cartridges are still to come, and the AI lab's decision 53 notes forum reports that the Harmony has trouble with 3E past 32K. Until the playtest kit in @sec-playtest-kit has been run, every claim here about how a player will feel is a prediction.
 
 ## What to carry forward
 

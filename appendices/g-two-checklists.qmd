@@ -2,7 +2,7 @@
 
 > A list cannot tell you the game is good. It can stop you shipping a fault you already knew how to find.
 
-The book has checklists in several places: for the brief (@sec-the-brief), for a session with the model (@sec-directing-the-model) and on the open-world genre card (@sec-genre-cards). This appendix gathers the rest of the book into two more. The first is for building, in the order the work happens. The second is for judging a build you can play.
+The book has checklists in several places: for the brief (@sec-the-brief), for a session with the model (@sec-directing-the-model) and on the genre cards (@sec-genre-cards). This appendix gathers the rest of the book into two more. The first is for building, in the order the work happens. The second is for judging a build you can play.
 
 Both are this book's opinions, drawn from the classic games and the RetroVerse case files. A good game may break several lines on purpose, so treat an unticked box as a question to answer. If the answer is "we chose that, and here is why", write the reason in the decision log and move on.
 
