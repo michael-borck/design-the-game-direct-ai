@@ -2,7 +2,7 @@
 
 > Three tools came out of the games. One of them lets you choose how much the model does.
 
-The last case file is about tools. Cartwright is a workshop for making 2600 games, and a reader can open it today. Its sisters are Lockstep, a method that is being written down, and Cartographer, a tool that is still a spec. Both sisters grew out of the games, and all three hold one of this book's ideas in a form other people can use.
+The last case file is about tools. Cartwright is a workshop for making 2600 games, and a reader can open it today. Its sisters are Lockstep, a method that is being written down, and Cartographer, a toolkit whose first version was built as this book was drafted. Both sisters grew out of the games, and all three hold one of this book's ideas in a form other people can use.
 
 A warning about dates comes first. Cartwright changes most weeks, and more than a dozen changes went into it on the day this chapter was drafted. The screens will have moved on by the time you read this. So the chapter describes the ideas and the order of work, and leaves the buttons to the tool's own Help tab. @sec-tools-and-setup has the address and the dated details.
 
@@ -101,7 +101,7 @@ The way past the limits was settled as a direction. The roadmap's next item is c
 
 ## The other two tools
 
-The hub's README says the RetroVerse tools "meet at the ROM file." Cartwright makes one. The other two ask whether it is right. Both are drafts, and what follows is their ideas.
+The hub's README says the RetroVerse tools "meet at the ROM file." Cartwright makes one. The other two ask whether it is right. Lockstep is a draft and Cartographer is at its first version, so what follows is mostly their ideas. @sec-the-bench puts both beside the older tools they stand on.
 
 ### Lockstep, the method
 
@@ -113,11 +113,13 @@ One of its open questions is this book's subject. "The method suits an AI writin
 
 ### Cartographer, the explorer
 
-Lockstep needs a model of the game. Cartographer would need none. Its README calls it "the sister of Cartwright, which makes cartridges." It would play any ROM by itself, thousands of times, and map every room it can reach, each place a player gets stuck, and the routes through (@sec-checking-the-work). It is a spec with no code.
+Lockstep needs a model of the game. Cartographer needs none. Its README calls it "the sister of Cartwright, which makes cartridges." It takes any ROM and studies it from outside: it tries the controls and switches, reads the manual if there is one, plays the game headless with different players, maps what can be reached, and reports design measures (@sec-the-bench). It was a spec with no code when this chapter was first drafted. Version 0.1 followed within days, with six commands and a browser page for recording a person's play. <!-- CHECK: Cartographer's status at release; v0.1, 2026-12-13, tested on 16 RetroVerse cartridges, explorer solving room 1 of Stella Was Alone -->
 
-Two of its decisions belong in this chapter. The third is "No generative AI as the player." The search uses older methods that need no learning. A book about directing models should say where its author chose not to use one. The fifth is "Measures are reported as numbers. Meanings are guesses." Its counts of difficulty and replay value stay guesses until someone compares them with people playing.
+What it has done so far is modest. It has been run across sixteen RetroVerse cartridges, from 4K to 256K, and its explorer has solved the first room of *Stella Was Alone*. Solving a run of rooms, and comparing its numbers with recorded human play, come next.
 
-The two sisters are meant to meet. An open item in Cartographer's log covers the small file that describes a game's memory to it, and plans the format early "because Cartwright will write these files as well as people". A game made from cards could then be handed to the explorer with no extra work.
+Two of its decisions belong in this chapter. The third is "No generative AI as the player." The search uses older methods that need no learning, and a model may only read a manual or summarise a report. A book about directing models should say where its author chose not to use one. The fifth is "Measures are reported as numbers. Meanings are guesses." Its counts of difficulty and replay value stay guesses until someone compares them with people playing.
+
+The two sisters are meant to meet. Cartographer works from a small file that describes a cartridge: its controls, how to start it, and which bytes of RAM mean what. Its log planned that format early "because Cartwright will write these files as well as people". A game made from cards could then be handed to the explorer with no extra work. <!-- CHECK: that this quotation is still in Cartographer's decision log, and whether Cartwright writes description files yet -->
 
 ### How the three fit
 
@@ -125,7 +127,7 @@ The two sisters are meant to meet. An open item in Cartographer's log covers the
 |---|---|---|---|
 | Cartwright | Makes a cartridge from drawings and cards, or from your code | An idea, and play | In use, and changing weekly |
 | Lockstep | Holds a cartridge to a model of its rules | A Python model of the game | An outline; the method is in the games |
-| Cartographer | Plays a cartridge and maps what it finds | A ROM, and a short description of its memory | A spec, no code |
+| Cartographer | Probes, plays and measures a cartridge, and maps what it can reach | A ROM, and its manual if you have one | Version 0.1; one room solved |
 
 None of them judges whether a game is good. Cartwright's frame check, Lockstep's comparison and Cartographer's maps all answer the first two kinds of good in @sec-why-the-2600-suits-ai. The third is still a person with a joystick.
 

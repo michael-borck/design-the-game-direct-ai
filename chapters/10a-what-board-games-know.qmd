@@ -1,0 +1,118 @@
+# What Board Games Know {#sec-what-board-games-know}
+
+> A board game is a video game with the computer taken out. Most of the theory is still there.
+
+This book has used "board game" as the name of a fault. *Collateral* "played well and felt like a board game" (@sec-collateral-to-long-haul), and @sec-the-machine says board games are hard for the hardware. Both statements are true and together they are unfair. Game theory began with board and card games. The words the last two chapters used for play between people, such as kingmaking, came from players round a table. And the cheapest test of a 2600 design is a board game you make in an evening.
+
+<!-- CHECK: drafted 2026-12-14. The history and the cartridge facts in this chapter were written from memory and have not been checked against sources. -->
+
+## A medium with genres of its own
+
+A board game is a way of delivering a game: pieces, a surface, and people who keep the rules themselves. Calling it a genre is like calling "cartridge" a genre. Tabletop players sort their shelves as finely as video game players do.
+
+| Family | What it is | A well-known example |
+|---|---|---|
+| Abstract | No theme and no luck. Perfect information | Chess, draughts, Go, Othello |
+| Race | First to get the pieces home, usually by dice | Backgammon, Ludo |
+| Card game | Hidden hands and a shared deck | Poker, bridge, rummy |
+| Wargame | Units on a map, in turns | *Risk* at the simple end |
+| Trading and building | Gather, swap and build for points, with little fighting | *Catan* |
+| Co-operative | All the players against the game's own rules | *Pandemic* |
+| Party game | Short, loud, and about the people in the room | Charades |
+| Role-playing | One player runs a world and the others play characters in it | *Dungeons & Dragons* |
+
+Nearly every strategy family in @sec-genre-field-guide started on this table. The computer wargame is the board wargame with the arithmetic done for you. The role-playing video game is *Dungeons & Dragons* with a program in the referee's chair, and the roguelike is a dungeon that the program also builds. A 4X game is a board wargame too large for any table.
+
+So when you find that the 2600 has no real-time strategy game, the next question is which board game the idea descends from, and whether that fits.
+
+## What crosses over
+
+The mathematics crosses over whole. John von Neumann proved the minimax theorem in 1928 while thinking about parlour games, and poker and its bluffing fill a large part of the book he wrote with Oskar Morgenstern in 1944. <!-- CHECK: von Neumann, "Zur Theorie der Gesellschaftsspiele", 1928; von Neumann and Morgenstern, Theory of Games and Economic Behavior, 1944 --> Everything in @sec-game-theory-on-the-2600 applies to a table without change.
+
+Board-game players have also built a working vocabulary for faults, and it is better than the video game one wherever several people play. Each of these names something you can hear in a playtest.
+
+**Runaway leader.** One player gets ahead and cannot be caught. This is positive feedback with no brake.
+
+**Catch-up rule.** Anything that helps the player behind. Too much of it and leading is a mistake.
+
+**Kingmaking.** A player who cannot win decides who does.
+
+**Player elimination.** Someone is knocked out and has to watch. It is fine in a five-minute game and a fault in a long one. *Warlords* is short enough to get away with it.
+
+**Downtime.** Waiting for other people's turns. A 2600 game for two with alternating turns has this fault, and it is why the best ones put both players on screen at once.
+
+**Analysis paralysis.** So many options, each so hard to weigh, that a player freezes. A cursor and a menu on a 2600 can produce it. One stick and one button rarely do.
+
+**First-player advantage.** Going first is worth something, and the rules have to pay it back.
+
+**Luck before and luck after.** Tabletop designers separate chance that happens before you decide from chance that happens after. <!-- CHECK: the usual names are input randomness and output randomness; find a source for the terms before naming one --> Drawing a hand of cards and then choosing how to play it is the first kind. Choosing to attack and then rolling to see whether it worked is the second. The first kind gives the player a puzzle and the second gives them a verdict. A player who says "I played well and lost to bad luck" has met the second kind.
+
+That last distinction is worth more on a 2600 than most. The console can generate a world from a seed, which is luck before the decision. The player sees the room and then chooses. A random number rolled at the moment of contact is luck after, and it is the kind players resent.
+
+## What does not cross over
+
+Three things separate a video game from a board game, and they explain why *Collateral* felt as it did.
+
+**The hands.** In a board game, deciding to move a piece is the whole of moving it. In an action game, deciding is half and doing is the other half. Two players can agree on what to do in *Combat* and one of them will still do it better. Take the doing away, and what is left is a board game whatever the screen shows. *Collateral*'s brief chose a game where nothing on screen moves by itself, and a trip became a cursor move and a press (@sec-why-the-misses-missed).
+
+**The referee.** At a table the players run the rules, so every rule must be simple enough to do in your head and visible enough to check. A computer can run rules nobody sees: a wandering bat, a fuel gauge, a line of sight, news that travels at the speed of a ship. Hidden bookkeeping makes a world feel alive, and it is the thing a video game can do that a board cannot.
+
+**The clock.** A board waits. A console can keep moving while the player thinks, and time pressure turns a calculation into a judgment.
+
+None of these makes one kind of game better. A turn-based game with visible rules and no test of the hands can be excellent, and chess is the proof. It is a fault only when the brief wanted something else. @sec-collateral-to-long-haul puts the lesson in one line: name the genre your brief describes before you judge the result. *Collateral* asked for a trading race on a board and got a good one. The fault was in wanting the feel of a voyage from it.
+
+## Board games on the cartridge
+
+Atari put the classics on the console early: *Video Chess*, *Video Checkers*, *Othello*, *Backgammon*, and cards in *Casino*. <!-- CHECK: titles and years: Video Chess 1979, Backgammon 1979, Video Checkers 1980, Othello 1980, Casino 1978 --> They show the price exactly.
+
+A chess board has eight pieces on a row and the TIA draws two sprites on a line. *Video Chess* drew its pieces in thin slices on alternate lines, so that neighbouring pieces never needed the same line, a method the scene calls Venetian blinds. <!-- CHECK: the Venetian blinds technique in Video Chess, its programmers (usually given as Larry Wagner and Bob Whitehead), and that the screen goes blank or flashes colours while the console thinks --> The pieces have gaps in them and the board holds still. The console also stops drawing the board while it thinks, because the processor cannot draw a picture and search for a move at once.
+
+Those are the two costs for any board on a 2600: many things on one line, and thinking time. The first is why RetroVerse's turn-based games keep a picture in cartridge RAM (@sec-the-retroverse-pattern). The second is why a computer opponent on this machine must be simple, and why @sec-game-theory-on-the-2600 says to make it play by the player's own rules, where the player can see that it does.
+
+*Othello* shows where the machine fits. Its pieces are discs of two colours on a grid, which is close to what a playfield draws for nothing. A board game made of blocks on a grid suits the 2600. One made of eight different shapes in a row does not.
+
+## Prototype it on the table first
+
+@sec-checking-the-work has you write the rules as a Python model before any 6507 code. One step can come before that, and it needs no computer: play the rules on a table.
+
+Take a sheet of squared paper for the map, coins or buttons for the pieces, a die, and index cards for anything drawn at random. Write each rule on a card. Play both sides yourself, or sit someone down opposite. You are the console. You move the hunters, drain the fuel and deal the events.
+
+In an hour this tells you three things a model cannot.
+
+It shows whether there is a decision. If you find yourself making the same move every turn, the game has a dominant strategy, and you found it for the cost of a sheet of paper.
+
+It shows which rules are too fiddly to matter. Any rule you keep forgetting to apply is one the player will not notice either.
+
+It shows what the game is like with the doing removed. If the paper version is exciting, the design is carried by its decisions. If it is dull, either the game lives in the hands, which paper cannot test, or there is no game yet. You need to know which.
+
+Paper cannot test timing, feel, or anything that depends on reflexes, so a shooter gains little from it. A trader, a dungeon, a management game or a puzzle gains a great deal. The game families that the 2600 shelf lacks are the ones a table tests best.
+
+A model can help here, with one caution.
+
+```
+I want to test this design on a table before any code. Turn the rules
+in docs/brief.md into a paper prototype: a grid I can draw on one
+sheet, the pieces I need, a deck of no more than 20 cards for
+anything random, and a one-page turn order that says what I do as the
+player and what I do as the console.
+
+Leave out anything that depends on timing or reflexes, and list what
+you left out. Do not simplify a rule without telling me.
+```
+
+The caution is that the model has not played it. Whatever it says about how the prototype will feel is a guess, the same as its report on a build (@sec-checking-the-work). Play it and write down what happened.
+
+When the paper game holds a decision worth making, the rules on the cards become the Python model, nearly line for line, and the cards with rules that nobody remembered stay in the drawer.
+
+## Diagnosis
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "It feels like a board game." | Deciding is the whole of doing: nothing tests the hands and nothing moves without the player | Decide whether the brief wanted that. If not, make one action a matter of timing or steering, or give the world one thing that moves by itself. |
+| "I was out early and had to watch." | Player elimination in a game too long for it | Shorten the game, or give a player who is out something to do or score. |
+| "I spend more time waiting than playing." | Downtime from alternating turns | Put both players on screen at once, or make a turn one press long. |
+| "I stared at the menu for a minute." | Analysis paralysis: too many options of unclear worth | Show no more than three or four choices at a time, and show what each costs. |
+| "I chose right and the roll went against me." | Luck after the decision | Move the chance earlier: show the roll, the card or the room first, then let the player choose. |
+| "Whoever goes first wins." | First-player advantage | Play 2,000 games in the model with equal computer players and report the first player's share of wins. Pay it back with a handicap. |
+| "The computer takes ages and then plays badly." | A search too big for the processor | Give the console a simple habit that follows the player's own rules, and say so on screen. |
+| "We built it and there was no game in it." | No paper test before the code | Turn the rules into a one-sheet paper prototype, play it, and keep only the rules that mattered. |

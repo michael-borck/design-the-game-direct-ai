@@ -114,7 +114,7 @@ Long Haul is still turn-based: "Time passes only when the player acts." The play
 
 The middle-game problem may also come back in a new form. Long Haul has no loan clock. In the model, the trader captain, who ignores the story, reaches the 65,000-credit cap inside 400 days from every seed tried, and the model's notes say "Trading alone is too generous". The spreads are to be tuned in M3. Collateral had pressure and too little to spend on. Long Haul has plenty to spend on and, so far, too little pressure on trade.
 
-As of its README and logs in December 2026, Long Haul is "An exploration, not a project yet". M0's three test ROMs are judged and done. M1 is done: the story captain finishes from all 500 seeds tried, median 106 days. M2 is in progress, with the chart drawing the galaxy. A coming-soon landing page went up on 2026-12-05. Neither cartridge has been through the playtest kit in @sec-playtest-kit.
+As of its README in mid-December 2026, Long Haul is in progress and unfinished. M0's three test ROMs are judged and done. M1 is done: the story captain finishes from all 500 seeds tried, median 106 days. M2 to M4 are built and tested, and the cartridge grew from 32K to 64K after M4 to make room for what is left: the cards, cut scenes, bridge, sound and log of M5 to M7. <!-- CHECK: Long Haul's milestone status at release; Michael confirmed M0 to M4 on 2026-12-14 and expects to finish it soon --> A coming-soon landing page went up on 2026-12-05. Neither cartridge has been through the playtest kit in @sec-playtest-kit.
 
 ## What to carry forward
 

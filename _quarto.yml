@@ -28,11 +28,13 @@ book:
         - chapters/05-the-brief.qmd
         - chapters/06-directing-the-model.qmd
         - chapters/07-checking-the-work.qmd
+        - chapters/07a-the-bench.qmd
         - chapters/08-play-and-diagnose.qmd
     - part: "Theory as diagnosis"
       chapters:
         - chapters/09-game-theory-on-the-2600.qmd
         - chapters/10-design-theory.qmd
+        - chapters/10a-what-board-games-know.qmd
         - chapters/11-why-the-hits-hit.qmd
         - chapters/12-why-the-misses-missed.qmd
     - part: "Open worlds"
@@ -53,6 +55,7 @@ book:
         - chapters/24-wake-diver.qmd
         - chapters/25-stellas-evolution.qmd
         - chapters/26-worlds-that-teach.qmd
+        - chapters/26a-the-empty-shelf.qmd
         - chapters/27-the-workbench.qmd
     - part: "The scene"
       chapters:
@@ -68,6 +71,8 @@ book:
     - appendices/e-tools-and-setup.qmd
     - appendices/f-where-each-format-runs.qmd
     - appendices/g-two-checklists.qmd
+    - appendices/h-genre-field-guide.qmd
+    - appendices/i-glossary.qmd
     - acknowledgments.qmd
     - about-author.qmd
   other-links:

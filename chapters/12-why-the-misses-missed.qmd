@@ -113,7 +113,7 @@ teaches it without text longer than one line.
 
 ## The house anti-pattern: board-game travel
 
-RetroVerse has its own entry. *Collateral*, the turn-based trader, played well and felt like a board game. @sec-collateral-to-long-haul tells the full story, and the open-world reading is in @sec-open-is-a-feeling. Here it needs only a short note on why it belongs beside the classics.
+RetroVerse has its own entry. *Collateral*, the turn-based trader, played well and felt like a board game. @sec-what-board-games-know says what that phrase means and when it is no fault at all. @sec-collateral-to-long-haul tells the full story, and the open-world reading is in @sec-open-is-a-feeling. Here it needs only a short note on why it belongs beside the classics.
 
 Its root is the same as theirs. A sound engineering choice settled how the game would feel before anyone asked how it should feel. *Collateral*'s brief chose a game where nothing on screen moves by itself, because that suited the lab kit's picture. That choice made every trip a cursor move and a press. *Pac-Man*'s 4K cap and *E.T.*'s five weeks played the same role: a limit set for one reason that later cost the player something nobody had decided to spend.
 

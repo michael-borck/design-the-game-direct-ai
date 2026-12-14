@@ -95,7 +95,7 @@ None of these would show up in a solver. The solver had already proved every end
 
 Outside playtesting of the RetroVerse cartridges has barely begun. *Please Go On*'s log still lists the length of a book as open. The solver's shortest road through *The Dark Light* is 10 sentences and a walkthrough with mistakes 31, and the log says that only people playing will tell how long a book really takes. Games 1 to 3 of *Stella's Evolution* were with playtesters by early December 2026. <!-- CHECK: whether any playtest results from Stella's Evolution have been logged --> Most of the case files in Part V rest on my own play and on the checks in @sec-checking-the-work. The preface says the same.
 
-The provenance card in Appendix D (@sec-provenance-card) asks for the count of outside playtests and a link to them. Fill it in with the real number, including zero. Cartographer's spec makes the same point from the other side: its measures of difficulty and replay value stay guesses until someone compares them with people playing, and nothing is yet planned to collect that data.
+The provenance card in Appendix D (@sec-provenance-card) asks for the count of outside playtests and a link to them. Fill it in with the real number, including zero. Cartographer's spec makes the same point from the other side: its measures of difficulty and replay value stay guesses until someone compares them with people playing, and comparing its numbers with recorded human play is the next piece of work on it.
 
 ## Record what play changed
 

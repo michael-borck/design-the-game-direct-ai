@@ -1,0 +1,132 @@
+# The Empty Shelf {#sec-the-empty-shelf}
+
+> None of these games is a new kind of game. Each is an old kind that the 2600 never had.
+
+This case file follows several cartridges at once: a set of management games, a city builder, a courier's town, a roguelike, and the trader, the Western and the diving game that earlier chapters have already met. They are here together because they answer one question, and the question comes from @sec-genre-field-guide. Its tables have a column for the 2600, and for the strategy and role-playing families that column says "none" again and again.
+
+<!-- CHECK: drafted 2026-12-14 from each game's README, brief, decision log and prior-art file as they stood on 2026-12-13. I have not played these builds for this chapter, and the chapter does not judge them. Michael to confirm every status line and to add what play has found. -->
+
+A warning comes first, as it did for the tools (@sec-the-workbench). These games are younger than the other case files. Most were days or weeks old when this was written, and their status lines change weekly. The chapter says what each set out to do and what the hardware made of it. Whether any of them is good is a question for play, and most have been played only by me. The six *Keepers* games are close to stable and waiting for playtesters.
+
+## Is it a new genre?
+
+I asked this of my own games, and the answer each time was no. It is worth showing why, because a designer who thinks they have invented a genre will skip forty years of other people's lessons.
+
+| Game | The family it belongs to | Where that family grew up | The 2600's own shelf |
+|---|---|---|---|
+| *Keepers* (six games) | Management and tycoon | Home computers, from *Lemonade Stand* on | Nearly bare |
+| *Lot & Block* | City builder | *SimCity*, 1989; *Utopia* on the Intellivision before it | Bare |
+| *Long Haul* | Space trader | *Star Trader*, *Trade Wars*, *Elite* | Bare. Its chart and warp are shared with *Stellar Track*, *Star Raiders* and *Solaris* |
+| *Phosphor Deep* | Roguelike | *Rogue*, on university computers and then DOS | Bare |
+| *Wake Diver* | First-person dungeon crawl, in steps and quarter turns | *Wizardry* and its descendants | A little: *Escape from the Mindmaster*, *Crypts of Chaos* |
+| *Dot & Dash* | Top-down driving in an open town, with deliveries | *Rally-X* in the arcades; later open-city games | A delivery game exists in homebrew, *Doggone It!*, on foot and on three screens |
+| *Last Spur* | Open-world Western | Modern consoles | Westerns, yes (*Outlaw*, *Stampede*). An open one, no |
+
+<!-- CHECK: every title and date in this table, and the description of Doggone It!, which is taken from Dot & Dash's PRIOR-ART.md -->
+
+Every one of these is an established family. What is unusual is the machine. They belong to Chris Crawford's second class, the strategy games, which in 1982 lived on computers with keyboards, disk drives and sixteen or more kilobytes of RAM (@sec-genre-field-guide). The 2600's shelf was empty there for reasons of hardware, and of the market, since a cartridge had to sell to someone who would play it for five minutes in a shop.
+
+So the claim these games can make is narrow. The family is old and the console is old, and the two had not met. Each game's `PRIOR-ART.md` file says which games it learned from and what, if anything, it claims is new. For *Long Haul* that is one rule, news that travels at the speed of ships. For *Last Spur* it is the same rule on a telegraph wire. For *Wake Diver* it is a lamp on the console's Colour/B&W switch. A new rule inside an old family is the usual size of a new idea, and it is enough.
+
+Writing that file is worth doing for any game. It stops you claiming too much, and it credits the people you learned from.
+
+## What was asked for
+
+The *Keepers* log states the purpose most plainly. The series exists "to show that a 2600 can run the kind of management game people think needs a home computer." Six games, each about keeping something open: an arcade, a railway, a dinosaur park, a highway town, an island colony, an airfield.
+
+*Lot & Block* asked for a town that grows by itself on the land you mark, on a world too big for one screen. *Dot & Dash* began from a list of features for an open-world city game: a city to explore, vehicles, courier jobs and money, people and traffic, weather, day and night, saved progress. *Phosphor Deep* asked for a roguelike: a dungeon in turns, new every time, one life.
+
+All of them carry the house rule: no ARM chip in the cartridge. The *Keepers* log gives my reason in a phrase. An ARM chip "would do the sums for the console", and I count that as cheating. Whatever these games do, the 6507 does.
+
+## What the model built
+
+The field guide names four things a strategy game wants and the 2600 lacks: many things on screen at once, numbers a player can read, a way to point, and state that lasts. Each game paid for these differently, and the differences are the lesson.
+
+### Many things on screen
+
+*Keepers* draws its world in horizontal bands, one colour to a band. The log's reason is the hardware's: the 2600 "changes colour and shapes cheaply from one band of the screen to the next, and poorly within a line." A park is five pens, one above the other. A world is kept to "about 18 to 30 places", small enough to see whole.
+
+*Lot & Block* went the other way and gave up colour. Its first plan was six lots across, drawn with the scene's method of six sprites side by side. A look test found that the lab kit's picture in cartridge RAM could hold twelve lots across by eight down, 96 to a screen, at the price of one colour for the whole picture. Lots are told apart by shape. I played the test and settled it: the lots "can be told apart at a glance".
+
+*Dot & Dash* chose colour over detail, the opposite of *Lot & Block*, because a van needs the sprites that finer pictures would use up. Its buildings are playfield blocks and its people are the missiles and the ball. Rain uses the same objects as people, so the brief made a rule of the limit: "Rain means fewer pedestrians."
+
+One machine gave three different pictures, because each game spent the picture on a different thing.
+
+### Numbers and text
+
+A management game is made of numbers. *Keepers* gives them a page of their own, reached by walking to a place and pushing the stick in. *Phosphor Deep* is text from top to bottom and draws its dungeon in letters, the way the first roguelikes did on a terminal. Text costs ROM and frame time (@sec-story-text-and-sound). These games pay it and say so in their briefs.
+
+### A way to point
+
+This is where the games differ most, and where the last chapter on board games applies (@sec-what-board-games-know).
+
+*Lot & Block* uses a cursor on a grid, with its tools in a strip along the bottom. That is the board-game answer. It is the right one for a city builder, where the skill is in choosing and nothing tests the hands.
+
+*Keepers* refused the cursor. In every game the player is a small figure who walks to the work. The log records why it matters for the railway: "It makes time the thing spent: a walk out to a breakdown leaves the other trains standing." That one choice turns a menu into a place and makes distance a cost, so the layout of the station becomes part of the decision. It is the fix @sec-why-the-misses-missed proposed for *Collateral*'s board-game travel, applied on the first day and not after the fact.
+
+The same log shows the limit of the idea. By the third game I feared that another "walk to the broken thing" would repeat the first two. So the dinosaur park's escape is an alarm page with three answers, followed by a chase. The log puts the split in one line: "The page is the decision and the walk is the action." An offer to make menu or walk a setting was turned down, because it would mean two sets of rules to balance and check.
+
+### State that lasts
+
+*Keepers* runs on a Superchip cartridge, a part Atari sold in the 1980s, which adds 128 bytes of RAM to the console's 128. That is 256 bytes for a world and its accounts.
+
+The arcade game shows what 256 bytes means in practice. I asked for a ledger for each machine in the arcade, to help decide when to sell one. It needed about 54 bytes and 2 were spare. What was agreed in its place fits in two spare bits a machine: a machine ages by its repairs, and each repair restores a little less. The player can see condition and price and judge from those. The limit produced a rule that is easier to understand than the ledger would have been.
+
+*Lot & Block* needs far more, a byte for every lot of a town of 64 blocks, so its brief plans for a cartridge with RAM in banks. *Dot & Dash*'s larger game chose a plain 32K cartridge for a reason that has nothing to do with design: bigger cartridges of the lab kit's kind do not run on most flash carts (@sec-where-it-plays).
+
+### Time
+
+A strategy game needs a clock that is slow enough to think in. *Keepers* settled on ten years at about a minute a season, a game of about forty minutes. *Lot & Block* has a month of about four seconds. *Phosphor Deep* and *Wake Diver* wait for the player, turn by turn.
+
+Each *Keepers* game also has a shape over its forty minutes: "good years, lean years, and debt." A slump is written into the middle. That is the difficulty curve of @sec-design-theory done with an economy where an arcade game would use speed.
+
+## What the theory said was wrong
+
+**The lead grows.** @sec-game-theory-on-the-2600 says management games need a brake, because money makes money. *Long Haul* shows the fault already: its trader captain reaches the cash cap from every seed tried (@sec-collateral-to-long-haul). The *Keepers* answer is the slump and the debt. Whether that is enough is a question for computer players and then for people.
+
+**Tuned by programs, mostly.** The *Keepers* status line is careful here. The dinosaur park's numbers were "tuned by code players and then changed after Michael played it." The railway's were tuned "with code players only." Those are two different claims, and @sec-checking-the-work explains the gap between them. Code players find a broken economy. They do not find a dull one.
+
+**Decisions or chores.** A management game can fill forty minutes with things to do and never ask an interesting question. Sid Meier's four checks apply to every visit the keeper makes (@sec-design-theory). If the answer at each stop is always "repair it", the walk is a chore with a commute. The alarm page in the dinosaur park exists because I saw that coming.
+
+**A town that grows by itself.** *Lot & Block*'s town builds on the lots you mark. That is the system that makes a city builder feel alive, and it is also a hidden rule. The player needs to see why a lot grew or did not. The game's answer is a report card each year, and a brief that asks for few buildings with "a rule a player can see".
+
+**An open world is still the aim.** *Dot & Dash* began with an arcade game, on purpose: four rooms, parcels, a clock that speeds up. The open-world game of sixty rooms came second. That order follows @sec-design-theory, which says to make the moment loop stand alone before adding a map. The risk is the usual one for open worlds, a town that is large and the same everywhere, and the brief's defence is districts that differ by colour and by the shapes of their blocks.
+
+**The honest unknown.** Nobody outside has played most of these. Every sentence above about how a player will feel is a prediction, as it was for the labs (@sec-worlds-that-teach).
+
+## What changed
+
+The record so far is short, and most of it is in the briefs' own tables.
+
+*Dot & Dash* gave up its first setting. The note it began from asked for a cyberpunk city. The brief records the verdict: "The machine draws bright blocks and dots. It cannot draw cyberpunk." It became a cartoon town with a courier firm. Its first look test "felt like wandering", so a map was added on held fire, and looking at it costs time because the clock keeps running. Its town was given edges because a town that wraps round would be used as a short cut.
+
+*Lot & Block* doubled its lots after a look test, changed from ink on paper to light on black because the first "looked washed out", and moved tax, the report card and the map out of the tool strip into one office, because I was worried the strip would get long. Floods were added with a month's warning and something to buy against them, a levee, after I asked for "an answer he could buy".
+
+*Keepers* turned down one game altogether. I had suggested air traffic control as the sixth. The log's reply is a lesson in genre: that is "a different kind of game: orders given against the clock, with no money, nothing to build and no walking figure." A country airfield took its place. Knowing which family a game belongs to is how you know when an idea does not.
+
+## What to carry forward
+
+Find the family before you write the brief. Then find what that family needs that the machine lacks. For the strategy families the list is short: things on screen, numbers, pointing, memory, and a slow clock.
+
+Decide what you will spend the picture on. Colour, detail and moving objects come out of one small budget, and three games here made three different choices for good reasons.
+
+Ask whether the player points or walks. A cursor makes a board, and a figure who walks makes a place with distance in it. Both are right for some game. Choose on the first day, because no later prompt will change it (@sec-collateral-to-long-haul).
+
+Let a limit make the rule. Two spare bits gave the arcade a way for machines to age. Shared objects gave the courier's town its weather.
+
+Write down what you borrowed. A prior-art file is a page, and it is the difference between learning from a family and copying one member of it.
+
+Build the small arcade game first when the big game is open. If four rooms and a clock are not fun, sixty rooms will not be.
+
+## Diagnosis
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "I think I've invented a new kind of game." | An old family on a machine that lacked it | Name the family and three earlier games in it, on any machine. List what each solved that we have not, and what in ours is new. Write it to PRIOR-ART.md. |
+| "It's all menus." | Pointing chosen without asking whether the player should walk | Put a figure in the world who goes to the thing. Make the distance cost time, and check that the layout now matters. |
+| "I'm busy the whole time and never deciding anything." | Chores in place of decisions (@sec-design-theory) | List every stop the player makes and the choice at each. Where the answer is always the same, automate it or give it a second option with a cost. |
+| "After the first ten minutes I couldn't lose." | Positive feedback with no brake (@sec-game-theory-on-the-2600) | Add a cost that rises with what the player owns, and a lean stretch in the middle. Count how often the player ahead at halfway ends ahead. |
+| "I don't know why the town grew there." | A hidden rule with no feedback | Show the reason on the lot or in a yearly report. Keep to a rule a player can say in one sentence. |
+| "There's too much to track." | State wanted that the machine cannot hold or show | Ask what the player decides from it. Keep the two or three facts that decide, and drop the ledger. |
+| "The big world is the same everywhere." | Regions with no identity (@sec-open-is-a-feeling) | Give each district its own colour and block shapes, and one thing found nowhere else. |
+| "It worked as a small game and got lost as a big one." | A map added before the moment loop stood alone | Go back to the four-room version. Make that worth replaying, then add rooms. |

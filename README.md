@@ -4,6 +4,8 @@
 
 Status, 2026-12-10: complete first draft. All 31 chapters, preface and seven appendices, about 118,000 words. About 120 `<!-- CHECK -->` comments mark facts to verify before release, most in chapters 9 to 12 and 31, which draw on the AI-drafted research notes. Registered with books-hq and book-publisher (key `game`, web-only). Repository: <https://github.com/michael-borck/design-the-game-direct-ai>.
 
+Update, 2026-12-14: an audit found the overview of game theory and of genres thin. `PLAN.md` has the plan and what is left. Added as first drafts: chapter "The Bench" (Part II, tools besides the model), chapter "What Board Games Know" (Part III), new sections in chapters 9 and 10, four genre cards, Appendix H (a field guide to genres) and Appendix I (a glossary). A third chapter, "The Empty Shelf" (Part V, file `26a-`), is a case file for the management, city-building, courier and roguelike games, and Appendix A gained a management card (thirteen cards). Cartographer's status was brought up to v0.1 in chapters 7, 8, 27 and 28. The new text adds about 50 CHECK comments, and Appendix H was written from memory throughout. The counts in the status line above are now out of date: 34 chapters and nine appendices.
+
 ## What it is
 
 A web-first book for the Atari 2600 homebrew community about making games by directing an AI model, with game theory and design theory as the language for judging and fixing what the model builds. Open worlds are the focus. The RetroVerse cartridges are the case files. It sits beside *Racing the Beam* and the assembly guides and does not replace them.
@@ -46,12 +48,14 @@ A web-first book for the Atari 2600 homebrew community about making games by dir
 | Part | Chapters |
 |---|---|
 | I. Why the 2600 | 1 The Machine, 2 Standing on Shoulders, 3 Why the 2600 Suits Directing a Model, 4 Four Ways In |
-| II. The loop | 5 The Brief, 6 Directing the Model, 7 Checking the Model's Work, 8 Play and Diagnose |
-| III. Theory as diagnosis | 9 Game Theory on the 2600, 10 Design Theory That Fits in 4K, 11 Why the Hits Hit, 12 Why the Misses Missed |
+| II. The loop | 5 The Brief, 6 Directing the Model, 7 Checking the Model's Work, The Bench (file `07a-`), Play and Diagnose |
+| III. Theory as diagnosis | Game Theory on the 2600, Design Theory That Fits in 4K, What Board Games Know (file `10a-`), Why the Hits Hit, Why the Misses Missed |
 | IV. Open worlds | 13 Open Is a Feeling, 14 Seven Pillars and a Gate Graph, 15 The Illusion Toolkit, 16 A World at Every Size, 17 Story, Text and Sound, 18 Where the Game Will Be Played, 19 The RetroVerse Pattern |
 | V. Case files | 20 Collateral to Long Haul, 21 Life as an Engine, 22 ELIZA as an Engine, 23 Six Cartridges One Journey, 24 Wake Diver, 25 Stella's Evolution, 26 Worlds That Teach, 27 The Workbench |
 | VI. The scene | 28 A Studio of One, 29 The World Outside the Cartridge, 30 After the Awards, 31 New Filters for Quality |
-| Appendices | A Genre Cards, B Diagnosis Table, C Playtest Kit, D Provenance Card, E Tools and Setup, F Where Each Format Runs, G Two Checklists |
+| Appendices | A Genre Cards, B Diagnosis Table, C Playtest Kit, D Provenance Card, E Tools and Setup, F Where Each Format Runs, G Two Checklists, H A Field Guide to Genres, I Glossary |
+
+The numbers in this table are the file names' numbers. Two chapters were added on 2026-12-14 without renumbering the files, so the rendered book's chapter numbers are higher from chapter 8 on.
 
 Each stub lists its draft notes and the files it draws on. Case files share one shape: what I asked for, what the model built, what the theory said was wrong, what I changed.
 

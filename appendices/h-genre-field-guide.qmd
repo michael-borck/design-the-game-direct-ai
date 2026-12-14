@@ -1,0 +1,162 @@
+# A Field Guide to Genres {#sec-genre-field-guide}
+
+> What each kind of game asks of the player, a cartridge that shows it, and what it costs on a 2600.
+
+Appendix A has cards for the kinds of game this book has built or studied closely (@sec-genre-cards). This appendix is wider and shallower. It tries to name every main family of game, say what the player does in it, and point to one 2600 cartridge and one game from another machine of the period. Use it to find the name for the game you have in mind before you write the brief (@sec-the-brief).
+
+<!-- CHECK: this whole appendix was drafted on 2026-12-14 from memory. Every title, year, machine and credit in it needs checking against a source such as AtariAge, Atari Mania, MobyGames or the manual. Nothing here has been checked yet. -->
+
+Three cautions apply. The examples are a starting list and not a ranking. Other machines appear only so that a reader who grew up with one has a familiar name to hold on to. And nobody owns these names: players, magazines and shops invented them over forty years, and they overlap.
+
+## Why the names do not line up
+
+Ask ten people to list genres and you get lists that do not match, because genre names answer different questions.
+
+| The question | Names that answer it |
+|---|---|
+| What does the player do? | Shooter, platformer, puzzle, racing, management, role-playing |
+| What does the player look at? | Side-scroller, top-down, first-person, single-screen, text |
+| When does the game move? | Real-time, turn-based |
+| How is the world laid out? | Single screen, levels, scrolling, connected rooms, open world |
+| What is the player trying to do? | Conquest, survival, escape, high score, rescue |
+| Where did the style come from? | Arcade, board game, tabletop role-playing, simulation |
+
+So "side-scroller" is a view, "open world" is a layout, "arcade" is a place of origin and "conquest" is a goal. One game has an answer to every question. *Pitfall!* is a platformer, seen from the side, in real time, on connected screens, played for a score against a clock. *Adventure* is an action-adventure, seen from above, in real time, in connected rooms, played to bring a chalice home.
+
+When you brief a model, answer all six. "A side-scrolling game" tells it the view and leaves the rest for it to guess, and a model fills a gap with the average of every game it has seen (@sec-the-brief).
+
+## A map from the period
+
+Chris Crawford worked at Atari and wrote *The Art of Computer Game Design* in 1984, one of the first books on the subject. <!-- CHECK: Crawford's employment at Atari, the book's date and the taxonomy as given here, against chapter 3 of the book --> Its third chapter sorts the games of the day into two classes. Skill-and-action games test the hands and eyes in real time: combat games, maze games, sports games, paddle games, race games and a few that fit nowhere. Strategy games test thought and give the player time: adventures, Dungeons and Dragons games, wargames, games of chance, educational games and games between people.
+
+Crawford said his own list would go out of date, and it has. It is still the best map of what a 2600 designer in 1982 thought the choices were. Almost every 2600 cartridge sits in his first class. The second class mostly lived on home computers with keyboards and disk drives, and the tables below show it.
+
+## Action: hands and timing
+
+These are the 2600's native games. The player's skill is in the doing, and a round lasts minutes.
+
+| Family | What the player does | The decision at its heart | On the 2600 | On other machines |
+|---|---|---|---|---|
+| Paddle and ball | Keeps a ball in play with a bat | Where to meet the ball, and at what angle to send it back | *Video Olympics*, *Breakout*, *Kaboom!*, *Warlords* | *Pong* (arcade), *Arkanoid* (C64, Spectrum, DOS) |
+| Fixed shooter | Moves along one edge and shoots what comes down | Which target first, and when to leave cover | *Space Invaders*, *Demon Attack*, *Megamania* | *Galaxian* (arcade) |
+| Scrolling shooter | Flies through a moving world and shoots | Speed against safety, and what to spare | *River Raid*, *Vanguard*, *Chopper Command*, *Defender* | *Scramble* (arcade), *Uridium* (C64) |
+| Arena shooter | Moves freely on one screen and shoots in any direction | Where to stand, and when to run | *Asteroids*, *Berzerk*, *Yars' Revenge* | *Robotron: 2084* (arcade) |
+| Duel | Fights one other player on shared ground | What the other player is about to do | *Combat*, *Outlaw*, *Boxing* | *Archon* (C64, Apple II), *International Karate* (C64) |
+| Maze chase | Clears or crosses a maze while hunted | Which way round, and when to turn on the hunters | *Ms. Pac-Man*, *Mouse Trap*, *Wizard of Wor* | *Lode Runner* (Apple II) |
+| Lane crosser | Crosses bands of moving hazards | When to step | *Frogger*, *Freeway* | *Frogger* (arcade) |
+| Platformer | Runs, jumps and climbs across a world seen from the side | Which jump to risk, and which route to take | *Pitfall!*, *Donkey Kong*, *H.E.R.O.*, *Montezuma's Revenge* | *Manic Miner* (Spectrum), *Prince of Persia* (Apple II), *Commander Keen* (DOS) |
+| Racing | Drives against a clock, a quota or other cars | How fast to take what is coming | *Indy 500*, *Night Driver*, *Enduro*, *Pole Position* | *Pitstop II* (C64) |
+| Sports | Plays a real sport by its rules | The sport's own | *Tennis*, *Ice Hockey*, *The Activision Decathlon* | *Summer Games* (C64), *International Soccer* (C64) |
+
+**The 2600's price.** The first four rows suit the machine. Enemies that stay in bands across the screen can reuse the two player sprites, band by band, with no flicker (@sec-the-machine). Paddle games get an analogue control that the joystick cannot match. A duel is the shape the hardware was built for. The maze chase is the dear one, because hunters share lines with the player and with each other, and the 2600 *Pac-Man* shows the cost (@sec-why-the-misses-missed). A platformer costs little if its world flips from screen to screen and a lot if it has to scroll sideways.
+
+**Cards.** Arena duel, endless runner, maze, wave shooter, paddle game, platformer and racer (@sec-genre-cards). **Theory.** Flow, pattern-learning and the ten patterns of the hits (@sec-design-theory, @sec-why-the-hits-hit). For duels, all of @sec-game-theory-on-the-2600.
+
+## Adventure and role-playing: a world and a reason to cross it
+
+The player explores a place, carries things, and changes over the journey. A game lasts from twenty minutes to months.
+
+| Family | What the player does | The decision at its heart | On the 2600 | On other machines |
+|---|---|---|---|---|
+| Action-adventure | Explores connected rooms in real time, finds and uses objects | Where to go next, and what to carry | *Adventure*, *Superman*, *Haunted House*, *Raiders of the Lost Ark*, *Secret Quest* | *Atic Atac* (Spectrum), *The Legend of Zelda* (NES) |
+| Text adventure | Reads a description and types what to do | What to try, with what | No commercial cartridge that I know of. The console has no keyboard | *Zork* (Apple II, DOS), *The Hobbit* (Spectrum) |
+| Role-playing game | Builds up a character or a party through fights and finds | What to become, and what to spend | *Dragonstomper* (on the Supercharger) | *Ultima* and *Wizardry* (Apple II), *The Bard's Tale* (C64) |
+| Dungeon crawl | Goes down through a maze of rooms and monsters, and comes back | How deep to go before turning round | *Crypts of Chaos*, *Dragonstomper*'s last act | *Wizardry* (Apple II), *Eye of the Beholder* (DOS) |
+| Roguelike | Crawls a dungeon that is new every game, in turns, with one life | Whether to use the thing you are saving | None from the period that I know of | *Rogue* (Unix, then DOS), *NetHack* |
+| Open world | Chooses where to go, in what order, in a world that does not wait | Which of several promising places to visit first | *Adventure*, *Superman*, *Pitfall II* | *Elite* (BBC Micro, C64, Spectrum), *Mercenary* (C64), *The Lords of Midnight* (Spectrum) |
+
+**The 2600's price.** RAM, text and controls. A character with statistics, an inventory and a map of what has changed will not fit in 128 bytes unless each fact is a bit and the untouched world comes from a rule (@sec-illusion-toolkit). Text is expensive in ROM and in frame time (@sec-story-text-and-sound). One button has to carry every verb, and *Raiders of the Lost Ark* shows what happens when it cannot (@sec-why-the-misses-missed). A long game also needs a save, which means a password or a SaveKey.
+
+Open world is a layout and a feeling more than a family. It can be laid over a trader, a Western, a dungeon or a diving game, and Part IV is about how.
+
+**RetroVerse.** *Long Haul*, *Last Spur* and *Dot & Dash* (open world), *Wake Diver* (a first-person crawl through six wrecks), *Phosphor Deep* (a roguelike in text), *Please Go On* (the nearest thing here to a text adventure, with a word list where the keyboard would be). <!-- CHECK: status of Last Spur and Phosphor Deep in December 2026 before saying more than their names -->
+
+**Cards.** Open world, maze, conversation game. **Theory.** Part IV, and curiosity, the three loops and narrative in @sec-design-theory.
+
+## Strategy and management: thinking time
+
+The player's skill is in the choosing. The game waits for a move, or runs slowly enough that planning beats reflexes. This is Crawford's second class, and it is where the 2600's shelf is nearly empty.
+
+| Family | What the player does | The decision at its heart | On the 2600 | On other machines |
+|---|---|---|---|---|
+| Board and card games | Plays an existing tabletop game against the console or a friend | The tabletop game's own | *Video Chess*, *Video Checkers*, *Othello*, *Backgammon*, *Casino* | *Sargon* (Apple II), *Battle Chess* (DOS) |
+| Wargame and turn-based strategy | Moves units on a map in turns to beat an enemy | Where to commit strength | *Stellar Track* is the nearest | *Eastern Front (1941)* (Atari 8-bit), *Empire* (DOS) |
+| Real-time strategy (RTS) | Gathers, builds and commands many units while the clock runs | What to build next, and where to look | None. *Utopia*, an ancestor, was on the rival Intellivision | *Stonkers* (Spectrum), *Dune II* (DOS) |
+| 4X | Explores, expands, exploits and exterminates across a whole map, over hours | Grow now or defend now | None | *Reach for the Stars* (C64, Apple II), *Civilization* and *Master of Orion* (DOS) |
+| Management and tycoon | Keeps a business or a place running on a budget | What to spend this month | None from the period that I know of | *Lemonade Stand* (Apple II), *Football Manager* (Spectrum), *M.U.L.E.* (C64) |
+| City builder and god game | Shapes a place and watches its people respond | Where to put the next thing | None | *SimCity* (C64, DOS), *Populous* (DOS) |
+| Trading | Buys in one place and sells in another, across a risky map | What to carry, and which way to go | None from the period that I know of | *Taipan!* (Apple II), *Elite* (C64, Spectrum) |
+
+<!-- CHECK: that the term "4X" was coined by Alan Emrich in a 1993 preview of Master of Orion, and "real-time strategy" by Brett Sperry for Dune II; and Utopia's date (1981), designer (Don Daglow) and platform -->
+
+**The 2600's price.** These games need many things on screen at once, numbers the player can read, a pointer to choose with, and state that lasts. The 2600 is short of all four. Eight chess pieces on a row is eight shapes on one line where the TIA has two, and *Video Chess* needed a trick to draw them (@sec-what-board-games-know). An RTS wants dozens of units moving at once. A 4X wants a map that remembers every square.
+
+The price can be paid. The usual coins are a picture held in cartridge RAM, a bigger cartridge, a cursor, and turns in place of real time (@sec-the-retroverse-pattern). What comes out will feel like a board, and that is right for a game whose skill is in the choosing. It is wrong only when the brief wanted the feel of travel, which was *Collateral*'s trouble (@sec-collateral-to-long-haul).
+
+**RetroVerse.** *Collateral* and *Long Haul* (trading), *Keepers* (six management games), *Lot & Block* (a city builder). @sec-the-empty-shelf is their case file. <!-- CHECK: status of Keepers and Lot and Block in December 2026; both are early builds and neither has a case file in this book -->
+
+**Cards.** Management game. **Case file.** @sec-the-empty-shelf. **Theory.** All of @sec-game-theory-on-the-2600 and @sec-what-board-games-know. Feedback loops matter most here, because a lead in a management game tends to grow.
+
+## Puzzle, simulation and the rest
+
+| Family | What the player does | The decision at its heart | On the 2600 | On other machines |
+|---|---|---|---|---|
+| Puzzle | Solves a problem with fixed rules, with time to think | The order of moves | *Atari Video Cube*, *Q\*bert* (an action puzzle) | *Sokoban* and *Tetris* (DOS), *Boulder Dash* (C64) |
+| Puzzle-platformer | Uses jumps and moves to solve a room | Which character or tool goes where | *Montezuma's Revenge* leans this way | *Lode Runner* (Apple II), *The Lost Vikings* (DOS) |
+| Vehicle simulation | Operates a machine through its instruments | Which of several gauges needs you now | *Space Shuttle: A Journey into Space*, *Star Raiders*, *Starmaster*, *Robot Tank* | *Flight Simulator* (Apple II, DOS), *Elite* |
+| Toy or sandbox | Plays with a system that has no set goal | Whatever the player decides | *Surround*'s drawing mode, *Video Pinball* on a loose reading | *Little Computer People* (C64), *SimCity* |
+| Educational | Practises or meets an idea through play | The subject's own | *Basic Math*, *Basic Programming* | *The Oregon Trail* (Apple II), *Rocky's Boots* (Apple II) |
+| Party game | Plays in a room with friends, in short rounds, for the noise | Who to go after | *Warlords*, *Video Olympics*, *Combat* | *M.U.L.E.* (C64), *Bomberman* (later machines) |
+| Interactive story | Reads, chooses and lives with the choice | Which loss to accept | None from the period that I know of | *Choose Your Own Adventure* books, visual novels on later machines |
+
+**The 2600's price.** A puzzle is cheap if its state is small and its pieces sit on the playfield grid. A simulation is cheap in rules and dear in display, since gauges are numbers and pictures. A toy costs nothing extra and risks being put down after a minute, because nothing is at stake (@sec-design-theory).
+
+**RetroVerse.** *Still Life* and *Stella's Evolution* (puzzle and puzzle-platformer), *B3/S23* and *Agar* (toys built on Conway's Life), the Hands-on labs (educational), *Many Worlds* (an interactive story told in cards). <!-- CHECK: status of Agar and Many Worlds in December 2026 -->
+
+**Cards.** Single-screen puzzle, lab cartridge. **Theory.** Pattern-learning and the information gap in @sec-design-theory.
+
+## Words that are not genres
+
+Some words turn up in every conversation about games and do not name a kind of game. A model will accept any of them in a brief and guess at the rest.
+
+**Arcade.** A style inherited from coin-operated machines: short rounds, a score, rising speed, and an instant restart. Most of the action families above are arcade games in this sense.
+
+**Side-scroller, top-down, first-person, isometric.** Views. A side-scroller can be a shooter or a platformer.
+
+**Real-time, turn-based.** Pacing. Either can be laid on most families, and changing it changes the game. *Phosphor Deep* and *Wake Diver* are turn-based on a console that is nearly always real-time.
+
+**Open world, linear, level-based, endless.** Layouts. @sec-open-is-a-feeling sorts 2600 games along this line.
+
+**Conquest, survival, exploration, collection.** Goals. "Conquest" names what a wargame, an RTS and a 4X have in common.
+
+**Casual, hardcore, retro, indie, homebrew.** Words about audiences and makers.
+
+**Single-player, versus, co-operative.** Who is playing, and whether they share a result. This one matters to the theory more than any other, because it decides whether @sec-game-theory-on-the-2600 applies at all.
+
+## Is my game a new genre?
+
+Almost certainly not, and that is good news. A game that fits no row here usually fits two: a trader laid on an open world, a puzzle laid on a platformer. What is new in a good game is nearly always one rule inside an old family. @sec-the-empty-shelf asks the question of seven RetroVerse games and gets the same answer each time.
+
+The useful form of the question is whether the family is new to the machine. A blank in the 2600 column is an invitation with a price attached.
+
+## Choosing with the guide
+
+Find the family, then read across the row. If the 2600 column says "none", the hardware probably said no in 1982, and you should know the price before you spend it. That does not make the game a bad idea. Homebrew has put most kinds of game on the machine, and some of the best came from a family the original shelf lacked.
+
+Then turn the row into the first lines of a brief:
+
+```
+We are designing a [family] for the Atari 2600.
+The player [what the player does].
+The decision we want them to face, again and again: [ ]
+View: [ ]   Pacing: [real-time / turns]   Layout: [ ]
+Players: [one / two against each other / two together]
+The goal, in one sentence: [ ]
+
+Before any code, tell me what this family usually costs on a 2600:
+objects on one line, RAM that must last, text, and controls beyond
+one stick and one button. Name the nearest classic cartridge and say
+what it gave up to fit.
+```
+
+If the family has a card in @sec-genre-cards, start from the card's own brief starter in place of this one.

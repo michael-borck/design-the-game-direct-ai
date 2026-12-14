@@ -1,0 +1,39 @@
+# Plan: theory, genres, board games and tools
+
+Started 2026-12-14, after an audit of the first draft. The audit found that the book teaches its own method well and gives a thin overview of game theory and of genres. Michael's direction: add all of it. Use the RetroVerse games as examples where they help, keep other examples generic or well known, and do not let the book read as an advertisement.
+
+## What changes
+
+| # | Change | Where | State |
+|---|---|---|---|
+| 1 | Genre field guide: how genre names work, every main family, a 2600 cartridge and one from another old machine for each, and the 2600's price | New Appendix H | Drafted 2026-12-14 |
+| 2 | Glossary: game theory, design theory, genre words, the machine, the method | New Appendix I | Drafted 2026-12-14 |
+| 3 | Game theory gaps: Nash equilibrium named, counter cycles, cooperation and betrayal, feedback loops, risk and reward | Chapter 9 | Drafted 2026-12-14 |
+| 4 | Design theory gaps: interesting decisions, Caillois's four kinds of play | Chapter 10 | Drafted 2026-12-14 |
+| 5 | Board games: a medium with its own genres, what crosses over, what does not, paper prototypes | New chapter in Part III, "What Board Games Know" | Drafted 2026-12-14 |
+| 6 | Tools besides the model: assemblers, disassemblers, emulators, Python models, code gates, Cartographer, reading manuals and web pages | New chapter in Part II, "The Bench" | Drafted 2026-12-14 |
+| 7 | Cartographer is built (v0.1, 2026-12-13). Chapters 7, 8 and 27 said it was a spec | Chapters 7, 8, 27 | Done 2026-12-14 |
+| 8 | Four genre cards for the machine's native kinds: wave shooter, paddle game, platformer, racer | Appendix A | Drafted 2026-12-14 |
+| 9 | New rows in the diagnosis table | Appendix B | Done 2026-12-14 |
+| 10 | Case file for the strategy-class games: Keepers, Lot & Block, Dot & Dash, Phosphor Deep, with Long Haul, Last Spur and Wake Diver placed by family. It answers "is it a new genre?" | New chapter in Part V, "The Empty Shelf" (`26a-`) | Drafted 2026-12-14 |
+| 11 | Management game card | Appendix A (thirteen cards) | Drafted 2026-12-14 |
+
+## Still to do
+
+- [ ] Michael reads every new section and sends back what does not say what he means. All of it is a first draft.
+- [ ] Clear the new `<!-- CHECK -->` comments. The field guide's examples, years and credits were written from memory and none has been checked against a source.
+- [ ] Vet the four new genre cards. No RetroVerse game was started from any of them, and their cost tables are the thinnest part.
+- [ ] Decide whether the two new chapters keep their file names (`07a-`, `10a-`) or the chapter files are renumbered. Quarto numbers chapters by order, so the rendered book is already right.
+- [ ] Regenerate `rag-documents/` and `llm.txt`. Neither was touched.
+- [x] Status refresh, done 2026-12-14 for the four direct statements (chapter 9, two cards, chapter 20) after Michael confirmed Last Spur and Long Haul. Repeat when Long Haul is finished. Original note: The games have moved since the first draft. Chapter 9 and two genre cards still call Last Spur "a spec"; its README of 2026-12-13 reports a 64K cartridge playable from start to finish. Chapter 20 has Long Haul at M2; its README has M0 to M4 built on 64K. Wake Diver is at version 1.0. Michael to confirm each, then one pass through the book.
+- [ ] "The Empty Shelf" has no playtest results in it, because there are none yet. Its "What the theory said was wrong" section is predictions. When Keepers playtests come in, replace each prediction with what players did, and add what changed as a result. Keepers is close to stable and waiting on playtesters (Michael, 2026-12-14).
+- [ ] A roguelike or turn-based crawl card, from Phosphor Deep and Wake Diver. Not drafted: it needs their decision logs read properly.
+- [ ] Michael's fact-check of the CHECK comments, over the next weeks. Appendix H first, since it has the most unverified names and dates.
+- [x] Preface: one sentence pointing to the field guide and glossary. Added 2026-12-14.
+- [ ] Line edit the new text against `../STYLE.md`.
+
+## Decisions made while drafting
+
+- Other machines (Commodore 64, Apple II, ZX Spectrum, DOS) appear only in Appendix H and in passing in the board-game chapter. The body of the book stays on the 2600, as the README's decision of 2026-12-06 says.
+- "Board game" stays as the name of *Collateral*'s fault, but the new chapter says what the fault was: a good board game judged as an open world.
+- RetroVerse games are named in the field guide in one plain column, with no description. A row with no RetroVerse game says so.

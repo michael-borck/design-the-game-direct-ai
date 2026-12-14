@@ -8,6 +8,8 @@ You can now describe an Atari 2600 game in plain words and get back a ROM that r
 
 Getting a game to run is no longer the hard part. What is hard now is judgment. You have to know what to ask for, notice what is wrong when you play, and say what to change. Game theory and design theory give you the words for that. "It feels aimless" is a vibe. "No region looks different and no dead end pays off" is a problem a model can fix.
 
+If the words are new to you, @sec-glossary has them all in one place, and @sec-genre-field-guide names the kinds of game and what each costs on this machine.
+
 So this book puts theory to work. Each idea is tied to a step in making a game: writing the brief, directing the model, checking its work, and playing and diagnosing what you get. It spends most of its time on one question: how do you make a world feel open on a machine with 128 bytes of RAM?
 
 ## Vibe coding, without the surrender

@@ -6,7 +6,7 @@
 
 Game theory is the study of that question. It looks at decisions where what you get depends on what someone else chooses, and asks what a sensible player should do. The full subject has plenty of hard maths. The parts a 2600 designer needs fit in a few small tables, and the console's own cartridges show each one clearly.
 
-This chapter covers four ideas: duels where one player's gain is the other's loss, games where some information is hidden, games with more than two players, and games where the player's opponent is the world itself. Design theory, which asks why a game feels good to play, is the next chapter (@sec-design-theory). The two are kept apart on purpose. Game theory tells you whether a choice is a real choice. Design theory tells you whether the player enjoys making it.
+This chapter covers six ideas: duels where one player's gain is the other's loss, games where some information is hidden, games with more than two players, games where both players can win or both can lose, rules that make a lead grow or shrink, and games where the player's opponent is the world itself. @sec-glossary has every term in one place. Design theory, which asks why a game feels good to play, is the next chapter (@sec-design-theory). The two are kept apart on purpose. Game theory tells you whether a choice is a real choice. Design theory tells you whether the player enjoys making it.
 
 ## Duels: one player's gain is the other's loss
 
@@ -23,9 +23,9 @@ Game theory writes a duel as a **payoff table**. One player's options run down t
 | **Shooter fires straight** | Miss | Hit |
 | **Shooter banks off a wall** | Hit | Miss |
 
-Look for a cell where both players are content to stay put, so that neither would change their move if they could see the other's. There is none. If the shooter always fires straight, the target learns to guard the line. If the target always guards the line, the shooter learns to bank. Whoever becomes predictable loses.
+Look for a cell where both players are content to stay put, so that neither would change their move if they could see the other's. Game theorists call such a cell a **Nash equilibrium**, after the mathematician John Nash: a set of choices where nobody gains by changing theirs alone. <!-- CHECK: Nash's papers of 1950 and 1951, for a citation --> It is where sensible play settles. This table has no such cell. If the shooter always fires straight, the target learns to guard the line. If the target always guards the line, the shooter learns to bank. Whoever becomes predictable loses.
 
-The answer theory gives is a **mixed strategy**: choose among your options unpredictably, in the right proportions. Here the proportions are even, because the table is even. Change one number and they shift. Suppose a bank shot only lands six times in ten, even when the target guards the wrong thing. Work the table through and the target should guard the straight line about five times in eight. The shooter, knowing that, should bank about five times in eight as well, even though banking is the harder shot. Making an option harder changed the mix without removing the option.
+The answer theory gives is a **mixed strategy**: choose among your options unpredictably, in the right proportions. Nash's result was that every game of this kind has an equilibrium once mixing is allowed, so the duel does settle, on a pair of habits and not on a pair of moves. Here the proportions are even, because the table is even. Change one number and they shift. Suppose a bank shot only lands six times in ten, even when the target guards the wrong thing. Work the table through and the target should guard the straight line about five times in eight. The shooter, knowing that, should bank about five times in eight as well, even though banking is the harder shot. Making an option harder changed the mix without removing the option.
 
 You do not need to do this arithmetic yourself. A duel stays interesting as long as no row of its table wins in every column. *Combat*'s 27 variations are, in these terms, 27 different tables. Guided missiles let a shooter steer a shell after firing, which widens the target's set of bad cells. Billiard Hit, where a shell must bounce before it can score, deletes the "fire straight" row altogether. The console's difficulty switches change the table again, handicapping one player so that two people of different skill can still have a close game. <!-- CHECK: what each difficulty switch does in Combat's tank and plane games (the source says shorter range or slower flight for the player on A); the disassembly confirms the switch is read but not the exact effect in each mode. -->
 
@@ -42,13 +42,37 @@ RetroVerse met this in *Undercut*, one of the Deep Six games. After a second pla
 
 Before the change, the top row won outright. The stamina bar gave the detour something the straight dig could not get, and the model checked it. Its careful digger, allowed to go up to three columns aside for a gem, broke through on its own stamina. The same digger taking no gems ran dry. That test is the dominant-strategy check written as code. Ask for it whenever you add a cost.
 
+### Counters that chase each other
+
+A table with no dominant row can still be dull if the players have only two options. The sturdiest shape has three, arranged so that each beats one and loses to another. Rock, paper, scissors is the pattern, and theorists call it a cycle of counters.
+
+| | Other player shoots | Other player shields | Other player rushes |
+|---|---|---|---|
+| **Shoot** | Even | Lose: the shot is wasted | Win: the rusher is hit on the way in |
+| **Shield** | Win | Even | Lose: a shield does nothing at close range |
+| **Rush** | Lose | Win | Even |
+
+No row is best, and none is useless. What a player should do depends on what the other player has been doing, so each of them starts to watch the other's habits. Designers of fighting games call that skill reading the opponent, and build whole games on it. <!-- CHECK: David Sirlin's use of "yomi" for this, if the term is to be named -->
+
+A cycle does not need three buttons. On a 2600 the three options are usually three things one stick and one button can do: fire, hold a guard, close the distance. The cycle also does not need to be even. If shooting wins big and loses small, players will shoot more often and the other two options become the counters to shooting. Uneven cycles are usually better, because they give the duel a default move and a reason to leave it.
+
+To ask a model for one:
+
+```
+The duel in docs/brief.md has two options and no dominant one, but it
+still feels thin. Propose a third option that beats one of the two
+and loses to the other, using only the stick and the button. Write
+the three-by-three table. Then say what each option costs the player
+who chooses it and is wrong.
+```
+
 ### Commitment and the six-shooter
 
 David Crane's *Outlaw* (1978) adds time to the duel. Two gunfighters face each other across a screen of cacti, stagecoaches or walls. In the Six-Shooter games, each gun holds six bullets, and the bullets left are drawn on screen. A gun reloads only when both guns are empty and no shot is still in the air. Manuel Polik's reverse-engineered source shows the rule in a few lines.
 
 That rule turns each shot into a commitment. A player who empties the gun early has handed the next few seconds to the other player, who can walk up and choose the moment. Because the bullet counts are on screen, both players know who holds the advantage. Game theorists call this a **sequential** game: moves happen in order, and a sensible player looks ahead to what each move allows the other to do next. Six bullets and a shared reload make a duel where patience is a skill.
 
-*Last Spur*, a RetroVerse Western still at the spec stage, plans its showdown in this family. "Draw before the opponent twitches and you lose honour (or draw early against a bluff); wait too long and you take lead." That is a timing duel with a tell. The next section is about tells.
+*Last Spur*, a RetroVerse Western, has its showdown in this family. Its spec set the terms: "Draw before the opponent twitches and you lose honour (or draw early against a bluff); wait too long and you take lead." That is a timing duel with a tell. The next section is about tells.
 
 ### Asking the model
 
@@ -138,6 +162,65 @@ of contention. If one habit wins far more often than the rest, say so.
 
 That last count measures kingmaking. It cannot say whether your players will enjoy it, only how often it happens.
 
+## When both can win: co-operation and betrayal
+
+Every duel so far has been zero-sum. Many games for two are not. In a **non-zero-sum** game the results do not add up to a fixed total, so both players can come out ahead, or both behind.
+
+Two-player arcade games found this early. In *Joust*, two riders share a screen of enemies. They can clear a wave together, and each can also unseat the other for points. *Wizard of Wor* does the same in a maze: two players against the monsters, with shots that hurt each other. <!-- CHECK: that the 2600 versions of Joust and Wizard of Wor keep two players on screen at once and let them hurt each other, and what each scores for it --> Each player faces the same table.
+
+| | The other helps | The other betrays |
+|---|---|---|
+| **You help** | Both last longer and both score well | You lose a life and score nothing. They score |
+| **You betray** | You score most of all. They lose a life | Both score a little and both lose lives |
+
+This is the **prisoner's dilemma**, the best-known table in game theory. Read it one row at a time. If the other player helps, you score more by betraying. If the other player betrays, you still do better by betraying, because a little is more than nothing. Betrayal is the dominant strategy for each player, and when both follow it both do worse than if they had helped. The table's equilibrium is its worst shared cell.
+
+Living rooms do not usually end up there, because the game is played more than once. The two players will face the next wave together, and the one after. In a **repeated game**, a betrayal can be answered, and that changes the sum. Robert Axelrod's computer tournaments in the early 1980s found that a very simple habit did well: help first, then do whatever the other player did last time. <!-- CHECK: Axelrod, The Evolution of Cooperation, 1984, and the description of tit for tat --> Two people on a couch find the same habit in about three rounds, with more shouting.
+
+The designer decides how sharp the dilemma is, with three numbers.
+
+The first is what betrayal pays. If unseating your partner is worth more than an enemy, the game is a duel wearing a disguise. If it is worth nothing, betrayal is only spite.
+
+The second is what the pair shares. A shared pool of lives makes every betrayal cost the betrayer too. Separate lives and separate scores make the players rivals who happen to have the same enemies.
+
+The third is whether harm can be an accident. Shots that hit a partner by mistake produce apologies, grudges and revenge, which is to say a story. A model will not suggest this. It reads friendly fire as a bug.
+
+One-player games carry the same table when a faction can be helped or crossed. *Long Haul*'s two powers were this chapter's example of a coalition. They are also a repeated game. The power you cheated will remember.
+
+```
+Two players share the screen against the console. In the model, give
+each computer player one habit: always help, always betray, or help
+first and then copy what the other did last wave. Play every pair of
+habits 1,000 times over ten waves.
+
+Report each habit's average score and how many waves each pair
+survives. I want helping to win over ten waves and betraying to be
+tempting in any one. If betraying wins overall, tell me which number
+makes it so: the points for it, or the lives it costs.
+```
+
+## Leads that grow and leads that shrink
+
+Some rules feed the score back into the game. Marc LeBlanc, one of the authors of MDA (@sec-design-theory), borrowed the engineer's name for them: **feedback loops**. <!-- CHECK: LeBlanc's talk on feedback systems and the dramatic structure of competition, usually dated to the 1999 Game Developers Conference -->
+
+**Positive feedback** gives the player who is ahead more of what put them ahead. Monopoly is the household example: rent buys houses and houses raise the rent. A game like this ends quickly once someone leads. The trouble is the time between the moment the result is known and the moment the game admits it. Board-game players call the pattern a runaway leader.
+
+**Negative feedback** holds the leader back or helps whoever is behind. The racing game that lets trailing cars go a little faster is the usual example, and players call it rubber-banding. It keeps a game close, and if it is too strong the first half of the game stops mattering.
+
+The 2600's hits use both without naming them. An extra life at a score threshold is positive feedback: good players get more chances to be good. Enemies that speed up as the player scores are negative feedback, and they are how a single-player game keeps a rising curve (@sec-design-theory). *Warlords* has negative feedback that no line of code supplies, because the other three players aim at whoever is winning. *Combat* has neither. A hit moves the score and changes nothing else, so a tank that is five points down plays the same game as a tank that is five up. That evenness is part of why two people can play it for an hour.
+
+The useful question is where the lead comes from late in the game. If the player ahead at halfway nearly always wins, the second half is a formality and the game is too long or its positive feedback too strong. If being ahead at halfway predicts nothing, the first half was a warm-up. Somewhere between is a game where an early lead is worth having and can still be lost.
+
+Management and trading games need this question most, because money makes money. A trader with a full hold can buy a bigger ship, and a park that is doing well can afford the ride that brings more visitors. Such a game needs a cost that grows with success, such as upkeep, tax or wear, or it is decided in its first ten minutes.
+
+```
+In the model, record who is ahead at the halfway point of each game
+and who wins. Play 2,000 games between two equal computer players.
+Report how often the halfway leader wins. Then list every rule that
+gives the leader an advantage and every rule that helps the player
+behind, with the size of each. Do not change any of them yet.
+```
+
 ## Playing against the world: River Raid's fuel
 
 Most 2600 games are played alone. With no second player, strictly speaking there is no game theory, because nobody else is choosing. What remains is **decision theory**: one decision-maker, a world that is uncertain or hard to read, and choices that trade one good thing against another. Theorists sometimes call the other side "Nature", an opponent with no plan.
@@ -149,9 +232,11 @@ Carol Shaw's *River Raid* (Activision, 1982) is the clearest case on the console
 | **Shoot the depot** | Points, at little risk | Points now, and a bet that another depot comes in time |
 | **Fly over it** | Fuel you did not need, and no points | Safety |
 
-Neither row wins in both columns, so the depot is a real choice. What decides it is risk: how likely is the next depot to come before the gauge runs out? A player who shoots depots on a low gauge is taking a gamble, and the game makes the gamble harder as it goes, because depots grow scarcer further up the river. <!-- CHECK: that depots grow scarcer with distance, and the points a depot is worth (often given as 80). -->
+Neither row wins in both columns, so the depot is a real choice. Designers call this shape **risk and reward**: a safe option that pays little beside a dangerous one that pays more. What decides it is risk: how likely is the next depot to come before the gauge runs out? A player who shoots depots on a low gauge is taking a gamble, and the game makes the gamble harder as it goes, because depots grow scarcer further up the river. <!-- CHECK: that depots grow scarcer with distance, and the points a depot is worth (often given as 80). -->
 
 There is a second layer. The river is the same every game, because it comes from a fixed seed rather than a stored map. <!-- CHECK: confirm the river repeats exactly from game to game. --> A new player faces risk, because they do not know where the next depot is. An experienced player has learned the river and faces a plan. They know, and the only question is whether they can fly it. It helps to keep two kinds of not knowing apart: chance that no amount of play removes, and gaps that memory fills. *River Raid*'s depots are the second kind. The game is a gamble for a beginner and a plan for an expert, which is one reason people keep playing it. *Pitfall!*'s tunnels, where one screen underground covers three above (@sec-pillars-and-gates), work the same way.
+
+The arithmetic under a gamble is **expected value**: what it pays on average over many tries. A depot worth 80 points that ends one run in ten is a good bet early, when a run is worth little, and a poor one late, when it would end a long flight. Players do not work this out. They feel it, and a game is tuned well when the feeling and the arithmetic disagree only a little. If the risky option has the higher expected value every time, it is a dominant strategy with some bad luck attached, and good players will always take it.
 
 When you build a resource like this, the model can test it by playing simple habits against each other.
 
@@ -184,4 +269,10 @@ Most of the limits come from the theory itself. Game theory assumes sensible pla
 | "The tell gives it away every time." | A signal that never bluffs, so there is nothing to read | Make the bluff rate one constant. Test four rates with two computer habits and pick the one where neither wins outright. |
 | "I'm sure the computer cheats." | Hidden information against a machine with no visible fairness | Make the computer use the player's own rules and code, and say so on screen or in the manual. |
 | "Everyone piles on the leader, then it's random." | Coalitions against the leader, then kingmaking | Remove players as they lose, shorten the game, or score each castle broken. Count kingmaker endings in the model. |
+| "We're meant to be a team and we just shoot each other." | A prisoner's dilemma where betrayal pays too well | Lower the points for hitting a partner, or make the pair share lives. Test three habits over ten waves and check that helping wins. |
+| "Playing together is no different from taking turns." | A shared screen with nothing to share or contest | Give the pair one thing in common, such as lives or a timer, and one thing each wants for themselves. |
+| "Whoever gets ahead early has won." | Positive feedback with no brake; a runaway leader | Count how often the halfway leader wins. Add a cost that grows with the lead, or shorten the game. |
+| "Nothing I did in the first half mattered." | Negative feedback too strong | List every rule that helps the player behind, and halve the strongest. |
+| "We each found our one move and stuck to it." | Two options and no cycle of counters | Add a third option that beats one and loses to the other, on the same stick and button. |
+| "The risky way is always worth it." | The gamble has the higher expected value every time | Work out what each option pays on average, early and late. Raise the price of failing until they cross. |
 | "I never have to think about fuel." | A resource with no risk: one choice is always safe and free | Run pilots who always take the risky option and who never do. If they last as long, make the resource scarcer with distance. |

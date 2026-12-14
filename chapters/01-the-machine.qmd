@@ -88,7 +88,7 @@ Put these facts together and the 2600's genres follow. @sec-why-the-hits-hit sho
 
 **Up and down is cheap, and sideways is dear.** The playfield is drawn a row at a time from a table. To scroll the world vertically, the kernel starts reading the table a row later, which costs almost nothing. To scroll it sideways, every row's 20 bits have to be shifted through three registers that do not even store their bits in the same direction, and the world then moves a whole block at a time, four dots in one jump. So *River Raid* runs up the screen, and *Adventure* and *Pitfall!* cut from one room to the next where a later console would scroll. A room that flips costs one new table. Smooth sideways scrolling is possible, but it is one of the harder things to ask a kernel for.
 
-Homebrew developers have put most kinds of game on the 2600. Each genre has a price on this machine, and a designer who knows the price can choose where to spend.
+Homebrew developers have put most kinds of game on the 2600. Each genre has a price on this machine, and a designer who knows the price can choose where to spend. @sec-genre-field-guide lists the main families of game with the price of each.
 
 ## One stick, one button, five switches
 

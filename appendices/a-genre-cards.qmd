@@ -4,7 +4,7 @@
 
 Keep a card beside you while you write a brief. The card says what the genre must do, not how to code it. Tick a box only when you can point at the screen that proves it. Each card ends with a brief starter to paste into your first conversation with the model. The diagnosis table (@sec-diagnosis-table) collects each card's problems.
 
-There are eight cards: open world, arena duel, endless runner, maze, single-screen puzzle, conversation game, lab cartridge and 4K series. The open-world card is the oldest. The other seven collect what the chapters and case files already say, and no game has yet been started from one. Where the book has no classic or no RetroVerse game of a kind, the card says so.
+There are thirteen cards: open world, arena duel, endless runner, maze, single-screen puzzle, conversation game, lab cartridge, 4K series, wave shooter, paddle game, platformer, racer and management game. The open-world card is the oldest. The next seven collect what the chapters and case files already say. The next four cover kinds of game the 2600 is best at and RetroVerse has not built, so they lean on the classics and are the least tested. The management card comes from games that are still early builds. No game has yet been started from any card but the first. For a kind of game with no card, start from @sec-genre-field-guide. Where the book has no classic or no RetroVerse game of a kind, the card says so.
 
 ## Open world
 
@@ -113,7 +113,7 @@ See @sec-open-is-a-feeling to @sec-the-retroverse-pattern for the reasoning behi
 
 **Classics.** *Combat* (27 variations on one symmetric arena, in the box with the console), *Outlaw* (six bullets drawn on screen and a shared reload), *Warlords* (four castles, one winner).
 
-**RetroVerse.** *B3/S23*'s Red v Blue and *Still Life*'s duel. Neither is proven. Red v Blue has been tried only by me and never as a contest between two people. *Still Life*'s duel was tested with a computer player that topped out in about 30 pieces whatever it did, and its plan asks for people next. *Last Spur*'s showdown is still at the spec stage.
+**RetroVerse.** *B3/S23*'s Red v Blue and *Still Life*'s duel. Neither is proven. Red v Blue has been tried only by me and never as a contest between two people. *Still Life*'s duel was tested with a computer player that topped out in about 30 pieces whatever it did, and its plan asks for people next. *Last Spur*'s showdown is built and plays in its 64K cartridge, and no two people have yet sat down to it. <!-- CHECK: Last Spur's showdown is against the console; reword if it has no two-player form -->
 
 **Minimum tier.** 2K can do it (*Combat*). The two RetroVerse duels sit on 16K and 32K cartridges.
 
@@ -210,7 +210,7 @@ See @sec-game-theory-on-the-2600 for the reasoning behind each line, @sec-why-th
 
 **Classics.** *River Raid* (fuel, and a river made from a fixed seed), *Enduro* (a quota of cars each day, and a road that passes through dusk, night, snow and fog), *Entombed* (an endless maze from a small rule table).
 
-**RetroVerse.** *Rail Ghost*, a mine cart on three rails by lamplight. It can be ridden to daylight but is unfinished: the ghost, the title card, the ending and most of the sound are still to come, and its latest build has not been played by its author. Like every Deep Six cart it has a last screen, so it is a long line and does not loop. *Last Spur*'s Ride follows *Enduro* and is still a spec.
+**RetroVerse.** *Rail Ghost*, a mine cart on three rails by lamplight. It can be ridden to daylight but is unfinished: the ghost, the title card, the ending and most of the sound are still to come, and its latest build has not been played by its author. Like every Deep Six cart it has a last screen, so it is a long line and does not loop. *Last Spur*'s Ride follows *Enduro* and is built into its 64K cartridge.
 
 **Minimum tier.** A plain 4K cartridge can do it (*Rail Ghost*), as long as the road is never stored.
 
@@ -812,3 +812,443 @@ if it does not fit. Record what we settle in docs/decisions.md.
 | Any spec's estimate | 1.8 to 2.0 times the figure, in every game built so far |
 
 See @sec-deep-six for the reasoning behind each line, @sec-checking-the-work for the gates and @sec-a-world-at-every-size for what 4K affords.
+
+## Wave shooter
+
+<!-- CHECK: drafted 2026-12-14 from chapters 1, 10 and 11 and from memory. No RetroVerse game was started from this card. Vet first: the cost table (copies of a sprite, bands), the cartridge sizes, and the claim about Space Invaders' speed-up. -->
+
+**The test.** The player always has more targets than shots, so every shot is a choice of which threat to remove. The wave gets harder as it gets closer to being won. If any target is as good as any other, the game is a test of aim and nothing more.
+
+**Classics.** *Space Invaders* (the invaders speed up as they thin out, and shields wear away), *Demon Attack* (each wave attacks in a new way), *Megamania* (patterns to learn, and an energy bar for a clock).
+
+**RetroVerse.** None. The book has no wave shooter of its own.
+
+**Minimum tier.** 4K can do it, and has done since 1980.
+
+### Checklist
+
+**Targets**
+
+- [ ] Enemies sit in bands across the screen, and no band needs more than two different shapes.
+- [ ] Targets differ in threat, so the player has a reason to pick one.
+- [ ] Something the player wants to keep, such as a shield or a city, is also in the line of fire.
+
+**The shot**
+
+- [ ] The player has one shot in the air at a time, or a counted few. A miss costs time.
+- [ ] Every enemy shot is on screen long enough to be dodged.
+
+**The curve**
+
+- [ ] The wave speeds up as it empties.
+- [ ] Each new wave changes one thing: speed, pattern or count.
+- [ ] A table of those values by wave is in a file.
+
+**Feel**
+
+- [ ] The player's ship never flickers.
+- [ ] Playing again takes one press and under a second.
+- [ ] The score is on screen during play.
+
+### Traps
+
+| Trap | What the player feels | Fix |
+|---|---|---|
+| Every target the same | "I just hold fire and sweep." | Give one kind of target a reason to go first: it shoots, it dives, or it is worth more. |
+| Shots with no cost | "Missing doesn't matter." | One shot in the air at a time. |
+| A flat curve | "Wave 9 is wave 1 again." | Speed the wave up as it thins, and change one variable each wave. |
+| Too many shapes on a line | "Half the enemies are blinking." | Keep each band to copies of one shape. Flicker only what matters least. |
+| Nothing to protect | "I only ever look at my own ship." | Put a shield or a base in the line of fire, and let it wear away. |
+
+### Brief starter
+
+```
+We are designing a wave shooter for the Atari 2600.
+
+Cartridge: [4K / larger, with the reason], pure 6507, 128 bytes of
+RAM. Two sprites, two missiles, a ball, a playfield. One joystick,
+one button.
+
+Where the player moves: [along the bottom / along one side]
+What comes at them, band by band: [ ]
+Why one target matters more than another: [ ]
+Shots in the air at once: [one]
+What the player protects besides the ship: [ ]
+What changes from wave to wave: [one variable at a time]
+How a game ends: [last ship / the line is crossed]
+
+Before any code, list every object and the screen lines it can
+occupy, and mark any line that would need more than two different
+shapes. Then give me the table of values by wave. Record what we
+settle in docs/decisions.md.
+```
+
+### 2600 cost
+
+| Feature | Cost |
+|---|---|
+| A row of like enemies | Close to nothing. One sprite can be drawn as two or three copies across a line |
+| A different enemy in each band | A new shape and position for the sprite between bands, and a line or two of blank between them |
+| The player's shot and the enemy's | The two missiles, already there |
+| Shields that wear away | Playfield bits cleared on a hit |
+| A wave that speeds up | A counter of enemies left, used as the delay between steps |
+| Enemies that leave their band | Flicker, or a harder kernel |
+
+See @sec-the-machine for bands and flicker, and @sec-design-theory and @sec-why-the-hits-hit for the curve.
+
+## Paddle game
+
+<!-- CHECK: drafted 2026-12-14 from chapters 9 to 11 and from memory. No RetroVerse game was started from this card. Vet first: how paddles are read and what it costs the kernel, the cartridge sizes, and the Breakout playfield note. -->
+
+**The test.** The paddle gives the player a position, exact and immediate, and the game turns that into a question of angle. A hit should send the ball somewhere the player chose. If the ball comes back the same way whatever the player does, the paddle is only a wall.
+
+**Classics.** *Video Olympics* (Pong in fifty variations), *Breakout* (the wall as both score and obstacle), *Kaboom!* (one verb, catch, at rising speed), *Warlords* (four players and a ball that can be caught and thrown).
+
+**RetroVerse.** None. The book has no paddle game of its own.
+
+**Minimum tier.** 2K was enough for the first ones.
+
+### Checklist
+
+**Control**
+
+- [ ] The game is played with paddles. A joystick version, if there is one, is a second mode and says so.
+- [ ] The bat moves as far as the hand does, with no lag the player can feel.
+
+**The ball**
+
+- [ ] Where the ball strikes the bat decides the angle it leaves at.
+- [ ] The ball speeds up within a rally, by hits or by time.
+- [ ] No angle makes the ball bounce for ever between two walls.
+
+**The target**
+
+- [ ] There is something to aim for beyond keeping the ball in play.
+- [ ] Hitting it changes the playing area.
+
+**People**
+
+- [ ] Two can play at once, and four if the design allows.
+- [ ] A difficulty switch changes the bat's size for one player.
+
+**Feel**
+
+- [ ] A serve follows a point within a second.
+- [ ] Each kind of bounce has its own sound.
+
+### Traps
+
+| Trap | What the player feels | Fix |
+|---|---|---|
+| A bat that is only a wall | "It doesn't matter where I hit it." | Divide the bat into zones, each with its own angle. |
+| A ball that never changes | "The rally could go on all day." | Speed the ball up with each hit, or narrow the bat. |
+| A stuck ball | "It's bouncing between the same two spots." | Never allow a flat angle. Nudge the angle after a set number of bounces. |
+| A paddle game on a joystick | "I can't get there in time." | Design for the paddle. Offer the joystick as a slower mode with its own speeds. |
+| Nothing to aim at | "I'm just keeping it going." | Add a wall, a target or a rival's castle. |
+
+### Brief starter
+
+```
+We are designing a paddle game for the Atari 2600.
+
+Cartridge: [2K / 4K], pure 6507, 128 bytes of RAM. Two sprites, two
+missiles, a ball, a playfield. Paddle controllers, [one to four]
+players, one button each.
+
+What the bat does: [returns / catches / deflects]
+How the strike point sets the angle: [zones across the bat]
+What the ball is aimed at: [ ]
+What makes a rally harder as it goes on: [ ]
+Players at once: [ ]
+What the difficulty switches change: [bat size]
+Variations on SELECT, each changing one rule: [ ]
+
+Before any code, say how the paddles will be read during the frame
+and what that costs the kernel on each line. Then give me the table
+of angles by strike zone and the ball's speed by hit count. Record
+what we settle in docs/decisions.md.
+```
+
+### 2600 cost
+
+| Feature | Cost |
+|---|---|
+| Reading a paddle | A check on every line of the picture, because position is read by timing how long an input takes to charge |
+| The ball | Its own object in the TIA, already there |
+| A wall of bricks | Playfield bits. A wall whose two halves differ needs the playfield rewritten in the middle of each line |
+| Bounces | The hardware's collision latches, free and exact |
+| Four players | Both ports, two paddles each |
+| Angles | A small table indexed by where the ball struck the bat |
+
+See @sec-game-theory-on-the-2600 for *Warlords* and play between people, and @sec-why-the-hits-hit for one verb at rising speed.
+
+## Platformer
+
+<!-- CHECK: drafted 2026-12-14 from chapters 1, 11, 13 and 15 and from memory. RetroVerse's Stella's Evolution is a puzzle-platformer and Piton a climbing game; neither was started from this card. Vet first: the jump items, the cost table, and the H.E.R.O. and Montezuma's Revenge descriptions. -->
+
+**The test.** The jump is a commitment. The player decides, leaves the ground, and lives with it. A platformer works when the player can see what a jump will ask before making it, and the world gives a reason to risk the harder one.
+
+**Classics.** *Pitfall!* (a fixed jump, 255 screens from a rule, and a tunnel that trades safety for distance), *Donkey Kong* (one screen, one climb), *H.E.R.O.* (a flying pack on a power meter, down through a mine), *Montezuma's Revenge* (rooms, keys and doors).
+
+**RetroVerse.** *Stella's Evolution*, four puzzle-platformers where the jump serves a puzzle (@sec-stellas-evolution). *Piton* in *The Deep Six* crosses its chambers on a rope with no jump at all (@sec-deep-six).
+
+**Minimum tier.** 4K (*Pitfall!*), as long as the world flips from screen to screen and is made by a rule.
+
+### Checklist
+
+**The jump**
+
+- [ ] The jump has one height and one length, or a small set the player can learn.
+- [ ] A press a few frames early or late still counts.
+- [ ] The player can see where a jump will land before making it.
+
+**The world**
+
+- [ ] Screens flip. Nothing scrolls sideways unless the brief has priced it.
+- [ ] Each hazard appears once, alone, before it is combined with another.
+- [ ] Every hazard has a rhythm the player can read by watching.
+- [ ] There is a second route, such as a tunnel or a ladder, that trades one cost for another.
+
+**Pressure**
+
+- [ ] A clock, a meter or a count of lives gives the player a reason not to wait for the perfect moment.
+
+**Feel**
+
+- [ ] The shape the player sees is the shape that takes the hit.
+- [ ] The player never flickers.
+- [ ] A death puts the player back in under two seconds, near where they fell.
+
+### Traps
+
+| Trap | What the player feels | Fix |
+|---|---|---|
+| A blind jump | "I couldn't see where I'd land." | Show the landing before the jump, or flip the screen earlier. |
+| Unfair contact | "It wasn't touching me." | Make the shape seen the shape hit. E.T.'s pits are the warning. |
+| A stiff press | "I pressed jump and nothing happened." | Accept a press a few frames either side of the edge. |
+| One route | "There was only one way to go." | Add a lower or upper route with its own risk. |
+| Hazards with no rhythm | "It's random whether I make it." | Give each hazard a cycle the player can count. |
+| Sideways scrolling asked for | "The world jerks along in blocks." | Flip screens, or price smooth scrolling before promising it. |
+
+### Brief starter
+
+```
+We are designing a platformer for the Atari 2600.
+
+Cartridge: [4K / larger, with the reason], pure 6507, 128 bytes of
+RAM. Two sprites, two missiles, a ball, a playfield whose right half
+copies or mirrors the left. One joystick, one button. Screens flip.
+
+The verbs: [run, jump, plus at most one]
+The jump, in numbers: [height and length in dots, frames in the air]
+Hazards, in the order the opening teaches them: [ ]
+The second route and what it trades: [ ]
+What makes the player hurry: [clock / meter / lives]
+How the world is made: [a rule and a seed / rooms built by hand]
+The goal, in one sentence: [ ]
+
+Before any code, list every object and the screen lines it can
+occupy, and say which bands hold the player and which hold hazards.
+Then write the jump as a table of heights by frame. Record what we
+settle in docs/decisions.md.
+```
+
+### 2600 cost
+
+| Feature | Cost |
+|---|---|
+| A jump arc | A short table of heights, one byte a frame |
+| Floors, ladders and pits | Playfield, on a grid four dots wide |
+| A hazard in its own band | The second sprite, reused down the screen |
+| A swinging rope or a beam | A missile or the ball, moved a little on each line |
+| A screen made by a rule | A few bytes of generator code, and nothing stored |
+| A room built by hand | A playfield table and a list of objects |
+| Smooth sideways scrolling | One of the harder things to ask a kernel for |
+
+See @sec-the-machine for scrolling, @sec-illusion-toolkit for *Pitfall!*'s world, and @sec-why-the-misses-missed for contact that feels unfair.
+
+## Racer
+
+<!-- CHECK: drafted 2026-12-14 from chapters 11 and 13 and from memory. Last Spur's Ride follows Enduro; no RetroVerse racing game was started from this card. Vet first: how each classic draws its road, Indy 500's controller, and the whole cost table. -->
+
+**The test.** Speed is the player's choice and has a price. A racer works when going faster makes the road harder to read, so that the player is always deciding how much they can handle. If top speed is safe, the game is steering practice.
+
+**Classics.** *Indy 500* (a track seen from above, two players, its own driving controller), *Night Driver* (a road made of posts in the dark), *Enduro* (a quota of cars each day, through dusk, night, snow and fog), *Pole Position* (a circuit against a clock).
+
+**RetroVerse.** None as a game in itself. *Last Spur*'s Ride follows *Enduro*.
+
+**Minimum tier.** 2K held the first ones, and 4K holds *Enduro*.
+
+### Checklist
+
+**Speed**
+
+- [ ] The player sets the speed, and it is shown in the world as well as on a dial.
+- [ ] More speed gives less time to read what is coming.
+- [ ] A crash costs time and not the whole race.
+
+**The road**
+
+- [ ] The road comes from a rule or a short table.
+- [ ] What is coming can be seen a moment before it arrives.
+- [ ] Conditions change over a run: light, weather or traffic.
+
+**The goal**
+
+- [ ] A quota, a clock or a rival tells the player how they are doing during the run.
+- [ ] The end of a run is clear, and playing again takes one press.
+
+**People**
+
+- [ ] If two can race, both are on screen at once.
+
+**Feel**
+
+- [ ] Steering has a little weight: it builds and eases off.
+- [ ] The engine's pitch follows the speed.
+
+### Traps
+
+| Trap | What the player feels | Fix |
+|---|---|---|
+| Flat out is safe | "I never lift off." | Make hazards arrive faster than they can be read at top speed. |
+| A crash that ends everything | "One mistake and I start again." | Cost the player seconds and speed. Let them carry on. |
+| No sense of speed | "The number goes up and nothing feels faster." | Move the roadside and raise the engine note with the speed. |
+| Nothing to measure against | "I don't know if that was a good run." | Show a quota or a clock during play. |
+| A road that never changes | "It's the same stretch for ever." | Change the light, the weather or the traffic by stage. |
+
+### Brief starter
+
+```
+We are designing a racing game for the Atari 2600.
+
+Cartridge: [2K / 4K / larger, with the reason], pure 6507, 128 bytes
+of RAM. Two sprites, two missiles, a ball, a playfield. One joystick,
+one button.
+
+The view: [from above, the whole track / from behind, a road ahead]
+What the player races: [a clock / a quota / another player]
+What speed costs: [ ]
+What a crash costs: [seconds and speed]
+What changes along the way: [light / weather / traffic]
+How a run ends: [ ]
+Variations on SELECT, each changing one rule: [ ]
+
+Before any code, say how the road will be drawn and what that leaves
+for cars: which objects, on which lines. Then give me the table of
+traffic and conditions by stage, and describe two computer drivers,
+one who never lifts off and one who slows for every hazard. Say what
+result would show that speed has no price. Record what we settle in
+docs/decisions.md.
+```
+
+### 2600 cost
+
+| Feature | Cost |
+|---|---|
+| A track seen from above | A playfield, symmetric for nothing |
+| A road ahead | Two edges redrawn on every line, which takes much of the kernel's time |
+| Other cars | The second sprite, reused down the screen, drawn larger as it comes nearer |
+| Night, dusk and fog | A colour change. Often one register write a frame |
+| An engine note | One of the two sound channels, its pitch set from the speed |
+| Weight in the steering | A fraction byte that builds and decays |
+
+See @sec-why-the-hits-hit for *Enduro* and the world as the interface, and @sec-game-theory-on-the-2600 for testing a price with computer players.
+
+## Management game
+
+<!-- CHECK: drafted 2026-12-14 from the Keepers decision log and the Lot & Block brief as they stood on 2026-12-13, and from chapters 9 and 10. Those games are early builds, played mostly by me. Vet first: every checklist line under "The economy" is theory not yet tested on players; the cost table's byte counts are Keepers' own. -->
+
+**The test.** The player keeps a place running on less than it needs, so every month asks what to spend and what to let slide. A management game works when the player can see why things went well or badly, and when a good start can still be lost. If money only ever grows, the game is over long before it ends.
+
+**Classics.** None on the 2600's original shelf. The family grew up on home computers: *Lemonade Stand*, *M.U.L.E.*, *SimCity*. *Utopia* on the Intellivision showed it could work on a console with a controller.
+
+**RetroVerse.** *Keepers*, six games in early builds (@sec-the-empty-shelf). *Lot & Block*, a city builder, as test cartridges. *Collateral* and *Long Haul* share the economy and its problems (@sec-collateral-to-long-haul).
+
+**Minimum tier.** More RAM than the console has. *Keepers* uses a 32K Superchip cartridge for 256 bytes in all. A world with a byte for every lot needs a cartridge with RAM in banks.
+
+### Checklist
+
+**The decision**
+
+- [ ] The brief names the one decision the player makes again and again.
+- [ ] Every place the player visits offers a choice. None has one answer.
+- [ ] Each choice shows its cost before it is made.
+
+**The economy**
+
+- [ ] Something costs more the more the player owns.
+- [ ] A lean stretch is written into the middle of the game.
+- [ ] A computer player who does nothing fails, and one who plays carefully can still fail.
+- [ ] The player ahead at halfway does not always end ahead.
+
+**Seeing why**
+
+- [ ] The whole world fits on one screen, or a map shows it.
+- [ ] The player decides from two or three facts for each thing, all on screen.
+- [ ] A report at the end of each period says what changed and why.
+- [ ] Any rule the world follows by itself can be said in one sentence.
+
+**Pointing**
+
+- [ ] The brief says whether the player moves a cursor or walks a figure, and why.
+- [ ] If a figure walks, distance costs time and the layout matters.
+
+**Time**
+
+- [ ] A whole game has a known length, and the brief gives it.
+- [ ] A game longer than about twenty minutes can be saved.
+- [ ] Bad news comes with a warning and something the player can do about it.
+
+### Traps
+
+| Trap | What the player feels | Fix |
+|---|---|---|
+| Money makes money | "After ten minutes I couldn't lose." | Add a cost that rises with what the player owns, and a slump in the middle. |
+| Chores | "I'm busy and never deciding anything." | Give every stop a second option with a cost, or automate it. |
+| A ledger nobody reads | "There's too much to track." | Keep the two or three facts the player decides from. |
+| A hidden rule | "I don't know why that happened." | Show the reason where it happened, or in the period's report. |
+| All menus | "It's a spreadsheet." | Put a figure in the world and make distance cost time. |
+| Disaster from nowhere | "The flood wiped me out and I could do nothing." | Give a warning, and something to buy against it. |
+| Tuned by programs only | "The model says it's balanced, and it's dull." | Play it. Code players find a broken economy and miss a boring one. |
+
+### Brief starter
+
+```
+We are designing a management game for the Atari 2600.
+
+Cartridge: [32K with a Superchip / 3E with cartridge RAM], pure 6507,
+no ARM chip. RAM in all: [ ] bytes. Two sprites, two missiles, a
+ball, a playfield. One joystick, one button.
+
+What the player keeps running: [ ]
+The decision they face again and again: [ ]
+The places in the world, no more than about thirty: [ ]
+How the player points: [a cursor / a figure who walks]
+The facts shown for each thing, no more than three: [ ]
+What costs more as the player grows: [ ]
+Length of a game, and of one period: [ ]
+What can go wrong, the warning, and the answer to buy: [ ]
+Save: [none / password / SaveKey]
+
+Before any code, write the rules as a Python model. Add three
+computer players: one who does nothing, one who spends everything at
+once, one who is careful. Play 1,000 games of each and report who
+goes broke and when, and how often the player ahead at halfway ends
+ahead. Then give me a RAM budget in bytes. Do not change a rule to
+hit a target. Record what we settle in docs/decisions.md.
+```
+
+### 2600 cost
+
+| Feature | Cost |
+|---|---|
+| A world and its accounts | More than 128 bytes. A Superchip adds 128 |
+| A world drawn in bands | Cheap. Colour and shapes change easily from one band to the next |
+| Several things side by side on one line | Six sprites in a row by the 48-dot method, or a picture in cartridge RAM in one colour |
+| A lot the player can build on | One byte in a large world |
+| A record for each thing owned | Often more RAM than is left. *Keepers*' arcade wanted 54 bytes and had 2 |
+| The sums | Spread over several frames, so that no frame runs long |
+| A page of numbers | A text routine and a digit font |
+
+See @sec-the-empty-shelf for the reasoning behind each line, @sec-game-theory-on-the-2600 for feedback loops and @sec-what-board-games-know for cursors and boards.

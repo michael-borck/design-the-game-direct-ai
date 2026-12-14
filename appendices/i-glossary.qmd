@@ -1,0 +1,249 @@
+# Glossary {#sec-glossary}
+
+> The words this book uses, in one or two sentences each, with the chapter that explains them.
+
+The glossary is in five groups: game theory, design theory, kinds and shapes of game, the machine, and the method. Words are in alphabetical order inside each group. A word in *italics* inside an entry has an entry of its own.
+
+<!-- CHECK: drafted 2026-12-14 from the chapters. Entries for the machine restate chapter 1 and should be checked against it and the Stella Programmer's Guide. -->
+
+## Game theory
+
+Game theory studies decisions whose result depends on what someone else chooses (@sec-game-theory-on-the-2600).
+
+**Coalition.** Players acting together against another. In a game with one winner it forms against the leader and ends when the leader falls.
+
+**Commitment.** A move that cannot be taken back and limits what you can do next, such as an emptied gun in *Outlaw*.
+
+**Co-operative game.** A game in which the players win or lose together. In a looser sense, any game where helping the other player can pay.
+
+**Costly signal.** A *signal* that costs the sender something whether or not it works. Firing in *Combat*'s invisible-tank games shows your tank.
+
+**Counter cycle.** Three or more options that each beat one and lose to another, as in rock, paper, scissors. No option is best, so players must read each other.
+
+**Decision theory.** The study of one decision-maker against an uncertain world, with no opponent. Most single-player 2600 games are problems of this kind.
+
+**Dominant strategy.** An option that is best whatever the other side does. A game with one stops asking the player anything.
+
+**Dominated option.** An option that is always worse than another. Nobody uses it, so it is wasted ROM.
+
+**Expected value.** What a gamble pays on average over many tries: each result times its chance, added up. It says what a risk is worth, and nothing about how it feels.
+
+**Feedback loop.** A rule that feeds the score back into the game. *Positive feedback* helps the player who is ahead. *Negative feedback* helps the player who is behind.
+
+**Hidden information.** Something one player knows and another does not, such as a card or a position. Its opposite is *perfect information*.
+
+**Kingmaking.** A player who cannot win choosing which of the others does.
+
+**Minimax.** Choosing the move whose worst result is least bad. It is the careful way to play a *zero-sum* game.
+
+**Mixed strategy.** Choosing among options unpredictably, in set proportions, so that the other player cannot profit from knowing your habit.
+
+**Nash equilibrium.** A set of choices, one for each player, where nobody would do better by changing theirs alone. It is where sensible play settles, and it is not always a good result for anyone.
+
+**Nature.** The theorist's name for chance, treated as an opponent with no plan.
+
+**Negative feedback.** A rule that holds the leader back or helps the trailing player, so the game stays close. It is also called a catch-up rule or rubber-banding.
+
+**Non-zero-sum.** A game where the players' results do not add to a fixed total, so both can gain or both can lose.
+
+**Payoff table.** A grid with one player's options down the side, the other's across the top, and what happens in each cell.
+
+**Perfect information.** Every player can see everything that matters. Chess is the standard example.
+
+**Positive feedback.** A rule that gives the leader more of what made them lead. It ends a game quickly and can make the last half a formality. Board-game players call the result a runaway leader.
+
+**Prisoner's dilemma.** The standard case of two players who would both do well by co-operating, where each does better alone by betraying. Left to itself it ends with both betraying.
+
+**Pure strategy.** Always choosing the same option in the same situation. Against a watching opponent it can be read.
+
+**Repeated game.** The same game played many times by the same players. Co-operation can last in one, because betrayal today can be answered tomorrow.
+
+**Risk and reward.** A choice between a safe option that pays little and a dangerous one that pays more. Shooting a fuel depot in *River Raid* is the 2600's clearest case.
+
+**Sequential game.** A game where moves happen in order and each player can see what came before.
+
+**Signal.** An action that tells the other player something, whether or not it was meant to.
+
+**Simultaneous game.** A game where the players choose at the same moment, without seeing each other's choice.
+
+**Tell.** A *signal* given away by accident, or made to look like an accident. A tell that sometimes lies is a bluff.
+
+**Zero-sum.** One player's gain is exactly the other's loss.
+
+## Design theory
+
+Design theory asks why a game holds a person (@sec-design-theory).
+
+**Aesthetics.** In *MDA*, what the player feels: challenge, discovery, fellowship and so on.
+
+**Agon, alea, mimicry, ilinx.** Roger Caillois's four kinds of play: contest, chance, make-believe and vertigo.
+
+**Autonomy, competence, relatedness.** The three needs in *self-determination theory*: the sense of choosing, of getting better, and of connection.
+
+**Core loop.** The few seconds of play the player repeats most. This book calls it the moment loop.
+
+**Difficulty curve.** How the challenge rises over a game. On a 2600 it is a table of values by stage.
+
+**Dynamics.** In *MDA*, what the rules do when a player meets them.
+
+**Embedded story.** Story placed in the world to be found, such as an object left where it fell.
+
+**Emergent story.** Story nobody wrote, produced by the game's systems, that the player tells afterwards.
+
+**Flow.** Being absorbed in a task that is hard enough to need all your attention and not so hard that you fail.
+
+**Game feel.** How control feels in the hand from moment to moment: the weight of a jump, the snap of a turn.
+
+**Information gap.** A specific thing the player knows they do not know. It is the source of curiosity.
+
+**Interesting decision.** A choice where no option is obviously best, the player knows enough to reason, and the result matters later. The phrase is Sid Meier's.
+
+**Ludonarrative dissonance.** A game whose rules reward one thing while its story praises another.
+
+**Ludus and paidia.** Caillois's two ends of a line: play bound by rules and goals, and free play with neither. A *toy* sits near paidia.
+
+**MDA.** Mechanics, dynamics, aesthetics: a way of splitting a game into its rules, the behaviour they cause, and the feeling that results.
+
+**Mechanics.** In *MDA*, the rules and data.
+
+**Pattern.** In Raph Koster's theory of fun, the thing a player learns. When nothing is left to learn, the game is finished for that player.
+
+**Self-determination theory.** A theory of motivation from psychology. See *autonomy, competence, relatedness*.
+
+**Shear.** This book's word for a mismatch between two neighbouring layers of a game: rules, space, interface and motivation.
+
+**Toy.** Something to play with that has no goal and no way to lose.
+
+**Verb.** Something the player can do: move, jump, shoot, carry. A 2600 game has room for very few.
+
+## Kinds and shapes of game
+
+@sec-genre-field-guide has the families of game in tables. These are the words about shape that cut across them.
+
+**Arcade.** A style from coin-operated machines: short rounds, a score, rising speed and an instant restart.
+
+**Board game.** A game played on a table with pieces. It is a medium with genres of its own (@sec-what-board-games-know).
+
+**Endless.** A game with one route that never finishes, played until the player fails.
+
+**Gate.** Anything that keeps the player out of part of the world until a condition is met (@sec-pillars-and-gates).
+
+**Gate graph.** A drawing of a world as places, routes and the condition on each route.
+
+**Genre.** A family of games that ask similar things of the player. Genre names mix six different questions (@sec-genre-field-guide).
+
+**Homebrew.** A game made for an old console by a hobbyist, after the console's commercial life.
+
+**Horizon goal.** The one long-range aim of a game, stated in a sentence.
+
+**Open world.** A world where the player holds several credible next moves, can tell them apart, and expects each to pay off (@sec-open-is-a-feeling).
+
+**Procedural generation.** Building a world from a rule and a seed, with nothing stored. *Pitfall!*'s 255 screens are made this way.
+
+**Real-time.** The game moves whether or not the player acts.
+
+**Seed.** The starting number a generator works from. The same seed gives the same world.
+
+**Signature rule.** The one rule that makes a game its own.
+
+**Single-screen.** The whole game happens in one picture that does not scroll or change.
+
+**Turn-based.** The game waits for the player's move.
+
+**Variation.** One of the numbered games on a cartridge, chosen with the Select switch. Each changes a rule and keeps the content.
+
+## The machine
+
+@sec-the-machine explains these. You need to understand them and not to program them.
+
+**4K.** The largest cartridge the console can address without *bank switching*: 4,096 bytes.
+
+**6507.** The console's processor, a cheaper form of the 6502. It runs at about 1.19 MHz.
+
+**ARM cartridge.** A cartridge with a modern processor inside that does work the 6507 cannot. This book's games avoid it and say so.
+
+**Ball.** One of the TIA's five moving objects: a small block in the playfield's colour.
+
+**Bank switching.** Swapping which part of a large ROM the processor can see, so a cartridge can be bigger than 4K. F8 and 3E are two schemes.
+
+**Cycle.** One tick of the processor. A scanline lasts 76 of them, and every instruction costs a known number.
+
+**Difficulty switches.** Two switches on the console, one for each player, each with positions A and B. A game can read them for anything.
+
+**Flash cartridge.** A cartridge that loads ROM files from a memory card, such as the Harmony. It is how a homebrew game reaches a real console (@sec-where-it-plays).
+
+**Flicker.** Drawing an object on some frames and not others, so that more objects can share a line. The eye sees it shimmer.
+
+**Frame.** One full picture. An NTSC console expects 262 scanlines in each, about sixty times a second.
+
+**Kernel.** The part of a program that draws the picture, line by line, in step with the television.
+
+**Missile.** One of two thin objects, each tied to a player's colour.
+
+**NTSC and PAL.** The two television standards. They differ in lines per frame, frames per second and colours.
+
+**Playfield.** The background: 20 bits of pattern, each four dots wide, copied or mirrored to fill 40 blocks across.
+
+**Player.** One of two sprites, eight dots wide. Nearly everything that moves on a 2600 screen is a player.
+
+**Racing the beam.** Writing to the TIA at the right moment as the television draws each line, because the console has no memory of the picture.
+
+**RAM.** Memory the game can change. The console has 128 bytes.
+
+**RIOT.** The chip that holds the RAM, a timer and the joystick and switch inputs.
+
+**ROM.** The cartridge's fixed program and data. Also the file that holds a copy of it.
+
+**SaveKey.** A small device in the joystick port that stores a game's progress.
+
+**Scanline.** One line of the picture, drawn left to right.
+
+**Select and Reset.** Two console switches. By custom, Select chooses the *variation* and Reset starts the game.
+
+**Sprite.** A small picture that can move over the background. On the 2600, a *player*.
+
+**Stella.** Atari's code name for the console, and the name of the standard emulator.
+
+**TIA.** The chip that makes the picture and the sound. It knows about one line at a time.
+
+**Vertical blank and overscan.** The parts of a frame when no picture is drawn. A game does its thinking there.
+
+## The method
+
+Part II explains these.
+
+**Brief.** A short document that says what the game is, what is settled, what exists, and how to prove a change works (@sec-the-brief).
+
+**Check.** A test a program runs on the build, as distinct from a model's report that something works (@sec-checking-the-work).
+
+**CHECK comment.** A note in this book's source marking a fact not yet verified.
+
+**Coding agent.** An AI tool that reads files and runs commands itself, as distinct from a chat model you copy from (@sec-four-ways-in).
+
+**Computer player.** A simple habit written as code, such as "always shoot the depot", used to play a *model of the rules* thousands of times. This book avoids calling it a bot or an AI.
+
+**Decision log.** A numbered file of what was decided, by whom and why (@sec-directing-the-model).
+
+**Diagnosis.** Turning a feeling from play into a named problem a model can fix (@sec-play-and-diagnose).
+
+**Disassembler.** A program that turns a ROM back into assembly instructions a person can read (@sec-the-bench).
+
+**Gate (build).** A check every build must pass: size, frame length, cycle counts. Not the same thing as a *gate* in a world.
+
+**Headless emulator.** An emulator that runs without a window, so a program can drive it and read the results.
+
+**Lockstep.** Running the cartridge and a Python model of its rules side by side, move by move, until they agree.
+
+**Model.** In this book, an AI language model, unless the sentence says "model of the rules".
+
+**Model of the rules.** The game's rules written as a short Python program, with no picture, so that questions can be asked of it quickly.
+
+**Playtest.** Watching someone who has never seen the game play it (@sec-playtest-kit).
+
+**Provenance card.** A short statement of how a game was made and by whom (@sec-provenance-card).
+
+**Slop.** Output accepted without judgment. @sec-new-filters gives the definition this book uses.
+
+**Solver.** A program that proves a level or a case can be finished.
+
+**Vibe coding.** Making software by describing it to a model. The preface separates two ways of doing it.

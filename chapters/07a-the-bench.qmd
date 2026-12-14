@@ -1,0 +1,169 @@
+# The Bench {#sec-the-bench}
+
+> A model writes the code. Older, duller programs tell you whether it is right.
+
+A language model is one tool on the bench and the newest. Around it sit programs that have no opinions: an assembler, a disassembler, an emulator, a short Python file, a script that counts bytes. Each answers one narrow question, and answers it the same way every time. This chapter is about them, because a designer who knows what each one can tell them will ask a model for evidence in place of reassurance.
+
+<!-- CHECK: drafted 2026-12-14. Tool names, authors and features in this chapter were written from memory and from the RetroVerse repositories; check each against the tool's own page, and against Appendix E. -->
+
+You do not need to run any of these by hand. A coding agent will install them, run them and read their output (@sec-four-ways-in). What you need is to know which one to ask for and what its answer does and does not prove. @sec-tools-and-setup has the addresses and the install steps.
+
+## Seven questions, seven tools
+
+| The question | The tool that answers it | What it cannot tell you |
+|---|---|---|
+| Does it build, and how big is it? | An assembler | Whether it runs |
+| What is in this ROM? | A disassembler | Why it was written that way |
+| Does every frame keep time? | An emulator, run without a window | Whether a real television agrees |
+| Are the rules any good? | A model of the rules in Python, with computer players | Whether a person enjoys them |
+| Does the cartridge obey the rules? | A lockstep test | Whether the rules were right |
+| Did the code stay inside its limits? | Build gates: small scripts that count | Anything they were not written to count |
+| What can be reached, and how does it play? | An explorer that plays the ROM | What a first-time player would try |
+
+A person with a joystick answers the question none of these can (@sec-play-and-diagnose).
+
+## The assembler is the first checker
+
+An assembler turns assembly language into the bytes of a cartridge. Nearly all 2600 homebrew uses dasm. People think of it as a translator. It is also the first program that checks a model's work, and the strictest.
+
+It gives you three things beyond the ROM. The first is a refusal: if a label is missing or a branch reaches too far, there is no ROM. The second is a listing, a file that shows every instruction beside the address it landed at and the bytes it became. The third is a symbol file, which gives the address of every named thing in the program.
+
+The listing and the symbol file are what the other tools on the bench read. A test that wants to know the player's fuel looks up `Fuel` in the symbol file and reads that byte of RAM. A script that wants to know how full the cartridge is reads the last address in the listing. So keep both, and tell the model to keep them.
+
+```
+Assemble with a listing and a symbol file on every build, and do not
+delete them. After each build, tell me the bytes used and free in
+each bank, read from the listing, not estimated.
+```
+
+"Read from the listing, not estimated" matters. A model asked how much room is left will often answer from its sense of the code. The listing has the number.
+
+## Reading other people's cartridges
+
+A disassembler does the reverse: it takes a ROM and writes out the instructions. Distella was written for the 2600, and Stella's debugger has it built in. <!-- CHECK: Distella's authors (usually given as Dan Boris and Bob Colbert) and that Stella's debugger uses it --> The raw result is hard going, with addresses where the names were. The scene has done the work of turning many classics into commented source, with every routine named and explained, and this book leans on that work. @sec-game-theory-on-the-2600 says what *Combat*'s invisible tanks do when they fire because a commented disassembly shows the routine.
+
+For a designer, a disassembly settles arguments about what a classic does. People remember old games wrongly, and so do models, which learned from what people wrote. Does the river in *River Raid* repeat? How many frames does a ghost stay dark in *Pac-Man*? The code knows. Ask a model to read the disassembly and quote the lines, and you have a fact where you had a memory.
+
+```
+Here is a commented disassembly of [game]. Find the routine that
+decides [the thing I want to know]. Quote its lines, then say in
+plain words what it does. If the comments and the code disagree,
+believe the code and tell me.
+```
+
+Two rules of conduct go with this. Study how a game works and do not lift its code, its pictures or its sounds into yours. And use ROMs you own. None of the RetroVerse repositories carries a commercial ROM, and neither do their tests.
+
+A disassembler is also a check on your own build. If a model says a routine was removed, the disassembly of the new ROM will show whether it is gone.
+
+## Watching it run
+
+An emulator plays the ROM on your computer. Stella is the standard one, and its debugger will stop on any line of the picture and show every register. That is a tool for people who read assembly.
+
+The form of emulator this book relies on has no window at all. A headless emulator runs the ROM as fast as the computer allows, presses the joystick when a script says so, and writes down what happened: how many lines each frame took, what was in RAM, what the picture was. The RetroVerse games use two, a 6507 written in Python for the lab kit and Gopher2600 (@sec-tools-and-setup).
+
+It turns "the picture rolls sometimes" into "frame 3,412 was 263 lines, on the screen after the door opens". The second sentence is one a model can fix. It is also how a model can look at its own work, by asking the emulator for a picture of the frame and reading it (@sec-checking-the-work).
+
+An emulator forgives things a television does not, and @sec-checking-the-work lists them. It is evidence about the program. A real console is evidence about the game.
+
+## A model of the rules
+
+The most useful file in any RetroVerse repository is usually a few hundred lines of Python that play the game with no picture. @sec-checking-the-work explains how to write one and how to hold the cartridge to it, so this section only says why it earns a place on the bench.
+
+It is fast. A Python model plays a thousand games while the emulator is loading one, so questions about balance get answers in seconds. Every prompt in @sec-game-theory-on-the-2600 that says "play 2,000 games and report" assumes it.
+
+It is small enough to read. You may not read 6507 assembly. You can read "if fuel is zero, the run ends", and check that it is the rule you meant.
+
+It is where the tuning happens. I change the rules in the Python model many times before a line of the cartridge changes. Is the stamina bar too generous? Change one number, play a thousand careful diggers and a thousand careless ones, and look at where each runs dry. When the numbers are right, the cartridge's tables are generated from the model, so the two cannot drift apart.
+
+Three kinds of program sit on top of a model. **Computer players** are simple habits, such as "always take the risky pickup", played in bulk to see whether a choice is real. A **solver** proves that a level or a case can be finished, and fails the build when one cannot. A **lockstep test** runs the model and the cartridge side by side on the same inputs and stops at the first frame where they disagree.
+
+The limit is the one the last section of @sec-checking-the-work gives. A model of the rules shares its author's misunderstandings. It can prove a game is fair and cannot tell you it is fun.
+
+## Gates: small scripts that count
+
+A gate is a check that every build must pass before anyone looks at it. Each is a short script that counts something and fails when the count is wrong. *The Deep Six* runs five on every cartridge, for size, opcodes, memory, frame length and cycle timing, and @sec-checking-the-work has the table of what each one checks.
+
+Gates are worth having because a model will report success from confidence. "All checks pass" in a model's summary is a claim. The pasted output of five scripts is evidence, and the difference is the subject of @sec-checking-the-work.
+
+Add a gate whenever a bug gets past the ones you have. Ask the model what count would have caught it, and make that count a script.
+
+```
+That bug reached me in play. Write the smallest script that would
+have caught it at build time, add it to the gates, and show me that
+it fails on the old ROM and passes on the new one.
+```
+
+Check the checker in the same breath. A gate that cannot fail is worse than none.
+
+## An explorer that plays the ROM
+
+Everything above needs either the source code or a model of the rules. Cartographer needs neither. It is a RetroVerse toolkit that takes a finished ROM, any ROM, and studies it from outside. Version 0.1 was built in December 2026. <!-- CHECK: Cartographer's status at release; this describes v0.1 as of 2026-12-13 from its README --> It has six commands.
+
+| Command | What it does |
+|---|---|
+| `probe` | Disassembles the ROM and tries the controls and switches to see which ones it answers to |
+| `read` | Takes the manual, as a PDF or a web page, pulls out the controls, goals and variations, and checks them against what `probe` found |
+| `play` | Runs the ROM headless with a player (one that does nothing, a random one, a scripted one, an explorer, or a recorded human) and logs the inputs, the RAM, the frame lengths and the sound |
+| `measure` | Turns those logs into numbers: how quickly the game answers a press, how much flickers, how long a restart takes, how far a good player beats a random one |
+| `kernel` | Watches what is written to the TIA on each line and says what kind of display routine the game uses |
+| `batch` | Does all of that for a folder of ROMs and writes one report |
+
+The explorer in `play` follows Go-Explore, the method that first got through *Montezuma's Revenge*: keep a list of the situations reached so far, go back to one, and explore from there. <!-- CHECK: Ecoffet and colleagues, Go-Explore, 2019, published in Nature in 2021 --> So far it has solved the first room of *Stella Was Alone*, and solving a run of rooms is the next piece of work.
+
+Two of its decisions are worth borrowing for any tool. Generative AI does not play the games. The players are older methods that need no training, and a model is used only to read a manual or summarise a report. And every measure is reported as a number whose meaning is a guess until someone compares it with people playing. A responsiveness figure is a count of frames between press and movement. Whether that count feels sluggish is for a player to say.
+
+For a designer, the use is comparison. Run the same measures on your build and on a classic of the same family that you own, and you have a row of differences to ask about. Your restart takes four seconds and theirs takes one. Your random player lasts as long as your careful one and theirs does not. Each difference is a question for the diagnosis table (@sec-diagnosis-table).
+
+## Reading manuals, pages and threads
+
+The last tool on the bench reads documents. A 2600 game's rules often live in its manual and nowhere on the screen. The scene's knowledge lives in forum threads, old magazines and web pages. A model reads all of these quickly, and that is one of the best uses of it, with one condition.
+
+The condition is that a summary is a claim, like any other report from a model. Ask for the quotation and where it came from, every time.
+
+```
+Read this manual. List every control, every game variation and what
+each difficulty switch does. For each item, quote the manual's own
+sentence and give the page. Where the manual is silent, write
+"not stated". Do not fill a gap from what you remember of the game.
+```
+
+That last line is needed. A model that half-remembers *Combat* will fill a hole in a scanned manual with something plausible, and you will not see the join.
+
+When there is a ROM as well as a manual, check one against the other. This is what Cartographer's `read` and `probe` do together: the manual says the right difficulty switch shortens the missile, and the probe shows whether flipping it changes anything. Manuals were written before the game was finished, and they are sometimes wrong.
+
+The same habit made this book. Its research notes were drafted with a model's help from papers, interviews and forum posts, and every claim taken from them carries a CHECK comment until someone has read the source. A model can parse a web page into a table in seconds and get one row wrong, with nothing to show which.
+
+Converting documents is a job for a plain program where one exists. A PDF turned into text by a converter is the same text every time. A PDF "read" by a model may be a paraphrase. Convert first, then ask the model about the text.
+
+## Where the model sits
+
+The model sits at the bench and works the tools. It writes the Python model, the gates and the scripts that drive the emulator, and it runs them and reads what comes back. That is most of what a coding agent does in a RetroVerse session, and far more of its time than writing 6507.
+
+The split to keep is between who produces the answer and who reports it. The assembler says the ROM is 4,093 bytes. The emulator says every frame was 262 lines. The solver says all ten levels can be finished. The model's job is to run those and show you the output, and yours is to ask for the output and not the summary.
+
+When no tool can answer a question, the model's answer is an opinion. It may be a good one. Label it in the decision log as unproved, the same way you would label your own.
+
+## Checklist
+
+- [ ] Every build keeps its listing and its symbol file.
+- [ ] Bytes free are read from the listing.
+- [ ] A headless emulator counts the lines of every frame in a played run.
+- [ ] The rules exist as a Python model small enough for you to read.
+- [ ] The cartridge's tables are generated from that model.
+- [ ] Each gate has been seen to fail once.
+- [ ] A claim about a classic game quotes its disassembly or its manual.
+- [ ] A summary of a document comes with quotations and page numbers.
+- [ ] No commercial ROM is in the repository.
+
+## Diagnosis
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "It says there's plenty of room, and then the build fails." | Size estimated, not measured | Report bytes used and free in each bank from the listing after every build. |
+| "The picture rolls now and then and I can't say when." | A long frame nobody counted | Play the build headless with the controls pressed and list every frame that is not 262 lines, with what was happening. |
+| "It told me the old game works one way and it doesn't." | A classic described from memory | Find the routine in a commented disassembly and quote it. Believe the code over the comments. |
+| "Every rule change takes an evening." | Tuning in assembly | Move the rule into the Python model, tune it there with computer players, then generate the cartridge's table from it. |
+| "The same kind of bug keeps coming back." | No gate for it | Write the smallest script that would have caught it. Show it failing on the old ROM. |
+| "The manual says one thing and the game does another." | Manual and ROM never compared | List what the manual says each control and switch does, with quotations, and test each against the ROM. |
+| "Its summary of the thread sounded right and was wrong." | A paraphrase accepted as a source | Ask for the exact words and the link for every claim, and "not stated" where there is nothing. |
+| "I don't know how my game compares with the real ones." | No measure taken on both | Run the same measures on this build and on a classic of the same family, and list the differences. |

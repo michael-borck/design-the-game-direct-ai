@@ -2,12 +2,14 @@
 
 > A handful of frameworks explain most of what works, and they all survive the trip to a cartridge.
 
-Game theory, in @sec-game-theory-on-the-2600, is about strategy: what a player should do when the payoffs are known. Design theory asks why one game holds a person for an evening and another for a minute. The research behind this book draws on dozens of frameworks. Eight of them earn a place on a homebrew designer's desk, because each names a problem you can see in a build and points to a change a model can make.
+Game theory, in @sec-game-theory-on-the-2600, is about strategy: what a player should do when the payoffs are known. Design theory asks why one game holds a person for an evening and another for a minute. The research behind this book draws on dozens of frameworks. Ten of them earn a place on a homebrew designer's desk, because each names a problem you can see in a build and points to a change a model can make.
 
 Each section gives the idea, one classic cartridge that shows it, one RetroVerse cartridge that used it or needed it, and how to put it to work when you direct a model. Kevin Lynch's elements of a city belong on the list too, but @sec-pillars-and-gates already covers them with the gate graph.
 
 | Framework | The question it answers |
 |---|---|
+| Interesting decisions | Is this choice worth asking the player to make? |
+| Four kinds of play | What sort of pleasure is this game offering? |
 | MDA and ludonarrative alignment | Do the rules produce the feeling I want, and does the story agree with them? |
 | Flow | Is the challenge rising as fast as the player's skill? |
 | Fun as pattern-learning | Is there still something left to learn? |
@@ -18,6 +20,59 @@ Each section gives the idea, one classic cartridge that shows it, one RetroVerse
 | Embedded and emergent narrative | Where does the story live? |
 
 Take care when you use any of them with a model. Ask a model to "apply flow theory" and you will get a paragraph that sounds right and changes nothing. Each section here ends with a request that ties the theory to something on the screen, such as a number, a frame count, a colour or a switch.
+
+## A series of interesting decisions
+
+Sid Meier, who designed *Civilization*, is credited with the shortest definition in the field: a game is a series of interesting decisions. <!-- CHECK: the wording and source of Meier's remark; he returned to it in a Game Developers Conference talk in 2012 --> It is the bridge between the last chapter and this one. Game theory can show that a choice is real. Meier's test asks whether the player will care.
+
+A decision is interesting when it passes four checks. No option is obviously best, which is the dominant-strategy test from @sec-game-theory-on-the-2600. No option is a blind guess, so the player has something to reason from. The result lasts, so the choice changes what comes next. And the options differ in kind as well as in size, so that choosing says something about how this player likes to play.
+
+*Adventure* passes all four with one rule. You can carry one thing. The sword keeps you alive, the key opens the castle, the bridge crosses a wall and the magnet fetches what you cannot reach. None is best. You can see what each does. Whatever you put down stays where you left it, and the bat may take it. A careful player carries the sword, and a bold one carries the key and runs.
+
+*Undercut* failed the first check before its decision 55. Gems paid only points, so digging straight down was always right, and I found the game "repetitive, with no strategy beyond digging down and taking the odd gem". Tying gems to stamina made the detour a decision (@sec-game-theory-on-the-2600).
+
+A 2600 game cannot hold many decisions, so it is worth counting them. Most hits have one, asked over and over in changing conditions: shoot the depot or fly over it, take the left vine or the right tunnel, fire now or wait. A game with none is a test of reflexes, which can still be a good game. A game with five has probably asked a model for features.
+
+**Using it with a model.** Ask for the decisions, and hold each to the four checks.
+
+```
+List every decision this design asks the player to make more than
+once. For each one, answer four questions. Is any option always
+best? Can the player see enough to reason, or are they guessing?
+What is different five minutes later because of the choice? Do the
+options differ in kind, or only in amount? Mark every decision that
+fails a question, and say which single decision the game is about.
+```
+
+## Four kinds of play
+
+The French sociologist Roger Caillois sorted play into four kinds in *Man, Play and Games*. <!-- CHECK: Caillois, Les jeux et les hommes, 1958; English translation by Meyer Barash, 1961; and the four terms as given --> He gave them Greek and Latin names, and the plain ones will do. **Contest** (agon) is a fair fight decided by skill. **Chance** (alea) is a result handed to fate. **Make-believe** (mimicry) is pretending to be someone or somewhere else. **Vertigo** (ilinx) is the pleasure of speed, falling and losing your balance.
+
+He added a line that runs across all four. At one end is free play with no rules and no goal, the way a child plays with a ball. At the other is play bound by rules, scores and endings. A toy sits near the first end and a tournament at the second.
+
+| Kind of play | What the player enjoys | On the 2600 |
+|---|---|---|
+| Contest | Winning by being better | *Combat*, *Boxing*, any game played for a score |
+| Chance | Not knowing, and finding out | *Casino*, and the dragon that happens to be in the next room |
+| Make-believe | Being a pilot, a knight, a diver | *Superman*, *Adventure*, anything with a manual that tells a story |
+| Vertigo | Speed and the edge of control | *Enduro* at dusk, *Kaboom!* in its last waves |
+
+The 2600 is a contest machine. It measures skill exactly and shows a score, and its hits lead with that. It is weak at make-believe on the screen, where a knight is a square, and so the box, the manual and the player's imagination carry the pretending (the section on story below returns to this). Vertigo is cheap and underused: it needs only speed and a feeling that control is about to go.
+
+The four kinds give a first answer to a question the genre lists dodge, which is what a game is for (@sec-genre-field-guide). A shooter and a racing game are both contests with vertigo. A dungeon crawl is make-believe with chance. A management game is a contest against a system, with make-believe in the uniform. Two games in different genres can offer the same pleasure, and two in the same genre can offer different ones.
+
+Most failures here are mixtures gone wrong. Chance spoils a contest when a skilled player loses to a dice roll they could not prepare for. A score spoils make-believe when the player stops being a diver and starts counting points. *B3/S23*'s solo game sits at the free end of Caillois's line: it is a toy, with no goal yet (@sec-life-as-an-engine). That is a fault only if the cartridge promised a contest.
+
+**Using it with a model.** Name the kind of play before the mechanics, and ask where the others leak in.
+
+```
+This game is a contest first and make-believe second. List every
+place where chance decides something. For each, say whether a
+skilled player can prepare for it or only suffer it. Then list
+everything on screen that reminds the player it is a contest
+(scores, timers, counters) and say which could be shown in the
+world instead.
+```
 
 ## MDA: rules, behaviour, feeling
 
@@ -176,6 +231,9 @@ rule a player needs the manual to learn. That list should be empty.
 
 | What you notice | The theory behind it | What to tell the model |
 |---|---|---|
+| "I had choices, but I never had to think." | Decisions that fail Meier's test: one option is obvious, or nothing follows from the choice | List every repeated decision and hold it to the four checks. Keep the one the game is about and fix or cut the rest. |
+| "I played well and lost to bad luck." | Chance let into a contest with no way to prepare | Show the roll before the player commits, or let skill reduce its range. |
+| "It's a nice thing to poke at, but it isn't a game." | Free play with no rules to push against; a toy | Decide whether it is a toy or a contest. If a contest, add one thing to win or lose. |
 | "I know the rules but I don't feel anything." | Mechanics chosen without asking what behaviour they cause (MDA) | Name the feeling you want. List the behaviour each rule causes, and change the rule whose behaviour works against the feeling. |
 | "The safest way to play is the dullest." | A scoring rule that rewards a dull dynamic (the survival score *Still Life* turned down) | Change what scores so the safe play earns nothing. Run the careful player again to check it can still lose. |
 | "The game tells me to hurry, but the world wants me to look around." | Interface and motivation shear; ludonarrative dissonance | Take the timer off the exploring part, or make the pressure part of the world, such as air or daylight, with a reason in the fiction. |
