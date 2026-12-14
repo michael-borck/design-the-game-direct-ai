@@ -80,7 +80,11 @@ Design theory asks why a game holds a person (@sec-design-theory).
 
 **Autonomy, competence, relatedness.** The three needs in *self-determination theory*: the sense of choosing, of getting better, and of connection.
 
+**Buffered press.** A press made a few frames early that the game remembers and acts on. @sec-game-feel.
+
 **Core loop.** The few seconds of play the player repeats most. This book calls it the moment loop.
+
+**Coyote time.** A few frames after leaving a ledge in which a jump still counts. @sec-game-feel.
 
 **Difficulty curve.** How the challenge rises over a game. On a 2600 it is a table of values by stage.
 
@@ -92,9 +96,15 @@ Design theory asks why a game holds a person (@sec-design-theory).
 
 **Flow.** Being absorbed in a task that is hard enough to need all your attention and not so hard that you fail.
 
-**Game feel.** How control feels in the hand from moment to moment: the weight of a jump, the snap of a turn.
+**Game feel.** How control feels in the hand from moment to moment: the weight of a jump, the snap of a turn. @sec-game-feel puts numbers on it.
+
+**Handicap.** Help given to the weaker player so that the game is close. On the 2600, usually a difficulty switch. @sec-two-players.
+
+**Hit box.** The area of an object that counts as touched. It need not match the picture. @sec-game-feel.
 
 **Information gap.** A specific thing the player knows they do not know. It is the source of curiosity.
+
+**Input and output luck.** Chance that comes before the player's choice, and chance that comes after it. @sec-randomness.
 
 **Interesting decision.** A choice where no option is obviously best, the player knows enough to reason, and the result matters later. The phrase is Sid Meier's.
 
@@ -108,9 +118,15 @@ Design theory asks why a game holds a person (@sec-design-theory).
 
 **Pattern.** In Raph Koster's theory of fun, the thing a player learns. When nothing is left to learn, the game is finished for that player.
 
+**Ramp.** How the difficulty rises through a game, and the shape of that rise. @sec-tuning.
+
 **Self-determination theory.** A theory of motivation from psychology. See *autonomy, competence, relatedness*.
 
 **Shear.** This book's word for a mismatch between two neighbouring layers of a game: rules, space, interface and motivation.
+
+**Shuffle bag.** A list of outcomes drawn in random order with none put back, so each turns up once before any repeats. @sec-randomness.
+
+**Spread.** How far results fall from the average. Two gambles with the same expected value can have very different spreads. @sec-randomness.
 
 **Toy.** Something to play with that has no goal and no way to lose.
 
@@ -178,13 +194,15 @@ Design theory asks why a game holds a person (@sec-design-theory).
 
 **Kernel.** The part of a program that draws the picture, line by line, in step with the television.
 
+**LFSR.** Linear feedback shift register. A few instructions that step a byte through a long scrambled run of values. The usual source of random numbers on the console. @sec-randomness.
+
 **Missile.** One of two thin objects, each tied to a player's colour.
 
 **NTSC and PAL.** The two television standards. They differ in lines per frame, frames per second and colours.
 
-**Playfield.** The background: 20 bits of pattern, each four dots wide, copied or mirrored to fill 40 blocks across.
-
 **Player.** One of two sprites, eight dots wide. Nearly everything that moves on a 2600 screen is a player.
+
+**Playfield.** The background: 20 bits of pattern, each four dots wide, copied or mirrored to fill 40 blocks across.
 
 **Racing the beam.** Writing to the TIA at the right moment as the television draws each line, because the console has no memory of the picture.
 
@@ -245,5 +263,7 @@ Part II explains these.
 **Slop.** Output accepted without judgment. @sec-new-filters gives the definition this book uses.
 
 **Solver.** A program that proves a level or a case can be finished.
+
+**Tunnelling.** A fast object passing through a thin one because it was never drawn on it. @sec-game-feel.
 
 **Vibe coding.** Making software by describing it to a model. The preface separates two ways of doing it.

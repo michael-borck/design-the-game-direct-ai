@@ -118,6 +118,42 @@ where each one loses its last life, as a count by stage. I am
 looking for a stage where both fall off at once.
 ```
 
+## Tuning: the ramp, the switches and the variations {#sec-tuning}
+
+Flow says the game should get harder as the player gets better. Tuning is deciding by how much, and the 2600 gives you three places to put the answer.
+
+<!-- CHECK: drafted 2026-12-14. The ramp shapes and the advice on what to turn are common practice written from memory, with no source. -->
+
+**The ramp inside the game.** A ramp has a shape, and the shape is a choice.
+
+| Shape | What it does | Where it suits |
+|---|---|---|
+| Straight | Each stage is harder than the last by the same amount | Short games. It hits a wall sooner or later |
+| Flattening | Rises fast and then levels off at a pace a good player can hold | Endless games played for score |
+| Steps | Flat for a while, then a jump when a new rule arrives | Games that teach one rule at a time |
+| Sawtooth | Climbs to a peak, drops back part of the way, climbs higher | Anything played for more than ten minutes. The drop is a rest |
+
+: Four shapes for a ramp.
+
+What you turn matters as much as how far. Prefer a variable that asks more of the player, such as speed, a narrower gap or two hazards at once. Avoid one that only makes the same task take longer, such as an enemy that needs more hits. And change one variable at a time, or you will not know which one built the wall.
+
+**The difficulty switches.** The console has two, one for each player, and a game can read them at any moment (@sec-the-machine). Because each player has their own, they are a handicap: *Combat* uses them so that two people of different skill can have a close game (@sec-game-theory-on-the-2600). In a one-player game they are an easy and a hard setting that cost no menu. Say in the manual what each position does, and make the easier position the one the game is tuned for first.
+
+**The variations.** Game Select steps through numbered versions of the game. @sec-why-the-hits-hit showed why the hits had so many: a variation is a byte and a few branches, and rules were cheaper than content. Use them for changes of kind, such as a different rule or a second player, and leave changes of degree to the switches and the ramp.
+
+**Using it with a model.** Set the target before you tune. *Collateral* wrote its target down before its model existed: the careful captain pays, the careless one mostly does not, and a game lasts 30 to 45 turns (@sec-checking-the-work). With a target, tuning is a search a program can run. Without one, it is changing numbers until you are tired.
+
+```
+Here are my targets: a careless player's first game lasts 40 to 90
+seconds, a careful player reaches stage 5 in half their games, and
+nobody's game lasts more than 12 minutes. List the variables you can
+turn. Change one at a time in the Python model, run 500 games for
+each kind of player, and show me a table of each setting against the
+three targets. Do not change the cartridge until I pick a row.
+```
+
+A computer player's timing is perfect and its nerves are not a factor, so its numbers flatter the game. Treat the result as a place to start, then record real people playing (@sec-playtest-kit) and move the numbers towards what they did.
+
 ## Fun is learning patterns
 
 Raph Koster's *A Theory of Fun for Game Design* (2004) argues that fun is the feeling of learning. <!-- CHECK: Koster, A Theory of Fun for Game Design, 2004 --> A game is a set of patterns. The player enjoys working them out, and once a pattern is fully learned, the game turns boring. That gives a designer two tests. Is there a pattern to learn at all? And when the player has learned it, is there another one underneath?

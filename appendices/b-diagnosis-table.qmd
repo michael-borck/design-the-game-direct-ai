@@ -31,6 +31,15 @@ When you play a build, write down what you feel in plain words. Then find the cl
 | "I died and don't know why." | Unreadable hazard (E.T.'s pits, @sec-why-the-misses-missed) | Show every hazard a moment before it can hurt. Make the cause visible after a death. |
 | "I pressed it and nothing happened." | Input too strict | Accept presses a few frames early or late. Keep movement weighty but responsive. |
 | "The flicker is tiring." | A cost the player must forgive (Pac-Man) | Cut objects per line, or move flicker to things that matter less. |
+| "It feels sluggish." | A frame or more between the press and the picture (@sec-game-feel) | Count the frames from press to first changed pixel. Read, move and draw in one frame. |
+| "It feels like ice." | Stopping takes as long as starting (@sec-game-feel) | Take speed off faster than it goes on, and faster still when the stick is reversed. |
+| "That didn't touch me." | Pixel-exact collision on the whole picture (@sec-game-feel) | Test the player against hazards with a box smaller than the figure. |
+| "It's just luck." | Few large rolls, or luck after the choice (@sec-randomness) | Replace one big roll with several small ones, and move the chance before the decision. |
+| "The game is cheating." | A long streak from fair dice (@sec-randomness) | Draw from a deck so every outcome turns up, or cap the length of a run. |
+| "This world can't be finished." | A seed that builds an unwinnable game (@sec-randomness) | Run a solver over every seed and reject or repair the ones that fail. |
+| "It's too hard for my kid to play me." | No handicap (@sec-two-players) | Put help for the weaker player on their difficulty switch, and find the setting in the model. |
+| "It gets hard all at once." | Two variables turned at the same stage (@sec-tuning) | Change one variable per stage. Show me every variable's value by stage. |
+| "I can't tell the enemies from the pick-ups." | Meaning carried by hue alone (@sec-who-can-play) | Make them differ in shape or brightness. Play it on the black-and-white switch. |
 | "I couldn't guess what to do with this item." | Knowledge gate with no clue (Raiders) | Put the clue in the world before the lock. |
 
 ## Systems and replay

@@ -1,0 +1,159 @@
+# The Hand Before the Head {#sec-game-feel}
+
+> A player judges the stick in the first two seconds. The decisions come later, if the player is still there.
+
+The last three chapters were about choices. A game is also a thing you hold. Before a player has met one decision, a thumb has pressed and something on the screen has or has not answered. If the answer is late, loose or silent, the rest of the design never gets its turn.
+
+The name for this is game feel. Steve Swink's book of that name (2008) describes it as three things together: control in real time, a space the thing you control moves through, and polish, which is everything that makes a contact look and sound like a contact. <!-- CHECK: Steve Swink, Game Feel: A Game Designer's Guide to Virtual Sensation, 2008. The three parts are my summary of his definition. --> The 2600 can do all three, and each one is a number in the brief.
+
+<!-- CHECK: drafted 2026-12-14. The facts about classic cartridges in this chapter were written from memory. The costs in bytes are estimates and no RetroVerse game was measured for them. -->
+
+## Feel is made of numbers
+
+"It feels sluggish" sounds like taste. It is nearly always one of a few counts.
+
+| The count | What it means | A place to start |
+|---|---|---|
+| Frames to answer | From the press to the first pixel that changes | One frame. Never more than two |
+| Frames to top speed | How long the stick is held before the figure is at full speed | None for a ship in a shooter. Four to ten for anything with weight |
+| Frames to stop | How long it slides after the stick is let go | Fewer than the frames to top speed |
+| Height and length of a jump | In pixels, against the gaps and ledges of the world | Every gap is either clearly possible or clearly not |
+| Size of the box that hurts | The part of the figure a hazard must touch | Smaller than the picture |
+| Size of the box that scores | The part of a target a shot must touch | As big as the picture, or bigger |
+| Frames of forgiveness | How early or late a press may be and still count | Three to six |
+| Frames to play again | From the last death to control of a new life | Under sixty |
+
+: The numbers behind feel. The starting values are rules of thumb and not measurements.
+
+None of these is hard for the console. Each costs a byte or two of RAM and a few instructions. They go missing because nobody wrote them down, and a model that is not given a number will pick one without telling you.
+
+## How fast the console answers
+
+The 2600 draws 60 frames a second on NTSC and 50 on PAL. A game reads the stick once a frame, usually in the blank lines before the picture, and draws the result in the same frame. So a press can be on the screen within a frame, which is as fast as a television can show anything.
+
+Two things take that away.
+
+The first is in the program. A model asked for tidy code may read the stick in one frame, update the figure in the next and draw it in the one after. Each step is reasonable and together they add two frames of delay. Some games move the figure only every second or third frame to slow it down, and then a press can wait three frames for its turn. Slow a figure with a fraction of a pixel per frame, as the next section shows, and it still answers at once.
+
+The second is outside the cartridge. A modern television may hold each frame while it scales the picture, and an emulator adds its own delay. @sec-where-it-plays covers the machines. The point here is that you cannot fix their lag, so you cannot afford any of your own.
+
+## Weight
+
+A figure that jumps from standing to full speed feels light and exact. That is right for a gun at the bottom of the screen. A figure that takes a moment to get going feels heavy, which is right for a cart, a ship with engines or a person running.
+
+Weight needs speeds smaller than one pixel a frame, and the 6507 has only whole numbers. The usual answer is to keep position in two bytes. One byte is the pixel and the other is the part of a pixel, in 256ths. Speed is kept the same way. Each frame, add a little to the speed while the stick is held, take a little off when it is not, and add the speed to the position. The cost is three or four bytes for each direction that has weight.
+
+*Rail Ghost* in *The Deep Six* is the example in this book. I said the cart felt as if it sat on a shelf, and the fix was weight: the cart's speed now builds a little each frame while the stick is held, up to three quarters of a pixel, and drifts back to rest when it is let go (@sec-deep-six).
+
+Two rules keep weight from turning into mush. Stopping should be quicker than starting, because a player forgives a slow start and hates a slide into a hazard. And turning round should be quicker than both: when the stick is pushed against the direction of travel, take speed off at two or three times the usual rate.
+
+## The jump
+
+A jump is the hardest single action to get right, because the player commits to it and then watches.
+
+The cheapest jump is a table: a list of heights, one for each frame, read from start to end. *Pitfall!* has a jump of this kind, a fixed arc that cannot be steered or cut short. <!-- CHECK: Pitfall!'s jump is a fixed arc with no control in the air --> It works because every hazard in the game was sized to that one arc. The player learns a single distance and the whole jungle is measured in it.
+
+Later platform games let the player shorten a jump by letting go of the button early and steer a little in the air. <!-- CHECK: Super Mario Bros., 1985, as the usual example of a jump whose height depends on how long the button is held --> Both are cheap on the 2600. A short hop is one test each frame: if the button is up and the figure is still rising, halve the upward speed. Steering in the air is the same movement code with a smaller number.
+
+Two kinds of forgiveness make a jump feel fair, and both have modern names.
+
+- **A late press still counts.** For a few frames after walking off a ledge, the game still lets the figure jump. Players call this coyote time. It costs one counter.
+- **An early press still counts.** If the button is pressed a few frames before landing, the game remembers it and jumps on landing. This is a buffered press. It also costs one counter.
+
+*The Deep Six*'s list of rules for feel asks for presses that count a few frames early (@sec-deep-six). With neither, a player who pressed at the right moment as they saw it is told they were wrong, by a margin too small to see.
+
+## What counts as a touch
+
+The TIA has collision built in. It sets a flag when any lit pixel of one object is drawn over any lit pixel of another, and reading the flags costs almost nothing. That is why so many 2600 games use it for everything.
+
+It is exact, and exact is often not what the player wants. A hazard that clips one pixel of a hat kills as surely as one that hits the chest. The player saw a near miss and the game called it a hit.
+
+The usual cure is to be unfair in the player's favour:
+
+- The part of the figure that can be hurt is smaller than the picture, often just the middle of it.
+- The part of an enemy that the player's shot can hit is the whole picture or a little more.
+- Pick-ups are collected from a little further away than they look.
+
+Doing this means comparing positions in code in place of reading the TIA's flags. A box test is two subtractions and two comparisons for each pair of objects, perhaps forty cycles. Do it for the player against hazards, where fairness matters most, and leave the hardware flags for shots against enemies.
+
+Two faults belong here as well.
+
+**Tunnelling.** A shot that moves eight pixels a frame can pass through a wall four pixels thick without ever being drawn on it. Neither the flags nor a simple box test will see it. Either make fast things slower than the thinnest thing they can hit, or test the path between the old place and the new one.
+
+**Flicker.** An object that is drawn every second frame can only collide on the frames it is drawn. If hits are missed in a crowded scene, this is the first place to look.
+
+## Every action answered
+
+When something happens, the player should see it and hear it in the same frame. The console has two sound channels and a background colour, and that is enough.
+
+| What happened | A cheap answer |
+|---|---|
+| The player fired | A short sound on the channel kept for the player |
+| A shot hit | A different sound, and the target changes shape or colour for a few frames before it goes |
+| The player was hit | The loudest sound in the game, and the game holds still for a moment |
+| Something was collected | A rising sound, and the score moves at once |
+| Nothing happened, because the action was not allowed | A dull, short sound. Silence reads as a broken button |
+
+: Answers the console can afford.
+
+Holding the game still for a few frames on a hit is an old arcade habit, and it does two jobs. It marks the moment, and it shows the player exactly where things were when it went wrong. That second job is the rule *The Deep Six* reached by playing: "nothing may cost the player that they could not see coming" (@sec-deep-six). A death the player cannot read teaches nothing, and @sec-design-theory argued that learning is where the fun comes from.
+
+Flashing the whole background is the cheapest effect there is, and the one to be most careful with. @sec-where-it-plays has a section on who can play the game, and a fast full-screen flash is on its list of things to avoid.
+
+Then let the player go again quickly. The time from a death to control of the next life is dead time, and an arcade game is played in lives of under a minute. A two-second tune after every death is a large share of the whole session.
+
+## Directing a model on feel
+
+Put the table in the brief. A model will build to numbers it has been given. With none, it writes the simplest movement there is, a whole pixel a frame and the hardware flags for every touch, and reports the game as done.
+
+```
+Before any code, fill in this feel table for the player's figure and
+show it to me: frames from press to first changed pixel, frames to
+top speed, frames to stop, top speed in pixels per frame, jump height
+and length in pixels, the size of the box that can be hurt, the size
+of the box each kind of shot can hit, frames of forgiveness for an
+early and a late press, and frames from death to control. For each
+number give the RAM and the cycles it costs. Do not choose a value
+I have not seen.
+```
+
+Then check the numbers in the build and not in the report. A headless emulator can press a button on a known frame and compare pictures until one changes, which is a count of frames with no opinion in it (@sec-the-bench).
+
+```
+Write a test that boots the ROM, waits for play to start, presses
+right on a frame you choose, and reports how many frames pass before
+the player's figure is drawn in a different place. Do the same for
+fire and for jump. Then report the frames from losing a life to the
+first frame the stick moves the new one. Add all four to the build
+checks with the limits from the feel table.
+```
+
+A model can count frames. It has never held the stick, so what it says about how the game feels is a guess (@sec-checking-the-work). The numbers get you to a game that is not broken in the hand, and from there the tuning is yours: play, change one number, play again. Keep a note of each change in the decision log, because feel is easy to lose in a later rewrite and hard to describe well enough to get back.
+
+## Checklist
+
+- The brief has a feel table, and every number in it was chosen by a person.
+- A press changes the picture within one frame, and a test proves it.
+- Slow movement is done with fractions of a pixel, and never by skipping frames.
+- Stopping is quicker than starting, and turning round is quicker than both.
+- Every gap and ledge was sized against the jump.
+- The box that hurts the player is smaller than the figure.
+- A press a few frames early or late still counts.
+- Every action has a sound, and a refused action has one too.
+- The player can see what killed them.
+- Playing again takes under a second.
+
+## Diagnosis
+
+| What you notice | The cause | What to tell the model |
+|---|---|---|
+| "It feels sluggish." | A frame or more between the press and the picture, or movement on every second frame | Count the frames from press to first changed pixel. Read the stick, move and draw in one frame. Slow the figure with fractions of a pixel. |
+| "It feels like ice." | Stopping takes as long as starting | Take speed off faster than it goes on, and faster still when the stick is pushed the other way. |
+| "It feels stiff." | Whole pixels and no build-up, on a thing that should have weight | Keep speed and position in two bytes each. Give me frames to top speed as a number I can change. |
+| "I pressed jump and it didn't." | No forgiveness at the edge or on landing | Accept a jump for four frames after leaving a ledge, and remember a press for four frames before landing. |
+| "That didn't touch me." | Pixel-exact collision on the whole picture | Test the player against hazards with a box smaller than the figure. List the box sizes. |
+| "My shot went straight through it." | The shot moves further in a frame than the target is thick, or the target is not drawn every frame | Test the path between the shot's old and new place. Check collisions on the frames a flickering object is hidden. |
+| "I died and don't know why." | No pause, no sound, or a cause off the screen | Hold the picture for a few frames on a hit and show what did it. Nothing may hurt the player that they could not see coming. |
+| "Hits feel like nothing." | No answer on the screen or in the sound | Give every hit a sound of its own and a few frames of change in the target. |
+| "I spend more time waiting than playing." | A long death sequence or a slow restart | Count the frames from death to control. Bring it under sixty. |
+| "The model says it feels great." | A report of feel from something with no hands | Ask for the frame counts and play it yourself. |

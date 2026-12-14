@@ -141,6 +141,35 @@ that a device supports a format.
 
 The last two sentences are the important ones. Device support is the kind of fact a model states with confidence and gets wrong, because the truth changed after it was trained. Two RetroVerse specs carried wrong claims of this kind until a review caught them (@sec-the-retroverse-pattern).
 
+## Who can play it {#sec-who-can-play}
+
+The machines are half of where a game is played. The other half is the person holding the stick. A game with one button and no reading already asks less of its player than most modern games do. A few habits widen that further, and most of them cost nothing.
+
+<!-- CHECK: drafted 2026-12-14 from memory. The figures on colour vision, the flash limit and the pause convention all need a source. I am not qualified on photosensitive epilepsy; take the flash guidance from a published standard before release, and do not treat this section as medical advice. -->
+
+**Colour.** About one man in twelve, and far fewer women, cannot tell some colours apart, most often reds from greens. <!-- CHECK: the usual figures are about 8% of men and 0.5% of women --> The rule is that colour must never be the only thing that carries a meaning. A friend and an enemy should differ in shape, position or brightness as well as in hue.
+
+The TIA makes this easy to check. Each of its colours is a hue and one of eight levels of brightness. Two things that must be told apart should be at least two or three levels apart, whatever their hues. And the console has a switch for black-and-white televisions that the game can read (@sec-the-machine). Give the game a grey palette on that switch and play it. If it can be played in grey, colour vision is not needed to play it.
+
+**Flashing.** Some people have seizures brought on by flashing light. The published guidance for screens is to keep flashes to no more than three a second, and to be most careful with large areas and with red. <!-- CHECK: WCAG 2.x success criterion 2.3.1, three flashes in any one second; and the Harding test used in broadcasting --> On this console that means two things. Do not strobe the background colour as an effect: one change of colour held for a few frames marks a hit as well as a strobe does. And treat flicker as a risk as well as an ugliness. Objects drawn on alternate frames blink 30 times a second. The area is small, which helps, but a screen full of flickering objects is a screen full of flashing. The RetroVerse specs that offer flicker put the choice on a difficulty switch and make the steady picture available (@sec-the-retroverse-pattern). If any flashing remains, say so on the game's page.
+
+**Hands.** Do not require fast repeated presses, long holds or two things at once unless the game is about exactly that. Where the game's speed is the difficulty, put a slower setting on a difficulty switch (@sec-tuning). The console has no pause button. Homebrew games often read the colour switch as one. <!-- CHECK: the colour/B&W switch as a pause control in homebrew, and on the 7800's pause button --> A game with no time pressure does not need one, which is one more argument for turn-based designs.
+
+**Ears.** Sound should confirm what the picture shows and never be the only warning. A player with the sound off, or who cannot hear it, should lose atmosphere and nothing else.
+
+**Words.** Text on this console is large, slow to draw and short of letters. Keep any word the player must read to a few characters, and prefer a picture or a place to a label. That helps a child, a player who does not read English, and a player sitting far from the screen.
+
+Ask the model for the audit. It can read every colour out of the source.
+
+```
+List every pair of things on screen that the player must tell apart.
+For each pair give the two TIA colour values, their brightness
+levels, and whether they also differ in shape or position. Flag any
+pair that differs only in hue, or by less than two levels of
+brightness. Then list every place the background colour changes more
+than three times in a second, and every warning given by sound alone.
+```
+
 ## What to print on the box
 
 End with a line the player can trust. It should say what the game needs, what it was tested on, and the date.
@@ -157,5 +186,8 @@ That line is an example and not a record of any RetroVerse game. A line like it 
 | "The colours are wrong and it runs slow." | An NTSC game on a PAL console, or the reverse | Build a version for each standard, with its own colour table and frame length. |
 | "It fails on the 2600+." | The console could not copy the cartridge, or does not know the format | Stay at 32K or below with a classic format. Test on current firmware and print the version. |
 | "I need two joysticks and a SaveKey and have two ports." | Add-ons competing for the right-hand port | Decide which is required. Offer a password in place of the SaveKey. |
+| "I can't tell the enemies from the pick-ups." | Meaning carried by hue alone | Make them differ in shape or by two levels of brightness. Play it on the black-and-white switch. |
+| "The explosions hurt my eyes." | A strobing background or a screen full of flicker | One change of colour held for a few frames. Offer a setting with no flicker. |
+| "I had the sound off and missed the warning." | A warning given by sound alone | Pair every warning sound with something on the screen. |
 | "Half my players cannot use the main feature." | A "better with" item became a "needs" item | The game must be whole with one joystick. Move the feature to an option. |
 | "The spec says it runs on a device it has never touched." | A claim copied from an earlier document | Keep one dated table of targets. Every claim points at it, and "not tested" is an allowed answer. |

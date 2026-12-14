@@ -1,0 +1,157 @@
+# Dice in the Cartridge {#sec-randomness}
+
+> Chance should set the problem. Skill should solve it.
+
+Most games on this console roll dice somewhere. Chance decides where the next enemy appears, what a crate holds, what the market pays and how a cave is laid out. It is also the quickest way to make a player feel cheated. This chapter is about using chance so that it gives variety without taking away the player's sense that the result was theirs.
+
+Roger Caillois called games of chance *alea*, one of his four kinds of play (@sec-design-theory). @sec-game-theory-on-the-2600 treated chance as a player called nature, and @sec-what-board-games-know separated luck before a choice from luck after it. This chapter puts those together and adds the machine.
+
+<!-- CHECK: drafted 2026-12-14. The facts about classic games and the psychology in this chapter were written from memory. -->
+
+## What chance is for
+
+Chance does four jobs, and it helps to know which one you are hiring it for.
+
+| The job | What it gives the player | An example |
+|---|---|---|
+| Variety | A different game each time | A cave that is laid out afresh each visit |
+| Uncertainty | A reason to weigh risk | A market price that may rise or fall |
+| Breaking memory | No fixed route to learn by heart | Enemies that do not always turn the same way |
+| Levelling | A weaker player sometimes wins | Dice in a family board game |
+
+: Four jobs for chance.
+
+A game with none of these needs no dice. Chess has none. A fixed game rewards study, and for some designs that is the point. The arcade *Pac-Man* is the well-known case: its ghosts follow rules with almost no chance in them, and players learned routes that cleared a maze every time. <!-- CHECK: arcade Pac-Man's ghosts are deterministic apart from the frightened state, and patterns were published --> Some players loved that. The makers of the next game in the series added chance to stop it. <!-- CHECK: Ms. Pac-Man added randomness to ghost movement to defeat patterns -->
+
+## Where the numbers come from
+
+The 2600 has no clock that keeps the time of day and no source of real chance. Every random number in a cartridge comes from arithmetic. The usual method is a linear feedback shift register, or LFSR. It keeps one byte. Each time a number is wanted, it shifts the byte one place and, if a 1 fell off the end, flips a fixed set of the bits that remain.
+
+```
+        lda rand
+        lsr
+        bcc skip
+        eor #$B4
+skip    sta rand
+```
+
+Those five instructions step through all 255 values from 1 to 255 in a scrambled order before repeating. <!-- CHECK: the mask $B4 gives a period of 255. I ran it in Python on 2026-12-14 and it does. The assembly itself has not been built. --> Three things about it matter to a designer.
+
+**It repeats.** After 255 numbers the same run starts again. A two-byte version runs for 65,535. A player will not notice either as a pattern, but a game that draws one number a frame goes through the one-byte run in about four seconds.
+
+**Zero is a trap.** If the byte is ever 0 it stays 0 for ever. Start it at anything else.
+
+**It needs a seed.** The run always starts from wherever the byte was set. Give it the same start and the same game follows, every time.
+
+That last point is a tool and not a fault. A seed is how *Pitfall!* holds 255 screens in a 4K cartridge: the screens come out of a shift register in a fixed order, the same on every play. <!-- CHECK: Pitfall!'s 255 screens generated from an 8-bit LFSR, run forward and backward --> @sec-illusion-toolkit covers the method. That is chance used only to build the world. For the player it is a fixed game.
+
+To get a different game each time, the seed has to come from outside the program, and the only thing outside is the player. Count frames from power-on until the player presses the button to start, and use the count. Nobody presses on the same frame twice. Do not use the contents of memory at power-on. A real console starts with whatever was there and an emulator may start with zeros, so the game would differ by machine (@sec-checking-the-work).
+
+## Before the choice or after it
+
+This is the most useful distinction in the chapter, and @sec-what-board-games-know introduced it.
+
+Chance **before** the choice deals a situation and then lets the player act. The cave is laid out, the prices are posted, the hand is dealt. The player looks and decides. A bad deal is a harder problem, and solving a hard problem is satisfying.
+
+Chance **after** the choice takes the player's decision and rolls to see whether it worked. The player aimed well and the shot missed on a roll. The player bought well and the cargo was lost on a roll. Nothing they could have done would have changed it.
+
+Both have uses. Luck after the choice is what makes a gamble a gamble, and a trading game needs some. But it needs three things to be fair:
+
+- **The odds were shown.** The player could see that the route was dangerous before taking it.
+- **The stake was chosen.** The player decided how much to risk.
+- **One roll does not end a long game.** An hour of play should never hang on a single number.
+
+When a game feels unfair, look for a roll after the choice that breaks one of these.
+
+## The shape of the luck
+
+Two games can have the same average and feel nothing alike. The difference is in the spread.
+
+**One roll is flat.** Take one random number from 1 to 6 and every value is as likely as any other. Extremes are common.
+
+**Added rolls bunch in the middle.** Add two such numbers and 7 comes up six times as often as 2 or 12. The more rolls you add, the tighter the bunch. This is why a long game with many small rolls is a test of skill and a short game with one large roll is a lottery, even though both "use dice".
+
+**A deck has no long streaks.** Put eight outcomes in a list, draw them in random order without putting any back, and shuffle again when the list is empty. Every outcome is certain to turn up once in every eight draws. This is sometimes called a shuffle bag. <!-- CHECK: later versions of Tetris deal the seven pieces as a shuffled bag for this reason --> On the 2600 a deck of eight costs one byte, with one bit for each card already drawn.
+
+Decks matter because people are poor judges of chance. A fair coin gives runs of five or six heads quite often, and a player who meets one is sure the game is rigged. A player told that a shot has a nine in ten chance takes the miss as a broken promise. <!-- CHECK: find a source for players' misjudgement of streaks and of stated odds; the gambler's fallacy is the usual name for the first --> So games cheat towards what feels fair: they cap the length of a bad run, or raise the odds a little after each failure and reset them on a success. That is not dishonest as long as the game does not print odds it is not using.
+
+## Fair to the player who is behind
+
+@sec-game-theory-on-the-2600 gave every gamble one number, its expected value: each outcome times its chance, added up. Spread is the second number. Two choices can pay the same on average, one steadily and one wildly.
+
+Who should want which? The player who is ahead wants the steady one, because the lead is safe if nothing surprising happens. The player who is behind wants the wild one, because only a surprise can close the gap. A game that offers both gives the trailing player something to do other than lose slowly. That is a brake on a runaway lead, and it costs nothing but a choice of two routes.
+
+## Every seed must be winnable
+
+A world made from a seed can be made badly. A key can land behind its own lock. A market can open with nothing the player can afford. The player who gets that world has not been given a hard problem. They have been given a broken cartridge, and they cannot tell the difference.
+
+A person cannot play every seed. A program can.
+
+- *Long Haul*'s model has a computer captain finish the story from all 500 seeds tried (@sec-pillars-and-gates).
+- Two of *Wake Diver*'s wrecks vary from dive to dive, and its diagnosis table asks for a solver to prove every seed winnable (@sec-wake-diver).
+- *Collateral* found that its careful captain lost on some seeds, and used a player who could see the future to learn whether those seeds were hard or impossible. They were hard: the player who saw the future paid off the loan on every one (@sec-checking-the-work).
+
+That last one is the general method. Run a player that cannot lose through bad judgement. Where it loses, the seed is at fault.
+
+Seeds are useful after release too. Show the seed on the screen, even as two hex digits, and let the player enter one. Two friends can then play the same world and compare. And a fault report becomes a seed and a list of presses, which the lab kit can replay exactly (@sec-the-bench).
+
+## Directing a model on chance
+
+A model writes random number code fluently and gets it wrong in ways that do not show on the screen.
+
+- **A bad mask.** One wrong bit in the constant and the run repeats after 30 numbers, or sticks.
+- **A crooked range.** Taking a number from 0 to 255 and reducing it to 0 to 5 by remainder makes some results more common than others. The effect is small and it is real.
+- **Linked rolls.** Using the same number for two things, such as which enemy appears and where, means some pairs never occur.
+- **Lost step.** If the Python model draws one number where the cartridge draws two, the same seed gives two different games and every lockstep test fails (@sec-checking-the-work).
+
+All four can be counted, so ask for the counts.
+
+```
+Write a test for the random number routine. Start from 1 and step it
+until the value repeats, and report how many steps that took. Then,
+for every place the game turns a random byte into a choice, run
+10,000 draws and report how often each result came up, with the
+share I should expect beside it. Report the longest run of the same
+result. List every place two decisions use the same draw.
+```
+
+Then ask about the game and not the generator.
+
+```
+Run the careful computer player from seeds 1 to 500. Report the share
+of wins, the shortest and longest games, and the five worst seeds.
+For each of the five, say whether a player who could see every
+future roll could have won. For every roll that happens after the
+player has chosen, list what the player could see beforehand and the
+most it can cost them.
+```
+
+The second prompt's last sentence is the fairness check from earlier in the chapter, put as a question a model can answer from the rules.
+
+## Checklist
+
+- Each use of chance has a job: variety, uncertainty, breaking memory or levelling.
+- The random routine was run until it repeated, and the count is in the notes.
+- The seed comes from the player's timing, and never from memory at power-on.
+- The model and the cartridge use the same routine and draw the same number of times.
+- Most chance comes before the player's choice.
+- Any roll after a choice had its odds shown and its stake chosen.
+- No single roll ends a long game.
+- Outcomes that must all turn up are drawn from a deck.
+- A computer player has finished the game from every seed tried.
+- The seed can be shown and entered.
+
+## Diagnosis
+
+| What you notice | The cause | What to tell the model |
+|---|---|---|
+| "It's the same every time." | A fixed seed, or no chance at all | Seed from the frame the player presses start. Then tell me which parts of the game change. |
+| "It's just luck." | Few rolls, each large, or luck after the choice | Replace one big roll with several small ones. Move the chance before the decision. |
+| "I chose right and the roll went against me." | A roll after the choice with hidden odds | Show the danger before the player commits. Let them choose the stake. |
+| "I lost an hour to one bad roll." | A single roll can end a long game | Cap what one roll can cost. Make the worst result a setback. |
+| "The game is cheating." | A long streak from fair dice | Draw from a deck so every outcome turns up, or cap the length of a run. |
+| "I never see the rare thing." | A crooked range or linked rolls | Run 10,000 draws and report how often each result came up against what I should expect. |
+| "The enemies come in the same order." | A short repeat in the generator | Step the routine until it repeats and report the count. |
+| "This world can't be finished." | A seed that builds an unwinnable game | Run a solver over every seed. Reject or repair the ones that fail. |
+| "The model and the cartridge disagree." | The two draw a different number of times | Log every draw in both with the reason for it, and find the first one that differs. |
+| "Once I'm behind there's nothing to do." | Every choice has the same spread | Offer a risky route with the same average, so a trailing player can gamble. |

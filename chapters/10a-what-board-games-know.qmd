@@ -47,7 +47,7 @@ Board-game players have also built a working vocabulary for faults, and it is be
 
 **Luck before and luck after.** Tabletop designers separate chance that happens before you decide from chance that happens after. <!-- CHECK: the usual names are input randomness and output randomness; find a source for the terms before naming one --> Drawing a hand of cards and then choosing how to play it is the first kind. Choosing to attack and then rolling to see whether it worked is the second. The first kind gives the player a puzzle and the second gives them a verdict. A player who says "I played well and lost to bad luck" has met the second kind.
 
-That last distinction is worth more on a 2600 than most. The console can generate a world from a seed, which is luck before the decision. The player sees the room and then chooses. A random number rolled at the moment of contact is luck after, and it is the kind players resent.
+That last distinction is worth more on a 2600 than most. The console can generate a world from a seed, which is luck before the decision. The player sees the room and then chooses. A random number rolled at the moment of contact is luck after, and it is the kind players resent. @sec-randomness takes this further.
 
 ## What does not cross over
 
@@ -70,6 +70,37 @@ A chess board has eight pieces on a row and the TIA draws two sprites on a line.
 Those are the two costs for any board on a 2600: many things on one line, and thinking time. The first is why RetroVerse's turn-based games keep a picture in cartridge RAM (@sec-the-retroverse-pattern). The second is why a computer opponent on this machine must be simple, and why @sec-game-theory-on-the-2600 says to make it play by the player's own rules, where the player can see that it does.
 
 *Othello* shows where the machine fits. Its pieces are discs of two colours on a grid, which is close to what a playfield draws for nothing. A board game made of blocks on a grid suits the 2600. One made of eight different shapes in a row does not.
+
+## Two players on one console {#sec-two-players}
+
+A board game assumes there is someone across the table. The 2600 assumed the same: it has two controller ports, and its first cartridge, *Combat*, cannot be played alone. <!-- CHECK: Combat was the pack-in cartridge at launch and has no one-player game --> A second person is also the cheapest opponent there is. They cost no ROM, they learn, and they never play the same way twice.
+
+Designing for two people on one screen is a handful of choices, and board games have a name for each.
+
+| The choice | The options | What it costs on the 2600 |
+|---|---|---|
+| Together or in turns | Both on screen at once, or one plays while the other waits | Both at once uses both player objects, so everything else is drawn with the missiles, the ball and the playfield. Turns cost nothing and give half the room nothing to do |
+| Against or alongside | A duel, a team against the game, or a team that can also hurt each other | A team game needs an opponent in the code. @sec-game-theory-on-the-2600 covers what happens when partners can betray |
+| Same or different | Both sides alike, or two roles with different verbs | Different roles need a table to show neither is the better one |
+| Open or hidden | Everything on the one screen, or something each player cannot see | Nothing can be shown to one player only. A secret has to be something not drawn, such as *Combat*'s invisible tanks, or a thing each player must remember |
+| Level or handicapped | The same rules for both, or help for the weaker player | A difficulty switch for each player. Free |
+
+: Five choices for a two-player game.
+
+Three rules of thumb follow from the table.
+
+**Prefer both at once.** Taking turns was common on the console because it let a one-player game be sold as a two-player one. The player who is waiting is not playing. If the game must alternate, make a turn short.
+
+**Build the handicap in from the start.** The people most likely to play your game together are not equals: a parent and a child, or the owner and a visitor. A game that only works between equals will be played once. Ask the model for the number.
+
+```
+Give the Python model two computer players of different skill: one
+that reacts in 6 frames and one that reacts in 15. Find the handicap
+setting at which the slower one wins 40 to 45 games in 100. Then tell
+me what the handicap changes, in words I could print in a manual.
+```
+
+**Say what the one-player game is.** If the cartridge also plays alone, the console is the second player, and it will be a weaker and stranger opponent than a person. Decide whether the one-player game is the same game against the machine, a different game such as a score attack, or absent. All three are honest. Print which on the box (@sec-where-it-plays).
 
 ## Prototype it on the table first
 

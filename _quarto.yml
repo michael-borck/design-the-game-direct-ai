@@ -35,6 +35,8 @@ book:
         - chapters/09-game-theory-on-the-2600.qmd
         - chapters/10-design-theory.qmd
         - chapters/10a-what-board-games-know.qmd
+        - chapters/10b-the-hand-before-the-head.qmd
+        - chapters/10c-dice-in-the-cartridge.qmd
         - chapters/11-why-the-hits-hit.qmd
         - chapters/12-why-the-misses-missed.qmd
     - part: "Open worlds"
@@ -73,6 +75,7 @@ book:
     - appendices/g-two-checklists.qmd
     - appendices/h-genre-field-guide.qmd
     - appendices/i-glossary.qmd
+    - appendices/j-further-reading.qmd
     - acknowledgments.qmd
     - about-author.qmd
   other-links:

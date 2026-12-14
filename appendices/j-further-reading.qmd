@@ -1,0 +1,94 @@
+# Further Reading {#sec-further-reading}
+
+> Where each idea in this book came from, and where to go for more of it.
+
+This book borrows its theory. This appendix says who from, sorted by the chapter that does the borrowing. Each entry has a line on what the work is and how hard it is to read.
+
+<!-- CHECK: drafted 2026-12-14 from memory. Every author, title, year and publisher detail below needs checking against the work itself or a library record. An entry here does not mean Michael has read the work. Remove any entry that cannot be confirmed, and any that Michael would not want to stand behind. -->
+
+The books on programming the console are in @sec-standing-on-shoulders, with a reading order, and the tools are in @sec-tools-and-setup. They are not repeated here.
+
+## Game theory
+
+For @sec-game-theory-on-the-2600.
+
+| Work | What it is |
+|---|---|
+| John von Neumann and Oskar Morgenstern, *Theory of Games and Economic Behavior* (1944) | The founding book. Zero-sum games, minimax and mixed strategies, with poker as a worked case. Long and mathematical |
+| John Nash, "Non-Cooperative Games", *Annals of Mathematics* (1951) | The paper behind the Nash equilibrium. Short, and written for mathematicians |
+| Thomas Schelling, *The Strategy of Conflict* (1960) | Commitment, threats, signals and focal points, in plain prose. The source of most of what @sec-game-theory-on-the-2600 says about committing |
+| Robert Axelrod, *The Evolution of Cooperation* (1984) | The repeated prisoner's dilemma, tested by a tournament of computer programs. Easy to read |
+| Avinash Dixit and Barry Nalebuff, *Thinking Strategically* (1991) | An introduction through stories, with almost no mathematics. A good first book |
+| Ken Binmore, *Game Theory: A Very Short Introduction* (2007) | The whole field in a pocket book |
+
+: Game theory.
+
+## Play and design
+
+For @sec-design-theory, @sec-why-the-hits-hit and @sec-why-the-misses-missed.
+
+| Work | What it is |
+|---|---|
+| Johan Huizinga, *Homo Ludens* (1938) | Play as something older than culture. The start of the serious study of play |
+| Roger Caillois, *Man, Play and Games* (1958; in English 1961) | The four kinds of play, and the line from free play to play by rules |
+| Chris Crawford, *The Art of Computer Game Design* (1984) | The first book on designing computer games, by someone who wrote them for Atari's computers. Its list of kinds of game is in @sec-genre-field-guide |
+| Mihály Csíkszentmihályi, *Flow: The Psychology of Optimal Experience* (1990) | Flow, by the person who named it. Not about games, and very readable |
+| Robin Hunicke, Marc LeBlanc and Robert Zubek, "MDA: A Formal Approach to Game Design and Game Research" (2004) | The paper behind mechanics, dynamics and aesthetics. A few pages |
+| Raph Koster, *A Theory of Fun for Game Design* (2004) | Fun as learning patterns. Short, with a drawing on every other page |
+| Katie Salen and Eric Zimmerman, *Rules of Play* (2003) | A large textbook that defines most of the words designers use |
+| Jesse Schell, *The Art of Game Design: A Book of Lenses* (2008) | A hundred or so questions to ask of a design. Close in spirit to this book's diagnosis tables |
+| Tracy Fullerton, *Game Design Workshop* | A course in designing by making and testing prototypes, on paper first |
+| Richard Ryan, Scott Rigby and Andrew Przybylski, "The Motivational Pull of Video Games: A Self-Determination Theory Approach", *Motivation and Emotion* (2006) | Autonomy, competence and relatedness applied to games |
+| George Loewenstein, "The Psychology of Curiosity", *Psychological Bulletin* (1994) | The information gap |
+| Sid Meier, *Sid Meier's Memoir!* (2020) | The designer of *Civilization* on his own games, with the "interesting decisions" idea in his words |
+
+: Play and design.
+
+## Feel and chance
+
+For @sec-game-feel and @sec-randomness.
+
+| Work | What it is |
+|---|---|
+| Steve Swink, *Game Feel: A Game Designer's Guide to Virtual Sensation* (2008) | The one book on how control feels, with measurements of well-known games |
+| George Skaff Elias, Richard Garfield and K. Robert Gutschera, *Characteristics of Games* (2012) | Luck, skill, length, number of players and catching up, treated as properties any game has. Written by designers of card and board games |
+| Noor Shaker, Julian Togelius and Mark Nelson, *Procedural Content Generation in Games* (2016) | A textbook on building worlds by program. Free to read online |
+
+: Feel and chance.
+
+## Board and card games
+
+For @sec-what-board-games-know.
+
+| Work | What it is |
+|---|---|
+| David Parlett, *The Oxford History of Board Games* (1999) | Where the families of board game came from |
+| Geoffrey Engelstein and Isaac Shalev, *Building Blocks of Tabletop Game Design* (2019) | An encyclopedia of board-game mechanisms, each with examples. The best source of words for what a rule is doing |
+
+: Board and card games.
+
+## The console and its games
+
+For @sec-the-machine, @sec-why-the-hits-hit and @sec-genre-field-guide.
+
+| Work | What it is |
+|---|---|
+| Nick Montfort and Ian Bogost, *Racing the Beam* (2009) | Six cartridges and how the hardware shaped each. Also in @sec-standing-on-shoulders |
+| Howard Scott Warshaw, *Once Upon Atari* (2020) | The programmer of *Yars' Revenge* and *E.T.* on how the games were made |
+| The manuals of the original cartridges | Each one lists the game's variations and what the switches do. They are the best record of what a designer of the time thought the game was |
+
+: The console and its games.
+
+## Testing by program
+
+For @sec-checking-the-work and @sec-the-bench.
+
+| Work | What it is |
+|---|---|
+| Adrien Ecoffet and others, "First return, then explore", *Nature* (2021) | The Go-Explore method that Cartographer's explorer is built on |
+
+: Testing by program.
+
+## Where to start
+
+Read three and you will have most of it: Koster for why games are fun, Dixit and Nalebuff for game theory without the mathematics, and *Racing the Beam* for the machine. Add Swink if your game is played with the hands and Engelstein and Shalev if it is played with the head.

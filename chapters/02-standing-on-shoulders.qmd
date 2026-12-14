@@ -96,3 +96,31 @@ Around it is the homebrew scene: people who have kept making 2600 games long aft
 ZeroPage Homebrew plays new homebrew games on a regular livestream and has given many developers their first audience. It also ran the Atari Homebrew Awards. What happened to those awards, and why, is the subject of @sec-after-the-awards.
 
 The people who wrote these books and built these tools are still answering questions, and their work is still how anyone learns the machine. A game made by directing a model stands on all of it. Say so when you release one, and credit the techniques you used to the people who found them.
+
+## A genre is free to use. A game is not {#sec-genre-or-clone}
+
+Standing on shoulders has a limit. This book tells you to study the hits, name what made them work, and build in families that other people invented. It does not tell you to remake their games.
+
+<!-- CHECK: drafted 2026-12-14. I am not a lawyer and this section is not legal advice. The law differs by country. Have someone qualified read it before release, or cut it back to the table and the last paragraph. -->
+
+The working line is between an idea and one telling of it. Broadly, the rules and the kind of a game are ideas, and anyone may use them: a gun at the bottom of the screen and rows of targets coming down, or a maze with something to collect and something to avoid. One game's name, characters, pictures, sounds, level layouts and written words are its own. Names and logos are protected separately, as marks, and that includes the names of the console's makers and of well-known games.
+
+| Free to learn from | Leave alone |
+|---|---|
+| The kind of game, and its rules described in your own words | The name, or a name made to sound like it |
+| A technique, such as building screens from a seed | The characters and how they look |
+| A number, such as how long a round lasts | The level layouts, screen for screen |
+| The lesson in a failure | The music and the sound effects |
+| Published documents on how the hardware works | The original program, in whole or in part |
+
+: Borrowing from a game without copying it.
+
+Three habits keep a project on the right side.
+
+**Start from the family.** Brief the model on a kind of game and your own rule for it (@sec-genre-cards). A brief that says "make it like" a named game invites a copy, and a model will supply one fluently. If the result could be mistaken for the original in a screenshot, it is too close, whatever it is called.
+
+**Study by measuring.** Reading how a cartridge behaves is study. Its restart time, its ramp and its use of the two sound channels are all things you may learn from (@sec-the-bench). Lifting its code or its pictures into your own cartridge is something else. The RetroVerse repositories carry one rule for this: no commercial ROMs.
+
+**Say what you built on.** Credit the books, the tools and the people, and record what the model was given (@sec-provenance-card). It costs a paragraph. In a scene this small it is also how you would want to be treated.
+
+A model makes all of this more pressing. It has seen a great deal of other people's work and cannot tell you where a routine or a layout came from. Ask it directly whether anything it has produced follows a particular game, treat the answer as a lead and not as proof, and look for yourself.

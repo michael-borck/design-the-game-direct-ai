@@ -17,6 +17,13 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 | 9 | New rows in the diagnosis table | Appendix B | Done 2026-12-14 |
 | 10 | Case file for the strategy-class games: Keepers, Lot & Block, Dot & Dash, Phosphor Deep, with Long Haul, Last Spur and Wake Diver placed by family. It answers "is it a new genre?" | New chapter in Part V, "The Empty Shelf" (`26a-`) | Drafted 2026-12-14 |
 | 11 | Management game card | Appendix A (thirteen cards) | Drafted 2026-12-14 |
+| 12 | Game feel: frames to answer, weight, the jump, hit boxes, feedback, a feel table for the brief | New chapter in Part III, "The Hand Before the Head" (`10b-`) | Drafted 2026-12-14 |
+| 13 | Chance and fairness: the LFSR, seeds, luck before and after a choice, decks, spread, every seed winnable | New chapter in Part III, "Dice in the Cartridge" (`10c-`) | Drafted 2026-12-14 |
+| 14 | Reading list, sorted by the chapter that borrows from each work | New Appendix J | Drafted 2026-12-14 |
+| 15 | Tuning: ramp shapes, difficulty switches, variations, a target before tuning | New section in chapter 10 | Drafted 2026-12-14 |
+| 16 | Two players on one console: five choices, handicap, what the one-player game is | New section in "What Board Games Know" | Drafted 2026-12-14 |
+| 17 | Who can play it: colour, flashing, hands, ears, words | New section in chapter 18 | Drafted 2026-12-14 |
+| 18 | A genre is free to use, a game is not | New section at the end of chapter 2 | Drafted 2026-12-14 |
 
 ## Still to do
 
@@ -31,6 +38,11 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 - [ ] Michael's fact-check of the CHECK comments, over the next weeks. Appendix H first, since it has the most unverified names and dates.
 - [x] Preface: one sentence pointing to the field guide and glossary. Added 2026-12-14.
 - [ ] Line edit the new text against `../STYLE.md`.
+- [ ] Appendix J was written from memory. Check every author, title and year, and cut any work Michael does not want to stand behind. An entry there does not mean he has read it.
+- [ ] The section on genre against clone (end of chapter 2) is not legal advice and says so. Have someone qualified read it, or cut it back to its table.
+- [ ] The flash guidance in "Who can play it" (chapter 18) needs a published standard behind it before release.
+- [ ] "The Hand Before the Head" has one RetroVerse example, Rail Ghost. Its starting values and byte costs are rules of thumb. Replace them with measurements from a RetroVerse game when one has a feel table.
+- [ ] The LFSR listing in "Dice in the Cartridge" has not been assembled. Its period of 255 was checked in Python only.
 
 ## Decisions made while drafting
 
