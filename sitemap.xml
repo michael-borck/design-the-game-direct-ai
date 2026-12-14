@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/index.html</loc>
-    <lastmod>2026-12-09T11:50:49.690Z</lastmod>
+    <lastmod>2026-12-14T08:34:37.160Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/copyright.html</loc>
@@ -10,135 +10,155 @@
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/01-the-machine.html</loc>
-    <lastmod>2026-12-07T02:41:08.300Z</lastmod>
+    <lastmod>2026-12-14T08:34:37.090Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/02-standing-on-shoulders.html</loc>
-    <lastmod>2026-12-06T11:15:34.760Z</lastmod>
+    <lastmod>2026-12-14T08:34:37.090Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/03-why-the-2600-suits-ai.html</loc>
-    <lastmod>2026-12-09T11:50:49.610Z</lastmod>
+    <lastmod>2026-12-09T13:11:25.260Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/04-four-ways-in.html</loc>
-    <lastmod>2026-12-09T11:50:49.620Z</lastmod>
+    <lastmod>2026-12-09T13:29:25.460Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/05-the-brief.html</loc>
-    <lastmod>2026-12-09T11:50:49.630Z</lastmod>
+    <lastmod>2026-12-14T08:34:37.100Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/06-directing-the-model.html</loc>
-    <lastmod>2026-12-09T11:50:49.640Z</lastmod>
+    <lastmod>2026-12-09T13:58:49.460Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/07-checking-the-work.html</loc>
-    <lastmod>2026-12-09T11:50:49.640Z</lastmod>
+    <lastmod>2026-12-14T08:34:37.100Z</lastmod>
+  </url>
+  <url>
+    <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/07a-the-bench.html</loc>
+    <lastmod>2026-12-14T08:34:37.100Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/08-play-and-diagnose.html</loc>
-    <lastmod>2026-12-07T02:41:08.310Z</lastmod>
+    <lastmod>2026-12-14T08:34:37.110Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/09-game-theory-on-the-2600.html</loc>
-    <lastmod>2026-12-07T02:41:08.310Z</lastmod>
+    <lastmod>2026-12-14T08:34:37.110Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/10-design-theory.html</loc>
-    <lastmod>2026-12-07T02:41:08.310Z</lastmod>
+    <lastmod>2026-12-14T08:34:37.120Z</lastmod>
+  </url>
+  <url>
+    <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/10a-what-board-games-know.html</loc>
+    <lastmod>2026-12-14T08:34:37.120Z</lastmod>
+  </url>
+  <url>
+    <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/10b-the-hand-before-the-head.html</loc>
+    <lastmod>2026-12-14T08:34:37.130Z</lastmod>
+  </url>
+  <url>
+    <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/10c-dice-in-the-cartridge.html</loc>
+    <lastmod>2026-12-14T08:34:37.130Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/11-why-the-hits-hit.html</loc>
-    <lastmod>2026-12-07T02:41:08.310Z</lastmod>
+    <lastmod>2026-12-09T13:29:25.430Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/12-why-the-misses-missed.html</loc>
-    <lastmod>2026-12-07T02:41:08.320Z</lastmod>
+    <lastmod>2026-12-14T08:34:37.140Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/13-open-is-a-feeling.html</loc>
-    <lastmod>2026-12-07T02:41:08.320Z</lastmod>
+    <lastmod>2026-12-09T13:14:04.770Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/14-pillars-and-gates.html</loc>
-    <lastmod>2026-12-07T02:41:08.320Z</lastmod>
+    <lastmod>2026-12-09T13:10:34.120Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/15-illusion-toolkit.html</loc>
-    <lastmod>2026-12-07T02:41:08.320Z</lastmod>
+    <lastmod>2026-12-09T13:29:25.430Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/16-a-world-at-every-size.html</loc>
-    <lastmod>2026-12-07T02:41:08.320Z</lastmod>
+    <lastmod>2026-12-09T13:12:10.570Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/17-story-text-and-sound.html</loc>
-    <lastmod>2026-12-07T02:41:08.320Z</lastmod>
+    <lastmod>2026-12-09T13:29:25.440Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/18-where-the-game-will-be-played.html</loc>
-    <lastmod>2026-12-07T02:41:08.330Z</lastmod>
+    <lastmod>2026-12-14T08:34:37.140Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/19-the-retroverse-pattern.html</loc>
-    <lastmod>2026-12-07T02:41:08.330Z</lastmod>
+    <lastmod>2026-12-09T13:11:33.540Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/20-collateral-to-long-haul.html</loc>
-    <lastmod>2026-12-07T02:41:08.330Z</lastmod>
+    <lastmod>2026-12-14T08:34:37.150Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/21-life-as-an-engine.html</loc>
-    <lastmod>2026-12-07T02:41:08.330Z</lastmod>
+    <lastmod>2026-12-09T13:56:45.040Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/22-eliza-as-an-engine.html</loc>
-    <lastmod>2026-12-07T02:41:08.330Z</lastmod>
+    <lastmod>2026-12-09T13:57:40.610Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/23-deep-six.html</loc>
-    <lastmod>2026-12-07T02:41:08.340Z</lastmod>
+    <lastmod>2026-12-09T13:57:40.800Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/24-wake-diver.html</loc>
-    <lastmod>2026-12-07T02:41:08.340Z</lastmod>
+    <lastmod>2026-12-09T13:57:41.000Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/25-stellas-evolution.html</loc>
-    <lastmod>2026-12-07T02:41:08.340Z</lastmod>
+    <lastmod>2026-12-09T13:57:49.920Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/26-worlds-that-teach.html</loc>
-    <lastmod>2026-12-09T11:50:49.650Z</lastmod>
+    <lastmod>2026-12-09T14:00:01.570Z</lastmod>
+  </url>
+  <url>
+    <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/26a-the-empty-shelf.html</loc>
+    <lastmod>2026-12-14T08:34:37.150Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/27-the-workbench.html</loc>
-    <lastmod>2026-12-09T11:50:49.660Z</lastmod>
+    <lastmod>2026-12-14T08:34:37.160Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/28-a-studio-of-one.html</loc>
-    <lastmod>2026-12-09T11:50:49.660Z</lastmod>
+    <lastmod>2026-12-14T08:34:37.160Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/29-the-world-outside-the-cartridge.html</loc>
-    <lastmod>2026-12-09T11:50:49.670Z</lastmod>
+    <lastmod>2026-12-09T13:58:50.430Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/30-after-the-awards.html</loc>
-    <lastmod>2026-12-09T11:50:49.670Z</lastmod>
+    <lastmod>2026-12-09T13:12:03.320Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/chapters/31-new-filters.html</loc>
-    <lastmod>2026-12-09T11:50:49.680Z</lastmod>
+    <lastmod>2026-12-09T13:12:27.910Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/appendices/a-genre-cards.html</loc>
-    <lastmod>2026-12-06T11:15:34.740Z</lastmod>
+    <lastmod>2026-12-14T08:34:37.060Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/appendices/b-diagnosis-table.html</loc>
-    <lastmod>2026-12-06T11:15:34.740Z</lastmod>
+    <lastmod>2026-12-14T08:34:37.070Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/appendices/c-playtest-kit.html</loc>
@@ -146,19 +166,31 @@
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/appendices/d-provenance-card.html</loc>
-    <lastmod>2026-12-06T11:15:34.740Z</lastmod>
+    <lastmod>2026-12-09T13:10:23.880Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/appendices/e-tools-and-setup.html</loc>
-    <lastmod>2026-12-09T11:50:49.610Z</lastmod>
+    <lastmod>2026-12-09T13:29:25.460Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/appendices/f-where-each-format-runs.html</loc>
-    <lastmod>2026-12-07T02:41:08.300Z</lastmod>
+    <lastmod>2026-12-09T13:10:29.480Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/appendices/g-two-checklists.html</loc>
-    <lastmod>2026-12-07T05:16:56.750Z</lastmod>
+    <lastmod>2026-12-09T14:00:01.570Z</lastmod>
+  </url>
+  <url>
+    <loc>https://michael-borck.github.io/design-the-game-direct-ai/appendices/h-genre-field-guide.html</loc>
+    <lastmod>2026-12-14T08:34:37.080Z</lastmod>
+  </url>
+  <url>
+    <loc>https://michael-borck.github.io/design-the-game-direct-ai/appendices/i-glossary.html</loc>
+    <lastmod>2026-12-14T08:34:37.080Z</lastmod>
+  </url>
+  <url>
+    <loc>https://michael-borck.github.io/design-the-game-direct-ai/appendices/j-further-reading.html</loc>
+    <lastmod>2026-12-14T08:34:37.080Z</lastmod>
   </url>
   <url>
     <loc>https://michael-borck.github.io/design-the-game-direct-ai/acknowledgments.html</loc>
