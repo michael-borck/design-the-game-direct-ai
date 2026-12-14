@@ -34,6 +34,8 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 
 ## Decisions made while drafting
 
+- Keepers' purpose, in Michael's words of 2026-12-14: it began as a gap in the 2600 catalogue, and six games were a way to look for a simple pattern. Three aims: the player walks to things in place of text menus, decisions are meaningful, and the world shows its state so that not every decision needs a menu. "The Empty Shelf" now opens its account of Keepers with this.
+
 - Other machines (Commodore 64, Apple II, ZX Spectrum, DOS) appear only in Appendix H and in passing in the board-game chapter. The body of the book stays on the 2600, as the README's decision of 2026-12-06 says.
 - "Board game" stays as the name of *Collateral*'s fault, but the new chapter says what the fault was: a good board game judged as an open world.
 - RetroVerse games are named in the field guide in one plain column, with no description. A row with no RetroVerse game says so.

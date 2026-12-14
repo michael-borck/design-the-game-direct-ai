@@ -1186,6 +1186,7 @@ See @sec-why-the-hits-hit for *Enduro* and the world as the interface, and @sec-
 
 - [ ] The whole world fits on one screen, or a map shows it.
 - [ ] The player decides from two or three facts for each thing, all on screen.
+- [ ] Each thing shows its condition in the picture, so the player can tell what needs them without opening a page.
 - [ ] A report at the end of each period says what changed and why.
 - [ ] Any rule the world follows by itself can be said in one sentence.
 
@@ -1209,6 +1210,7 @@ See @sec-why-the-hits-hit for *Enduro* and the world as the interface, and @sec-
 | A ledger nobody reads | "There's too much to track." | Keep the two or three facts the player decides from. |
 | A hidden rule | "I don't know why that happened." | Show the reason where it happened, or in the period's report. |
 | All menus | "It's a spreadsheet." | Put a figure in the world and make distance cost time. |
+| State hidden in pages | "I have to open everything to see what's wrong." | Draw each thing's condition on the thing: wear, a queue, a light. |
 | Disaster from nowhere | "The flood wiped me out and I could do nothing." | Give a warning, and something to buy against it. |
 | Tuned by programs only | "The model says it's balanced, and it's dull." | Play it. Code players find a broken economy and miss a boring one. |
 

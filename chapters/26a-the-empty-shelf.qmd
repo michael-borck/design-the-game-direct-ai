@@ -32,7 +32,17 @@ Writing that file is worth doing for any game. It stops you claiming too much, a
 
 ## What was asked for
 
-The *Keepers* log states the purpose most plainly. The series exists "to show that a 2600 can run the kind of management game people think needs a home computer." Six games, each about keeping something open: an arcade, a railway, a dinosaur park, a highway town, an island colony, an airfield.
+*Keepers* began with a gap. I looked along the 2600's catalogue for management games and found almost none, and it felt like a shelf someone had forgotten to fill. The log states the purpose plainly. The series exists "to show that a 2600 can run the kind of management game people think needs a home computer." Six games, each about keeping something open: an arcade, a railway, a dinosaur park, a highway town, an island colony, an airfield.
+
+There are six because one game would have answered the wrong question. One management game shows that one can be made. Five or six, built one after another on shared code, show which parts are the pattern and which belonged only to the first. I was looking for a simple pattern that a reader could reuse, and I set three things I wanted from it before any rules were written.
+
+The first was that the player walks to things. A management game on a home computer is mostly text menus, and I did not want a cartridge of menus.
+
+The second was that the decisions mean something. Each visit should ask a question with more than one sensible answer.
+
+The third was that the world shows its own state. A fence that is wearing thin should look worn, and a machine nobody is playing should look idle. If the picture carries that, the player can decide from across the screen, and not every decision needs a trip to a page of numbers.
+
+Together those are meant to make management feel like something you do with the stick, in a place, and less like filling in a form. <!-- CHECK: Michael's account of 2026-12-14, put into the book's words; confirm the wording and the three aims -->
 
 *Lot & Block* asked for a town that grows by itself on the land you mark, on a world too big for one screen. *Dot & Dash* began from a list of features for an open-world city game: a city to explore, vehicles, courier jobs and money, people and traffic, weather, day and night, saved progress. *Phosphor Deep* asked for a roguelike: a dungeon in turns, new every time, one life.
 
@@ -63,6 +73,8 @@ This is where the games differ most, and where the last chapter on board games a
 *Lot & Block* uses a cursor on a grid, with its tools in a strip along the bottom. That is the board-game answer. It is the right one for a city builder, where the skill is in choosing and nothing tests the hands.
 
 *Keepers* refused the cursor. In every game the player is a small figure who walks to the work. The log records why it matters for the railway: "It makes time the thing spent: a walk out to a breakdown leaves the other trains standing." That one choice turns a menu into a place and makes distance a cost, so the layout of the station becomes part of the decision. It is the fix @sec-why-the-misses-missed proposed for *Collateral*'s board-game travel, applied on the first day and not after the fact.
+
+The picture does part of the pointing. The dinosaur park's brief describes five pens, one above the other, each with "a fence that shows its wear". The player reads the fence from the lane and knows which gate to walk to. A page of numbers is still there behind each gate, for the decisions that need one. The aim is that most of the time the player is looking at the park and not at a table. This is the interface layer of @sec-design-theory doing its job: *Enduro*'s sky tells the time, and a worn fence tells the keeper where to go.
 
 The same log shows the limit of the idea. By the third game I feared that another "walk to the broken thing" would repeat the first two. So the dinosaur park's escape is an alarm page with three answers, followed by a chase. The log puts the split in one line: "The page is the decision and the walk is the action." An offer to make menu or walk a setting was turned down, because it would mean two sets of rules to balance and check.
 
@@ -110,6 +122,8 @@ Find the family before you write the brief. Then find what that family needs tha
 
 Decide what you will spend the picture on. Colour, detail and moving objects come out of one small budget, and three games here made three different choices for good reasons.
 
+Show the state in the world. If the player can see what needs doing from where they stand, a visit to a menu becomes a choice and stops being a chore.
+
 Ask whether the player points or walks. A cursor makes a board, and a figure who walks makes a place with distance in it. Both are right for some game. Choose on the first day, because no later prompt will change it (@sec-collateral-to-long-haul).
 
 Let a limit make the rule. Two spare bits gave the arcade a way for machines to age. Shared objects gave the courier's town its weather.
@@ -124,6 +138,7 @@ Build the small arcade game first when the big game is open. If four rooms and a
 |---|---|---|
 | "I think I've invented a new kind of game." | An old family on a machine that lacked it | Name the family and three earlier games in it, on any machine. List what each solved that we have not, and what in ours is new. Write it to PRIOR-ART.md. |
 | "It's all menus." | Pointing chosen without asking whether the player should walk | Put a figure in the world who goes to the thing. Make the distance cost time, and check that the layout now matters. |
+| "I have to open every page to find out what's wrong." | State kept in numbers and not shown in the world | For each thing the player looks after, draw its condition on the thing itself: wear, a queue, a light. Keep the page for the decision. |
 | "I'm busy the whole time and never deciding anything." | Chores in place of decisions (@sec-design-theory) | List every stop the player makes and the choice at each. Where the answer is always the same, automate it or give it a second option with a cost. |
 | "After the first ten minutes I couldn't lose." | Positive feedback with no brake (@sec-game-theory-on-the-2600) | Add a cost that rises with what the player owns, and a lean stretch in the middle. Count how often the player ahead at halfway ends ahead. |
 | "I don't know why the town grew there." | A hidden rule with no feedback | Show the reason on the lot or in a yearly report. Keep to a rule a player can say in one sentence. |
