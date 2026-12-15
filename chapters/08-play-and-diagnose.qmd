@@ -4,7 +4,7 @@
 
 *Undercut* passed every check in @sec-checking-the-work before I played it. The cartridge and its Python model agreed on every byte for 132,000 frames. Every frame was 262 lines. A careful computer digger broke through to the bottom in about seven minutes. Then I played it in Stella for the first time, and the log records what I said: I did not know how to play, nothing seemed like an obstacle, a roof hit showed no penalty I could see, and digging did not look like digging (decision 54 in *The Deep Six*'s log).
 
-None of that was a bug. The cartridge did what the rules said, and the rules' numbers were first guesses the checks had no way to judge. What the checks could not tell me was whether a person sitting down with a joystick would know what was going on and care about it. That takes play. This chapter is about turning what you feel while playing into something a model can act on, first from your own play and then from other people's.
+None of that was a bug. The cartridge did what the rules said, and the rules' numbers were first guesses the checks had no way to judge. What the checks could not tell me was whether a person sitting down with a joystick would know what was going on and care about it. That takes play, the first level of @sec-how-far-down and the place where most changes start. This chapter is about turning what you feel while playing into something a model can act on, first from your own play and then from other people's.
 
 ## From a feeling to a named problem
 

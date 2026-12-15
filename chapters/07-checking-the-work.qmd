@@ -8,6 +8,38 @@ A check found it. The check played the same inputs into the cartridge and into a
 
 The habit behind it is general, and two books in this series give it room. *Speak Software* has a chapter called "Trust, Then Verify", whose rule is that you may accept the model's account of what it did as a hypothesis, and that verifying is the separate act of running the thing and seeing. Its chapter "The Demo Illusion" explains why one working run proves little: a demo is one path, walked once, by someone who knows where to step. *The Human Edge* opens on the same warning, that fluent is not the same as correct. The 2600 is a good place to learn the lesson, partly because it comes with a number attached: 262 lines.
 
+## How far down to look {#sec-how-far-down}
+
+Before the kinds of check, a word on where to look. A piece of work made with a model can be examined at three levels, and I start at the top.
+
+| Level | What you look at | What it tells you | When to go there |
+|---|---|---|---|
+| 1. The output | The game running, the picture, the tune, the printed page | Whether it is what you wanted | First, and every time |
+| 2. The brief | What was asked for: the spec, the decision log, the prompt | Whether the model was told what you wanted | When the output is wrong and you cannot say why |
+| 3. The code | The program itself | How the thing is done, and where it goes wrong | When the first two levels do not explain it |
+
+: Three levels of looking.
+
+**Level 1 is where most of the work happens.** I play the build. I look at the artwork at the size it will be seen. I listen to the tune through a television speaker. Then I say what is wrong, the model changes it, and I look again. Nothing at this level needs programming. It needs attention and an opinion.
+
+**Level 2 is the first place to look when the output is wrong.** Often the model built what the words said, and the words were not what I meant. The fix is then in the brief and not in the program (@sec-the-brief), and the corrected sentence goes into the decision log so the same mistake does not come back (@sec-directing-the-model).
+
+**Level 3 is there when you need it.** I do not review the code line by line. The automated checks in this chapter do that job, and they do it better than a reader would: the fault in *Undercut*'s grub sat in one byte-saving trick that looks correct on the page. When I do need to know how a routine works, I ask a model to explain it in plain words. That explanation is a claim like any other the model makes, so I test it against the running game before I rely on it.
+
+Going down a level is slower and takes more skill, so go only as far as the problem sends you. Most problems are settled at level 1.
+
+### Why the loop matters
+
+Working this way is a loop: look, judge, ask for a change, look again. The loop does three things, and none of them is new.
+
+**It keeps a person in the work.** A model will produce a finished-looking game from one request. Nobody has decided anything in it. Each turn of the loop is a point where a person looks at the real thing and says yes or no.
+
+**It is where your judgement gets in.** A model has no stake in whether the jump feels right or the sky is the right blue. You do. Taste, preference and the sense that something is off enter the work one turn at a time, and a game made in fifty turns carries fifty of your decisions.
+
+**It is the way things have always been made.** Sketch, try it, show someone, change it, try again: designers, artists and programmers worked like this long before there were models. Brainstorming, iterating and testing are the same activities they were. A turn that took a week now takes minutes.
+
+Speed cuts both ways. More turns mean more chances to improve the game, and more changes than anyone can play through by hand. That is the reason for the rest of this chapter: the checks that can be automated should be, so that your own time goes on the looking and judging that only a person can do.
+
 ## Three kinds of check
 
 @sec-why-the-2600-suits-ai made the case that English is ambiguous and that specs and tests are how software has always settled ambiguity. A model will take "make the grub chase the digger" and build something. Whether it built what you meant is a separate question, and a model's confidence tells you nothing about the answer. A model's code reads as fluently when it is wrong as when it is right.

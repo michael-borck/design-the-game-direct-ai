@@ -20,6 +20,41 @@ The flash cartridges that run 3E, such as the Harmony, UnoCart and PlusCart, are
 
 There is a case for leaving the standard. CDFJ+ at 256K with 32K of RAM suits a concept whose core is heavy simulation every frame. Driftwood, an idea in the notebook, keeps a live terrain grid where fire spreads downwind and water finds new courses. A 6507 cannot update that grid fast enough while also drawing the screen. The test is whether ARM time would change the design or only make it easier. If it changes the design, choose CDFJ+ and accept that the larger CDFJ+ games need newer Melody boards. If it only makes it easier, stay with 3E.
 
+### Where you draw your own line {#sec-your-own-line}
+
+3E is where I draw the line. It is not the only place to draw one. Every 2600 maker decides how much help the cartridge may give the console, and the scene holds every answer from "none" to "a second computer". The steps below run from least help to most.
+
+| Step | What the cartridge adds | Formats | Who made it |
+|---|---|---|---|
+| 1 | Nothing. The program only | 2K, 4K | Atari, 1977 |
+| 2 | More ROM, a 4K bank at a time | F8, F6, F4 | Atari |
+| 3 | 128 bytes of RAM as well | F8SC, F6SC, F4SC | Atari, as the Superchip |
+| 4 | More ROM, switched in other ways | E0, 3F and others | Other companies of the time, such as Parker Brothers and Tigervision |
+| 5 | Far more ROM and RAM | 3E, and the large formats in @sec-format-compatibility | The homebrew scene |
+| 6 | A second, much faster processor | DPC+, CDFJ, CDFJ+ | The homebrew scene |
+
+: Six places to draw the line. <!-- CHECK: makers and dates for each row, against Kevin Horton's bankswitching guide and AtariAge -->
+
+Each step has a case for it, made by people who know the machine far better than I do.
+
+**Steps 1 to 3 are Atari's own parts.** A game here could have shipped from Atari in the console's lifetime. It also runs on every device in @sec-format-compatibility, which no later step can say. The price is room: 32K of ROM and 256 bytes of RAM at most. Game 3 of *Stella's Evolution* is a step 3 cartridge (@sec-stellas-evolution).
+
+**Step 4 is still period hardware.** These chips were sold in shops in the early 1980s by companies other than Atari. For a rule such as "nothing that did not exist then", they pass.
+
+**Step 5 leaves the period and keeps the processor.** No 1980s cartridge carried 256K of ROM or 32K of RAM. The 6507 still does every calculation and draws every line, at the speed it always had. This is the RetroVerse line.
+
+**Step 6 changes what is doing the work.** As @sec-stellas-evolution puts it, a bigger ROM adds room and does not add power. Steps 2 to 5 add room. Step 6 adds power, and with it games the 6507 could not run at all. That is why the scene so often treats it as a platform of its own, and it is the reason to choose it as much as the reason to refuse it.
+
+None of these is the correct line. A maker who stays at 4K is working on a different problem from one who writes C for an ARM, and both are making 2600 games that play on a 2600. What matters is to choose the step on purpose, say which one it is, and then push as hard as you like inside it.
+
+Three questions settle most cases.
+
+- **Who must be able to play it?** Reach falls with every step (@sec-a-world-at-every-size).
+- **What does the game need that the step below cannot give?** If the answer is "nothing yet", stay a step down.
+- **What do you want to be able to say about it?** "It fits in 4K" and "it runs on the 6507 alone" are claims players care about. Each holds only if you stopped at that step.
+
+Put the answer in the brief (@sec-the-brief). A model that is not told the line will reach for whatever makes the task easiest, and that is usually the next step up.
+
 ### The window
 
 The most important technical rule in the pattern comes from how 3E maps memory. It shapes the design, so it belongs in the brief and not only in the code.

@@ -108,7 +108,7 @@ The first cartridges held 2K, and *Combat* fits in that. 4K became the common si
 
 Modern homebrew goes much further. Some formats put an ARM processor on the cartridge to run game logic while the 6507 draws. Others keep the 6507 doing all the work and only add ROM and RAM. The RetroVerse cartridges use one of these, 3E, at 256K of ROM and 32K of RAM.
 
-More ROM buys variety, more RAM buys a world that remembers, and a coprocessor buys time. None of them changes the TIA. Every dot on the screen still passes through the same chip, in the same 76 cycles a line. @sec-illusion-toolkit sets out what each cartridge size buys an open-world designer, and @sec-the-retroverse-pattern explains the 3E house standard and its traps.
+More ROM buys variety, more RAM buys a world that remembers, and a coprocessor buys time. None of them changes the TIA. Every dot on the screen still passes through the same chip, in the same 76 cycles a line. @sec-illusion-toolkit sets out what each cartridge size buys an open-world designer, and @sec-the-retroverse-pattern explains the 3E house standard and its traps. How much the cartridge should be allowed to add is a choice each maker makes, and @sec-your-own-line sets out the options.
 
 ## Why the 2600 and not the 7800
 
