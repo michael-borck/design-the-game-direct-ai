@@ -65,6 +65,7 @@ book:
         - chapters/29-the-world-outside-the-cartridge.qmd
         - chapters/30-after-the-awards.qmd
         - chapters/31-new-filters.qmd
+    - chapters/32-afterword.qmd
   appendices:
     - appendices/a-genre-cards.qmd
     - appendices/b-diagnosis-table.qmd

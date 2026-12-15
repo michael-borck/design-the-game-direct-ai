@@ -47,6 +47,8 @@ This book does not teach assembly. Others already do it well. The *Stella Progra
 
 It is not a defence of unreviewed output either. The last part of the book takes the scene's concerns seriously. It asks what new filters for quality could look like now that a polished-looking cartridge no longer proves anyone cared (@sec-new-filters).
 
+And it makes no statement about writing a game in batari Basic or assembly as a craft. It does not rank the ways of making a 2600 game. Directing a model is one more way, beside the ones the scene already has, and for some people it is the way that lets them bring an idea to life at all. The [afterword](chapters/32-afterword.qmd) says where I stand on what that costs and what it opens up.
+
 ## The case files
 
 Part V draws on the RetroVerse Studios cartridges: open-world traders, Game of Life engines, an ELIZA detective game, six 4K games that make one journey, and more. Each one was made by directing a model, and each has a decision log. The case files set what was asked for against what the theory says, and show what changed. Most of these games have been played by few people so far. They will change as playtests come in (@sec-playtest-kit).
