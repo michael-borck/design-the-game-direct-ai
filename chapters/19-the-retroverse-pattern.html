@@ -579,6 +579,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
       </ul>
   </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/32-afterword.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Afterword</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
@@ -674,8 +680,9 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#the-house-standard-3e-pure-6507" id="toc-the-house-standard-3e-pure-6507" class="nav-link active" data-scroll-target="#the-house-standard-3e-pure-6507"><span class="header-section-number">23.1</span> The house standard: 3E, pure 6507</a>
   <ul class="collapse">
-  <li><a href="#the-window" id="toc-the-window" class="nav-link" data-scroll-target="#the-window"><span class="header-section-number">23.1.1</span> The window</a></li>
-  <li><a href="#where-it-runs" id="toc-where-it-runs" class="nav-link" data-scroll-target="#where-it-runs"><span class="header-section-number">23.1.2</span> Where it runs</a></li>
+  <li><a href="#sec-your-own-line" id="toc-sec-your-own-line" class="nav-link" data-scroll-target="#sec-your-own-line"><span class="header-section-number">23.1.1</span> Where you draw your own line</a></li>
+  <li><a href="#the-window" id="toc-the-window" class="nav-link" data-scroll-target="#the-window"><span class="header-section-number">23.1.2</span> The window</a></li>
+  <li><a href="#where-it-runs" id="toc-where-it-runs" class="nav-link" data-scroll-target="#where-it-runs"><span class="header-section-number">23.1.3</span> Where it runs</a></li>
   </ul></li>
   <li><a href="#two-layers-of-world-the-sea-and-the-islands" id="toc-two-layers-of-world-the-sea-and-the-islands" class="nav-link" data-scroll-target="#two-layers-of-world-the-sea-and-the-islands"><span class="header-section-number">23.2</span> Two layers of world: the sea and the islands</a></li>
   <li><a href="#one-signature-rule-and-a-mystery-that-breaks-it" id="toc-one-signature-rule-and-a-mystery-that-breaks-it" class="nav-link" data-scroll-target="#one-signature-rule-and-a-mystery-that-breaks-it"><span class="header-section-number">23.3</span> One signature rule, and a mystery that breaks it</a></li>
@@ -724,8 +731,80 @@ ul.task-list li input[type="checkbox"] {
 <p>The second is emulation. A pure 6507 cartridge needs no ARM emulation, which keeps it simple for Stella, for Gopher2600 and for browser players such as 6502.ts. A game that runs in a web page beside its manual reaches more people than one that needs a particular emulator build.</p>
 <p>The flash cartridges that run 3E, such as the Harmony, UnoCart and PlusCart, are themselves built on ARM chips. “No ARM” describes the game’s code, not the hardware it plays on.</p>
 <p>There is a case for leaving the standard. CDFJ+ at 256K with 32K of RAM suits a concept whose core is heavy simulation every frame. Driftwood, an idea in the notebook, keeps a live terrain grid where fire spreads downwind and water finds new courses. A 6507 cannot update that grid fast enough while also drawing the screen. The test is whether ARM time would change the design or only make it easier. If it changes the design, choose CDFJ+ and accept that the larger CDFJ+ games need newer Melody boards. If it only makes it easier, stay with 3E.</p>
-<section id="the-window" class="level3" data-number="23.1.1">
-<h3 data-number="23.1.1" class="anchored" data-anchor-id="the-window"><span class="header-section-number">23.1.1</span> The window</h3>
+<section id="sec-your-own-line" class="level3" data-number="23.1.1">
+<h3 data-number="23.1.1" class="anchored" data-anchor-id="sec-your-own-line"><span class="header-section-number">23.1.1</span> Where you draw your own line</h3>
+<p>3E is where I draw the line. It is not the only place to draw one. Every 2600 maker decides how much help the cartridge may give the console, and the scene holds every answer from “none” to “a second computer”. The steps below run from least help to most.</p>
+<table class="caption-top table">
+<caption>Six places to draw the line. <!-- CHECK: makers and dates for each row, against Kevin Horton's bankswitching guide and AtariAge --></caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What the cartridge adds</th>
+<th>Formats</th>
+<th>Who made it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Nothing. The program only</td>
+<td>2K, 4K</td>
+<td>Atari, 1977</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>More ROM, a 4K bank at a time</td>
+<td>F8, F6, F4</td>
+<td>Atari</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>128 bytes of RAM as well</td>
+<td>F8SC, F6SC, F4SC</td>
+<td>Atari, as the Superchip</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>More ROM, switched in other ways</td>
+<td>E0, 3F and others</td>
+<td>Other companies of the time, such as Parker Brothers and Tigervision</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Far more ROM and RAM</td>
+<td>3E, and the large formats in <a href="../appendices/f-where-each-format-runs.html" class="quarto-xref"><span>Appendix F</span></a></td>
+<td>The homebrew scene</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>A second, much faster processor</td>
+<td>DPC+, CDFJ, CDFJ+</td>
+<td>The homebrew scene</td>
+</tr>
+</tbody>
+</table>
+<p>Each step has a case for it, made by people who know the machine far better than I do.</p>
+<p><strong>Steps 1 to 3 are Atari’s own parts.</strong> A game here could have shipped from Atari in the console’s lifetime. It also runs on every device in <a href="../appendices/f-where-each-format-runs.html" class="quarto-xref"><span>Appendix F</span></a>, which no later step can say. The price is room: 32K of ROM and 256 bytes of RAM at most. Game 3 of <em>Stella’s Evolution</em> is a step 3 cartridge (<a href="25-stellas-evolution.html" class="quarto-xref"><span>Chapter 29</span></a>).</p>
+<p><strong>Step 4 is still period hardware.</strong> These chips were sold in shops in the early 1980s by companies other than Atari. For a rule such as “nothing that did not exist then”, they pass.</p>
+<p><strong>Step 5 leaves the period and keeps the processor.</strong> No 1980s cartridge carried 256K of ROM or 32K of RAM. The 6507 still does every calculation and draws every line, at the speed it always had. This is the RetroVerse line.</p>
+<p><strong>Step 6 changes what is doing the work.</strong> As <a href="25-stellas-evolution.html" class="quarto-xref"><span>Chapter 29</span></a> puts it, a bigger ROM adds room and does not add power. Steps 2 to 5 add room. Step 6 adds power, and with it games the 6507 could not run at all. That is why the scene so often treats it as a platform of its own, and it is the reason to choose it as much as the reason to refuse it.</p>
+<p>None of these is the correct line. A maker who stays at 4K is working on a different problem from one who writes C for an ARM, and both are making 2600 games that play on a 2600. What matters is to choose the step on purpose, say which one it is, and then push as hard as you like inside it.</p>
+<p>Three questions settle most cases.</p>
+<ul>
+<li><strong>Who must be able to play it?</strong> Reach falls with every step (<a href="16-a-world-at-every-size.html" class="quarto-xref"><span>Chapter 20</span></a>).</li>
+<li><strong>What does the game need that the step below cannot give?</strong> If the answer is “nothing yet”, stay a step down.</li>
+<li><strong>What do you want to be able to say about it?</strong> “It fits in 4K” and “it runs on the 6507 alone” are claims players care about. Each holds only if you stopped at that step.</li>
+</ul>
+<p>Put the answer in the brief (<a href="05-the-brief.html" class="quarto-xref"><span>Chapter 5</span></a>). A model that is not told the line will reach for whatever makes the task easiest, and that is usually the next step up.</p>
+</section>
+<section id="the-window" class="level3" data-number="23.1.2">
+<h3 data-number="23.1.2" class="anchored" data-anchor-id="the-window"><span class="header-section-number">23.1.2</span> The window</h3>
 <p>The most important technical rule in the pattern comes from how 3E maps memory. It shapes the design, so it belongs in the brief and not only in the code.</p>
 <p>A 3E cartridge has one switchable window of 2K, at <code>$F000</code> to <code>$F7FF</code>, and a fixed slice at <code>$F800</code> to <code>$FFFF</code> that never moves. Writing a slice number to <code>$3F</code> puts that ROM slice in the window. Writing a bank number to <code>$3E</code> puts a RAM bank there instead, read at <code>$F000</code> to <code>$F3FF</code> and written at <code>$F400</code> to <code>$F7FF</code>. A RAM bank is 1K because 1K of RAM needs 2K of address space, one half for reading and one for writing. The window holds ROM or RAM, never both.</p>
 <p>Several design rules follow from that one fact.</p>
@@ -746,8 +825,8 @@ Rules:
 - No indexed store to RAM's write half may cross a page.
 - Build and test with the cartridge type set to 3E.</code></pre>
 </section>
-<section id="where-it-runs" class="level3" data-number="23.1.2">
-<h3 data-number="23.1.2" class="anchored" data-anchor-id="where-it-runs"><span class="header-section-number">23.1.2</span> Where it runs</h3>
+<section id="where-it-runs" class="level3" data-number="23.1.3">
+<h3 data-number="23.1.3" class="anchored" data-anchor-id="where-it-runs"><span class="header-section-number">23.1.3</span> Where it runs</h3>
 <p>3E support varies from device to device, and the pattern’s last milestone is testing on every target. As of the December 2026 review, the picture for a 256K 3E image with 32K of RAM is this:</p>
 <table class="caption-top table">
 <colgroup>
