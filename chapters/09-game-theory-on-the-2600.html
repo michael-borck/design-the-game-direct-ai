@@ -683,8 +683,9 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#tables-that-show-a-choice" id="toc-tables-that-show-a-choice" class="nav-link" data-scroll-target="#tables-that-show-a-choice"><span class="header-section-number">10.1.1</span> Tables that show a choice</a></li>
   <li><a href="#when-one-row-always-wins" id="toc-when-one-row-always-wins" class="nav-link" data-scroll-target="#when-one-row-always-wins"><span class="header-section-number">10.1.2</span> When one row always wins</a></li>
   <li><a href="#counters-that-chase-each-other" id="toc-counters-that-chase-each-other" class="nav-link" data-scroll-target="#counters-that-chase-each-other"><span class="header-section-number">10.1.3</span> Counters that chase each other</a></li>
-  <li><a href="#commitment-and-the-six-shooter" id="toc-commitment-and-the-six-shooter" class="nav-link" data-scroll-target="#commitment-and-the-six-shooter"><span class="header-section-number">10.1.4</span> Commitment and the six-shooter</a></li>
-  <li><a href="#asking-the-model" id="toc-asking-the-model" class="nav-link" data-scroll-target="#asking-the-model"><span class="header-section-number">10.1.5</span> Asking the model</a></li>
+  <li><a href="#the-first-seat" id="toc-the-first-seat" class="nav-link" data-scroll-target="#the-first-seat"><span class="header-section-number">10.1.4</span> The first seat</a></li>
+  <li><a href="#commitment-and-the-six-shooter" id="toc-commitment-and-the-six-shooter" class="nav-link" data-scroll-target="#commitment-and-the-six-shooter"><span class="header-section-number">10.1.5</span> Commitment and the six-shooter</a></li>
+  <li><a href="#asking-the-model" id="toc-asking-the-model" class="nav-link" data-scroll-target="#asking-the-model"><span class="header-section-number">10.1.6</span> Asking the model</a></li>
   </ul></li>
   <li><a href="#hidden-information-and-signals" id="toc-hidden-information-and-signals" class="nav-link" data-scroll-target="#hidden-information-and-signals"><span class="header-section-number">10.2</span> Hidden information and signals</a>
   <ul class="collapse">
@@ -793,6 +794,10 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p>Before the change, the top row won outright. The stamina bar gave the detour something the straight dig could not get, and the model checked it. Its careful digger, allowed to go up to three columns aside for a gem, broke through on its own stamina. The same digger taking no gems ran dry. That test is the dominant-strategy check written as code. Ask for it whenever you add a cost.</p>
+<p>A dominant strategy can be a whole plan as well as a single move. <em>County Seat</em> is a real-time game of two rival towns. Its first rules were tried by three computer players, each with a plan: houses first, works where the towns meet, or shops first and spend later. One plan beat another in 96 games in 100. I watched two of them play, and what I saw matched the numbers. The border stopped moving after about a minute and a half of a five-minute game, and both towns ended with money they could not use.</p>
+<!-- CHECK: drafted 2026-12-15 from the MAKING-OF.md files of County Seat and Stake & Claim as they stood that day. Every figure in this chapter for those two games comes from those files. Michael to confirm each. -->
+<p><em>Stake &amp; Claim</em>, a turn-based game of two realms, ran the check from the other side. Computer players with one idea each were added: land only, income only, forts only, always attack the cheapest square. Over about 11,000 games no single plan won. Land only, income only and forts only all lost badly, and the players that mix claiming, building and attacking won.</p>
+<p>The same trials found the mirror fault, a <strong>dominated</strong> option, which is one that is always worse than another. The computer rivals built a fort in 1% of their moves or fewer. A cheaper fort, a stronger fort and a fort that made the squares beside it dearer to take were each tried in the model, and none moved the numbers. The real price of a fort was the turn spent building it. What worked was a new rule: a square beside its owner’s fort cannot be taken while the fort stands. No change of price gave the fort a reason to exist. A job that nothing else on the board could do gave it one.</p>
 </section>
 <section id="counters-that-chase-each-other" class="level3" data-number="10.1.3">
 <h3 data-number="10.1.3" class="anchored" data-anchor-id="counters-that-chase-each-other"><span class="header-section-number">10.1.3</span> Counters that chase each other</h3>
@@ -835,6 +840,10 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p>No row is best, and none is useless. What a player should do depends on what the other player has been doing, so each of them starts to watch the other’s habits. Designers of fighting games call that skill reading the opponent, and build whole games on it. <!-- CHECK: David Sirlin's use of "yomi" for this, if the term is to be named --></p>
 <p>A cycle does not need three buttons. On a 2600 the three options are usually three things one stick and one button can do: fire, hold a guard, close the distance. The cycle also does not need to be even. If shooting wins big and loses small, players will shoot more often and the other two options become the counters to shooting. Uneven cycles are usually better, because they give the duel a default move and a reason to leave it.</p>
+<p><em>County Seat</em> has a cycle on its board. I had watched a line of houses that could not be broken, and asked whether kinds of lot could beat each other. Now works beat houses, houses beat shops and shops beat works, and each kind counts double against the kind it beats.</p>
+<p>Its second cycle was a wrong turn. To get three ways to play, each town was given a charter chosen before the game: farm, mill or market. The numbers looked like a cycle. Mill beat farm in 70 games in 100, farm beat market in 62 and market beat mill in 56. I was not happy with it, and said so before any number went against it. A choice made before the game locks the player in, and a wrong pick might decide the game at the start. I gave a summary to a second model, which said the same more bluntly. There were two cycles stacked on each other, one on the board and one in a menu, and the one in the menu was the trouble.</p>
+<p>Then a mistake turned up in the computer players. They had been counting shop income wrongly. With that put right, the three charters were nearly level. The cycle I had doubted for design reasons had never been there, and the charters came out.</p>
+<p>I took two rules from it. A cycle belongs in what the players do during the game, where each can see the other’s choice and answer it. And a set of numbers that looked like a cycle on 20 lands was not one on 100, so nothing in that game is now trusted on fewer than 100 lands (<a href="07a-the-bench.html" class="quarto-xref"><span>Chapter 8</span></a>).</p>
 <p>To ask a model for one:</p>
 <pre><code>The duel in docs/brief.md has two options and no dominant one, but it
 still feels thin. Propose a third option that beats one of the two
@@ -842,14 +851,26 @@ and loses to the other, using only the stick and the button. Write
 the three-by-three table. Then say what each option costs the player
 who chooses it and is wrong.</code></pre>
 </section>
-<section id="commitment-and-the-six-shooter" class="level3" data-number="10.1.4">
-<h3 data-number="10.1.4" class="anchored" data-anchor-id="commitment-and-the-six-shooter"><span class="header-section-number">10.1.4</span> Commitment and the six-shooter</h3>
+<section id="the-first-seat" class="level3" data-number="10.1.4">
+<h3 data-number="10.1.4" class="anchored" data-anchor-id="the-first-seat"><span class="header-section-number">10.1.4</span> The first seat</h3>
+<p>In a game of turns someone moves first, and that can be worth more than any rule on the board. <em>Stake &amp; Claim</em>’s first tournament said the first realm won 51% of its games. A later round put the same player in both seats, and the first seat won over 60%. The first figure had mixed strong players against weak ones, which hides the seat. To measure a seat, play each player against itself.</p>
+<p>The plain fixes did little. A few more food or gold for the second realm moved 61% to about 57%. Two actions in its first turn swung things too far the other way. What worked was smaller: the realm that moves first gets no income in its first turn, and the second realm starts with 2 gold. With the same player in both seats, the first seat now wins between 45% and 54%.</p>
+<p><em>County Seat</em> had the same scare with no first move at all, since both towns act at once. A tournament table seemed to show the western town losing more than its share. Each plan against itself on 600 lands gave 890 wins to the west and 871 to the east. The table had been counting a drawn game as a western loss. Check the counting before you change a rule.</p>
+<pre><code>Play each computer player against itself for 1,000 games and report
+how often the first seat wins. Count draws on a line of their own.
+If the first seat wins more than 55 games in 100, propose three
+changes to the opening turn only, and test each one. Do not change
+any other rule.</code></pre>
+<!-- CHECK: the 55 in this prompt is a drafted threshold. Stake & Claim settled at 45% to 54%. -->
+</section>
+<section id="commitment-and-the-six-shooter" class="level3" data-number="10.1.5">
+<h3 data-number="10.1.5" class="anchored" data-anchor-id="commitment-and-the-six-shooter"><span class="header-section-number">10.1.5</span> Commitment and the six-shooter</h3>
 <p>David Crane’s <em>Outlaw</em> (1978) adds time to the duel. Two gunfighters face each other across a screen of cacti, stagecoaches or walls. In the Six-Shooter games, each gun holds six bullets, and the bullets left are drawn on screen. A gun reloads only when both guns are empty and no shot is still in the air. Manuel Polik’s reverse-engineered source shows the rule in a few lines.</p>
 <p>That rule turns each shot into a commitment. A player who empties the gun early has handed the next few seconds to the other player, who can walk up and choose the moment. Because the bullet counts are on screen, both players know who holds the advantage. Game theorists call this a <strong>sequential</strong> game: moves happen in order, and a sensible player looks ahead to what each move allows the other to do next. Six bullets and a shared reload make a duel where patience is a skill.</p>
 <p><em>Last Spur</em>, a RetroVerse Western, has its showdown in this family. Its spec set the terms: “Draw before the opponent twitches and you lose honour (or draw early against a bluff); wait too long and you take lead.” That is a timing duel with a tell. The next section is about tells.</p>
 </section>
-<section id="asking-the-model" class="level3" data-number="10.1.5">
-<h3 data-number="10.1.5" class="anchored" data-anchor-id="asking-the-model"><span class="header-section-number">10.1.5</span> Asking the model</h3>
+<section id="asking-the-model" class="level3" data-number="10.1.6">
+<h3 data-number="10.1.6" class="anchored" data-anchor-id="asking-the-model"><span class="header-section-number">10.1.6</span> Asking the model</h3>
 <p>A model can draw a payoff table for your design before any code exists. It is also good at finding the row that always wins. Ask for both, and keep the options to things a player can do with one stick and one button.</p>
 <pre><code>Here is the duel in docs/brief.md. Before any code, write it as a
 payoff table: each player's two or three main options down the side
@@ -995,6 +1016,10 @@ makes it so: the points for it, or the lives it costs.</code></pre>
 <p>The 2600’s hits use both without naming them. An extra life at a score threshold is positive feedback: good players get more chances to be good. Enemies that speed up as the player scores are negative feedback, and they are how a single-player game keeps a rising curve (<a href="10-design-theory.html" class="quarto-xref"><span>Chapter 11</span></a>). <em>Warlords</em> has negative feedback that no line of code supplies, because the other three players aim at whoever is winning. <em>Combat</em> has neither. A hit moves the score and changes nothing else, so a tank that is five points down plays the same game as a tank that is five up. That evenness is part of why two people can play it for an hour.</p>
 <p>The useful question is where the lead comes from late in the game. If the player ahead at halfway nearly always wins, the second half is a formality and the game is too long or its positive feedback too strong. If being ahead at halfway predicts nothing, the first half was a warm-up. Somewhere between is a game where an early lead is worth having and can still be lost.</p>
 <p>Management and trading games need this question most, because money makes money. A trader with a full hold can buy a bigger ship, and a park that is doing well can afford the ride that brings more visitors. Such a game needs a cost that grows with success, such as upkeep, tax or wear, or it is decided in its first ten minutes.</p>
+<p><em>County Seat</em> put numbers on this. Between equal computer players, the town ahead a third of the way through won nearly nine games in ten. I had the impression of a lively late game, and that had been partly weak play by the first computer players.</p>
+<p>A run of trials followed, each one a change to a single rule. Making the border busier did not help the town behind. With a taken lot safe for two seconds in place of six, twice as many lots changed hands and the leader still won. A steeper cost for a big town made things worse: both towns went poor and the border died. A rule had to favour the town behind. A rally that money buys, and faster growth for the town with fewer people, did together what neither did alone, and the early leader then won about two games in three. A third rule of that kind was one too many. With it, the leader at two thirds won only 64 games in 100, and I do not want a game that flips all the time. A town ahead two thirds of the way through should usually win. The fault was a game settled a third of the way in.</p>
+<p>So measure the lead at more than one point. A third of the way and two thirds of the way are different questions, and that game wanted a different answer to each.</p>
+<p>A lead that changes hands may be luck, and two tests looked for that. A position two thirds of the way through was finished eight times with different dice, and in seven cases in ten it ended the same way every time. A better player who was behind came back about three times as often as a weaker one. Both say the swings came mostly from play.</p>
 <pre><code>In the model, record who is ahead at the halfway point of each game
 and who wins. Play 2,000 games between two equal computer players.
 Report how often the halfway leader wins. Then list every rule that
@@ -1079,6 +1104,16 @@ means the depot is not a choice, and I want to know before I play it.</code></pr
 <td>“Nobody ever bothers with that option.”</td>
 <td>A dominated option: always worse than another</td>
 <td>Run computer players who always take it and who never do. If they score the same, raise its payoff or cut it.</td>
+</tr>
+<tr class="even">
+<td>“Whoever goes first wins.”</td>
+<td>The first seat is worth too much</td>
+<td>Play each computer player against itself and count the first seat’s wins, with draws apart. Change the opening turn only.</td>
+</tr>
+<tr class="odd">
+<td>“You pick your side and the game is decided.”</td>
+<td>A cycle of counters placed in a menu before play</td>
+<td>Move the counters onto the board, where each player can see the other’s choice and answer it.</td>
 </tr>
 <tr class="even">
 <td>“Hiding the tanks just made it random.”</td>

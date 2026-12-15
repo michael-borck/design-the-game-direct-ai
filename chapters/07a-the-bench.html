@@ -683,12 +683,13 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#reading-other-peoples-cartridges" id="toc-reading-other-peoples-cartridges" class="nav-link" data-scroll-target="#reading-other-peoples-cartridges"><span class="header-section-number">8.3</span> Reading other people’s cartridges</a></li>
   <li><a href="#watching-it-run" id="toc-watching-it-run" class="nav-link" data-scroll-target="#watching-it-run"><span class="header-section-number">8.4</span> Watching it run</a></li>
   <li><a href="#a-model-of-the-rules" id="toc-a-model-of-the-rules" class="nav-link" data-scroll-target="#a-model-of-the-rules"><span class="header-section-number">8.5</span> A model of the rules</a></li>
-  <li><a href="#gates-small-scripts-that-count" id="toc-gates-small-scripts-that-count" class="nav-link" data-scroll-target="#gates-small-scripts-that-count"><span class="header-section-number">8.6</span> Gates: small scripts that count</a></li>
-  <li><a href="#an-explorer-that-plays-the-rom" id="toc-an-explorer-that-plays-the-rom" class="nav-link" data-scroll-target="#an-explorer-that-plays-the-rom"><span class="header-section-number">8.7</span> An explorer that plays the ROM</a></li>
-  <li><a href="#reading-manuals-pages-and-threads" id="toc-reading-manuals-pages-and-threads" class="nav-link" data-scroll-target="#reading-manuals-pages-and-threads"><span class="header-section-number">8.8</span> Reading manuals, pages and threads</a></li>
-  <li><a href="#where-the-model-sits" id="toc-where-the-model-sits" class="nav-link" data-scroll-target="#where-the-model-sits"><span class="header-section-number">8.9</span> Where the model sits</a></li>
-  <li><a href="#checklist" id="toc-checklist" class="nav-link" data-scroll-target="#checklist"><span class="header-section-number">8.10</span> Checklist</a></li>
-  <li><a href="#diagnosis" id="toc-diagnosis" class="nav-link" data-scroll-target="#diagnosis"><span class="header-section-number">8.11</span> Diagnosis</a></li>
+  <li><a href="#computer-players-that-find-their-own-play" id="toc-computer-players-that-find-their-own-play" class="nav-link" data-scroll-target="#computer-players-that-find-their-own-play"><span class="header-section-number">8.6</span> Computer players that find their own play</a></li>
+  <li><a href="#gates-small-scripts-that-count" id="toc-gates-small-scripts-that-count" class="nav-link" data-scroll-target="#gates-small-scripts-that-count"><span class="header-section-number">8.7</span> Gates: small scripts that count</a></li>
+  <li><a href="#an-explorer-that-plays-the-rom" id="toc-an-explorer-that-plays-the-rom" class="nav-link" data-scroll-target="#an-explorer-that-plays-the-rom"><span class="header-section-number">8.8</span> An explorer that plays the ROM</a></li>
+  <li><a href="#reading-manuals-pages-and-threads" id="toc-reading-manuals-pages-and-threads" class="nav-link" data-scroll-target="#reading-manuals-pages-and-threads"><span class="header-section-number">8.9</span> Reading manuals, pages and threads</a></li>
+  <li><a href="#where-the-model-sits" id="toc-where-the-model-sits" class="nav-link" data-scroll-target="#where-the-model-sits"><span class="header-section-number">8.10</span> Where the model sits</a></li>
+  <li><a href="#checklist" id="toc-checklist" class="nav-link" data-scroll-target="#checklist"><span class="header-section-number">8.11</span> Checklist</a></li>
+  <li><a href="#diagnosis" id="toc-diagnosis" class="nav-link" data-scroll-target="#diagnosis"><span class="header-section-number">8.12</span> Diagnosis</a></li>
   </ul>
 <div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://2600.retroverse.studio/"><i class="bi bi-globe2"></i>RetroVerse 2600</a></li><li><a href="https://books.borck.education"><i class="bi bi-collection"></i>All Books</a></li></ul></div></nav>
     </div>
@@ -813,8 +814,26 @@ believe the code and tell me.</code></pre>
 <p>Three kinds of program sit on top of a model. <strong>Computer players</strong> are simple habits, such as “always take the risky pickup”, played in bulk to see whether a choice is real. A <strong>solver</strong> proves that a level or a case can be finished, and fails the build when one cannot. A <strong>lockstep test</strong> runs the model and the cartridge side by side on the same inputs and stops at the first frame where they disagree.</p>
 <p>The limit is the one the last section of <a href="07-checking-the-work.html" class="quarto-xref"><span>Chapter 7</span></a> gives. A model of the rules shares its author’s misunderstandings. It can prove a game is fair and cannot tell you it is fun.</p>
 </section>
-<section id="gates-small-scripts-that-count" class="level2" data-number="8.6">
-<h2 data-number="8.6" class="anchored" data-anchor-id="gates-small-scripts-that-count"><span class="header-section-number">8.6</span> Gates: small scripts that count</h2>
+<section id="computer-players-that-find-their-own-play" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="computer-players-that-find-their-own-play"><span class="header-section-number">8.6</span> Computer players that find their own play</h2>
+<p>The computer players in the last section are habits somebody wrote down, so they are guesses at good play. <em>County Seat</em> showed what a guess can hide. Its three hand-written players gave a lively late game. I said that my playing a game or two would settle nothing, and that the real question was how close those players were to a person, who reacts to what the rival does.</p>
+<!-- CHECK: drafted 2026-12-15 from County Seat's MAKING-OF.md as it stood that day. Michael to confirm the figures. -->
+<p>So a second kind was made. Sixteen players start with numbers drawn by chance and play each other. The better half are kept and varied, and this repeats for 25 rounds. What comes out is the best play that kind of player can find under the rules. Set against each other as equals, these bred players showed the early leader winning nearly nine games in ten (<a href="09-game-theory-on-the-2600.html" class="quarto-xref"><span>Chapter 10</span></a>). The lively late game had been partly weak play.</p>
+<p>Breeding takes about a quarter of an hour a run, which is slow when there are forty rule changes to try. A sweep with six fixed players is quick, and it misled us once. It said that removing a town’s upkeep was the best change of all. Bred for, that change was no better than before. Players who were not bred for a rule do not show what happens when someone plays to it. The answer being tried is a league. The 53 players bred in earlier runs, under about 30 sets of rules, all play under the new rule, and the three who do best are taken as the players who suit it. On the upkeep changes the league agreed with breeding, where the six fixed players had not.</p>
+<p>Three habits came out of those trials.</p>
+<p><strong>Know how far two runs differ.</strong> Runs of the same rules in that game differed by about 10 games in 100, and twice one good run misled us. A change smaller than the gap between runs is not a result.</p>
+<p><strong>Add players who choose by chance</strong>, in case chance turns out to be the best plan. One mashes the stick and one makes any move the rules allow. Against the planned players they won at most 2 games in 100.</p>
+<p><strong>Check the players as well as the rules.</strong> The cycle of town charters in <a href="09-game-theory-on-the-2600.html" class="quarto-xref"><span>Chapter 10</span></a> came from a mistake in how the computer players counted income, and it vanished when the mistake was put right.</p>
+<p>A rival that goes into the cartridge needs one more step. Python’s fractions and random numbers do not fit a 6507, so <em>County Seat</em>’s rival was written again in whole numbers, first in Python and then in assembly. The test gives both the same positions and expects the same choice.</p>
+<pre><code>The three hand-written players are guesses at good play. Breed
+better ones: start 16 players with weights drawn by chance, play
+every pair, keep the better half, vary them, and repeat for 25
+rounds. Play the bred players against each other and report how often
+the leader at one third and at two thirds of the game wins. Run all
+of it three times and report how far the three runs differ.</code></pre>
+</section>
+<section id="gates-small-scripts-that-count" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="gates-small-scripts-that-count"><span class="header-section-number">8.7</span> Gates: small scripts that count</h2>
 <p>A gate is a check that every build must pass before anyone looks at it. Each is a short script that counts something and fails when the count is wrong. <em>The Deep Six</em> runs five on every cartridge, for size, opcodes, memory, frame length and cycle timing, and <a href="07-checking-the-work.html" class="quarto-xref"><span>Chapter 7</span></a> has the table of what each one checks.</p>
 <p>Gates are worth having because a model will report success from confidence. “All checks pass” in a model’s summary is a claim. The pasted output of five scripts is evidence, and the difference is the subject of <a href="07-checking-the-work.html" class="quarto-xref"><span>Chapter 7</span></a>.</p>
 <p>Add a gate whenever a bug gets past the ones you have. Ask the model what count would have caught it, and make that count a script.</p>
@@ -823,8 +842,8 @@ have caught it at build time, add it to the gates, and show me that
 it fails on the old ROM and passes on the new one.</code></pre>
 <p>Check the checker in the same breath. A gate that cannot fail is worse than none.</p>
 </section>
-<section id="an-explorer-that-plays-the-rom" class="level2" data-number="8.7">
-<h2 data-number="8.7" class="anchored" data-anchor-id="an-explorer-that-plays-the-rom"><span class="header-section-number">8.7</span> An explorer that plays the ROM</h2>
+<section id="an-explorer-that-plays-the-rom" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="an-explorer-that-plays-the-rom"><span class="header-section-number">8.8</span> An explorer that plays the ROM</h2>
 <p>Everything above needs either the source code or a model of the rules. Cartographer needs neither. It is a RetroVerse toolkit that takes a finished ROM, any ROM, and studies it from outside. Version 0.1 was built in December 2026. <!-- CHECK: Cartographer's status at release; this describes v0.1 as of 2026-12-13 from its README --> It has six commands.</p>
 <table class="caption-top table">
 <colgroup>
@@ -868,8 +887,8 @@ it fails on the old ROM and passes on the new one.</code></pre>
 <p>Two of its decisions are worth borrowing for any tool. Generative AI does not play the games. The players are older methods that need no training, and a model is used only to read a manual or summarise a report. And every measure is reported as a number whose meaning is a guess until someone compares it with people playing. A responsiveness figure is a count of frames between press and movement. Whether that count feels sluggish is for a player to say.</p>
 <p>For a designer, the use is comparison. Run the same measures on your build and on a classic of the same family that you own, and you have a row of differences to ask about. Your restart takes four seconds and theirs takes one. Your random player lasts as long as your careful one and theirs does not. Each difference is a question for the diagnosis table (<a href="../appendices/b-diagnosis-table.html" class="quarto-xref"><span>Appendix B</span></a>).</p>
 </section>
-<section id="reading-manuals-pages-and-threads" class="level2" data-number="8.8">
-<h2 data-number="8.8" class="anchored" data-anchor-id="reading-manuals-pages-and-threads"><span class="header-section-number">8.8</span> Reading manuals, pages and threads</h2>
+<section id="reading-manuals-pages-and-threads" class="level2" data-number="8.9">
+<h2 data-number="8.9" class="anchored" data-anchor-id="reading-manuals-pages-and-threads"><span class="header-section-number">8.9</span> Reading manuals, pages and threads</h2>
 <p>The last tool on the bench reads documents. A 2600 game’s rules often live in its manual and nowhere on the screen. The scene’s knowledge lives in forum threads, old magazines and web pages. A model reads all of these quickly, and that is one of the best uses of it, with one condition.</p>
 <p>The condition is that a summary is a claim, like any other report from a model. Ask for the quotation and where it came from, every time.</p>
 <pre><code>Read this manual. List every control, every game variation and what
@@ -881,14 +900,14 @@ sentence and give the page. Where the manual is silent, write
 <p>The same habit made this book. Its research notes were drafted with a model’s help from papers, interviews and forum posts, and every claim taken from them carries a CHECK comment until someone has read the source. A model can parse a web page into a table in seconds and get one row wrong, with nothing to show which.</p>
 <p>Converting documents is a job for a plain program where one exists. A PDF turned into text by a converter is the same text every time. A PDF “read” by a model may be a paraphrase. Convert first, then ask the model about the text.</p>
 </section>
-<section id="where-the-model-sits" class="level2" data-number="8.9">
-<h2 data-number="8.9" class="anchored" data-anchor-id="where-the-model-sits"><span class="header-section-number">8.9</span> Where the model sits</h2>
+<section id="where-the-model-sits" class="level2" data-number="8.10">
+<h2 data-number="8.10" class="anchored" data-anchor-id="where-the-model-sits"><span class="header-section-number">8.10</span> Where the model sits</h2>
 <p>The model sits at the bench and works the tools. It writes the Python model, the gates and the scripts that drive the emulator, and it runs them and reads what comes back. That is most of what a coding agent does in a RetroVerse session, and far more of its time than writing 6507.</p>
 <p>The split to keep is between who produces the answer and who reports it. The assembler says the ROM is 4,093 bytes. The emulator says every frame was 262 lines. The solver says all ten levels can be finished. The model’s job is to run those and show you the output, and yours is to ask for the output and not the summary.</p>
 <p>When no tool can answer a question, the model’s answer is an opinion. It may be a good one. Label it in the decision log as unproved, the same way you would label your own.</p>
 </section>
-<section id="checklist" class="level2" data-number="8.10">
-<h2 data-number="8.10" class="anchored" data-anchor-id="checklist"><span class="header-section-number">8.10</span> Checklist</h2>
+<section id="checklist" class="level2" data-number="8.11">
+<h2 data-number="8.11" class="anchored" data-anchor-id="checklist"><span class="header-section-number">8.11</span> Checklist</h2>
 <ul class="task-list">
 <li><label><input type="checkbox">Every build keeps its listing and its symbol file.</label></li>
 <li><label><input type="checkbox">Bytes free are read from the listing.</label></li>
@@ -901,8 +920,8 @@ sentence and give the page. Where the manual is silent, write
 <li><label><input type="checkbox">No commercial ROM is in the repository.</label></li>
 </ul>
 </section>
-<section id="diagnosis" class="level2" data-number="8.11">
-<h2 data-number="8.11" class="anchored" data-anchor-id="diagnosis"><span class="header-section-number">8.11</span> Diagnosis</h2>
+<section id="diagnosis" class="level2" data-number="8.12">
+<h2 data-number="8.12" class="anchored" data-anchor-id="diagnosis"><span class="header-section-number">8.12</span> Diagnosis</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">

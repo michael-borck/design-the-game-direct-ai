@@ -682,9 +682,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#what-crosses-over" id="toc-what-crosses-over" class="nav-link" data-scroll-target="#what-crosses-over"><span class="header-section-number">12.2</span> What crosses over</a></li>
   <li><a href="#what-does-not-cross-over" id="toc-what-does-not-cross-over" class="nav-link" data-scroll-target="#what-does-not-cross-over"><span class="header-section-number">12.3</span> What does not cross over</a></li>
   <li><a href="#board-games-on-the-cartridge" id="toc-board-games-on-the-cartridge" class="nav-link" data-scroll-target="#board-games-on-the-cartridge"><span class="header-section-number">12.4</span> Board games on the cartridge</a></li>
-  <li><a href="#sec-two-players" id="toc-sec-two-players" class="nav-link" data-scroll-target="#sec-two-players"><span class="header-section-number">12.5</span> Two players on one console</a></li>
-  <li><a href="#prototype-it-on-the-table-first" id="toc-prototype-it-on-the-table-first" class="nav-link" data-scroll-target="#prototype-it-on-the-table-first"><span class="header-section-number">12.6</span> Prototype it on the table first</a></li>
-  <li><a href="#diagnosis" id="toc-diagnosis" class="nav-link" data-scroll-target="#diagnosis"><span class="header-section-number">12.7</span> Diagnosis</a></li>
+  <li><a href="#sec-back-to-the-table" id="toc-sec-back-to-the-table" class="nav-link" data-scroll-target="#sec-back-to-the-table"><span class="header-section-number">12.5</span> From the cartridge back to the table</a></li>
+  <li><a href="#sec-two-players" id="toc-sec-two-players" class="nav-link" data-scroll-target="#sec-two-players"><span class="header-section-number">12.6</span> Two players on one console</a></li>
+  <li><a href="#prototype-it-on-the-table-first" id="toc-prototype-it-on-the-table-first" class="nav-link" data-scroll-target="#prototype-it-on-the-table-first"><span class="header-section-number">12.7</span> Prototype it on the table first</a></li>
+  <li><a href="#diagnosis" id="toc-diagnosis" class="nav-link" data-scroll-target="#diagnosis"><span class="header-section-number">12.8</span> Diagnosis</a></li>
   </ul>
 <div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://2600.retroverse.studio/"><i class="bi bi-globe2"></i>RetroVerse 2600</a></li><li><a href="https://books.borck.education"><i class="bi bi-collection"></i>All Books</a></li></ul></div></nav>
     </div>
@@ -807,8 +808,16 @@ ul.task-list li input[type="checkbox"] {
 <p>Those are the two costs for any board on a 2600: many things on one line, and thinking time. The first is why RetroVerse’s turn-based games keep a picture in cartridge RAM (<a href="19-the-retroverse-pattern.html" class="quarto-xref"><span>Chapter 23</span></a>). The second is why a computer opponent on this machine must be simple, and why <a href="09-game-theory-on-the-2600.html" class="quarto-xref"><span>Chapter 10</span></a> says to make it play by the player’s own rules, where the player can see that it does.</p>
 <p><em>Othello</em> shows where the machine fits. Its pieces are discs of two colours on a grid, which is close to what a playfield draws for nothing. A board game made of blocks on a grid suits the 2600. One made of eight different shapes in a row does not.</p>
 </section>
-<section id="sec-two-players" class="level2" data-number="12.5">
-<h2 data-number="12.5" class="anchored" data-anchor-id="sec-two-players"><span class="header-section-number">12.5</span> Two players on one console</h2>
+<section id="sec-back-to-the-table" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="sec-back-to-the-table"><span class="header-section-number">12.5</span> From the cartridge back to the table</h2>
+<p>The traffic runs the other way too. <em>Stake &amp; Claim</em> and <em>County Seat</em> each come with a tabletop set, which is the cartridge’s game as a board game for two. <em>Stake &amp; Claim</em>’s has a rule book, the 32 lands as one A4 board each, counters to print on card, and files for a 3D printer: five pieces, land tiles and a board.</p>
+<!-- CHECK: drafted 2026-12-15 from stake-and-claim/tabletop/README.md and County Seat's MAKING-OF.md. I have not confirmed that anyone has played either set on a table. -->
+<p>One script writes all of it, and nothing is drawn by hand. The pieces are the cartridge’s own pictures, 3 blocks by 5, made thick enough to stand on a foot. The lands are the same 32 the cartridge holds, with the cartridge’s names. The prices in the rule book are read from the Python model’s rules, so they cannot drift from the game.</p>
+<p>What the table changes shows what the console was adding. On a table both players see the whole land, so there is no exploring, and there is no computer rival. A sheet gives a rival to run with one die for anyone playing alone. <em>County Seat</em> cannot run in real time on a table, so its board game takes turns. Its numbers are first guesses from 200 games between computer players, in which no hall ever fell.</p>
+<p>Making the set is also a check. <em>County Seat</em>’s board game showed that the model’s own page gave a hall’s defence wrongly: 2 for each size, where the rules and the cartridge have 3. Writing the rules out again for a new reader found a mistake the first telling had carried.</p>
+</section>
+<section id="sec-two-players" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="sec-two-players"><span class="header-section-number">12.6</span> Two players on one console</h2>
 <p>A board game assumes there is someone across the table. The 2600 assumed the same: it has two controller ports, and its first cartridge, <em>Combat</em>, cannot be played alone. <!-- CHECK: Combat was the pack-in cartridge at launch and has no one-player game --> A second person is also the cheapest opponent there is. They cost no ROM, they learn, and they never play the same way twice.</p>
 <p>Designing for two people on one screen is a handful of choices, and board games have a name for each.</p>
 <table class="caption-top table">
@@ -862,8 +871,8 @@ setting at which the slower one wins 40 to 45 games in 100. Then tell
 me what the handicap changes, in words I could print in a manual.</code></pre>
 <p><strong>Say what the one-player game is.</strong> If the cartridge also plays alone, the console is the second player, and it will be a weaker and stranger opponent than a person. Decide whether the one-player game is the same game against the machine, a different game such as a score attack, or absent. All three are honest. Print which on the box (<a href="18-where-the-game-will-be-played.html" class="quarto-xref"><span>Chapter 22</span></a>).</p>
 </section>
-<section id="prototype-it-on-the-table-first" class="level2" data-number="12.6">
-<h2 data-number="12.6" class="anchored" data-anchor-id="prototype-it-on-the-table-first"><span class="header-section-number">12.6</span> Prototype it on the table first</h2>
+<section id="prototype-it-on-the-table-first" class="level2" data-number="12.7">
+<h2 data-number="12.7" class="anchored" data-anchor-id="prototype-it-on-the-table-first"><span class="header-section-number">12.7</span> Prototype it on the table first</h2>
 <p><a href="07-checking-the-work.html" class="quarto-xref"><span>Chapter 7</span></a> has you write the rules as a Python model before any 6507 code. One step can come before that, and it needs no computer: play the rules on a table.</p>
 <p>Take a sheet of squared paper for the map, coins or buttons for the pieces, a die, and index cards for anything drawn at random. Write each rule on a card. Play both sides yourself, or sit someone down opposite. You are the console. You move the hunters, drain the fuel and deal the events.</p>
 <p>In an hour this tells you three things a model cannot.</p>
@@ -883,8 +892,8 @@ you left out. Do not simplify a rule without telling me.</code></pre>
 <p>The caution is that the model has not played it. Whatever it says about how the prototype will feel is a guess, the same as its report on a build (<a href="07-checking-the-work.html" class="quarto-xref"><span>Chapter 7</span></a>). Play it and write down what happened.</p>
 <p>When the paper game holds a decision worth making, the rules on the cards become the Python model, nearly line for line, and the cards with rules that nobody remembered stay in the drawer.</p>
 </section>
-<section id="diagnosis" class="level2" data-number="12.7">
-<h2 data-number="12.7" class="anchored" data-anchor-id="diagnosis"><span class="header-section-number">12.7</span> Diagnosis</h2>
+<section id="diagnosis" class="level2" data-number="12.8">
+<h2 data-number="12.8" class="anchored" data-anchor-id="diagnosis"><span class="header-section-number">12.8</span> Diagnosis</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
