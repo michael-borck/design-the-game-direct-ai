@@ -18,9 +18,63 @@ The brief is written for that reader. You will talk to the model across many ses
 
 *The Deep Six*, a series of six 4K games, shows the fuller version of this chain. Its `docs` folder holds a concept note, a feasibility review, a series bible, an engine spec, a verification spec and a handoff brief addressed "For whoever writes the code, person or model." Six games needed that much paper. A single cartridge needs one brief to start.
 
+## Choosing the game {#sec-choosing-the-game}
+
+The brief picks one game out of an idea. Where the idea comes from is the one step you cannot hand over. A model asked for a game idea gives the average of the games it has seen.
+
+<!-- CHECK: drafted 2026-12-15 from Michael's note of that day and from the MAKING-OF.md and PRIOR-ART.md files of Dot & Dash, Stake & Claim and County Seat. Michael to put his own reasons in his own words, and to add any source of ideas this leaves out. -->
+
+Most of mine come from one place: where I feel the 2600's catalogue is lacking. @sec-genre-field-guide has a column for the 2600, and for whole families of game it says "none". *Keepers* began when I looked along the catalogue for management games and found almost none (@sec-the-empty-shelf). The roguelike, the city builder and the two strategy games began the same way. A gap is a good place to start. There is no cartridge to copy, and the family has years of lessons on other machines, so you do not design alone.
+
+A gap in your own games works as well. *Stake & Claim* exists because nothing I had made had a rival who plans against you. *County Seat* came from asking whether *Lot & Block*'s land could hold two towns. A rule can move from one game to the next: *Long Haul*'s news that travels at the speed of ships became *Last Spur*'s telegraph wire. And the hardware makes offers. The console's three smallest objects are a dot or a dash each, and they became the people of a courier's town and gave it a name.
+
+### Ask a question before you ask for a game
+
+None of those three games began with "make me a game". *Dot & Dash* began with a list of features for an open-world city game and a question: could the 2600 do any of it without an ARM chip, and what were the limits? *Stake & Claim* began with whether I should make it at all. *County Seat* began with whether the idea could work on this console.
+
+Each first conversation ended with a different game from the one I had in mind, and a reason. The city was to be cyberpunk, and "the machine draws bright blocks and dots", so it became a cartoon town. The real-time strategy game has no soldiers, because each player has one stick and one button. Treat the idea as a seed for that conversation, and expect it to change.
+
+```
+I am thinking about [a kind of game] for the Atari 2600: [two or
+three sentences, or a list of features]. Do not design it yet.
+
+1. Which family of games is this? Name three earlier games in it, on
+   any machine, and what each is remembered for.
+2. Is there one on the 2600, original or homebrew? Say how you
+   checked and what you did not check.
+3. What does this family need that the console lacks, and what is
+   the usual way to pay for each?
+4. What is left if it must fit [4K / 8K / 32K] with no ARM chip?
+   Name the one decision the player makes again and again.
+5. Should this game exist? Say what it repeats from the games I
+   have already made, and what it adds.
+```
+
+### An old game is a seed
+
+When the idea is "something like" a game you admire, name that game in the conversation and keep it out of the brief. Naming it is the quickest way to tell a model which family you mean. The risk is the next step, because a model told to make a game "like" a named one will supply a copy (@sec-genre-or-clone).
+
+*Stake & Claim* started from *Civilization*, and its prior-art file says so. What it took was the kind of game: start small on hidden land, explore it, settle it, and meet a rival doing the same. It has no units to move, no cities, no research and no ages, on one screen of 48 squares, with "its own rules, prices, lands and words". Its table of decisions gives the reason in a line: a copy "is not mine to make".
+
+By the time the brief is written, the named game should be gone from it. The brief describes the family and your own rule. The old game moves to `PRIOR-ART.md`, with what you learned from it and what you do differently.
+
+### A name of your own
+
+Do not reuse a name, and do not make one that sounds like a famous one. Ask for a list, pick the name that says what the player does, and then look for it. *Stake & Claim* came from a short list a model offered, and I chose it because it says what you do each turn. I looked for the name myself and did not find it. Then a model ran three web searches. The prior-art file keeps the search words, the six games it found with names close to this one, and what the search did not cover: AtariAge's forums, BoardGameGeek and the trade mark registers.
+
+A search like that does not clear a name. It records that you looked, on what day and how, and it tells the next person where to look further.
+
+### With or without an ARM chip
+
+The cartridge is the developer's choice. Plenty of homebrew puts an ARM chip in the cartridge, and this book does not rank that work below any other. I go without. I want the console's own 6507 to do every sum, and "The constraint is part of the spec", later in this chapter, follows that choice into a design.
+
+Going without is still a design with hard limits, even when a model writes the code. The picture is drawn a line at a time, in step with the television's beam, and the processor has 76 steps for each line. Every game in this book gave something up to fit. *Stake & Claim* could have fine pictures in one colour or chunky pictures in colour, and could not have both.
+
+Whichever you choose, choose before the brief and write down why.
+
 ## Start from a genre card
 
-A blank page invites a wish list. A genre card gives you the questions instead. Appendix A has thirteen, from open worlds to management games (@sec-genre-cards), and @sec-genre-field-guide has a starter for every other kind of game, and the lab kit's manual now tells anyone starting a game to "start a game's brief from the matching genre card". Each card ends with a brief starter: a block of text with brackets to fill, meant to be pasted into the first conversation with the model.
+A blank page invites a wish list. A genre card gives you the questions instead. Appendix A has fourteen, from open worlds to strategy games with a rival (@sec-genre-cards), and @sec-genre-field-guide has a starter for every other kind of game, and the lab kit's manual now tells anyone starting a game to "start a game's brief from the matching genre card". Each card ends with a brief starter: a block of text with brackets to fill, meant to be pasted into the first conversation with the model.
 
 Each bracket asks for a decision a model cannot make for you.
 

@@ -20,7 +20,7 @@ The word covers two ways of working. This book is about one of them. Andrej Karp
 
 The other way hands over the typing and keeps the thinking. I made these games that way. Each one has a decision log that records who chose what, and marks the choices a model made that nobody has agreed yet (@sec-directing-the-model). A model's work is held against a second copy of the rules before anyone believes it (@sec-checking-the-work). Then the game is played, by me and by other people, and what play finds goes back into the log (@sec-play-and-diagnose).
 
-It is slow. Typing a prompt gets you a ROM that runs and nothing more. The RetroVerse games have taken me hundreds of hours of deciding, testing and telling a model "no, that's not right". The one thing I skipped was typing the code.
+It is slow. Typing a prompt gets you a ROM that runs and nothing more. The RetroVerse games have taken me hundreds of hours of deciding, testing and telling a model "no, that's not right". The one thing I skipped was typing the code. One game kept count. *Dot & Dash* came out of 76 messages from me, about 3,100 words, and three small test cartridges and a whole smaller game came before its open world (@sec-a-studio-of-one).
 
 Part II is built on four lessons from those hours.
 

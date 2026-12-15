@@ -24,6 +24,15 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 | 16 | Two players on one console: five choices, handicap, what the one-player game is | New section in "What Board Games Know" | Drafted 2026-12-14 |
 | 17 | Who can play it: colour, flashing, hands, ears, words | New section in chapter 18 | Drafted 2026-12-14 |
 | 18 | A genre is free to use, a game is not | New section at the end of chapter 2 | Drafted 2026-12-14 |
+| 19 | *Stake & Claim* and *County Seat* as measured examples: a dominant plan, a dominated fort, a cycle that was not real, the first seat, a runaway leader | Chapter 9, with a new section "The first seat" | Drafted 2026-12-15 |
+| 20 | The two games with a rival join the case file: the genre table, what was asked, what was built, what the theory said | "The Empty Shelf" | Drafted 2026-12-15 |
+| 21 | RetroVerse line and card line under the strategy table | Appendix H | Done 2026-12-15 |
+| 22 | Bred players, a league, and how far two runs of the same rules differ | New section in "The Bench" | Drafted 2026-12-15 |
+| 23 | A cartridge turned back into a board game, made from the game's own tables | New section in "What Board Games Know" | Drafted 2026-12-15 |
+| 24 | Choosing what to build: gaps in the catalogue, a question before a game, an old game as a seed, a name of your own | New section in chapter 5, "Choosing the game" | Drafted 2026-12-15 |
+| 25 | `MAKING-OF.md` as a house file, and one game's conversation counted | Chapter 28 and the preface | Drafted 2026-12-15 |
+| 26 | Extras brought up to date: the comic, the tabletop sets, the atlas and card, *Cartridge World* | Chapter 29 | Drafted 2026-12-15 |
+| 27 | Rival strategy card, from *Stake & Claim* and *County Seat* | Appendix A (fourteen cards) | Drafted 2026-12-15 |
 
 ## Still to do
 
@@ -43,6 +52,10 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 - [ ] The flash guidance in "Who can play it" (chapter 18) needs a published standard behind it before release.
 - [ ] "The Hand Before the Head" has one RetroVerse example, Rail Ghost. Its starting values and byte costs are rules of thumb. Replace them with measurements from a RetroVerse game when one has a feel table.
 - [ ] The LFSR listing in "Dice in the Cartridge" has not been assembled. Its period of 255 was checked in Python only.
+
+- [ ] Rows 19 to 27 were drafted on 2026-12-15 from each game's `MAKING-OF.md`, `README.md` and `PRIOR-ART.md` as they stood that day. Michael reads each and confirms the numbers. *County Seat*'s own making-of says small details of its first half may be off.
+- [ ] Status refresh for *Dot & Dash* (both versions work), *Lot & Block*, *Stake & Claim* and *County Seat* when each is finished, and for *The Deep Six* when its last games are.
+- [ ] The rival strategy card's cost table has no byte counts. Fill it from the two games' builds.
 
 ## Decisions made while drafting
 

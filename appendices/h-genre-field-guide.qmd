@@ -93,9 +93,9 @@ The player's skill is in the choosing. The game waits for a move, or runs slowly
 
 The price can be paid. The usual coins are a picture held in cartridge RAM, a bigger cartridge, a cursor, and turns in place of real time (@sec-the-retroverse-pattern). What comes out will feel like a board, and that is right for a game whose skill is in the choosing. It is wrong only when the brief wanted the feel of travel, which was *Collateral*'s trouble (@sec-collateral-to-long-haul).
 
-**RetroVerse.** *Collateral* and *Long Haul* (trading), *Keepers* (six management games), *Lot & Block* (a city builder). @sec-the-empty-shelf is their case file. <!-- CHECK: status of Keepers and Lot and Block in December 2026; both are early builds and neither has a case file in this book -->
+**RetroVerse.** *Collateral* and *Long Haul* (trading), *Keepers* (six management games), *Lot & Block* (a city builder), *Stake & Claim* (turn-based strategy, a small 4X on one screen), *County Seat* (real-time strategy with nobody to command). @sec-the-empty-shelf is their case file. <!-- CHECK: status of Keepers, Lot & Block, Stake & Claim and County Seat in December 2026; all are early builds. The table above still says "None" for RTS and 4X in its 2600 column, which is the original catalogue; say so there if homebrew should count. -->
 
-**Cards.** Management game. **Case file.** @sec-the-empty-shelf. **Theory.** All of @sec-game-theory-on-the-2600 and @sec-what-board-games-know. Feedback loops matter most here, because a lead in a management game tends to grow.
+**Cards.** Management game, rival strategy. **Case file.** @sec-the-empty-shelf. **Theory.** All of @sec-game-theory-on-the-2600 and @sec-what-board-games-know. Feedback loops matter most here, because a lead in a management game tends to grow.
 
 ## Puzzle, simulation and the rest
 
@@ -135,7 +135,7 @@ Some words turn up in every conversation about games and do not name a kind of g
 
 ## Is my game a new genre?
 
-Almost certainly not, and that is good news. A game that fits no row here usually fits two: a trader laid on an open world, a puzzle laid on a platformer. What is new in a good game is nearly always one rule inside an old family. @sec-the-empty-shelf asks the question of seven RetroVerse games and gets the same answer each time.
+Almost certainly not, and that is good news. A game that fits no row here usually fits two: a trader laid on an open world, a puzzle laid on a platformer. What is new in a good game is nearly always one rule inside an old family. @sec-the-empty-shelf asks the question of nine RetroVerse games and gets the same answer each time.
 
 The useful form of the question is whether the family is new to the machine. A blank in the 2600 column is an invitation with a price attached.
 

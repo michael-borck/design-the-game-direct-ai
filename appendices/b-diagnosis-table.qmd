@@ -50,6 +50,8 @@ When you play a build, write down what you feel in plain words. Then find the cl
 | "Once was enough." | No variation | Add game variations on the console switches, or seed the world differently each game. |
 | "The winner is always the same." | Dominant strategy (@sec-game-theory-on-the-2600) | Give the strong move a counter, or a cost that grows each time it is used. |
 | "Whoever gets ahead early has won." | Positive feedback with no brake (@sec-game-theory-on-the-2600) | Count how often the halfway leader wins. Add a cost that grows with the lead, or shorten the game. |
+| "Whoever goes first wins." | The first seat is worth too much (@sec-game-theory-on-the-2600) | Play each computer player against itself and count the first seat's wins, with draws apart. Change the opening turn only. |
+| "Nobody ever builds that." | A dominated option (@sec-game-theory-on-the-2600) | Count how often good computer players choose it. Give it a job nothing else does. |
 | "We're meant to be a team and we just shoot each other." | A prisoner's dilemma where betrayal pays too well (@sec-game-theory-on-the-2600) | Lower the points for hitting a partner, or make the pair share lives. |
 | "I had choices, but I never had to think." | Decisions that fail the four checks (@sec-design-theory) | List every repeated decision. Keep the one the game is about and fix or cut the rest. |
 | "I chose right and the roll went against me." | Luck after the decision (@sec-what-board-games-know) | Show the roll, the card or the room first, then let the player choose. |

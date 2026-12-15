@@ -4,7 +4,7 @@
 
 Keep a card beside you while you write a brief. The card says what the genre must do, not how to code it. Tick a box only when you can point at the screen that proves it. Each card ends with a brief starter to paste into your first conversation with the model. The diagnosis table (@sec-diagnosis-table) collects each card's problems.
 
-There are thirteen cards: open world, arena duel, endless runner, maze, single-screen puzzle, conversation game, lab cartridge, 4K series, wave shooter, paddle game, platformer, racer and management game. The open-world card is the oldest. The next seven collect what the chapters and case files already say. The next four cover kinds of game the 2600 is best at and RetroVerse has not built, so they lean on the classics and are the least tested. The management card comes from games that are still early builds. No game has yet been started from any card but the first. For a kind of game with no card, start from @sec-genre-field-guide. Where the book has no classic or no RetroVerse game of a kind, the card says so.
+There are fourteen cards: open world, arena duel, endless runner, maze, single-screen puzzle, conversation game, lab cartridge, 4K series, wave shooter, paddle game, platformer, racer, management game and rival strategy. The open-world card is the oldest. The next seven collect what the chapters and case files already say. The next four cover kinds of game the 2600 is best at and RetroVerse has not built, so they lean on the classics and are the least tested. The management card and the rival strategy card come from games that are still early builds. No game has yet been started from any card but the first. For a kind of game with no card, start from @sec-genre-field-guide. Where the book has no classic or no RetroVerse game of a kind, the card says so.
 
 ## Open world
 
@@ -1254,3 +1254,119 @@ hit a target. Record what we settle in docs/decisions.md.
 | A page of numbers | A text routine and a digit font |
 
 See @sec-the-empty-shelf for the reasoning behind each line, @sec-game-theory-on-the-2600 for feedback loops and @sec-what-board-games-know for cursors and boards.
+
+## Rival strategy
+
+<!-- CHECK: drafted 2026-12-15 from the README.md, MAKING-OF.md and PRIOR-ART.md files of Stake & Claim and County Seat as they stood that day. Both are early builds, played by me and by computer players. The cost table has no byte counts yet. Michael to confirm every figure. -->
+
+**The test.** Two sides want the same land, and the other side plans against you. The game works when several ways of playing can win, when a lead is worth having and can still be lost, and when the player can see what the rival did and answer it. It covers turns and real time. The rival may be the computer or a second person.
+
+**Classics.** None on the 2600's original shelf, where *Stellar Track* is the nearest. The family grew up on home computers: *Empire*, *Cytron Masters*, *The Ancient Art of War*, *Civilization*. *Utopia* on the Intellivision put two rivals side by side on a console with a controller.
+
+**RetroVerse.** *Stake & Claim*, in turns, and *County Seat*, in real time (@sec-the-empty-shelf). The numbers that shaped both are in @sec-game-theory-on-the-2600.
+
+**Minimum tier.** A board in colour, made of playfield blocks, was drawn in a test on a plain 4K cartridge. Fine pictures need a cartridge with its own memory, and *Stake & Claim*'s decisions allow up to 16K.
+
+### Checklist
+
+**The rival**
+
+- [ ] The computer rival plays by the player's rules: the same prices, and sight of only what it has explored.
+- [ ] Harder levels have a cleverer rival. They do not give it more actions or cheaper prices.
+- [ ] The rival in the cartridge has a twin in the Python model, and a test expects the same move from both.
+- [ ] The player can see what the rival just did, on the board where it happened.
+
+**Balance**
+
+- [ ] No computer player with a single idea wins.
+- [ ] Good computer players build every kind of thing the game offers.
+- [ ] The same player in both seats wins about half the games from each.
+- [ ] The brief says how often the leader should win at one third of the game and at two thirds, and the model reports both.
+- [ ] A square that has just been taken cannot be taken straight back.
+- [ ] Anything that beats something else does so on the board. Nothing is chosen from a menu before play.
+
+**The trials**
+
+- [ ] Every result comes from at least 100 lands.
+- [ ] The gap between two runs of the same rules is known, and smaller changes are ignored.
+- [ ] Players that choose by chance lose.
+- [ ] Draws are counted on a line of their own.
+
+**The board**
+
+- [ ] The whole land is on one screen, so both players see every move.
+- [ ] The player can tell whose land is whose without looking for it, and with the television set to black and white.
+- [ ] A program checks that each land is fair to both sides.
+
+**Time**
+
+- [ ] The brief says turns or real time, and why.
+- [ ] In real time the player gives no orders after a mark is made.
+- [ ] A whole game has a known length. *County Seat* takes about five minutes and *Stake & Claim* about twenty.
+
+**Two players**
+
+- [ ] The game is fair between two people as well as against the computer (@sec-two-players).
+- [ ] If anything is hidden, the brief says what each person may see on a shared television.
+
+### Traps
+
+| Trap | What the player feels | Fix |
+|---|---|---|
+| One plan always wins | "I do the same thing every game." | Play single-idea computer players against each other. Give the winning plan a counter on the board. |
+| A runaway leader | "It was over in the first two minutes." | Add a rule that favours the side behind. One may not be enough. Two worked together in *County Seat*, and three was too many. |
+| A game that flips all the time | "Nothing I did early mattered." | Take out one comeback rule. A lead at two thirds should usually hold. |
+| A piece nobody builds | "Why would I build a fort?" | A cheaper or stronger piece may not help. Give it a job nothing else does. |
+| The first seat | "Whoever goes first wins." | Measure with the same player in both seats. Change the opening turn only. |
+| A choice in a menu decides the game | "I picked the wrong town and lost." | Take the choice out, or move it into play. |
+| One square traded for ever | "We took the same square off each other for twenty turns." | A taken square is safe for a while. |
+| A rival that cheats | "The computer sees everything." | The rival's rules are the player's rules, and the manual says so. |
+| No sense of the score | "I couldn't tell how the game was going." | One bar that grows from the middle towards whoever is ahead. |
+| A result that was not real | "The model said it was balanced." | More lands, a second run, and a check of how the computer players count. |
+
+### Brief starter
+
+```
+We are designing a strategy game with a rival for the Atari 2600.
+
+Cartridge: [4K / 8K / 16K with cartridge RAM], pure 6507, no ARM
+chip. Two sprites, two missiles, a ball, a playfield. One joystick
+and one button for each player.
+
+What the two sides want: [ ]
+Turns or real time, and why: [ ]
+The land: one screen, [ ] squares by [ ]
+What a player can do in a turn, or mark in real time: [ ]
+The kinds of thing to build, and what each is for: [ ]
+What beats what, on the board: [ ]
+How a side wins, and how long a game takes: [ ]
+What helps the side behind: [ ]
+The rival: [computer / second player / both]. It plays by the
+player's rules and sees what the player would see.
+What is hidden, if anything: [ ]
+
+Before any code, write the rules as a Python model I can play at
+the keyboard. Add three computer players for the game and three for
+testing: one careless, one that never attacks, one that only
+attacks. Play every pair on 100 lands. Report whether any single
+idea wins, how often the first seat wins with the same player in
+both seats, and how often the leader at one third and at two thirds
+wins. Count draws on their own line. Run it twice and report how far
+the runs differ. Do not change a rule to hit a target. Record what
+we settle in docs/decisions.md.
+```
+
+### 2600 cost
+
+| Feature | Cost |
+|---|---|
+| A board in colour | The playfield: 40 chunky blocks across, one colour on a TV line. Two sides on one line take turns, line by line, so every building is striped |
+| A board in fine pictures | A picture in cartridge RAM, 96 dots across, in one colour |
+| Letters on the board | Ten across fill the screen. *County Seat*'s land went from 12 lots wide to 10 |
+| Small text for options | The two sprites shown three times each: twelve letters to a line |
+| The sums for a turn or a month | Spread over frames. *County Seat*'s month takes 7 to 33 frames |
+| A computer rival | Whole numbers only, scored a square at a time across frames. *County Seat*'s uses the second stick's memory, which is idle when the computer plays |
+| Fair lands | Carried ready drawn. *County Seat*'s model draws about 27 lands for each one it keeps, so the cartridge holds 255 |
+| Chance | One turn of the shift register (@sec-randomness) |
+
+See @sec-the-empty-shelf for the two games, @sec-game-theory-on-the-2600 for the trials behind the balance lines, @sec-the-bench for bred players and @sec-what-board-games-know for boards and two players.

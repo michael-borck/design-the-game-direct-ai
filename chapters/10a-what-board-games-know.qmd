@@ -71,6 +71,18 @@ Those are the two costs for any board on a 2600: many things on one line, and th
 
 *Othello* shows where the machine fits. Its pieces are discs of two colours on a grid, which is close to what a playfield draws for nothing. A board game made of blocks on a grid suits the 2600. One made of eight different shapes in a row does not.
 
+## From the cartridge back to the table {#sec-back-to-the-table}
+
+The traffic runs the other way too. *Stake & Claim* and *County Seat* each come with a tabletop set, which is the cartridge's game as a board game for two. *Stake & Claim*'s has a rule book, the 32 lands as one A4 board each, counters to print on card, and files for a 3D printer: five pieces, land tiles and a board.
+
+<!-- CHECK: drafted 2026-12-15 from stake-and-claim/tabletop/README.md and County Seat's MAKING-OF.md. I have not confirmed that anyone has played either set on a table. -->
+
+One script writes all of it, and nothing is drawn by hand. The pieces are the cartridge's own pictures, 3 blocks by 5, made thick enough to stand on a foot. The lands are the same 32 the cartridge holds, with the cartridge's names. The prices in the rule book are read from the Python model's rules, so they cannot drift from the game.
+
+What the table changes shows what the console was adding. On a table both players see the whole land, so there is no exploring, and there is no computer rival. A sheet gives a rival to run with one die for anyone playing alone. *County Seat* cannot run in real time on a table, so its board game takes turns. Its numbers are first guesses from 200 games between computer players, in which no hall ever fell.
+
+Making the set is also a check. *County Seat*'s board game showed that the model's own page gave a hall's defence wrongly: 2 for each size, where the rules and the cartridge have 3. Writing the rules out again for a new reader found a mistake the first telling had carried.
+
 ## Two players on one console {#sec-two-players}
 
 A board game assumes there is someone across the table. The 2600 assumed the same: it has two controller ports, and its first cartridge, *Combat*, cannot be played alone. <!-- CHECK: Combat was the pack-in cartridge at launch and has no one-player game --> A second person is also the cheapest opponent there is. They cost no ROM, they learn, and they never play the same way twice.

@@ -2,7 +2,7 @@
 
 > None of these games is a new kind of game. Each is an old kind that the 2600 never had.
 
-This case file follows several cartridges at once: a set of management games, a city builder, a courier's town, a roguelike, and the trader, the Western and the diving game that earlier chapters have already met. They are here together because they answer one question, and the question comes from @sec-genre-field-guide. Its tables have a column for the 2600, and for the strategy and role-playing families that column says "none" again and again.
+This case file follows several cartridges at once: a set of management games, a city builder, a courier's town, a roguelike, two games with a rival, and the trader, the Western and the diving game that earlier chapters have already met. They are here together because they answer one question, and the question comes from @sec-genre-field-guide. Its tables have a column for the 2600, and for the strategy and role-playing families that column says "none" again and again.
 
 <!-- CHECK: drafted 2026-12-14 from each game's README, brief, decision log and prior-art file as they stood on 2026-12-13. I have not played these builds for this chapter, and the chapter does not judge them. Michael to confirm every status line and to add what play has found. -->
 
@@ -20,9 +20,11 @@ I asked this of my own games, and the answer each time was no. It is worth showi
 | *Phosphor Deep* | Roguelike | *Rogue*, on university computers and then DOS | Bare |
 | *Wake Diver* | First-person dungeon crawl, in steps and quarter turns | *Wizardry* and its descendants | A little: *Escape from the Mindmaster*, *Crypts of Chaos* |
 | *Dot & Dash* | Top-down driving in an open town, with deliveries | *Rally-X* in the arcades; later open-city games | A delivery game exists in homebrew, *Doggone It!*, on foot and on three screens |
+| *Stake & Claim* | Turn-based strategy, a small 4X | *Empire* and *Civilization*, on home computers | Bare. *Stellar Track* is the nearest |
+| *County Seat* | Real-time strategy, with nobody to command | *Cytron Masters* and *The Ancient Art of War* on home computers; *Utopia* on the Intellivision | One web search found none, original or homebrew |
 | *Last Spur* | Open-world Western | Modern consoles | Westerns, yes (*Outlaw*, *Stampede*). An open one, no |
 
-<!-- CHECK: every title and date in this table, and the description of Doggone It!, which is taken from Dot & Dash's PRIOR-ART.md -->
+<!-- CHECK: every title and date in this table, and the description of Doggone It!, which is taken from Dot & Dash's PRIOR-ART.md. The Stake & Claim and County Seat rows were added 2026-12-15 from their PRIOR-ART.md files. County Seat's file says its search for a 2600 real-time strategy game was one web search and not a survey. -->
 
 Every one of these is an established family. What is unusual is the machine. They belong to Chris Crawford's second class, the strategy games, which in 1982 lived on computers with keyboards, disk drives and sixteen or more kilobytes of RAM (@sec-genre-field-guide). The 2600's shelf was empty there for reasons of hardware, and of the market, since a cartridge had to sell to someone who would play it for five minutes in a shop.
 
@@ -46,6 +48,12 @@ Together those are meant to make management feel like something you do with the 
 
 *Lot & Block* asked for a town that grows by itself on the land you mark, on a world too big for one screen. *Dot & Dash* began from a list of features for an open-world city game: a city to explore, vehicles, courier jobs and money, people and traffic, weather, day and night, saved progress. *Phosphor Deep* asked for a roguelike: a dungeon in turns, new every time, one life.
 
+*Stake & Claim* began with a doubt. I already had a city builder and the *Keepers* games, and I asked whether a small civilisation-building game would only repeat them. The answer we reached was that one thing was missing from everything I had made: a rival who plans against you. Two realms start in opposite corners of one land and grow towards each other, one action a turn, with the whole land on one screen.
+
+*County Seat* asked whether *Lot & Block*'s land could hold two rivals in real time, first one player against the computer and then two people, and still be quick to play. A real-time strategy game usually has soldiers to pick and send. The 2600 has one stick and one button for each player. So the game has no soldiers. The player marks lots, the town builds on them by itself, and where two towns meet the stronger takes lots from the weaker. A game takes about five minutes.
+
+<!-- CHECK: the two paragraphs above, and every later mention of Stake & Claim and County Seat in this chapter, were drafted 2026-12-15 from each game's README.md and MAKING-OF.md as they stood that day -->
+
 All of them carry the house rule: no ARM chip in the cartridge. The *Keepers* log gives my reason in a phrase. An ARM chip "would do the sums for the console", and I count that as cheating. Whatever these games do, the 6507 does.
 
 ## What the model built
@@ -62,6 +70,8 @@ The field guide names four things a strategy game wants and the 2600 lacks: many
 
 One machine gave three different pictures, because each game spent the picture on a different thing.
 
+The two games with a rival made the same choice twice and came out on opposite sides the first time. Each had a look test in one colour with fine pictures, and one in colour with chunky ones. *Stake & Claim* first chose the fine pictures, because they were the least abstract. *County Seat* chose colour. In its colour test I could see whose land was whose without looking for it, and a game about a moving border needs that more than it needs detail. Its two towns share every line of the picture and the playfield shows one colour on a line, so the lines take turns, a yellow one for one town and a blue one for the other. *Stake & Claim* now has a second build drawn the same way.
+
 ### Numbers and text
 
 A management game is made of numbers. *Keepers* gives them a page of their own, reached by walking to a place and pushing the stick in. *Phosphor Deep* is text from top to bottom and draws its dungeon in letters, the way the first roguelikes did on a terminal. Text costs ROM and frame time (@sec-story-text-and-sound). These games pay it and say so in their briefs.
@@ -70,7 +80,7 @@ A management game is made of numbers. *Keepers* gives them a page of their own, 
 
 This is where the games differ most, and where the last chapter on board games applies (@sec-what-board-games-know).
 
-*Lot & Block* uses a cursor on a grid, with its tools in a strip along the bottom. That is the board-game answer. It is the right one for a city builder, where the skill is in choosing and nothing tests the hands.
+*Lot & Block* uses a cursor on a grid, with its tools in a strip along the bottom. That is the board-game answer. It is the right one for a city builder, where the skill is in choosing and nothing tests the hands. *Stake & Claim* and *County Seat* use a cursor too. *Stake & Claim*'s menu began on the console's SELECT switch, which felt clumsy, and moved onto the stick: hold the button, push left or right to choose, let go, and tap to do it.
 
 *Keepers* refused the cursor. In every game the player is a small figure who walks to the work. The log records why it matters for the railway: "It makes time the thing spent: a walk out to a breakdown leaves the other trains standing." That one choice turns a menu into a place and makes distance a cost, so the layout of the station becomes part of the decision. It is the fix @sec-why-the-misses-missed proposed for *Collateral*'s board-game travel, applied on the first day and not after the fact.
 
@@ -88,7 +98,7 @@ The arcade game shows what 256 bytes means in practice. I asked for a ledger for
 
 ### Time
 
-A strategy game needs a clock that is slow enough to think in. *Keepers* settled on ten years at about a minute a season, a game of about forty minutes. *Lot & Block* has a month of about four seconds. *Phosphor Deep* and *Wake Diver* wait for the player, turn by turn.
+A strategy game needs a clock that is slow enough to think in. *Keepers* settled on ten years at about a minute a season, a game of about forty minutes. *Lot & Block* has a month of about four seconds. *Phosphor Deep* and *Wake Diver* wait for the player, turn by turn. So does *Stake & Claim*, which chose turns partly to give the console time to think. *County Seat* is the exception. Its clock runs for about five minutes, and what makes that playable with one button is that the player gives no orders after a lot is marked.
 
 Each *Keepers* game also has a shape over its forty minutes: "good years, lean years, and debt." A slump is written into the middle. That is the difficulty curve of @sec-design-theory done with an economy where an arcade game would use speed.
 
@@ -99,6 +109,8 @@ Each *Keepers* game also has a shape over its forty minutes: "good years, lean y
 **Tuned by programs, mostly.** The *Keepers* status line is careful here. The dinosaur park's numbers were "tuned by code players and then changed after Michael played it." The railway's were tuned "with code players only." Those are two different claims, and @sec-checking-the-work explains the gap between them. Code players find a broken economy. They do not find a dull one.
 
 **Decisions or chores.** A management game can fill forty minutes with things to do and never ask an interesting question. Sid Meier's four checks apply to every visit the keeper makes (@sec-design-theory). If the answer at each stop is always "repair it", the walk is a chore with a commute. The alarm page in the dinosaur park exists because I saw that coming.
+
+**A rival who plans.** Once another side wants the same land, the questions of @sec-game-theory-on-the-2600 stop being theory. Both games were tried by computer players before I played them, and both sets of first rules failed. *Stake & Claim*'s first seat won too often and nobody built its forts. *County Seat* had a plan that won 96 games in 100, a cycle that turned out not to exist, and a leader who could not be caught. That chapter tells each of those, with the rule that fixed it.
 
 **A town that grows by itself.** *Lot & Block*'s town builds on the lots you mark. That is the system that makes a city builder feel alive, and it is also a hidden rule. The player needs to see why a lot grew or did not. The game's answer is a report card each year, and a brief that asks for few buildings with "a rule a player can see".
 
@@ -113,6 +125,10 @@ The record so far is short, and most of it is in the briefs' own tables.
 *Dot & Dash* gave up its first setting. The note it began from asked for a cyberpunk city. The brief records the verdict: "The machine draws bright blocks and dots. It cannot draw cyberpunk." It became a cartoon town with a courier firm. Its first look test "felt like wandering", so a map was added on held fire, and looking at it costs time because the clock keeps running. Its town was given edges because a town that wraps round would be used as a short cut.
 
 *Lot & Block* doubled its lots after a look test, changed from ink on paper to light on black because the first "looked washed out", and moved tax, the report card and the map out of the tool strip into one office, because I was worried the strip would get long. Floods were added with a month's warning and something to buy against them, a levee, after I asked for "an answer he could buy".
+
+*Dot & Dash* now has both its games working, the arcade game on an 8K cartridge and the open-world game on a 32K one. Their numbers are first guesses.
+
+*County Seat* lost two lots of width. Ten letters across fill the screen where twelve do not, so the land went from 12 lots by 8 to 10 by 8. I asked whether the new size changed the rules, and it did: on the narrower land the town ahead a third of the way in won about 75 games in 100, where it had been 62 to 66. A smaller land leaves less room to come back, and the rules were tuned again.
 
 *Keepers* turned down one game altogether. I had suggested air traffic control as the sixth. The log's reply is a lesson in genre: that is "a different kind of game: orders given against the clock, with no money, nothing to build and no walking figure." A country airfield took its place. Knowing which family a game belongs to is how you know when an idea does not.
 
@@ -129,6 +145,8 @@ Ask whether the player points or walks. A cursor makes a board, and a figure who
 Let a limit make the rule. Two spare bits gave the arcade a way for machines to age. Shared objects gave the courier's town its weather.
 
 Write down what you borrowed. A prior-art file is a page, and it is the difference between learning from a family and copying one member of it.
+
+When the game has a rival, test the rules with computer players before you draw anything, and keep the rival honest. *Stake & Claim*'s rival sees only what it has explored and pays what the player pays.
 
 Build the small arcade game first when the big game is open. If four rooms and a clock are not fun, sixty rooms will not be.
 

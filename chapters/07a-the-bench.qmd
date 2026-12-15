@@ -79,6 +79,35 @@ Three kinds of program sit on top of a model. **Computer players** are simple ha
 
 The limit is the one the last section of @sec-checking-the-work gives. A model of the rules shares its author's misunderstandings. It can prove a game is fair and cannot tell you it is fun.
 
+## Computer players that find their own play
+
+The computer players in the last section are habits somebody wrote down, so they are guesses at good play. *County Seat* showed what a guess can hide. Its three hand-written players gave a lively late game. I said that my playing a game or two would settle nothing, and that the real question was how close those players were to a person, who reacts to what the rival does.
+
+<!-- CHECK: drafted 2026-12-15 from County Seat's MAKING-OF.md as it stood that day. Michael to confirm the figures. -->
+
+So a second kind was made. Sixteen players start with numbers drawn by chance and play each other. The better half are kept and varied, and this repeats for 25 rounds. What comes out is the best play that kind of player can find under the rules. Set against each other as equals, these bred players showed the early leader winning nearly nine games in ten (@sec-game-theory-on-the-2600). The lively late game had been partly weak play.
+
+Breeding takes about a quarter of an hour a run, which is slow when there are forty rule changes to try. A sweep with six fixed players is quick, and it misled us once. It said that removing a town's upkeep was the best change of all. Bred for, that change was no better than before. Players who were not bred for a rule do not show what happens when someone plays to it. The answer being tried is a league. The 53 players bred in earlier runs, under about 30 sets of rules, all play under the new rule, and the three who do best are taken as the players who suit it. On the upkeep changes the league agreed with breeding, where the six fixed players had not.
+
+Three habits came out of those trials.
+
+**Know how far two runs differ.** Runs of the same rules in that game differed by about 10 games in 100, and twice one good run misled us. A change smaller than the gap between runs is not a result.
+
+**Add players who choose by chance**, in case chance turns out to be the best plan. One mashes the stick and one makes any move the rules allow. Against the planned players they won at most 2 games in 100.
+
+**Check the players as well as the rules.** The cycle of town charters in @sec-game-theory-on-the-2600 came from a mistake in how the computer players counted income, and it vanished when the mistake was put right.
+
+A rival that goes into the cartridge needs one more step. Python's fractions and random numbers do not fit a 6507, so *County Seat*'s rival was written again in whole numbers, first in Python and then in assembly. The test gives both the same positions and expects the same choice.
+
+```
+The three hand-written players are guesses at good play. Breed
+better ones: start 16 players with weights drawn by chance, play
+every pair, keep the better half, vary them, and repeat for 25
+rounds. Play the bred players against each other and report how often
+the leader at one third and at two thirds of the game wins. Run all
+of it three times and report how far the three runs differ.
+```
+
 ## Gates: small scripts that count
 
 A gate is a check that every build must pass before anyone looks at it. Each is a short script that counts something and fails when the count is wrong. *The Deep Six* runs five on every cartridge, for size, opcodes, memory, frame length and cycle timing, and @sec-checking-the-work has the table of what each one checks.

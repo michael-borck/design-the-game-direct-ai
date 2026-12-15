@@ -42,6 +42,14 @@ RetroVerse met this in *Undercut*, one of the Deep Six games. After a second pla
 
 Before the change, the top row won outright. The stamina bar gave the detour something the straight dig could not get, and the model checked it. Its careful digger, allowed to go up to three columns aside for a gem, broke through on its own stamina. The same digger taking no gems ran dry. That test is the dominant-strategy check written as code. Ask for it whenever you add a cost.
 
+A dominant strategy can be a whole plan as well as a single move. *County Seat* is a real-time game of two rival towns. Its first rules were tried by three computer players, each with a plan: houses first, works where the towns meet, or shops first and spend later. One plan beat another in 96 games in 100. I watched two of them play, and what I saw matched the numbers. The border stopped moving after about a minute and a half of a five-minute game, and both towns ended with money they could not use.
+
+<!-- CHECK: drafted 2026-12-15 from the MAKING-OF.md files of County Seat and Stake & Claim as they stood that day. Every figure in this chapter for those two games comes from those files. Michael to confirm each. -->
+
+*Stake & Claim*, a turn-based game of two realms, ran the check from the other side. Computer players with one idea each were added: land only, income only, forts only, always attack the cheapest square. Over about 11,000 games no single plan won. Land only, income only and forts only all lost badly, and the players that mix claiming, building and attacking won.
+
+The same trials found the mirror fault, a **dominated** option, which is one that is always worse than another. The computer rivals built a fort in 1% of their moves or fewer. A cheaper fort, a stronger fort and a fort that made the squares beside it dearer to take were each tried in the model, and none moved the numbers. The real price of a fort was the turn spent building it. What worked was a new rule: a square beside its owner's fort cannot be taken while the fort stands. No change of price gave the fort a reason to exist. A job that nothing else on the board could do gave it one.
+
 ### Counters that chase each other
 
 A table with no dominant row can still be dull if the players have only two options. The sturdiest shape has three, arranged so that each beats one and loses to another. Rock, paper, scissors is the pattern, and theorists call it a cycle of counters.
@@ -56,6 +64,14 @@ No row is best, and none is useless. What a player should do depends on what the
 
 A cycle does not need three buttons. On a 2600 the three options are usually three things one stick and one button can do: fire, hold a guard, close the distance. The cycle also does not need to be even. If shooting wins big and loses small, players will shoot more often and the other two options become the counters to shooting. Uneven cycles are usually better, because they give the duel a default move and a reason to leave it.
 
+*County Seat* has a cycle on its board. I had watched a line of houses that could not be broken, and asked whether kinds of lot could beat each other. Now works beat houses, houses beat shops and shops beat works, and each kind counts double against the kind it beats.
+
+Its second cycle was a wrong turn. To get three ways to play, each town was given a charter chosen before the game: farm, mill or market. The numbers looked like a cycle. Mill beat farm in 70 games in 100, farm beat market in 62 and market beat mill in 56. I was not happy with it, and said so before any number went against it. A choice made before the game locks the player in, and a wrong pick might decide the game at the start. I gave a summary to a second model, which said the same more bluntly. There were two cycles stacked on each other, one on the board and one in a menu, and the one in the menu was the trouble.
+
+Then a mistake turned up in the computer players. They had been counting shop income wrongly. With that put right, the three charters were nearly level. The cycle I had doubted for design reasons had never been there, and the charters came out.
+
+I took two rules from it. A cycle belongs in what the players do during the game, where each can see the other's choice and answer it. And a set of numbers that looked like a cycle on 20 lands was not one on 100, so nothing in that game is now trusted on fewer than 100 lands (@sec-the-bench).
+
 To ask a model for one:
 
 ```
@@ -65,6 +81,24 @@ and loses to the other, using only the stick and the button. Write
 the three-by-three table. Then say what each option costs the player
 who chooses it and is wrong.
 ```
+
+### The first seat
+
+In a game of turns someone moves first, and that can be worth more than any rule on the board. *Stake & Claim*'s first tournament said the first realm won 51% of its games. A later round put the same player in both seats, and the first seat won over 60%. The first figure had mixed strong players against weak ones, which hides the seat. To measure a seat, play each player against itself.
+
+The plain fixes did little. A few more food or gold for the second realm moved 61% to about 57%. Two actions in its first turn swung things too far the other way. What worked was smaller: the realm that moves first gets no income in its first turn, and the second realm starts with 2 gold. With the same player in both seats, the first seat now wins between 45% and 54%.
+
+*County Seat* had the same scare with no first move at all, since both towns act at once. A tournament table seemed to show the western town losing more than its share. Each plan against itself on 600 lands gave 890 wins to the west and 871 to the east. The table had been counting a drawn game as a western loss. Check the counting before you change a rule.
+
+```
+Play each computer player against itself for 1,000 games and report
+how often the first seat wins. Count draws on a line of their own.
+If the first seat wins more than 55 games in 100, propose three
+changes to the opening turn only, and test each one. Do not change
+any other rule.
+```
+
+<!-- CHECK: the 55 in this prompt is a drafted threshold. Stake & Claim settled at 45% to 54%. -->
 
 ### Commitment and the six-shooter
 
@@ -213,6 +247,14 @@ The useful question is where the lead comes from late in the game. If the player
 
 Management and trading games need this question most, because money makes money. A trader with a full hold can buy a bigger ship, and a park that is doing well can afford the ride that brings more visitors. Such a game needs a cost that grows with success, such as upkeep, tax or wear, or it is decided in its first ten minutes.
 
+*County Seat* put numbers on this. Between equal computer players, the town ahead a third of the way through won nearly nine games in ten. I had the impression of a lively late game, and that had been partly weak play by the first computer players.
+
+A run of trials followed, each one a change to a single rule. Making the border busier did not help the town behind. With a taken lot safe for two seconds in place of six, twice as many lots changed hands and the leader still won. A steeper cost for a big town made things worse: both towns went poor and the border died. A rule had to favour the town behind. A rally that money buys, and faster growth for the town with fewer people, did together what neither did alone, and the early leader then won about two games in three. A third rule of that kind was one too many. With it, the leader at two thirds won only 64 games in 100, and I do not want a game that flips all the time. A town ahead two thirds of the way through should usually win. The fault was a game settled a third of the way in.
+
+So measure the lead at more than one point. A third of the way and two thirds of the way are different questions, and that game wanted a different answer to each.
+
+A lead that changes hands may be luck, and two tests looked for that. A position two thirds of the way through was finished eight times with different dice, and in seven cases in ten it ended the same way every time. A better player who was behind came back about three times as often as a weaker one. Both say the swings came mostly from play.
+
 ```
 In the model, record who is ahead at the halfway point of each game
 and who wins. Play 2,000 games between two equal computer players.
@@ -265,6 +307,8 @@ Most of the limits come from the theory itself. Game theory assumes sensible pla
 | "We both just do the same move every round." | A dominant strategy in the duel | Write the duel as a payoff table and name any row that wins in every column. Give that move a counter or a cost. |
 | "Once I learned what my friend does, I won every time." | A pure strategy that can be read; the table has no reason to mix | Add a second option that beats the first one's counter, so each choice is sometimes right. |
 | "Nobody ever bothers with that option." | A dominated option: always worse than another | Run computer players who always take it and who never do. If they score the same, raise its payoff or cut it. |
+| "Whoever goes first wins." | The first seat is worth too much | Play each computer player against itself and count the first seat's wins, with draws apart. Change the opening turn only. |
+| "You pick your side and the game is decided." | A cycle of counters placed in a menu before play | Move the counters onto the board, where each player can see the other's choice and answer it. |
 | "Hiding the tanks just made it random." | Hidden information with no costly signal | Make one action reveal the player for a moment, and make that action worth taking. |
 | "The tell gives it away every time." | A signal that never bluffs, so there is nothing to read | Make the bluff rate one constant. Test four rates with two computer habits and pick the one where neither wins outright. |
 | "I'm sure the computer cheats." | Hidden information against a machine with no visible fairness | Make the computer use the player's own rules and code, and say so on screen or in the manual. |

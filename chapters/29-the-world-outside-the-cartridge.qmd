@@ -80,11 +80,19 @@ Deep Six plans the same for its relics. Each game ends on the object the next on
 
 A printed object suits an open world because the player has spent hours picturing a thing that is eight pixels wide on screen. Handing them the thing at full size completes what the manual started.
 
+## The game on a table
+
+*Stake & Claim* and *County Seat* each come with their game as a board game for two, to print on card or on a 3D printer (@sec-back-to-the-table). It is the fullest extra here, because it is the whole game in another form and a player can check one against the other.
+
+*Stake & Claim* has paper beside it: a manual of nine A5 pages, a quick reference card that serves the cartridge and the board game, an atlas of the 32 lands on one sheet, a cartridge label and a box front. One script writes all five from the game's own tables. The pictures and the lands' names come from the cartridge's screen code and every price from the Python model's rules, so the manual cannot quote a price the game does not charge. The readme beside them says what has been checked. The model that wrote the program looked at every page as a picture, and the label has not been tried on a cartridge shell.
+
+<!-- CHECK: drafted 2026-12-15 from stake-and-claim/extras/README.md and tabletop/README.md. Michael to say whether he has printed any of it. -->
+
 ## What nobody has made yet
 
 The list of what is missing is longer than the list of what exists.
 
-Comics are on it. *Yars' Revenge* and the *Swordquest* games shipped with them (@sec-design-theory), and Deep Six's decision 58 names comics among the places its hero will appear, but no RetroVerse comic exists. The faceless hero is partly a response to what image models are bad at. A character with no face is easier to keep the same across thirty panels.
+Comics were on it until *County Seat*. *Yars' Revenge* and the *Swordquest* games shipped with them (@sec-design-theory), and Deep Six's decision 58 names comics among the places its hero will appear. *County Seat*'s is called *The Count*: eight pages to go in the box, each showing one rule of the game, with the words kept in a text file and set over the paintings by a script. The pictures took sixteen paintings for twelve places. The first "surveyor's instrument" was a saxophone on a tripod, one prairie was a canyon, and the image model writes nonsense on any shop sign it paints. No face in it is close, because the model cannot keep a face the same from picture to picture. The words are still a draft. <!-- CHECK: drafted 2026-12-15 from county-seat/COMIC.md and MAKING-OF.md --> Deep Six's faceless hero is partly a response to what image models are bad at. A character with no face is easier to keep the same across thirty panels.
 
 The patch is on it. Activision mailed a cloth patch to anyone who sent a photo of a high score (@sec-why-the-hits-hit). Deep Six grades each run from one to four pips, and its bible suggests "a small embroidered-patch design, shown in the manual, for a four-pip run." Nobody has drawn one. A printable badge costs an afternoon and gives a score somewhere to go, which is where these cartridges are weakest.
 
@@ -98,9 +106,13 @@ The last kind of extra is one the player makes. *Many Worlds* is built for it. A
 
 This is the strongest form of everything above. A manual tells the player about the world and a deck lets them write part of it. It also needs the most care in the cartridge. The build has to accept a stranger's content, still fit the ROM and still keep every frame at 262 lines, so the checks in @sec-checking-the-work matter more here than anywhere.
 
+*Cartridge Worlds* asks for no new cartridge at all. Each world takes three to six existing 2600 cartridges and frames them as chapters of one story, with hand-off rules that carry a result from one cart to the next. It ships no ROMs and no box art, only the order and the rules. Twelve worlds are live, and visitors suggest more through a form on the repo. <!-- CHECK: drafted 2026-12-15 from cartridge-world/README.md -->
+
 ## Extras and the fluency fallacy
 
-@sec-new-filters is right that polish no longer signals care. Four habits keep the extras honest.
+Extras are the plainest case of work that was hard for one person and is now easy. On one day, 2026-12-15, I asked for *County Seat*'s manual, box, label, board game, reference card, poster of the lands, wallpapers and comic. Before these tools, each of those was a separate skill or a separate bill, and a hobby cartridge got a ROM and a forum post. <!-- CHECK: the second sentence is the draft's gloss on Michael's note of 2026-12-15 that the downloads show what is easy now and was hard before. Put it in his words. -->
+
+Easy is also the trouble. @sec-new-filters is right that polish no longer signals care. Four habits keep the extras honest.
 
 Make them last. In the build order they are M7, after the cartridge has passed its gates and been played (@sec-the-retroverse-pattern). A game with a box, a poster and no playtest has spent its afternoon in the wrong place, and a visitor is right to read it that way.
 
