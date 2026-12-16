@@ -80,6 +80,15 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 - [ ] "What I Wanted to Find Out" is in Michael's voice and built from one note. He rewrites what is not his, and settles the order of *B3/S23*, the labs and *Please Go On*.
 - [ ] The swipe cards card's "Minimum tier" guesses that one deck would fit in 8K. Nobody has tried.
 
+### Open-world gaps, noted 2026-12-17
+
+Found while asking whether *Combat* could become an open world (project `twenty-seven-fields`). The definition in chapter 13 holds. Nothing here is drafted.
+
+- [ ] **Opening an arena** (chapter 13). The spectrum table files *Combat* under Arena, "one place, no routes", and the chapter then shows how to open an *endless* game with forks, destinations and persistence. There is no matching section for an arena. Starting points: doors in the walls, so there is somewhere to leave for; a reason to win that lies outside the arena; a rival who exists when the fight is over. If *Twenty-Seven Fields* gets built, it is the worked example, as *Last Spur* is for the endless case.
+- [ ] **Persistence is missing from the test and the pillars** (chapters 13 and 14). Chapter 13 says the game "honours the decision", but none of the three parts of the test asks whether anything stays changed, and it is not one of the seven pillars. It does appear in the endless-game section, the diagnosis table, the open-world genre card and chapters 15 and 16. Decide: a fourth part of the test ("and it sticks"), an eighth pillar, or a sentence saying why it is neither.
+- [ ] **The everyday meaning of "open world"** (chapter 13 or the glossary). Most readers take it to mean a big map you roam freely. The book's meaning is about choice, and takes in small gated worlds such as *Adventure*, which others would call a Metroidvania or an action-adventure. One paragraph setting the two meanings side by side, with sandbox and non-linear, would head off the argument. None of those words is explained beside "open world" now.
+- [ ] **A list of variations is not a world** (chapter 13 or 14, perhaps a diagnosis row). The trap this project nearly fell into: a map whose places are the game's SELECT settings. What the player notices: "The map is just a menu." Test: take the fights out, and ask whether there is still a reason to go there.
+
 ## Decisions made while drafting
 
 - Keepers' purpose, in Michael's words of 2026-12-14: it began as a gap in the 2600 catalogue, and six games were a way to look for a simple pattern. Three aims: the player walks to things in place of text menus, decisions are meaningful, and the world shows its state so that not every decision needs a menu. "The Empty Shelf" now opens its account of Keepers with this.
