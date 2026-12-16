@@ -108,12 +108,13 @@ The price can be paid. The usual coins are a picture held in cartridge RAM, a bi
 | Educational | Practises or meets an idea through play | The subject's own | *Basic Math*, *Basic Programming* | *The Oregon Trail* (Apple II), *Rocky's Boots* (Apple II) |
 | Party game | Plays in a room with friends, in short rounds, for the noise | Who to go after | *Warlords*, *Video Olympics*, *Combat* | *M.U.L.E.* (C64), *Bomberman* (later machines) |
 | Interactive story | Reads, chooses and lives with the choice | Which loss to accept | None from the period that I know of | *Choose Your Own Adventure* books, visual novels on later machines |
+| Swipe-card game | Answers a card one of two ways and watches a few bars | Which bar to spend | None from the period | Telephones, long after the period: *Reigns* |
 
-**The 2600's price.** A puzzle is cheap if its state is small and its pieces sit on the playfield grid. A simulation is cheap in rules and dear in display, since gauges are numbers and pictures. A toy costs nothing extra and risks being put down after a minute, because nothing is at stake (@sec-design-theory).
+**The 2600's price.** A puzzle is cheap if its state is small and its pieces sit on the playfield grid. A simulation is cheap in rules and dear in display, since gauges are numbers and pictures. A toy costs nothing extra and risks being put down after a minute, because nothing is at stake (@sec-design-theory). A swipe-card game needs no moving object and no timing at all. Its price is words, which cost ROM and a way to draw them (@sec-story-text-and-sound).
 
-**RetroVerse.** *Still Life* and *Stella's Evolution* (puzzle and puzzle-platformer), *B3/S23* and *Agar* (toys built on Conway's Life), the Hands-on labs (educational), *Many Worlds* (an interactive story told in cards). <!-- CHECK: status of Agar and Many Worlds in December 2026 -->
+**RetroVerse.** *Still Life* and *Stella's Evolution* (puzzle and puzzle-platformer), *B3/S23* and *Agar* (toys built on Conway's Life), the Hands-on labs (educational), *Many Worlds* (a swipe-card game: six decks, each a story told in cards and four bars). @sec-many-worlds is its case file. <!-- CHECK: status of Agar in December 2026. Many Worlds was at build 0.3 on 2026-11-29. The swipe-card row was added 2026-12-15; Reigns is from 2016 and is the only example in these tables from outside the period. -->
 
-**Cards.** Single-screen puzzle, lab cartridge. **Theory.** Pattern-learning and the information gap in @sec-design-theory.
+**Cards.** Single-screen puzzle, lab cartridge, swipe cards. **Theory.** Pattern-learning, the information gap and interesting decisions in @sec-design-theory.
 
 ## Words that are not genres
 
@@ -135,7 +136,7 @@ Some words turn up in every conversation about games and do not name a kind of g
 
 ## Is my game a new genre?
 
-Almost certainly not, and that is good news. A game that fits no row here usually fits two: a trader laid on an open world, a puzzle laid on a platformer. What is new in a good game is nearly always one rule inside an old family. @sec-the-empty-shelf asks the question of nine RetroVerse games and gets the same answer each time.
+Almost certainly not, and that is good news. A game that fits no row here usually fits two: a trader laid on an open world, a puzzle laid on a platformer. What is new in a good game is nearly always one rule inside an old family. @sec-the-empty-shelf asks the question of nine RetroVerse games and gets the same answer each time. @sec-many-worlds asks it of a tenth.
 
 The useful form of the question is whether the family is new to the machine. A blank in the 2600 column is an invitation with a price attached.
 

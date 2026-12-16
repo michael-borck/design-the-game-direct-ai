@@ -1,0 +1,62 @@
+# What I Wanted to Find Out {#sec-what-i-wanted-to-find-out}
+
+> Every cartridge in this part began as a question about what the console could hold.
+
+The case files that follow read more easily if you know why the games exist. None of them began with a theory. They began with me looking along the 2600's shelf for something that was not there, and wondering if it could be.
+
+<!-- CHECK: drafted 2026-12-16 from Michael's note of that day, checked against each game's README, brief or decision log where one covers the point. This chapter is meant to sound like Michael. He should rewrite anything that does not. -->
+
+## Two rules I set myself
+
+The first rule was to fill a gap. I did not want to make another *Pitfall!*. I wanted the kinds of game the console never had, or the ones I had never seen on it. @sec-choosing-the-game has the method.
+
+The second was to leave the sums to the 6507. The cartridge could carry as much ROM and RAM as the game needed, but no processor. That is a taste and I do not claim more for it. The best ARM cartridges are impressive, and what Champ Games does with them is the proof. I wanted to finish a game and feel that the machine from 1977 had done the work, even though a model helped me write the program it runs.
+
+I broke the second rule once, on purpose. *Stella's Evolution* is a tribute to the console's hardware, and the last of its four games runs on an ARM chip because that is where the history goes (@sec-stellas-evolution).
+
+## The questions
+
+**How big a world fits in 4K?** *The Deep Six* was six attempts at an answer. Each game had to stand alone, and together they had to feel like one journey (@sec-deep-six). The answer changed what I thought a world was. If six cartridges that share no data can make one story, then the story is in the order and the framing. So I tried it with cartridges I had not made. *Cartridge Worlds* takes old games as they are and puts them in an order that tells a new story (@sec-outside-the-cartridge).
+
+**What did each step in the hardware buy?** *Stella's Evolution* climbs from a bare 4K cartridge to one with its own processor, one game to a step. The characters understand more of their world as the cartridge grows. The spark was *Thomas Was Alone*, where a few rectangles have more character than most heroes, which is good news for a machine that draws rectangles.
+
+**Can it feel open?** *Long Haul*, *Last Spur* and *Dot & Dash* ask that in space, in the West and in a town. It is the question I keep returning to, and Part IV is what I have learned so far.
+
+**What if managing things is the whole game?** Every game has resources. In *River Raid* it is fuel and in *Adventure* it is the one thing you can carry. The *Keepers* games and *Lot & Block* put that decision in front, where the player cannot miss it. *Many Worlds*, which grew out of [SwipeVerse](https://swipeverse.app/), a web game of mine, takes away everything else and leaves four bars and a question (@sec-the-empty-shelf, @sec-many-worlds).
+
+**Could it do Life, or AI?** This one started as *B3/S23*, Conway's Game of Life with a red side and a blue side. It worked, and I asked what else a 6507 could work out in front of you. That led to the Hands-on labs, where the console runs a small neural network, sorts a shelf, plans a travelling salesman's round and flies a flock of birds (@sec-worlds-that-teach). One room held ELIZA, the chatbot from 1966, and ELIZA turned out to be a good witness, so *Please Go On* became a detective game (@sec-eliza-as-an-engine). Life went the other way and became games. In *Still Life* the falling blocks come alive when they land, and in *Agar* you grow cultures and will one day set them on each other (@sec-life-as-an-engine). <!-- CHECK: the order of events. B3/S23's and the labs' logs have the labs' idea arriving on 2026-11-29 while B3/S23 was being built, and ELIZA as a lab room before Please Go On. Michael's note has Please Go On and B3/S23 coming first. -->
+
+**Where was the roguelike?** *Phosphor Deep* is the least original of these. It is a dungeon in letters on a green screen, in the tradition of *Rogue* and *NetHack*: six lesser dungeons, shards to win, and a dragon at the bottom. I made it because I had not seen one on the 2600.
+
+## The tools came from the games
+
+**Can you play it by talking?** *Hey Stella* turns a spoken word into a push of the joystick. It works on a computer so far, with a small spell-casting game to prove it, and the adapter for the controller port is designed and not yet built. I asked myself if this broke my second rule, and decided it did not. The adapter listens, and the 6507 still runs the game. The console has a long habit of borrowing what it lacks. The Supercharger brought about 6K of RAM and games on cassette in 1982. The CompuMate brought a keyboard in 1983 and plugged into both controller ports. The AtariVox brought a voice. <!-- CHECK: Supercharger and CompuMate facts read from Wikipedia on 2026-12-16; AtariVox from memory. Michael's note mentioned a ColecoVision keyboard; the 2600's own was the CompuMate, so that is used here. -->
+
+**How much of the making do you want to keep?** People will answer that differently. *Cartwright* makes it a setting. The helper can be off, teach, suggest or build (@sec-the-workbench).
+
+**Can a program tell me if a game is good?** I doubt it, and I want to know how close it can get. *Cartographer* plays a ROM, with the manual's help if there is one, and measures what it finds. I would like to point it at the famous cartridges one day. @sec-why-the-hits-hit says some of them sold on a licence or a place in the box. If a hit measures no better than the games beside it, that is a clue that it was in the right place at the right time, or was the best of a poor year. If it measures better, I want to know on what. The tool cannot do this yet. Its own README lists measures that need rework before anyone relies on them.
+
+## What theory is for
+
+I am not a 2600 expert and I am not a game theorist. I watched the scene for years before I made anything for it. What I have is a list of games I wanted to exist, and a model that will build whatever I describe.
+
+That turns out to be a dangerous pair. My first message about *B3/S23* was a list of features that ended "Wow me." It got me a machine that did a great deal, and nothing for a player to want (@sec-life-as-an-engine). Later, *Stake & Claim* began with a better question: what would this have that my other games do not? The answer was a rival who plans against you, and a rival who plans is what game theory is about.
+
+So I read theory for the questions in it. Knowing the machine lets me ask if a thing can be drawn. Knowing the theory lets me ask if it is worth drawing. Each question below is one I could not have put to a model before I had the word for it.
+
+| What I used to ask | The idea | What I can ask now |
+|---|---|---|
+| "Make it more strategic." | Dominant strategy | Does any single plan beat all the others, and what on the board would answer it? |
+| "Is it balanced?" | Feedback loops | How often does the side ahead at one third of the game win? |
+| "Give the player choices." | Interesting decisions | Which card has an answer that is right nine times in ten? |
+| "Show more on the screen." | Value of information | How many more runs does a player win by knowing this? |
+| "Make the world bigger." | Gates and the open feeling | How many credible next moves does the player hold here? |
+| "Make it fair." | Luck before and after the choice | Which rolls come after the player has decided, and what did they see first? |
+
+: The same wish before and after the theory. @sec-game-theory-on-the-2600, @sec-design-theory and @sec-glossary explain the ideas. <!-- CHECK: the left column is typical wording, not quoted from my logs. Replace with real early prompts where they exist. -->
+
+None of this makes the book a set of rules for making games. It is what I reached for when something I had made was not working. Some of these games still are not, and the case files say which.
+
+## Questions to carry into the case files
+
+As you read each one, ask three things. What did I want to find out? Did the game I built answer it? And what would you have asked instead? The third is the useful one, because the gap you want to fill is probably not one of mine.

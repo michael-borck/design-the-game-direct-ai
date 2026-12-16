@@ -74,7 +74,7 @@ Whichever you choose, choose before the brief and write down why.
 
 ## Start from a genre card
 
-A blank page invites a wish list. A genre card gives you the questions instead. Appendix A has fourteen, from open worlds to strategy games with a rival (@sec-genre-cards), and @sec-genre-field-guide has a starter for every other kind of game, and the lab kit's manual now tells anyone starting a game to "start a game's brief from the matching genre card". Each card ends with a brief starter: a block of text with brackets to fill, meant to be pasted into the first conversation with the model.
+A blank page invites a wish list. A genre card gives you the questions instead. Appendix A has fifteen, from open worlds to games played with two answers and a deck of cards (@sec-genre-cards), and @sec-genre-field-guide has a starter for every other kind of game, and the lab kit's manual now tells anyone starting a game to "start a game's brief from the matching genre card". Each card ends with a brief starter: a block of text with brackets to fill, meant to be pasted into the first conversation with the model.
 
 Each bracket asks for a decision a model cannot make for you.
 
@@ -165,7 +165,7 @@ What stays in is the reasoning a model could not reconstruct: why this game, why
 
 The Collateral brief is a good one to read whole, partly because the game it led to has a known weakness. Appendix A calls it the warning on the open-world card: "it played well, but hopping square to square on a chart felt like a board game."
 
-It opens with the game in a paragraph: a turn-based strategy game where you captain one mortgaged ship on an 8 by 8 map of sectors, take jobs, and try to pay off the loan. Then it gives a status line, the settled table, and a short section headed "Why this one first". The answer there is a fact about the machine: "Nothing on the screen moves by itself." A game where the picture changes only when the player acts suits the lab kit's display, which already carried SwipeVerse.
+It opens with the game in a paragraph: a turn-based strategy game where you captain one mortgaged ship on an 8 by 8 map of sectors, take jobs, and try to pay off the loan. Then it gives a status line, the settled table, and a short section headed "Why this one first". The answer there is a fact about the machine: "Nothing on the screen moves by itself." A game where the picture changes only when the player acts suits the lab kit's display, which already carried a version of [SwipeVerse](https://swipeverse.app/), my web card game (@sec-many-worlds).
 
 Then comes the signature rule, given a section of its own:
 

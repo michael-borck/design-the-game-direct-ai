@@ -31,6 +31,8 @@ A decision is interesting when it passes four checks. No option is obviously bes
 
 *Undercut* failed the first check before its decision 55. Gems paid only points, so digging straight down was always right, and I found the game "repetitive, with no strategy beyond digging down and taking the odd gem". Tying gems to stamina made the detour a decision (@sec-game-theory-on-the-2600).
 
+*Many Worlds* is the test case, because it has nothing but the decision. A card asks a question, the player takes one of two answers, and four bars move. Either end of a bar ends the run, so an answer that saves the player on one card kills them on another, and the first check passes almost by itself. The second check is the hard one for a game of this kind. The screen shows which bars an answer will move and leaves the direction to the words, and a computer player that used the screen alone won 5 to 20 runs in a hundred more than a coin. The rest depends on the writing. The writing turned out to be clear, and a computer player that read it well nearly always won, which is a fault of its own: a choice with nothing left to fear is a sum. <!-- CHECK: from the Many Worlds session's audit, 2026-12-16 --> @sec-many-worlds counts all four checks, deck by deck. <!-- CHECK: figures from tools/many_worlds_counts.py, 2026-12-15 -->
+
 A 2600 game cannot hold many decisions, so it is worth counting them. Most hits have one, asked over and over in changing conditions: shoot the depot or fly over it, take the left vine or the right tunnel, fire now or wait. A game with none is a test of reflexes, which can still be a good game. A game with five has probably asked a model for features.
 
 **Using it with a model.** Ask for the decisions, and hold each to the four checks.

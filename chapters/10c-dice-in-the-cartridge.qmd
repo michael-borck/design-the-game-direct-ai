@@ -47,6 +47,8 @@ That last point is a tool and not a fault. A seed is how *Pitfall!* holds 255 sc
 
 To get a different game each time, the seed has to come from outside the program, and the only thing outside is the player. Count frames from power-on until the player presses the button to start, and use the count. Nobody presses on the same frame twice. Do not use the contents of memory at power-on. A real console starts with whatever was there and an emulator may start with zeros, so the game would differ by machine (@sec-checking-the-work).
 
+There is a third place to get a seed, which is the player's own choices. *Many Worlds* keeps one byte and stirs every answer into it: 1 is added for left or 2 for right, and the byte goes through one turn of the register. The byte then picks the next card. The same answers always tell the same story, and one different answer changes every card after it (@sec-many-worlds). This gives variety without a clock and without chance, and it has the cost of any fixed game. A line of answers that wins once wins every time. Stirring the frame count in at the start cures that. Before you do, play the simplest habits from every seed. In three of its decks, pushing the same way at every card won more than 60 runs in a hundred where a coin won about 35 or fewer, and the fixed start had hidden it. A seed spreads a bias to every run. It does not remove one. The cartridge now swaps answers between the sides so that neither is safe, and then seeds each run from the moment fire is pressed. RESET plays the same seed again. <!-- CHECK: tools/many_worlds_seeds.py on the decks of 2026-12-15 and on build 0.4 -->
+
 ## Before the choice or after it
 
 This is the most useful distinction in the chapter, and @sec-what-board-games-know introduced it.
@@ -146,6 +148,7 @@ The second prompt's last sentence is the fairness check from earlier in the chap
 | What you notice | The cause | What to tell the model |
 |---|---|---|
 | "It's the same every time." | A fixed seed, or no chance at all | Seed from the frame the player presses start. Then tell me which parts of the game change. |
+| "I found the winning route and now there's nothing left." | A fixed game with a short winning line | Play every line the game allows and report the shortest ones that win. Then seed from the player's timing, or offer both on a switch. |
 | "It's just luck." | Few rolls, each large, or luck after the choice | Replace one big roll with several small ones. Move the chance before the decision. |
 | "I chose right and the roll went against me." | A roll after the choice with hidden odds | Show the danger before the player commits. Let them choose the stake. |
 | "I lost an hour to one bad roll." | A single roll can end a long game | Cap what one roll can cost. Make the worst result a setback. |

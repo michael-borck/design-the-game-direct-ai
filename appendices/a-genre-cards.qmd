@@ -4,7 +4,7 @@
 
 Keep a card beside you while you write a brief. The card says what the genre must do, not how to code it. Tick a box only when you can point at the screen that proves it. Each card ends with a brief starter to paste into your first conversation with the model. The diagnosis table (@sec-diagnosis-table) collects each card's problems.
 
-There are fourteen cards: open world, arena duel, endless runner, maze, single-screen puzzle, conversation game, lab cartridge, 4K series, wave shooter, paddle game, platformer, racer, management game and rival strategy. The open-world card is the oldest. The next seven collect what the chapters and case files already say. The next four cover kinds of game the 2600 is best at and RetroVerse has not built, so they lean on the classics and are the least tested. The management card and the rival strategy card come from games that are still early builds. No game has yet been started from any card but the first. For a kind of game with no card, start from @sec-genre-field-guide. Where the book has no classic or no RetroVerse game of a kind, the card says so.
+There are fifteen cards: open world, arena duel, endless runner, maze, single-screen puzzle, conversation game, lab cartridge, 4K series, wave shooter, paddle game, platformer, racer, management game, rival strategy and swipe cards. The open-world card is the oldest. The next seven collect what the chapters and case files already say. The next four cover kinds of game the 2600 is best at and RetroVerse has not built, so they lean on the classics and are the least tested. The management card and the rival strategy card come from games that are still early builds. The swipe card comes from one cartridge, *Many Worlds*. No game has yet been started from any card but the first. For a kind of game with no card, start from @sec-genre-field-guide. Where the book has no classic or no RetroVerse game of a kind, the card says so.
 
 ## Open world
 
@@ -1370,3 +1370,125 @@ we settle in docs/decisions.md.
 | Chance | One turn of the shift register (@sec-randomness) |
 
 See @sec-the-empty-shelf for the two games, @sec-game-theory-on-the-2600 for the trials behind the balance lines, @sec-the-bench for bred players and @sec-what-board-games-know for boards and two players.
+
+## Swipe cards
+
+<!-- CHECK: drafted 2026-12-15 from Many Worlds' README.md and docs/ as they stood that day (build 0.3), and from counts made by tools/many_worlds_counts.py. One cartridge stands behind this card. Michael to confirm every figure. -->
+
+**The test.** A card asks a question and offers two answers. Every answer moves some of a few bars, and a bar at either end finishes the run. The game works when the player can reason from the words to the bars, when neither answer is safe every time, and when something the player chose comes back later. Nothing tests the hands.
+
+**Classics.** None on the 2600 that three web searches could find. The family grew up on telephones with *Reigns* in 2016, where the answer is a swipe. *Hamurabi* is an old ancestor. <!-- CHECK: the search could not open AtariAge's forums (@sec-many-worlds has its limits) -->
+
+**RetroVerse.** *Many Worlds*: six decks on one cartridge (@sec-many-worlds), from the web game [SwipeVerse](https://swipeverse.app/). *Collateral* and *Long Haul* use a deck of event cards inside a larger game (@sec-collateral-to-long-haul).
+
+**Minimum tier.** Words set the size. A deck of 20 cards with three lines of 24 characters and two answers is about 2.5K of plain text before any picture. *Many Worlds* uses a 128K cartridge with 1K of RAM and spends five 2K slices on a deck. A game with one deck, one-line questions and no pictures could be tried at 8K. Nobody here has tried it.
+
+### Checklist
+
+**The decision**
+
+- [ ] Both ends of every bar finish the run.
+- [ ] Nearly every answer moves at least one bar up and one down.
+- [ ] No card has an answer that is the safer one nine times in ten, counted over runs played by a coin.
+- [ ] The brief says what the player is shown before committing: which bars, how far, which way. *Many Worlds* shows the first two. If effects grow late in a run, what is shown grows with them.
+- [ ] A reader can guess each bar's direction from the answer's words. A playtest has counted the guesses.
+
+**The story**
+
+- [ ] The brief says whether the same answers always tell the same story, and why.
+- [ ] Some answers set a flag, and a later card names what the player did.
+- [ ] A run shows about half the deck, so a second run differs.
+- [ ] Every card is shown and every run ends, in thousands of runs played by a program.
+
+**Balance**
+
+- [ ] A player who chooses by coin wins between a tenth and a quarter of runs.
+- [ ] A player who can see every effect wins nearly all.
+- [ ] A player who uses only what the screen shows has been tried, and the brief records its share.
+- [ ] A player who guesses the effects from the words alone has been tried. It wins often and does not always win.
+- [ ] Every run of the deck has been counted, if the deck is small enough. From every seed, always left and always right win no more often than a coin.
+- [ ] Each written ending is reached by a fair share of the runs that end badly.
+- [ ] Few runs are lost within the first five answers.
+
+**The screen**
+
+- [ ] Each bar has a name, an icon and its own colour, and can be read on the black-and-white switch.
+- [ ] A bar near either end gives a warning.
+- [ ] The chosen answer is lit before it is committed, and the player can change their mind.
+- [ ] A card appears whole. No half-drawn text is shown.
+- [ ] The game ignores the stick until the card is whole.
+
+**The words**
+
+- [ ] The bars were named first, and each names something the player would hate to lose.
+- [ ] The limit in characters was set before any card was written.
+- [ ] Cards were written to the limit. None was cut down from a longer one.
+- [ ] The compiler reports every line that does not fit, with the card's name.
+- [ ] The deck is one text file, and adding a deck changes no assembly.
+
+### Traps
+
+| Trap | What the player feels | Fix |
+|---|---|---|
+| Words that do not point at the bars | "I just pick whichever." | List the direction a reader would expect for each answer. Rewrite where the effects disagree. |
+| An answer that is always safer | "The left one is the sensible one." | Give the safe answer a cost on a second bar. |
+| A bar with one fatal end | "More gold is always good." | Make the full bar fatal too, with an ending that says why. |
+| A fixed story with an easy line | "I push right every time and win." | Play each direction from every seed. Swap answers between the sides until neither beats a coin, then seed the draw from the player's timing. |
+| Clear words and slack bars | "I read the cards and I never lose." | Raise the effects late in the run, or put larger ones on a difficulty switch. |
+| One common death | "It's always the gold." | Count the endings over every run and move effects between bars. |
+| Early deaths | "It ended on the third card." | Smaller effects on the opening cards. |
+| Variety with no consequence | "It was different, but not because of me." | More flags, and later cards that say what they are answering. |
+| A port of longer cards | "The jokes are gone." | Write new cards for this screen. |
+| Text in a flickering picture | "My eyes are tired." | Test on a flat screen with a playtester. Offer a picture in scanlines, as *Many Worlds* does on its title. |
+| Fair and dull | "The numbers are fine and I stopped caring." | Read the deck aloud to someone. Cut the cards nobody reacts to. |
+
+### Brief starter
+
+```
+We are designing a card game of two answers for the Atari 2600.
+
+Cartridge: [8K / 32K / 128K with cartridge RAM], pure 6507, no ARM
+chip. One joystick and one button. Left and right choose an answer
+and the button commits it.
+
+Who the player is: [ ]
+The bars, with a name of up to six letters each: [ ] [ ] [ ] [ ]
+What each bar means when it is empty, and when it is full: [ ]
+Room for words: a question of [ ] lines of [ ] characters, an
+answer of [ ] characters
+What the player sees before committing: [which bars move / how far /
+which way]
+Cards in a deck: [ ]. Cards in a run: [ ]
+Does the same line of answers always tell the same story? [yes / no,
+and where the seed comes from]
+Three choices that come back later in the run: [ ]
+The good endings: [ ]
+
+Before any code, write the rules as a Python model and the deck as
+one text file. Write a checker that rejects any line that does not
+fit the screen and names the card. Then play the deck with three
+players: a coin, a player who sees every effect, and a player who
+sees only what the screen shows. Report each one's share of wins.
+Play every possible run if there are fewer than a million, and
+report how many there are, how many end well, the share of each
+ending, the shortest winning line, and how often all left and
+all right win from every seed, beside the coin. For each card, report how often each answer is the
+safer one. Do not change a card to hit a target without telling me
+which card and why. Record what we settle in docs/decisions.md.
+```
+
+### 2600 cost
+
+| Feature | Cost |
+|---|---|
+| Words | A byte a character if nothing is packed. *Many Worlds* stores a card as 128 bytes: five lines of 24 and 8 bytes of effects, links and flags |
+| A screen of text and bars | A picture of 96 dots by 80 rows in 960 bytes of cartridge RAM, which flickers at 30 Hz. A second kernel draws it in scanlines with no flicker, and dimmer |
+| A colour for each bar | One colour a row, so the bars are stacked. 32 bytes of zero page hold the colours of 32 zones |
+| Showing which bars an answer moves | Four bytes of colour, set once a frame. Nothing is drawn |
+| A picture on each card | 325 bytes for 96 by 25 dots with a colour a row. Cards share pictures |
+| Drawing a card | Spread over frames. The slowest screen in *Many Worlds* takes 11 |
+| The story's state | The four bars, one byte of flags, one byte for the draw, and a note of which cards have been shown |
+| The draw | One turn of the shift register for each answer, then two passes over the deck (@sec-randomness) |
+| The game itself | 1,794 bytes in *Many Worlds*, on top of the lab kit |
+
+See @sec-many-worlds for the cartridge and the counts, @sec-design-theory for the four checks, @sec-randomness for seeds, and @sec-story-text-and-sound for what words cost.

@@ -68,6 +68,8 @@ Game theory studies decisions whose result depends on what someone else chooses 
 
 **Tell.** A *signal* given away by accident, or made to look like an accident. A tell that sometimes lies is a bluff.
 
+**Value of information.** How much better a player does with a piece of knowledge than without it. It can be measured by running two computer players that differ only in what they can see. @sec-many-worlds.
+
 **Zero-sum.** One player's gain is exactly the other's loss.
 
 ## Design theory
@@ -142,6 +144,8 @@ Design theory asks why a game holds a person (@sec-design-theory).
 
 **Endless.** A game with one route that never finishes, played until the player fails.
 
+**Flag.** One bit that records something the player did, so that a later card or scene can depend on it.
+
 **Gate.** Anything that keeps the player out of part of the world until a condition is met (@sec-pillars-and-gates).
 
 **Gate graph.** A drawing of a world as places, routes and the condition on each route.
@@ -163,6 +167,8 @@ Design theory asks why a game holds a person (@sec-design-theory).
 **Signature rule.** The one rule that makes a game its own.
 
 **Single-screen.** The whole game happens in one picture that does not scroll or change.
+
+**Swipe-card game.** A game of cards with two answers each, where every answer moves a few bars and a bar at either end finishes the run. Named for the swipe on a telephone. On a joystick it is left, right and fire (@sec-many-worlds).
 
 **Turn-based.** The game waits for the player's move.
 

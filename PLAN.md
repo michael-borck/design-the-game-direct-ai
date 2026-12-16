@@ -33,6 +33,19 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 | 25 | `MAKING-OF.md` as a house file, and one game's conversation counted | Chapter 28 and the preface | Drafted 2026-12-15 |
 | 26 | Extras brought up to date: the comic, the tabletop sets, the atlas and card, *Cartridge World* | Chapter 29 | Drafted 2026-12-15 |
 | 27 | Rival strategy card, from *Stake & Claim* and *County Seat* | Appendix A (fourteen cards) | Drafted 2026-12-15 |
+| 28 | Case file for *Many Worlds*, a swipe-card game: the family, the spec against what was built, the four checks counted on six decks, a fixed story that can be learned by heart | New chapter in Part V, "Two Answers, Four Bars" (`26b-`) | Drafted 2026-12-15 |
+| 29 | *Many Worlds* as the test case for interesting decisions | Chapter 10, one paragraph | Drafted 2026-12-15 |
+| 30 | The player's answers as a seed, and what a fixed game costs | "Dice in the Cartridge", one paragraph and a diagnosis row | Drafted 2026-12-15 |
+| 31 | A deck that is the whole game; cards written again for 60 characters | Chapter 17, "Decks of cards" | Drafted 2026-12-15 |
+| 32 | Swipe cards genre card | Appendix A (fifteen cards) | Drafted 2026-12-15 |
+| 33 | Swipe-card row, RetroVerse line and card line | Appendix H | Done 2026-12-15 |
+| 34 | Three diagnosis rows; glossary entries for *flag* and *swipe-card game* | Appendices B and I | Done 2026-12-15 |
+| 35 | `tools/many_worlds_counts.py`: plays every run of each deck with the game's own Python rules. The source of the counts in rows 28 to 30 and 32 | `tools/` | Done 2026-12-15 |
+| 36 | Michael's own story: the gaps, the 6507 rule, the question behind each game and tool, and what theory is for | New chapter opening Part V, "What I Wanted to Find Out" (`19a-`), one line in the preface | Drafted 2026-12-16 |
+| 37 | *Many Worlds* brought up to date (scanline picture, code size), prior-art search recorded, value of information named | "Two Answers, Four Bars", Appendices A and I | Done 2026-12-16 |
+| 38 | A second audit corrects the first: one-way wins against luck, the bias seeding would expose, and a player who reads the words | "Two Answers, Four Bars", chapter 10, "Dice in the Cartridge", Appendix A, `tools/many_worlds_seeds.py` | Drafted 2026-12-16 |
+| 39 | Build 0.4, before and after: what the fixes did, and how clearer words cancelled the late raise | "Two Answers, Four Bars", "After the audits" | Drafted 2026-12-16 |
+| 40 | SwipeVerse credited as the source of *Many Worlds*, with links; the résumé deck as an example of renaming the bars | "Two Answers, Four Bars", chapters 5 and 20, "What I Wanted to Find Out", Appendix A | Drafted 2026-12-16 |
 
 ## Still to do
 
@@ -56,6 +69,14 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 - [ ] Rows 19 to 27 were drafted on 2026-12-15 from each game's `MAKING-OF.md`, `README.md` and `PRIOR-ART.md` as they stood that day. Michael reads each and confirms the numbers. *County Seat*'s own making-of says small details of its first half may be off.
 - [ ] Status refresh for *Dot & Dash* (both versions work), *Lot & Block*, *Stake & Claim* and *County Seat* when each is finished, and for *The Deep Six* when its last games are.
 - [ ] The rival strategy card's cost table has no byte counts. Fill it from the two games' builds.
+
+- [ ] Rows 28 to 35 were drafted on 2026-12-15 from *Many Worlds*' README and `docs/` at build 0.3. Michael reads each and confirms the numbers. To re-run the counts, check out many-worlds commit 507dcd7 and run `python3 tools/many_worlds_counts.py PATH`.
+- [ ] "Two Answers, Four Bars" has no playtest results. Michael has played the cartridge; the chapter needs what he found, above all whether the words tell a player which way a bar will go and whether the flicker tires the eyes.
+- [ ] One thing in the chapter is not in the game's own log, and Michael decides it: that the cartridge needs a `PRIOR-ART.md` naming *Reigns*, whose four meters *The Uneasy Crown* shares.
+- [ ] Prior art for the swipe-card kind: three web searches on 2026-12-16 found none on the 2600, but AtariAge's forums refused the fetch. Michael to look through the yearly homebrew lists, check *Kingdom Duel*, and ask on the forum. *Reigns* and *Hamurabi* are now checked.
+- [ ] *Many Worlds* build 0.4: confirm the figures once it is committed, and decide whether +1 or +2 is the ordinary setting. The chapter's counts section describes build 0.3 (commit 507dcd7) on purpose.
+- [ ] "What I Wanted to Find Out" is in Michael's voice and built from one note. He rewrites what is not his, and settles the order of *B3/S23*, the labs and *Please Go On*.
+- [ ] The swipe cards card's "Minimum tier" guesses that one deck would fit in 8K. Nobody has tried.
 
 ## Decisions made while drafting
 

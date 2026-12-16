@@ -75,6 +75,8 @@ Use what the player finds: a torn log, a sign, a grave. *Long Haul*'s first stor
 
 When a game has many short scenes, treat them as a deck. *Collateral* has 27 cards and ten endings across four story lines. Each card is a small picture, three lines of words and two answers. Because the cards are data, a program can check them. The build plays the game with a captain for each story line and stops if any card is never shown or any ending never reached (@sec-collateral-to-long-haul).
 
+*Many Worlds* is a cartridge where the deck is the whole game. Each of its six decks is one text file of 20 to 25 cards, and a card has three lines of 24 cells, about 60 characters. The web game it descends from averaged 110 to 190 characters a card, so its cards were written again for the screen and not cut down. The compiler counts the cells, says which card is too long and by about how much, and then plays 3,000 runs to see that every card is shown and every run ends (@sec-many-worlds).
+
 That check is the main reason to keep narration as data. Text scattered through the code cannot be counted, proofread or tested. Text in one file can be all three, and a model can be asked to keep it there.
 
 ## Story at each size

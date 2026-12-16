@@ -14,7 +14,7 @@ The brief held one rule above the rest:
 
 > News travels at the speed of a ship. A report from eight sectors away is eight turns old.
 
-Prices, jobs and distress calls are all stale by distance, and lit beacons pass news along faster. The brief was plain: "This rule is what makes the game its own. Keep it if anything has to go." On top of the rules sat a storylet deck, the shape SwipeVerse had used: each turn the game finds the event cards that match the place, the gauges and the story flags, and picks one with a seeded coin.
+Prices, jobs and distress calls are all stale by distance, and lit beacons pass news along faster. The brief was plain: "This rule is what makes the game its own. Keep it if anything has to go." On top of the rules sat a storylet deck, the shape [SwipeVerse](https://swipeverse.app/) had used (@sec-many-worlds): each turn the game finds the event cards that match the place, the gauges and the story flags, and picks one with a seeded coin.
 
 The brief also explained why this game came first. "Nothing on the screen moves by itself. The picture changes only when the player acts." That suits the lab kit's 96 by 80 picture. That sound engineering reason settled how travel would feel before anyone talked about design. The brief set the tone as Firefly's frame "on the old Star Trek game's board". A turn was "Move a sector, scan, dock, trade, or take a job", and nothing more was said about travel, or about how big the world should feel. This was a brief for a trading game with a deadline, and a model builds what it is asked for (@sec-the-brief).
 

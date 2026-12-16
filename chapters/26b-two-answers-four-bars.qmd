@@ -1,0 +1,276 @@
+# Two Answers, Four Bars {#sec-many-worlds}
+
+> A card, two answers and four bars make a whole game, if both answers cost something.
+
+This case file follows one cartridge, *Many Worlds*, which holds six small games. Each is a deck of cards. A card asks a question and offers two answers. Every answer moves some of four bars, and a bar that empties or fills ends the run. The player's hands do nothing harder than push left or right and press the button.
+
+It is here because of one sentence in @sec-design-theory: a game is a series of interesting decisions. Most cartridges in this book wrap their decisions in something else, such as a jump, a map or a clock. This kind of game has nothing else. If the decisions are dull, no other part of the game can make up for them. That makes it the cleanest place in the book to hold a game to Sid Meier's four checks, and here the checks can be counted.
+
+<!-- CHECK: drafted 2026-12-15 from the game's README.md, AI-USE.md, docs/how-it-works.md, docs/manual.md, docs/adding-a-deck.md and docs/00-original-spec.md as they stood that day (build 0.3), and brought up to date on 2026-12-16 for the scanline picture. The counts in "What the theory said was wrong" were made the same day by tools/many_worlds_counts.py in this book's repository, which plays the decks with the game's own Python rules. I have not played the decks for this chapter. Michael to confirm every figure and to add what play has found. -->
+
+## The family
+
+The kind of game is recent, and it has a clear parent. *Reigns* came out in August 2016. The player is a monarch. A card arrives with a request, and the player swipes it left or right on a telephone, a gesture borrowed from a dating app. Four meters stand for the church, the people, the army and the treasury, and the reign ends when any one of them empties or fills. <!-- Checked 2026-12-16 against Wikipedia: August 2016, Nerial, published by Devolver Digital, the four meters, and Tinder as the influence on the swipe. --> Its ancestors go back a long way. *Hamurabi*, a text game written for a minicomputer in 1968 and later spread in BASIC, asked a ruler a few questions each year about grain and land and reported who had starved. <!-- Checked 2026-12-16 against Wikipedia: Doug Dyment, 1968, for the PDP-8; David Ahl's BASIC version later. -->
+
+| | |
+|---|---|
+| The family | Swipe-card games, a branch of interactive story |
+| What the player does | Reads a card, takes one of two answers, lives with it |
+| The decision at its heart | Which loss to accept |
+| Where it grew up | Telephones, from *Reigns* on |
+| The 2600's own shelf | Bare, as far as three web searches show |
+
+The last row needs its limits stated. On 16 December 2026 a model searched the web for a 2600 game with two-answer cards and bars, for a branching text adventure, and for a kingdom-management game. It found none with these rules. It found mention of two homebrew text adventures, *Dark Mage* and *Fellowship of the Ring*, so the 2600 has told stories in words before. AtariAge's forum pages, where an unfinished game would be announced, refused to open. "I have not found one" is as far as this goes, and the forum is the place to ask. <!-- CHECK: open AtariAge's yearly homebrew lists by hand, look at Kingdom Duel (Steve Engelhardt, 2026), and ask on the forum. The two text adventures are known only from a search summary. -->
+
+So this is an old question from @sec-the-empty-shelf with the usual answer. The family exists already, and what is new is the machine. Of every family in @sec-genre-field-guide, this one asks least of a 2600. Nothing on the screen moves by itself. Nothing is timed. The whole game needs three of the five things a joystick can say. The only thing it wants that the console lacks is words.
+
+*Many Worlds* came out of an earlier game of mine. [SwipeVerse](https://swipeverse.app/) is a RetroVerse Studios game for the web, with the same cards, the same two answers and four bars called Power, Wealth, People and Knowledge. It holds several worlds, which it calls realities, and it lets a player build new ones. The cartridge took its rules from there and the idea that a world is a deck you can swap.
+
+I had already used that idea for something that was not a game. [My résumé](https://resume.borck.dev/) is one file of facts shown in some thirty ways, from a plain PDF to a dungeon you walk through, and one of them is a SwipeVerse deck called "The Candidate". The turning points of my career are the cards, and the bars are Impact, Delivery, Trust and Expertise. The rules did not change. Four new names on the bars, and cards to suit them, turned a game about ruling a kingdom into one about a working life. <!-- CHECK: from resume.borck.dev and swipeverse.app, read 2026-12-16. The page says 32 ways and lists a few more. Michael to confirm he wants the résumé in the book, that SwipeVerse and the résumé deck both came before Many Worlds, and that the idea came from SwipeVerse. -->
+
+That is worth knowing before you write a brief for this family. The names of the bars say what the game is about, because they are the things the player is afraid of losing. Choose them first.
+
+The rules are borrowed, and @sec-genre-or-clone says rules may be. The decks, the pictures and the name are new. One deck sits close to the parent: *The Uneasy Crown* has a monarch and four bars called ARMY, GOLD, FOLK and FAITH, which are *Reigns*'s four under other names. The other five decks are a city block, a cat, an intern, a pizza courier and an unsold game cartridge. The cartridge's credits say its rules "follow the swipe-a-card games that came before it" and name none of them. It has no `PRIOR-ART.md` yet. By this book's own advice it should have one, and the file should name *Reigns*. <!-- CHECK: Michael to decide whether the Crown deck stays as a nod to the parent, and to write the prior-art file -->
+
+## What was asked for
+
+The first document was a spec for a port, called SwipeVerse 2600. It asked for one theme on a 32K cartridge, with the web game's decks compiled from an export. A question would have four lines of twelve characters, and an answer five characters. The story would be a fixed graph of 40 to 60 cards. The spec said that "no random draw is needed for the core game".
+
+The spec knew where it was weak. It listed as a risk that 48 characters "are too little for existing SwipeVerse cards", and it gave the cheapest test there is: "Rewrite 20 web cards on paper before any code."
+
+Most of that changed, and nearly every change began with a question from me. The game's own design document keeps the list, and the Michael in it is me. I asked for one cartridge with a menu of decks. I asked for the fine picture throughout, since nothing moves and nothing is timed. I asked whether the bars were obvious, and for icons and colour. I asked for a story that branches and for answers that mean something. I asked for the trick *Pitfall!* used. And I asked for short, fun decks written for the Atari, in place of the web game's.
+
+The house rule held. The spec offered a second route, with an ARM chip in the cartridge to draw the text, and it was not taken. The console's 6507 does everything.
+
+## What the model built
+
+This section describes build 0.3, the cartridge the counts below were made on. "After the audits", near the end, says what build 0.4 changed.
+
+### One picture for everything
+
+The cartridge is 128K of the 3E kind, with 1K of RAM in the cartridge. The whole screen is one picture of 96 dots by 80 rows held in that RAM, and the words are dots in it like everything else. The lab kit already had that picture and a text routine (@sec-worlds-that-teach). The game itself is 1,794 bytes, in one 2K slice of the cartridge. The rest is decks, pictures and the kit.
+
+From the top, the screen has four bars, a picture of 25 rows, a question of three lines and two answers. The picture is drawn in two halves on alternate frames, so it flickers at 30 Hz, as *B3/S23*'s does (@sec-life-as-an-engine). Pushing up or down on the title changes to a picture in scanlines, which does not flicker.
+
+The kit's picture has one colour. This cartridge changes the colour at the start of each line, which gives every row of the picture its own. A row can still have only one. That limit made the layout. The spec had four bars side by side, and four colours need four rows, so the bars are stacked.
+
+The colour then does work that would otherwise cost drawing. When the player picks an answer, the bars it would move go bright and the others go dim. A bar within three points of either end flashes white. The design document says what this costs: "None of that draws anything. It is four bytes of colour, set once a frame."
+
+### What the player is told
+
+The player pushes left or right, and that answer lights up. So do the bars it would move, with a short dash under a small change and a long one under a big change. The manual states the rule that the game turns on: "Nothing says which way the stat will go. You have to work that out from the words."
+
+This is the information gap of @sec-design-theory, set on purpose. The player knows that GOLD and FOLK will move, and how far. Whether the gold goes up is for the player to judge from "RAISE THE TAXES". Fire commits the answer. Nothing is held down, which also suits a voice joystick that sends single pushes.
+
+### Sixty characters
+
+A line holds 24 cells, and a question has three lines. Because lines break between words, that is about 60 characters. The web game's cards average 110 to 190. So the web decks were not ported. New ones were written for the screen, in capitals, with jokes short enough to fit.
+
+The deck compiler counts cells and wraps the words. When a line is too long it says which deck, which card and about how much to cut, and it lists every problem in one go. The font's M and W are five dots wide and take two cells each, because at three dots an M, a W and an H look alike. The compiler counts those too.
+
+The web game's paintings were tried as well. The design document's verdict on them is short: "At this size and one colour a row they are noise." The cartridge's pictures are drawn at 96 by 25 from shapes typed as text.
+
+### A story from one byte
+
+A deck has 20 to 22 cards. A run begins with the same first card, draws eight more from a pool, and ends on a finale. Some answers lead straight into a scene of two or three cards. A run shows about eleven cards.
+
+Two things decide which cards a run sees. The first is a set of up to eight flags. An answer can set one, and a card can need one. Spare the witch on one card and she comes back later with a cure. That later card never appears in a run where the player handed her over.
+
+The second is the draw. The game keeps one byte. Every answer adds 1 for left or 2 for right and puts the byte through one turn of a shift register, the kind @sec-randomness describes. The byte then picks the next card from those that can be shown. Nothing in this is random. The same answers always tell the same story, and one different answer changes every draw after it. The design document puts it in four words: "the answers are the seed."
+
+I had asked for the trick *Pitfall!* uses to make its jungle (@sec-illusion-toolkit). The 2600 has no clock to take a seed from. And the document gives a second reason, which is about stories: "a story should be the same story when told the same way."
+
+### A card drawn over several frames
+
+Drawing a card takes far longer than the time a frame leaves free. So the game draws in pieces and does one piece whenever the timer says there is room. Each piece was measured and then given a margin.
+
+| Piece | Measured | The game allows |
+|---|---|---|
+| One card of a draw from the pool | 11.5 ticks of 64 cycles | 14 |
+| A bar's icon and name | 23.2 | 26 |
+| A column of the picture | 12.5 | 16 |
+| Half a line of words | 26.9 | 35 |
+
+: Four of the pieces a card is drawn in, from the game's design document.
+
+While a part of the screen is being drawn its colour is black, so a card appears whole. The slowest screen, a deck's cover, takes 11 frames from the push of the stick.
+
+### Decks as text
+
+A deck is a folder with one text file and some pictures of 96 by 25. Adding one changes no assembly (@sec-outside-the-cartridge). The rules of the game exist twice: in the cartridge, and in a Python class the compiler shares. A test drives the ROM with the joystick beside that class and compares two runs of every deck card by card, down to the dots of the picture (@sec-checking-the-work).
+
+That arrangement paid for itself when the decks were written. Five of the six were grown to their present size by separate sessions with a model, each given one deck and the checks it had to pass. A session could not break the game, because it never touched the game. It could only write cards that the compiler would accept and the simulator would call fair.
+
+## What the theory said was wrong
+
+A deck is small enough to count whole. With eleven or so cards in a run and two answers to each, a deck has a few hundred runs in it, and a program can play every one. I did that for this chapter, and held the six decks to the four checks.
+
+### The four checks, counted
+
+**No option is obviously best.** The simulator has a careful player, who can see what every answer does and takes the one that leaves the bars nearest the middle. I looked at which answer that player would call safer, card by card, across runs played by a coin. On 14 of the 127 cards, the same answer was the safer one in nine visits out of ten. Two of those 14 are opening cards, which are always met with every bar at half. One deck, *Landfill 1983*, had no such card.
+
+The reason so few answers are always right is the rule that both ends are fatal. An answer that fills the treasury is a rescue when the vault is bare and a death when it is nearly full. The right answer depends on where the bars stand, so no card can be learned once and answered the same way for ever. That one rule is the best idea in the family.
+
+The deck guide asks for a second habit: "the good ones give with one hand and take with the other." In five decks, 211 of 212 answers move at least one bar up and one down. *Landfill 1983* is the exception again, with 11 of its 42 answers moving bars one way only.
+
+**No option is a blind guess.** This is the check the family can fail most easily. The simulator's two players mark the ends. A coin wins 26% to 31% of runs, depending on the deck. The careful player wins every run. A real player sits between them, and where depends on how much the screen and the words tell.
+
+I added a third player who uses only what the screen shows and reads no words. It knows which bars an answer would move, and whether each move is small or large. It does not know which way. It avoids the answer that moves a flashing bar, and after that an answer that makes a large move on a bar near an end.
+
+| Deck | A coin wins | The screen alone | Sees every effect |
+|---|---|---|---|
+| The Uneasy Crown | 27% | about 47% | 100% |
+| Neon Alley | 31% | about 42% | 100% |
+| Cat Overlord | 27% | about 33% | 100% |
+| Doom Inc Intern | 27% | about 34% | 100% |
+| Pizza Rocket | 26% | about 31% | 100% |
+| Landfill 1983 | 31% | about 36% | 100% |
+
+: Three players on each deck. The coin's share is exact, counted over every run. The middle column is from 4,000 runs and moves a point or two between trials.
+
+Game theory has a name for what this table measures. The **value of information** is how much better a player does with a piece of knowledge than without it. Sight of every effect is worth about 70 runs in a hundred over a coin.
+
+The lights and dashes are worth between 5 and 20 points. Everything from there to the top has to come from the words. So the question for this check is whether a player who reads "SELL A FEW TITLES" expects the army to shrink.
+
+A second audit, made in the game's own repository, tried to answer it. A model was given the cards without the effects and asked to guess which way each bar would go. It was right 91% of the time. A computer player using those guesses, and balancing the bars as well as they can be balanced, won between 93% and 100% of its runs.
+
+So the decks pass this check, and passing it uncovers the opposite fault. A player who reads the words well nearly always wins. Once every answer can be read and one of them is plainly safer for the bars as they stand, the player is doing a small sum on each card, and the tension of the run has gone. A card needs words clear enough to reason from and bars tight enough that the reasoning can still end in a loss.
+
+That figure is a ceiling. The reader was a model, reading cards that a model wrote, and it never misjudged a bar. People will do worse, and only people can say by how much. The playtest is cheap: before each press of fire, the player says which way each lit bar will go, and someone keeps count (@sec-playtest-kit). A card where players guess wrong more than half the time is a blind guess, whatever its words say. <!-- CHECK: the 91% and the 93% to 100% are from the Many Worlds session's audit, reported by Michael on 2026-12-16. They have not been re-run for the book. -->
+
+**The result lasts.** I took runs played by a coin, changed one of the first four answers, kept every other answer the same, and compared what followed. In every pair, the later cards differed. A card came up in the same place in both runs between 6% and 19% of the time.
+
+That sounds like a pass, and it is half of one. The change comes from the shift register, and no player can foresee where one turn of it leads. From the player's seat a different answer brings a different shuffle. It makes a second run unlike the first. It does not make the player feel that the dragon is here because of what they said to the knight.
+
+The flags do that, and there are few of them. In each deck, 3 to 5 answers of 40 to 44 set a flag, and 4 or 5 cards need one. So the manual's promise that "your answers steer the story" is true in two ways, and the player can only feel one. The bars are the third thing that lasts, and the player watches those all the time.
+
+**The options differ in kind.** Each answer moves different bars, which is a difference in kind as far as the rules go. Whether one answer feels like the cautious cat and the other like the bold cat is a matter for the writing, and for play.
+
+### A story that can be learned by heart
+
+Counting every run turned up something the simulator's averages hide.
+
+| Deck | Cards | Every run there is | Runs with a good ending | A coin wins |
+|---|---|---|---|---|
+| The Uneasy Crown | 20 | 532 | 346 | 27% |
+| Neon Alley | 21 | 698 | 553 | 31% |
+| Cat Overlord | 22 | 580 | 434 | 27% |
+| Doom Inc Intern | 22 | 444 | 344 | 27% |
+| Pizza Rocket | 21 | 498 | 373 | 26% |
+| Landfill 1983 | 21 | 1,443 | 1,110 | 31% |
+
+: Every run of each deck, counted by `tools/many_worlds_counts.py` on 2026-12-15.
+
+Two thirds or more of the stories in each deck end well, and a coin wins fewer than a third of its runs. Both are true because the bad stories are short. A run can end on its third or fourth answer, and a coin walks into those often. In *Doom Inc Intern* a coin loses 44% of its runs within five answers. In *Landfill 1983* it loses 15%.
+
+The same count shows what a fixed game costs. Since the same answers always tell the same story, a winning line wins every time. Four of the lines need no thought. Pushing left at every card wins *The Uneasy Crown* in ten answers. Pushing right at every card wins *Neon Alley*, *Doom Inc Intern* and *Pizza Rocket*. The careful computer player shows the same thing from the other side: in 4,000 runs of *The Uneasy Crown* it met 11 of the 20 cards, because it gives the same answers and so reads the same story.
+
+@sec-randomness tells this story about the arcade *Pac-Man*, whose players learned routes. A fixed game rewards study, and some players enjoy that. Here it has a cost the arcade game did not have. A player who has found a line that wins has no more reason to read the cards.
+
+My first reading of this was wrong, and the correction is worth more than the finding. I took the four one-way wins for a fault in the decks, and the cure looked simple: seed the draw from the moment the player first presses fire, so that no line wins twice.
+
+The second audit asked what luck alone would give. A coin wins more than a quarter of its runs. There are twelve one-way runs, two to a deck, so three or four of them should win by chance. Four did. Those wins proved nothing by themselves.
+
+Then it tried the cure. It played each deck from all 256 starting values of the byte, pushing one way throughout.
+
+| Deck | Always left | Always right | A coin |
+|---|---|---|---|
+| The Uneasy Crown | 39% | 32% | 25% |
+| Neon Alley | 63% | 48% | 33% |
+| Cat Overlord | 1% | 9% | 24% |
+| Doom Inc Intern | 38% | 63% | 35% |
+| Pizza Rocket | 24% | 65% | 29% |
+| Landfill 1983 | 0% | 2% | 33% |
+
+: Share of runs won from all 256 seeds, before the decks were changed. Re-run for this book by `tools/many_worlds_seeds.py`; the coin's column moves a point or so between trials.
+
+Here was a real fault, and the fixed story had been hiding it. In some decks the effects on one side cancel out, so a player who holds the stick that way stays safe without reading a word. Seeding alone would have put that on show in every run. The remedy is to swap the left and right answers on 8 to 12 cards in each deck. In the audit's trial that brought every one-way rate down to 22% or less, and no story changed.
+
+The two changes belong together. The swaps take away the safe side, and the seed takes away the line learned by heart. <!-- CHECK: the swap result is from the Many Worlds session's audit of 2026-12-16 and has not been re-run for the book. Michael is applying both changes; replace this with the new build's figures. -->
+
+### One ending out of eight
+
+Each deck has eight written losses, two for each bar. In *The Uneasy Crown*, 186 stories end badly. Of those, 109 end with no gold, one ends with too much faith and two with too much gold. The simulator prints the same fact from the coin's side: no gold ends 30% of a coin's runs. A player of that deck will read one bad ending many times and may never read three of the others. The words for those cost ROM and someone's care, and the numbers keep them off the screen.
+
+### Fair is a smaller word than fun
+
+The design document is plain about what its checks leave out. Programs cannot say "how the sound sounds, how the picture looks on a television, and whether the decks are fun. Those are judged by playing." I have played the cartridge in Stella, in a browser and from a Harmony cartridge on a console. <!-- CHECK: Michael to add what he found when he played the decks, and which of the predictions in this section play has confirmed or overturned --> The counts above are the same kind of evidence as the simulator's, so everything in this section is a measurement of the rules and a prediction about people (@sec-checking-the-work).
+
+### Reading a screen that flickers
+
+The first spec kept the flickering picture away from text. It called the flicker "fine for a picture you look at for a few seconds and tiring for a screen you read for minutes." The cartridge went the other way, at my request, and for its first three builds every word was in the flickering picture.
+
+On 15 December a second way of drawing was added. It puts every dot on every frame, one line tall with a dark line under it, and nothing flickers. The manual gives the price: "The picture is dimmer, and neighbouring letters sit a line apart." The player chooses on the title, and the cartridge starts with the solid picture. The game is all reading, so which picture should come first is still worth asking a playtester (@sec-where-it-plays, @sec-who-can-play).
+
+## What changed
+
+The record of changes is the table at the end of the game's design document, which sets the spec beside what was built.
+
+The name went first. The reason given is one line: "Nobody swipes a joystick." The cartridge holds many decks, and every answer sends the story down another, so it became *Many Worlds*.
+
+The cartridge grew from 32K to 128K, because the lab kit's picture and text already ran on the larger kind and a whole screen of dots in RAM made every layout the same problem. The spec's two screens, one fine and one steady, became one fine screen. A question went from four lines of twelve to three lines of 24, and an answer from 5 characters to 22.
+
+The bars went from sixteen steps to twenty-one. A bar is 60 dots, and three dots to a point fills it. The number came from the picture.
+
+The fixed graph of 40 to 60 cards became about 20 cards with a pool, flags and a finale. That change is the one that made room for six decks, and it came from my asking for answers that mean something.
+
+Hold-and-fire became push-then-fire. The web decks and paintings gave way to new ones.
+
+### After the audits
+
+The two audits led to build 0.4. Six things changed at once.
+
+- Left and right answers were swapped on some cards, so that neither side is safe to hold.
+- Each run is now a new tale. The byte starts from the frame count when fire is pressed, and RESET tells the same tale again. Within a tale the same answers still tell the same story, so a player can go back and find out what sparing the witch would have done.
+- The stakes rise. From the fourth card drawn, every effect is one point bigger, and two points bigger with the left difficulty switch at A. The dashes show the raised size, in three lengths now in place of two, so the screen does not hide the change.
+- The gold in *The Uneasy Crown* was rebalanced.
+- Eighteen cards were added, and every one depends on an earlier answer. A deck has 23 to 25 cards.
+- The answers the model reader had misread were reworded.
+
+| Deck | Coin | Best one-way | Reader, ordinary | Reader, switch at A | Reader's wins that met a returning card |
+|---|---|---|---|---|---|
+| The Uneasy Crown | 23 to 25 | 39 to 18 | 94 to 92 | 78 | 23 to 41 |
+| Neon Alley | 34 to 16 | 63 to 11 | 97 to 88 | 72 | 39 to 64 |
+| Cat Overlord | 23 to 13 | 9 to 8 | 93 to 92 | 72 | 40 to 48 |
+| Doom Inc Intern | 34 to 17 | 63 to 12 | 96 to 97 | 83 | 43 to 46 |
+| Pizza Rocket | 29 to 14 | 65 to 10 | 94 to 89 | 68 | 41 to 56 |
+| Landfill 1983 | 33 to 16 | 2 to 9 | 99 to 95 | 76 | 57 to 75 |
+
+: Runs won in a hundred, before and after, over all 256 seeds. "Best one-way" is the better of always left and always right. The switch did nothing before, so that column has one figure.
+
+Three of the changes did what they were for. No one-way player beats a coin in any deck. More winning runs meet a card that the player's own choice brought back. And in *The Uneasy Crown*, running out of gold fell from half of a coin's losses to a fifth.
+
+The fourth did less than it seems. The raise was meant to make a good reader lose sometimes. On the old decks, one extra point took the reader down to between 77% and 95%. On the new decks it wins between 88% and 97%. The rewording is the reason: the model reader now guesses 96% of the directions correctly, up from 91%, and the clearer words gave back most of what the raise took away. Two good changes pulled against each other, and only a table with every change in it showed that. With the switch at A, the reader wins between 68% and 83%, and that is closer to a game.
+
+Which setting should be the ordinary one is a question for people. The reader is a model that weighs four bars perfectly and never gets bored or greedy. If people at B win most of their runs on the second evening, the two settings should change places. <!-- CHECK: build 0.4 figures were sent by the Many Worlds session on 2026-12-16, before steps 3 to 5 were committed. The one-way and coin figures were re-run for this book with tools/many_worlds_seeds.py and agree; the reader's figures agree with that repository's tools/sim.py. Michael to confirm what shipped, and to decide the default. -->
+
+## What to carry forward
+
+When the game is only decisions, count them. A deck of twenty cards has a few hundred runs, and a program can play them all in a second. Then ask what luck would have given before you call a result a fault. One direction won four of the six decks, which meant little. The same test from 256 seeds found the real trouble.
+
+Make both ends fatal. A bar that kills only when empty has a right answer on every card. A bar that kills at both ends has a right answer that moves.
+
+Decide what the preview shows, and then measure what it is worth. Build a computer player that sees only what the screen shows. The gap between it and a player who sees everything is the work the words have to do. When you change the words and the stakes together, measure them together. Then build a player that reads the words. If it nearly always wins, the writing is clear and the game is too easy, and the stakes are the thing to change.
+
+Write for the screen. Count the characters before any code, on paper, as the spec said. Sixty characters is a different kind of writing from 150, and cutting a long card down does not produce it.
+
+Keep the rules in a model and the content in a text file. Then a deck can be written, checked and balanced by a session that never sees the assembly, and a reader can add one too.
+
+Tell apart the two kinds of consequence. A draw that depends on the answers gives variety. A flag gives the player a story about their own choice. A deck needs more of the second than it seems to.
+
+Count the endings as well as the wins. An ending that one story in five hundred reaches is words nobody will read.
+
+## Diagnosis
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "I just pick whichever. It doesn't seem to matter." | A blind guess: the words do not say which way the bars go (@sec-design-theory) | For each answer, list the bars it moves and the way a reader would expect from the words alone. Mark every answer where the two disagree, and rewrite the words. |
+| "One answer is always the right one." | A dominant answer (@sec-game-theory-on-the-2600) | Play the deck with a coin. For each card, report how often each answer leaves the bars nearer the middle. Change any card where one answer is the safer nine times in ten. |
+| "I found a way to win and now I do that." | A fixed game with a short winning line (@sec-randomness) | Play every run of the deck. Report whether all left, all right or left-right in turn reaches a good ending. Then play always left and always right from every seed, beside a coin. Where one side wins more than the coin, swap answers between the sides before you seed the draw. |
+| "I read the cards and I never lose." | Clear words and slack bars: each card is a sum with one answer (@sec-design-theory) | Play a reader who guesses each bar's direction from the words alone. Report its wins with every effect raised by 1, and by 2, from the fourth draw on. Show me the table before changing a card. |
+| "I always die the same way." | One bar under more pressure than the others | Count the endings over every run. Report each bad ending's share, and move effects from the commonest bar to the rarest until none is below one in twenty. |
+| "It was over before I knew the rules." | Losses too early for a new player | Report the share of a coin's runs lost within five answers. Make the first three cards' effects smaller. |
+| "Nothing I did came back." | Variety without consequence: the draw changes and no flag is set | Count the answers that set a flag and the cards that need one. Add two pairs, with the second card naming what the player did. |
+| "The second go was the same as the first." | Too few cards for the length of a run | Report how many different cards 20 runs show. Add cards to the pool, or draw fewer of them in a run. |
+| "I can't tell what the bars are." | Meaning carried by a bar with no name (@sec-who-can-play) | Give each bar an icon, a name and its own colour, one to a row. Check them on the black-and-white switch. |
+| "The words don't fit, so the model shortened them and now they're flat." | A port where a rewrite was needed (@sec-story-text-and-sound) | Give the limit in cells before any card is written. Write new cards to the limit. Do not cut old ones down. |
