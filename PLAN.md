@@ -46,6 +46,7 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 | 38 | A second audit corrects the first: one-way wins against luck, the bias seeding would expose, and a player who reads the words | "Two Answers, Four Bars", chapter 10, "Dice in the Cartridge", Appendix A, `tools/many_worlds_seeds.py` | Drafted 2026-12-16 |
 | 39 | Build 0.4, before and after: what the fixes did, and how clearer words cancelled the late raise | "Two Answers, Four Bars", "After the audits" | Drafted 2026-12-16 |
 | 40 | SwipeVerse credited as the source of *Many Worlds*, with links; the résumé deck as an example of renaming the bars | "Two Answers, Four Bars", chapters 5 and 20, "What I Wanted to Find Out", Appendix A | Drafted 2026-12-16 |
+| 41 | The book as a case study of *Conversation, Not Delegation* and *The Human Edge*: where the method held, where it strained, what the games added | New chapter closing Part V, "The Method on Trial" (`27a-`), and the preface | Drafted 2026-12-16 |
 
 ## Still to do
 
@@ -75,6 +76,7 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 - [ ] One thing in the chapter is not in the game's own log, and Michael decides it: that the cartridge needs a `PRIOR-ART.md` naming *Reigns*, whose four meters *The Uneasy Crown* shares.
 - [ ] Prior art for the swipe-card kind: three web searches on 2026-12-16 found none on the 2600, but AtariAge's forums refused the fetch. Michael to look through the yearly homebrew lists, check *Kingdom Duel*, and ask on the forum. *Reigns* and *Hamurabi* are now checked.
 - [ ] *Many Worlds* build 0.4: confirm the figures once it is committed, and decide whether +1 or +2 is the ordinary setting. The chapter's counts section describes build 0.3 (commit 507dcd7) on purpose.
+- [ ] "The Method on Trial": Michael agrees, changes or cuts each place where the method is said to strain, above all VET's "Explain" against not reading the assembly. *The Human Edge* chapter 1 uses "vibe coding" for not reading the code, so the two books should agree on the word.
 - [ ] "What I Wanted to Find Out" is in Michael's voice and built from one note. He rewrites what is not his, and settles the order of *B3/S23*, the labs and *Please Go On*.
 - [ ] The swipe cards card's "Minimum tier" guesses that one deck would fit in 8K. Nobody has tried.
 

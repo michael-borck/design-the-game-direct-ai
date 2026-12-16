@@ -61,6 +61,7 @@ book:
         - chapters/26a-the-empty-shelf.qmd
         - chapters/26b-two-answers-four-bars.qmd
         - chapters/27-the-workbench.qmd
+        - chapters/27a-the-method-on-trial.qmd
     - part: "The scene"
       chapters:
         - chapters/28-a-studio-of-one.qmd

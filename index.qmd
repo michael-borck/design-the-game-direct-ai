@@ -77,6 +77,6 @@ You do not need a particular model either, or a paid one. I have worked almost e
 
 It is also for Atari 2600 homebrew developers, whether you write every cycle by hand, use a visual tool or direct a model, and for anyone in the scene who wants to talk about why a game works.
 
-The book belongs to a series with a trunk: *Conversation, Not Delegation* for method and *The Human Edge* for professional judgement. This book is the branch for making games. It applies the same habits of briefing, checking and keeping a person in the loop to a 2600 cartridge.
+The way of working here did not start with games. It comes from two earlier books of mine, [*Conversation, Not Delegation*](https://michael-borck.github.io/conversation-not-delegation/) for method and [*The Human Edge*](https://michael-borck.github.io/the-human-edge-using/) for professional judgement. This book takes their habits of briefing, checking and keeping a person in the loop, and tries them on a 2600 cartridge. You can read it as a long case study of both. @sec-method-on-trial says where the method held, where it strained, and what the games added to it.
 
 Its nearest relative is *Speak Software*, which teaches the same way of working for ordinary software, to readers who will never write code by hand. That book has the general method and this one has a single small machine to try it on. You do not need any of the three to read this book. Where a chapter here leans on an idea one of them treats at length, it says so, and each is worth reading for the part this book only touches.

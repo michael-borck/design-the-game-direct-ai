@@ -1,0 +1,72 @@
+# The Method on Trial {#sec-method-on-trial}
+
+> I had written down how to work with a model. Then I used it to make games.
+
+The way of working in Part II did not begin with this book. I had already set it out in two others. *Conversation, Not Delegation* is about thinking with a model without handing it your thinking. *The Human Edge* is about judgement: what to trust, what to check, and which decisions stay yours. Those books use examples such as a venue booking and a file of customer service tickets. This one used the same habits on a games console, and the case files are the result.
+
+That makes the cartridges a test of the method as well as its product. This chapter closes the case files by asking how it did. You do not need the other books to follow it.
+
+<!-- CHECK: drafted 2026-12-16 at Michael's suggestion, from the two books as they stood that day and from this book's case files. The places where the method strained are the draft's reading. Michael to agree, change or cut each one, since he is the author of all three. Their repositories start in March and October 2026; the first game here starts on 27 November. -->
+
+## What the method says
+
+| The idea | In short | Where it turns up here |
+|---|---|---|
+| AI Last | Think first, find the sticking point, then bring in the model | The brief (@sec-the-brief) |
+| The conversation loop | Brainstorm, ideate, iterate, amplify, and repeat or stop | Part II, from choosing a game to playing it |
+| VET | Verify it, explain it, test it | Checking the work (@sec-checking-the-work) |
+| The Trust Tool | How exact must it be, and what happens if it is wrong? | How far down to look (@sec-how-far-down) |
+| Check from outside | Asking the model if it is sure does not count | The Python twin, the emulator, the playtest |
+| The rules draft, you decide | A written rule can propose, and a person makes the call | The decision log (@sec-directing-the-model) |
+
+: Six ideas from the earlier books. The first three are from *Conversation, Not Delegation*, which also has the fullest account of VET. The last three are from *The Human Edge*.
+
+## Where it held
+
+**Thinking first paid, and skipping it cost.** *B3/S23* began with a list of features that ended "Wow me", and the model built a machine with nothing for a player to want (@sec-life-as-an-engine). *Stake & Claim* began with a doubt about whether it should exist, and the answer to the doubt became its rival (@sec-the-empty-shelf).
+
+**Corrections that named the defect got fixed.** *Conversation, Not Delegation* asks for a correction that names a problem. The diagnosis tables in this book are that advice with a games vocabulary. "It feels aimless" starts another round of guessing. "No dead end pays off" gets changed.
+
+**Checks from outside found what reading would not.** The grub in *Undercut* walked into boulders because of one byte-saving trick that looked correct on the page. A second copy of the rules found it (@sec-checking-the-work).
+
+## Where it strained
+
+**I cannot explain the code.** VET has a hard rule: "If you cannot explain it in your own words, you do not understand it well enough to use it." By the letter of that, I have no business shipping these cartridges. I do not read the assembly line by line, and much of it I could not explain.
+
+What I can explain is everything around it: the rules of the game, why each was chosen, what the screen must show, and which test would fail if the code were wrong. The explaining moved up a level, from how the code works to what it must do. The checking moved too, out of the conversation that wrote the code and into something that could disagree with it.
+
+For most of these games that something is a Python model of the rules. It plays the game thousands of times, and I change a number, run it again, and look for a version that is balanced and still worth playing. A model usually wrote that program as well. It still counts as outside, because once written it runs the rules as they are and has no stake in the cartridge being right. What it cannot do is notice that I asked it the wrong question.
+
+I think that is a fair trade for a game, where a fault costs a player an evening at worst. I would not make it on the same terms for software that handles someone's money or health.
+
+**A second model can be an outside check, and can also be an echo.** *The Human Edge* is blunt about this: a second AI agreeing with the first "is not verification. It is two guesses in the same accent." The games made me want to say it more carefully. A second session, which had no part in my reading of the *Many Worlds* decks, overturned that reading. It was outside the process that made the mistake, and it brought evidence: it played the decks from 256 seeds and counted, and anyone can run the same count.
+
+The echo is in the same case file. A model read the cards, guessed the effects, and was right 91% of the time. A model had written those cards, so the number can only be called a ceiling (@sec-many-worlds). The difference is in what comes back. Agreement from a second model tells you little. An objection you can go and test tells you a lot.
+
+I have since argued the general case in a conference paper, [*Cognitive Strategy Transfer*](https://michael-borck.github.io/cst/): a model asked to check its own work leaves the check inside the process it is meant to audit, so the check has to come from outside, as a test, a specification, a second model or a person.
+
+<!-- CHECK: the paper was presented at ACIS 2026 in Perth in December. Michael's article in The Conversation makes the same case for general readers; add its link here once the published URL is to hand. -->
+
+**A passed check can hide the question.** *Conversation, Not Delegation* warns of work that has "optimised the measure, not necessarily the purpose". The *Many Worlds* simulator passed any deck that could be won and could be lost. Every deck passed. In three of them, holding the stick to the right won about half the time or more without reading a card. The check was sound, and it was not checking what I cared about.
+
+**Fun has no right answer.** The Trust Tool sorts an output by how exact it must be and what a mistake would cost. Frame timing is easy to place: 262 lines, one right answer. Whether a game is fun is a matter of preference, and there is no source to check it against.
+
+What can be checked is what the fun rests on. The Trust Tool says to find the load-bearing claims and verify those, and for a game, game theory finds them. Is there a real choice here? Does one move always win? Can luck win without the player? Can the player see enough to decide? Those have answers, and a Python model can give them. Passing them all does not make a game fun. Failing one often explains why it isn't.
+
+The other half of the grid, what happens if it is wrong, depends on whose game it is. A large studio with a budget and a release date has a lot riding on whether people enjoy the thing. For one person making 2600 cartridges, a dull game costs some evenings and perhaps a little reputation. That is the low-stakes corner, and it is a good place to be. I can try an odd idea, see where it leads, put it in front of someone, and go round the loop again. Most of those turns lead nowhere much, and now and then one might turn up a gem. The low stakes cover the trying. Someone still has to hold the stick and say whether it is any good (@sec-game-feel, @sec-play-and-diagnose).
+
+## What the games added
+
+Three habits here go further than the earlier books do, and I would take them back to other work.
+
+The first is the **decision log with owners**. Each entry says who chose, and marks what a model chose that nobody has agreed yet. Over many sessions, that is what stops a model's guess from turning into a fact.
+
+The second is the **player with a blindfold**. A computer player that sees only what the screen shows, set beside one that sees everything, measures what your words and pictures are worth. A report or a form could be tested the same way: give a reader only the page, and see what they decide.
+
+The third is asking **what luck would have given** before calling a result a finding. Four one-way wins in *Many Worlds* looked like a fault until a second audit worked out that three or four were to be expected.
+
+## How much this proves
+
+Not much, on its own. One person made these games, and the same person wrote the method, so I was always likely to find that it works. Most of the games have had few players. What the cartridges offer is a record: the briefs, the logs, the tests and the mistakes are there to read, and a reader can judge whether the method helped or I only think it did.
+
+If you want the method without the Atari, the two books are free to read online: [*Conversation, Not Delegation*](https://michael-borck.github.io/conversation-not-delegation/) and [*The Human Edge*](https://michael-borck.github.io/the-human-edge-using/).
