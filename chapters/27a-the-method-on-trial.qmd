@@ -1,14 +1,14 @@
 # The Method on Trial {#sec-method-on-trial}
 
-> I had written down how to work with a model. Then I used it to make games.
+> I was making games while I worked out how to work with a model. Each one shaped the other.
 
 The way of working in Part II did not begin with this book. It is set out in two others of mine. *Conversation, Not Delegation* is about thinking with a model without handing it your thinking. *The Human Edge* is about judgement: what to trust, what to check, and which decisions stay yours. Those books use examples such as a venue booking and a file of customer service tickets. This one used the same habits on a games console, and the case files are the result.
 
-The order is less tidy than that sounds. *Conversation, Not Delegation* came first, in March 2026. *Stella's Evolution* was being built by July, before *The Human Edge* was begun in October. Most of the other games came after both.
+None of it happened in a neat order. I had books, apps and games on the go at different times. Some were finished quickly, some took a long while to polish, and some are not finished yet. The same ideas kept turning up in all of them, and the two books are where I collected those ideas and gave them names. [borck.dev](https://borck.dev/) is the place to start if you want to see the rest.
 
-That makes the cartridges a test of the method as well as its product. This chapter closes the case files by asking how it did. You do not need the other books to follow it.
+So the cartridges are partly where the method came from and partly a test of it. That makes them a weaker test than if I had written the method down first and then tried it on something new. This chapter closes the case files by asking how it did all the same. You do not need the other books to follow it.
 
-<!-- CHECK: drafted 2026-12-16 at Michael's suggestion, from the two books as they stood that day and from this book's case files. The places where the method strained are the draft's reading. Michael to agree, change or cut each one, since he is the author of all three. The dates are from the repositories: Conversation, Not Delegation 13 March 2026, Stella's Evolution 18 March (its first ROM 4 July), The Human Edge 27 October, The Deep Six 27 November. The Human Edge grew out of a masterclass, which may be older than its repository. Michael to confirm. -->
+<!-- CHECK: drafted 2026-12-16 at Michael's suggestion, from the two books as they stood that day and from this book's case files. The places where the method strained are the draft's reading. Michael to agree, change or cut each one, since he is the author of all three. The account of how the books and games grew together is Michael's, 2026-12-17. Do not put an order on them from repository dates. -->
 
 ## What the method says
 
@@ -21,7 +21,7 @@ That makes the cartridges a test of the method as well as its product. This chap
 | Check from outside | Asking the model if it is sure does not count | The Python twin, the emulator, the playtest |
 | The rules draft, you decide | A written rule can propose, and a person makes the call | The decision log (@sec-directing-the-model) |
 
-: Six ideas from the earlier books. The first three are from *Conversation, Not Delegation*, which also has the fullest account of VET. The last three are from *The Human Edge*.
+: Six ideas from the two books. The first three are from *Conversation, Not Delegation*, which also has the fullest account of VET. The last three are from *The Human Edge*.
 
 ## Where it held
 
@@ -59,7 +59,7 @@ The other half of the grid, what happens if it is wrong, depends on whose game i
 
 ## What the games added
 
-Three habits here go further than the earlier books do, and I would take them back to other work.
+Three habits here go further than the two books do, and I would take them back to other work.
 
 The first is the **decision log with owners**. Each entry says who chose, and marks what a model chose that nobody has agreed yet. Over many sessions, that is what stops a model's guess from turning into a fact.
 

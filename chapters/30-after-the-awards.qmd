@@ -52,7 +52,7 @@ The load on judges is real and is a workload problem before it is anything else.
 
 The demoralisation deserves respect. Some people spent years learning to write a kernel that draws more objects than the hardware has without flicker, or a playfield that scrolls without tearing. They did it because the machine was hard and the hardness was the point. Seeing a game appear in an afternoon that would have taken them months is a loss and should be named as one. It is grief for a hard-won skill, and calling it gatekeeping misreads it.
 
-"You learn nothing about the machine" is often true. Directing a model teaches you a great deal about design. Through the checks, it teaches you something about timing and memory. It does not teach you to write a kernel. Some developers who direct models say this of their own games. This book is in the same position. It does not teach assembly (@sec-standing-on-shoulders), and its case files were made in the way the organiser described: many cartridges, made quickly, with a model writing the code.
+"You learn nothing about the machine" is often true. Directing a model teaches you a great deal about design. Through the checks, it teaches you something about timing and memory. It does not teach you to write a kernel. Some developers who direct models say this of their own games. This book is in the same position. It does not teach assembly (@sec-standing-on-shoulders), and its case files were made in the way the organiser described: many cartridges, some of them made quickly, with a model writing the code.
 
 ## Where it tips into gatekeeping
 
