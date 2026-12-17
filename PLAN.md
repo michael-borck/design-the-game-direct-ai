@@ -64,6 +64,7 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 | 56 | Contradictions found by the audit of 2026-12-17: who has played, what has been checked, the order the books and games were made in, the *E.T.* feet box, *Cloudbase* counted as built, what Cartographer needs to be told, and whether quality rises by itself | Preface, chapters 7, 8, 9, 11, 12, 27, 28, "The Bench", "What I Wanted to Find Out", "The Method on Trial", Afterword, Appendix B | Done 2026-12-17 |
 | 57 | The biggest gap, stated up front: nobody but Michael has judged any of the games | Preface, new section "What this version cannot show yet" | Drafted 2026-12-17. Update it when the first outside playtests are in |
 | 58 | How to contribute: what would help most, where to send it, how it is credited | New page `contribute.qmd`, before the acknowledgments | Drafted 2026-12-17 |
+| 59 | Why *Combat* and *Berzerk* were chosen, in Michael's words; the patches and the open worlds treated as separate things, as the project pages now do; how *Dot & Dash*'s arcade game came about | Chapter 13, "Opening an arena"; "Your Own Copy"; "The Empty Shelf" | Drafted 2026-12-17 |
 
 ## Still to do
 

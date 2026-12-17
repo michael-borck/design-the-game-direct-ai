@@ -4,7 +4,7 @@
 
 The other games in Part V started from an empty cartridge. These two started from full ones. *Combat* (Atari, 1977) now has a computer opponent, a title and a menu. *Berzerk* (Atari, 1982) now has rooms that stay where they are. Both changes are patches: a small program of ours, added to a ROM the player already owns.
 
-Each patch is also the arcade half of a larger project. *Twenty-Seven Fields* grows an open world out of *Combat*, and *Mind the Walls* does the same for *Berzerk*. @sec-open-is-a-feeling follows the open worlds. This chapter is about the patches, because directing a model to change somebody else's program is a different job from directing it to write one.
+Each patch is also where a new game started. *Twenty-Seven Fields* is an open world inspired by *Combat*, and *Mind the Walls* is one inspired by *Berzerk*. They are separate games and need nobody's ROM. @sec-open-is-a-feeling follows them, and says why I picked those two cartridges. This chapter is about the patches, because directing a model to change somebody else's program is a different job from directing it to write one.
 
 <!-- CHECK: drafted 2026-12-17 from twenty-seven-fields (commit acc5614) and mind-the-walls (commit f7d8927, brought up to 158c897 the same day for the second player): each project's README.md, JOURNAL.md and AI-USE.md, opponent/README.md, docs/patcher-ideas.md, patch/README.md and docs/the-original.md. Both were public and a day old or less. No figure was re-run for the book. Michael to confirm them, and to add what he finds when he plays. -->
 

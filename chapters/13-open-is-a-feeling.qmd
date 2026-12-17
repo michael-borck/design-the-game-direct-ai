@@ -124,6 +124,16 @@ A door counts toward openness when the place behind it offers something the last
 
 Leave the fight itself alone. It is the part that already works. @sec-design-theory says the moment loop must stand up without a map, and an arena game is a moment loop with nothing else attached.
 
+### Why *Combat* and *Berzerk*
+
+The two worlds that follow started with *Dot & Dash*. Its first prototype was one room and a van. That grew into the arcade game, and an open world came after it (@sec-the-empty-shelf). So I wondered if a popular old cartridge could do the prototype's job. Were there any that could seed an open world?
+
+I chose *Combat* because it came with almost every console. I chose *Berzerk* because it had been a real arcade game before it was a cartridge.
+
+<!-- CHECK: the reasons are Michael's, 2026-12-17. The next paragraph is the book's reading of how the two compare. -->
+
+They turned out to need different things. *Combat* has a good fight and nowhere to go. *Berzerk* has plenty of ways out and no reason to take one over another. Between them they try all three additions.
+
 ### *Twenty-Seven Fields*, so far
 
 I asked whether *Combat* could become an open world, and the answer is being built as *Twenty-Seven Fields*. It is one of the youngest games in this book. Most of it is a proposal. What exists is a test cartridge of nine places, and a larger one that has grown from it with the first errand in it.
@@ -162,9 +172,9 @@ The rival needed tuning in a way a duel does not. The first one that worked hit 
 
 ### Keep the arena game too
 
-The old game could not simply be extended. *Combat*'s two players use both of the console's main sprites, its arenas have no way out, and its program has no idea of a place. A world wrapped round it would be a menu between fights. So the project has two halves. One is a patch that gives the original a computer opponent, for people who own the ROM. The other is a new program with its own fields, pictures and name.
+The old game could not simply be extended. *Combat*'s two players use both of the console's main sprites, its arenas have no way out, and its program has no idea of a place. A world wrapped round it would be a menu between fights. So there are two separate things. One is a patch that gives the original a computer opponent, for people who own the ROM. The other is a new game with its own fields, pictures and name, and it needs no ROM. The patch is where the idea started, and the open world is where it went.
 
-The halves help each other. The patch answers the first question any opened arena has to answer, which is whether the computer is worth fighting. If it is not, no map will help. @sec-your-own-copy is the case file for the patch. *Dot & Dash* was made in the same order, the arcade game first (@sec-the-empty-shelf).
+The two still help each other. The patch answers the first question any opened arena has to answer, which is whether the computer is worth fighting. If it is not, no map will help. @sec-your-own-copy is the case file for the patch. *Dot & Dash* was made in the same order, the arcade game first (@sec-the-empty-shelf).
 
 Here is the request to a model, with the three additions kept apart.
 
@@ -186,7 +196,7 @@ Do not write code. I will pick one addition to build and play first.
 
 ### *Mind the Walls*, nine rooms in
 
-I have asked the same thing of *Berzerk*. The answer is called *Mind the Walls*. Its arcade half is a patch that runs (@sec-your-own-copy). Its open world has a design, and a first test cartridge of nine rooms with no story in it. The design comes first here, then what the cartridge has shown. <!-- CHECK: the design is from mind-the-walls/docs/ideas.md, where everything is a proposal unless listed as Michael's, and the cartridge from nine-rooms/README.md and JOURNAL.md part 9, at commit 158c897. The story's secrets are left out here on purpose, because ideas.md is marked as giving them away. Michael to say whether this much is too much. -->
+I have asked the same thing of *Berzerk*. The answer is called *Mind the Walls*. It started from a patch for the original, which runs (@sec-your-own-copy). The open world is a separate game. It has a design, and a first test cartridge of nine rooms with no story in it. The design comes first here, then what the cartridge has shown. <!-- CHECK: the design is from mind-the-walls/docs/ideas.md, where everything is a proposal unless listed as Michael's, and the cartridge from nine-rooms/README.md and JOURNAL.md part 9, at commit 158c897. The story's secrets are left out here on purpose, because ideas.md is marked as giving them away. Michael to say whether this much is too much. -->
 
 *Berzerk* already has doors, so the work falls on the second addition, a reason to win. It came from putting two facts about the old game together. The room you leave is forgotten, and clearing a room earns points and nothing else. Suppose the robots are the staff, and they are the ones who rebuild each room behind you. Then a room with nobody left in it to change it will hold still. The fight buys a place that will be there when you come back, on a map that otherwise keeps coming undone.
 
