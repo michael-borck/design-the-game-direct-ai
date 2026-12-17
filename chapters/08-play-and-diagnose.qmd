@@ -27,7 +27,7 @@ Every one of the seven changes then went back through the checks. Gate 8 now pla
 
 ## Using the diagnosis table
 
-Naming gets easier with a list of names. Appendix B (@sec-diagnosis-table) collects the rows from every theory chapter in this book. Each row has three parts. The left column is what a player says, in plain words. The middle column names the problem and the chapter that explains it. The right column is a starting point for what to tell the model.
+Naming gets easier with a list of names. Appendix B (@sec-diagnosis-table) collects rows from the theory chapters in this book. Each row has three parts. The left column is what a player says, in plain words. The middle column names the problem and the chapter that explains it. The right column is a starting point for what to tell the model.
 
 To use it, write down what you felt in your own words before you look at the table. Then find the closest row. The left column will rarely match word for word. "I keep dying and I don't know what hit me" is close enough to "I died and don't know why". Read the middle column, and if the name is new to you, read the chapter it points to. The right column is a direction and needs your game's numbers before it goes to a model.
 

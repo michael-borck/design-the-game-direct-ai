@@ -1,0 +1,43 @@
+# How to Contribute {.unnumbered #sec-contribute}
+
+This book has one author, and nearly everything it says about whether its games are any good rests on that author's play. You can help change that.
+
+## What would help most
+
+**Play one of the games and say what happened.** The RetroVerse cartridges are at [2600.retroverse.studio](https://2600.retroverse.studio/). The kit in @sec-playtest-kit takes about twenty minutes. "I got bored and stopped" is a useful result, and so is "I could not work out what to do". You do not need to know anything about the 2600. Not knowing helps.
+
+**Write up a game of your own.** Every case file here is about a game I directed, so the book cannot say if this way of working suits anybody else. If you have made a 2600 game by directing a model, your account would test that. It does not have to be a success. It does have to be yours to write about, and it should show the same four things the others do: what you asked for, what the model built, what was wrong and how you found out, and what you changed. Include a provenance card (@sec-provenance-card).
+
+**Correct something.** Names, dates, hardware facts and credits most of all. Say where the right answer comes from.
+
+**Disagree.** If the theory does not explain a game you know well, or you think a chapter is unfair to the people it describes, say so and say why.
+
+## Where to send it
+
+| What you have | Where it goes |
+|---|---|
+| A playtest | An issue on the game's own repository, titled as the kit says. If you cannot find the repository, use the book's |
+| A correction or a disagreement | An [issue on the book's repository](https://github.com/michael-borck/design-the-game-direct-ai/issues), with the chapter and the sentence |
+| A case file or a chapter | An issue first, with a paragraph on the game and what went wrong. Please write the rest after we have talked |
+
+Issues are public. Do not put anything in one that you, or somebody you watched play, would not want read. Leave a player's name out unless they have said yes.
+
+## How you are credited
+
+| What you did | Credit |
+|---|---|
+| A playtest, a correction or a checked fact that the book uses | Your name in the acknowledgments, if you want it there |
+| A case file or a chapter | Your name on that chapter, as its author |
+| Sustained work on the whole book | Author of the book, by invitation |
+
+A playtest does not lead to authorship, and the reason is in what it is for. Its value is that the player has no stake in the book. Someone who gains from a kind report is not an outside player any more. A harsh playtest is credited the same way as a kind one.
+
+An author of the book answers for all of it, which is a lot to ask of somebody who corrected a date.
+
+## What happens next
+
+I read what comes in and decide what goes in. I may say no, and I will say why. A playtest that changes a game goes into that game's decision log with the player's words. One that contradicts something in this book changes the book.
+
+Say how you made what you send. Using a model is fine, and the same rule applies to you as to me: say where it was used, and check what it told you before you pass it on.
+
+The text of this book is under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). By sending something for the book you agree that it can be published under the same licence. You keep your copyright. Your game keeps its own licence.

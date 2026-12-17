@@ -53,7 +53,7 @@ So I read theory for the questions in it. Knowing the machine lets me ask if a t
 | "Make the world bigger." | Gates and the open feeling | How many credible next moves does the player hold here? |
 | "Make it fair." | Luck before and after the choice | Which rolls come after the player has decided, and what did they see first? |
 
-: The same wish before and after the theory. @sec-game-theory-on-the-2600, @sec-design-theory and @sec-glossary explain the ideas. <!-- CHECK: the left column is typical wording, not quoted from my logs. Replace with real early prompts where they exist. -->
+: The same wish before and after the theory. The left column is typical wording and not quoted from my logs. @sec-game-theory-on-the-2600, @sec-design-theory and @sec-glossary explain the ideas. <!-- CHECK: replace the left column with real early prompts where they exist, then cut the sentence that says they are not quoted. -->
 
 None of this makes the book a set of rules for making games. It is what I reached for when something I had made was not working. Some of these games still are not, and the case files say which.
 

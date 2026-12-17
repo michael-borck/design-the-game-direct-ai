@@ -12,6 +12,8 @@ Update, 2026-12-15: *Many Worlds* joined the book as a new kind of game, the swi
 
 Update, 2026-12-17: chapter "Your Own Copy" (Part V, file `26c-`) is a first draft of a case file for two patches, a computer opponent for *Combat* and rooms that stay put and a second player for *Berzerk*. Chapter 13 follows their open-world halves, *Twenty-Seven Fields* and *Mind the Walls*. Cartographer was brought up to date in chapters 7, 27, "The Bench" and Appendix E. `PLAN.md` rows 47 to 55 have the list.
 
+Update, 2026-12-17, later: an audit asked if the book lives up to its title. Its contradictions are fixed (`PLAN.md` row 56), the preface now says what this version cannot show, and `contribute.qmd` says how to help and how it is credited. The rest is in `PLAN.md` under "From the audit of 2026-12-17".
+
 ## What it is
 
 A web-first book for the Atari 2600 homebrew community about making games by directing an AI model, with game theory and design theory as the language for judging and fixing what the model builds. Open worlds are the focus. The RetroVerse cartridges are the case files. It sits beside *Racing the Beam* and the assembly guides and does not replace them.

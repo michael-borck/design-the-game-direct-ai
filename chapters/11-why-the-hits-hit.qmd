@@ -42,7 +42,7 @@ A single action, and a goal the player understands within seconds, with no manua
 
 The theory is the cost of learning. If fun is the pleasure of mastering a pattern, the first pattern has to be visible at once, or the player quits before the learning starts (@sec-design-theory). The 2600 cost is negative, since one verb is less code than three. The cost lands in the brief, because a model given a vague idea will add verbs to fill it.
 
-The Deep Six series is built this way. Each of its six 4K cartridges has a verb, and the manual heads each game's play section with it: dive, climb, dig, swing. *Piton* is the clearest. It has no jump button. Fire throws a piton into the roof, the player swings, and fire again lets go. Walking, climbing and sliding down the rope all exist, and each serves the swing.
+The Deep Six series is built this way. Each of its six 4K games is designed round a verb, and the manuals head their play sections with it: dive, climb, dig, swing. *Piton* is the clearest. It has no jump button. Fire throws a piton into the roof, the player swings, and fire again lets go. Walking, climbing and sliding down the rope all exist, and each serves the swing.
 
 ```
 Name the one verb of this game. Remove or merge any control that does not serve it.

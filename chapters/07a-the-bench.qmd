@@ -147,7 +147,7 @@ Two of its decisions are worth borrowing for any tool. Generative AI does not pl
 
 One of the measures is wrong today, and the README says which. A review on 15 December found that `measure` counts any change in RAM as an answer to the joystick, so its latency and response figures "say nothing about responsiveness." A timer ticking over looks like a reply. Until that is fixed, count those frames by hand, from the press to the first changed pixel (@sec-game-feel). <!-- CHECK: the "Known problems" list in Cartographer's README at release. If measure has been fixed, cut this paragraph and the note in the table --> Any measuring tool deserves the same treatment as the model's other work: ask what it counts before you use the number.
 
-For a designer, the use is comparison. Run the same measures on your build and on a classic of the same family that you own, and you have a row of differences to ask about. Your restart takes four seconds and theirs takes one. Your random player lasts as long as your careful one and theirs does not. Each difference is a question for the diagnosis table (@sec-diagnosis-table).
+For a designer, the use is comparison. Leave the latency and response figures out until they are fixed. Run the other measures on your build and on a classic of the same family that you own, and you have a row of differences to ask about. Your restart takes four seconds and theirs takes one. Your random player lasts as long as your careful one and theirs does not. Each difference is a question for the diagnosis table (@sec-diagnosis-table).
 
 ## Reading manuals, pages and threads
 

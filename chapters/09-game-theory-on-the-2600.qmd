@@ -298,7 +298,7 @@ If the "shoot everything" pilot travels as far as the careful one, fuel is too p
 
 A model will draw these tables on request and run computer players through thousands of games, which no playtest group can match. Ask it for counts, and treat a bare "this is balanced" as an empty claim until it has numbers beside it.
 
-Most of the limits come from the theory itself. Game theory assumes sensible players who want to win, and real players are tired, curious or playing with a younger sibling. Its tables leave out timing, which is half of what makes a 2600 duel exciting. A model's computer players are habits, and a good human player beats all of them, as the careful captain in @sec-collateral-to-long-haul showed. Use the theory to find a dead choice or a dominant move before you build. Then play the game, and let people tell you the rest (@sec-play-and-diagnose).
+Most of the limits come from the theory itself. Game theory assumes sensible players who want to win, and real players are tired, curious or playing with a younger sibling. Its tables leave out timing, which is half of what makes a 2600 duel exciting. A model's computer players are habits, and a person may find a plan none of them was written to try. The careful captain in @sec-collateral-to-long-haul never buys the bigger hold, and only people can settle whether a better player would. Use the theory to find a dead choice or a dominant move before you build. Then play the game, and let people tell you the rest (@sec-play-and-diagnose).
 
 ## Diagnosis
 

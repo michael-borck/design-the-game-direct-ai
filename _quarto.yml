@@ -81,6 +81,7 @@ book:
     - appendices/h-genre-field-guide.qmd
     - appendices/i-glossary.qmd
     - appendices/j-further-reading.qmd
+    - contribute.qmd
     - acknowledgments.qmd
     - about-author.qmd
   other-links:

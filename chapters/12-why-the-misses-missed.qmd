@@ -36,9 +36,9 @@ head is above the feet. A fall must happen only when the feet are
 over the pit, never when the head overlaps it.
 
 Do not use the hardware collision latch for the pit test. Use a
-software check on a feet box: the bottom 3 lines of the sprite, 4
-pixels narrower than the sprite on each side. Tell me the cycle cost
-and where it runs. Then add a model test that walks the player along
+software check on a feet box: the bottom 3 lines of the sprite, and
+only the middle 4 of its 8 pixels. Tell me the cycle cost and where
+it runs. Then add a model test that walks the player along
 every pit edge and fails if a fall happens with the feet outside.
 ```
 

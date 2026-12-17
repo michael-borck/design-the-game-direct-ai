@@ -2,7 +2,7 @@
 
 > Name what feels wrong, find the theory behind it, then tell the model.
 
-When you play a build, write down what you feel in plain words. Then find the closest row. The middle column names the problem, so you can read more in the chapter it comes from. The right column is a starting point for what to ask the model. Each theory chapter adds its own rows, and this table collects them all.
+When you play a build, write down what you feel in plain words. Then find the closest row. The middle column names the problem, so you can read more in the chapter it comes from. The right column is a starting point for what to ask the model. This table is a selection. The theory chapters and case files end with rows of their own, and many of those are not repeated here.
 
 ## Purpose and goals
 

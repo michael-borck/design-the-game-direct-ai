@@ -105,7 +105,7 @@ The hub's README says the RetroVerse tools "meet at the ROM file." Cartwright ma
 
 ### Lockstep, the method
 
-Lockstep is the name for what @sec-checking-the-work describes: mock the screens, write the rules as a Python model, ask the model questions with computer players, make the cartridge's tables from the model, and run the cartridge and the model side by side until they agree. Every RetroVerse 2600 game from *Stella's Evolution* on was made this way.
+Lockstep is the name for what @sec-checking-the-work describes: mock the screens, write the rules as a Python model, ask the model questions with computer players, make the cartridge's tables from the model, and run the cartridge and the model side by side until they agree. Most RetroVerse 2600 games from *Stella's Evolution* on were made this way.
 
 Its repository is a scaffold: an outline of a guide, a decision log and a list of where each step already appears in the games. No chapter of the guide is written. Its third decision explains why it is a guide and no more: "Writing first, not a framework. The models and simulations belong to each game and do not generalise." There is no Lockstep to install. There are five steps and real code to read in the games.
 

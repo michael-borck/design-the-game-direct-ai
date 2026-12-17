@@ -2,11 +2,13 @@
 
 > I had written down how to work with a model. Then I used it to make games.
 
-The way of working in Part II did not begin with this book. I had already set it out in two others. *Conversation, Not Delegation* is about thinking with a model without handing it your thinking. *The Human Edge* is about judgement: what to trust, what to check, and which decisions stay yours. Those books use examples such as a venue booking and a file of customer service tickets. This one used the same habits on a games console, and the case files are the result.
+The way of working in Part II did not begin with this book. It is set out in two others of mine. *Conversation, Not Delegation* is about thinking with a model without handing it your thinking. *The Human Edge* is about judgement: what to trust, what to check, and which decisions stay yours. Those books use examples such as a venue booking and a file of customer service tickets. This one used the same habits on a games console, and the case files are the result.
+
+The order is less tidy than that sounds. *Conversation, Not Delegation* came first, in March 2026. *Stella's Evolution* was being built by July, before *The Human Edge* was begun in October. Most of the other games came after both.
 
 That makes the cartridges a test of the method as well as its product. This chapter closes the case files by asking how it did. You do not need the other books to follow it.
 
-<!-- CHECK: drafted 2026-12-16 at Michael's suggestion, from the two books as they stood that day and from this book's case files. The places where the method strained are the draft's reading. Michael to agree, change or cut each one, since he is the author of all three. Their repositories start in March and October 2026; the first game here starts on 27 November. -->
+<!-- CHECK: drafted 2026-12-16 at Michael's suggestion, from the two books as they stood that day and from this book's case files. The places where the method strained are the draft's reading. Michael to agree, change or cut each one, since he is the author of all three. The dates are from the repositories: Conversation, Not Delegation 13 March 2026, Stella's Evolution 18 March (its first ROM 4 July), The Human Edge 27 October, The Deep Six 27 November. The Human Edge grew out of a masterclass, which may be older than its repository. Michael to confirm. -->
 
 ## What the method says
 
@@ -67,6 +69,6 @@ The third is asking **what luck would have given** before calling a result a fin
 
 ## How much this proves
 
-Not much, on its own. One person made these games, and the same person wrote the method, so I was always likely to find that it works. Most of the games have had few players. What the cartridges offer is a record: the briefs, the logs, the tests and the mistakes are there to read, and a reader can judge whether the method helped or I only think it did.
+Not much, on its own. One person made these games, and the same person wrote the method, so I was always likely to find that it works. Hardly anyone but me has played the games, and no outside playtest is in their logs yet. What the cartridges offer is a record: the briefs, the logs, the tests and the mistakes are there to read, and a reader can judge whether the method helped or I only think it did.
 
 If you want the method without the Atari, the two books are free to read online: [*Conversation, Not Delegation*](https://michael-borck.github.io/conversation-not-delegation/) and [*The Human Edge*](https://michael-borck.github.io/the-human-edge-using/).

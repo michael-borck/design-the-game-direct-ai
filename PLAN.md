@@ -61,6 +61,9 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 | 53 | Three diagnosis rows and a glossary entry for *patch* | Appendices B and I | Done 2026-12-17 |
 | 54 | Who made the first open world, and why the answers differ: *Elite*, *Ultima*, and *Superman* and *Adventure* on the 2600 | Chapter 13, short section after the definitions | Drafted 2026-12-17 |
 | 55 | The arcade *Berzerk*'s map set against the 2600's forgotten rooms; the second player and the new byte count in the *Berzerk* patch | Chapter 13, "Opening an arena"; "Your Own Copy" | Drafted 2026-12-17 |
+| 56 | Contradictions found by the audit of 2026-12-17: who has played, what has been checked, the order the books and games were made in, the *E.T.* feet box, *Cloudbase* counted as built, what Cartographer needs to be told, and whether quality rises by itself | Preface, chapters 7, 8, 9, 11, 12, 27, 28, "The Bench", "What I Wanted to Find Out", "The Method on Trial", Afterword, Appendix B | Done 2026-12-17 |
+| 57 | The biggest gap, stated up front: nobody but Michael has judged any of the games | Preface, new section "What this version cannot show yet" | Drafted 2026-12-17. Update it when the first outside playtests are in |
+| 58 | How to contribute: what would help most, where to send it, how it is credited | New page `contribute.qmd`, before the acknowledgments | Drafted 2026-12-17 |
 
 ## Still to do
 
@@ -114,6 +117,30 @@ Found while asking whether *Combat* could become an open world (project `twenty-
 - [ ] When Cartographer's `measure` is fixed, cut the warning in "The Bench" and chapter 27.
 - [ ] Chapter 27 said Cartwright would write Cartographer's description files, quoting a line that is no longer in Cartographer's docs. It is now a paraphrase. Michael confirms the plan or cuts it.
 - [ ] "What I Wanted to Find Out" does not mention the two patches. It is in Michael's voice, so he decides whether they belong there.
+
+### From the audit of 2026-12-17
+
+The audit asked if the book lives up to its title, and if it is a case study of *Conversation, Not Delegation* and *The Human Edge*. Its answer: design is delivered; directing, making and telling whether a game is good are each half delivered. It is a good case study of the first book and a partial one of the second. In order of what would help most:
+
+- [ ] **Outside playtests, reported in full.** Two or three people who have never seen the game, one game, the kit in Appendix C, and what changed as a result. *Many Worlds* suits it best, because the simulator has already predicted what players will do. Nothing else does as much for the second half of the subtitle.
+- [x] **How to contribute.** Terms settled by Michael, 2026-12-17: playtesters and correctors are named in the acknowledgments if they want to be; the writer of a case file or chapter has their name on it; being an author of the whole book is by invitation. A playtest does not earn authorship, so that it stays independent. In `contribute.qmd`.
+- [ ] **One real exchange, printed whole.** The prompt, the reply, what was wrong, the correction. No chapter has one; the prompts are templates and the reply in chapter 14 is invented. Raw session logs exist for *Mind the Walls* and *Twenty-Seven Fields* (`journal-raw/`, kept out of git). They hold account identifiers, so edit before quoting. Chapters 6, 7 or 14 would take it.
+- [ ] **One worked build, in rounds.** A new chapter after "Play and Diagnose", with a screenshot for each round. It must not read as a one-shot prompt. Five sentences are the brief, and version 1 is the starting point: small, playable, and shown with its faults. Each round after that is the loop: play it, name what is wrong, ask for one change, check it, play again. Print the prompts that were sent. Include one round where the model was wrong, one where I was, and one change that was undone. Stop where the game did, and say what is still wrong. Make it with a new, small 4K game, so the record is kept from the first message.
+- [ ] **Screenshots.** The book has one diagram and no pictures, and much of it is about what is on the screen. Start with the case files.
+- [ ] **Revise "The Method on Trial".**
+  - *The Human Edge* (chapter 6) puts code you cannot read in the top-right corner of the Trust Tool. This chapter puts the games in the low-stakes corner and does not mention that rule. Answer it.
+  - Count what found each fault in the case files: play, simulation, theory, or the model. That tally is the result of the trial.
+  - Use The Flock's birds (chapter 26), where the second copy of the rules had the same bug. It limits the claim that checks from outside find what reading would not. The hold nobody bought (chapter 20) limits the claim that a named defect gets fixed.
+  - Say what I can do now that I could not before. Both books ask for that and this one leaves it out. No game here was stopped at a gate either; say so, or name one that was.
+- [ ] **Who is "I" in "Two Answers, Four Bars"?** "My first reading of this was wrong" is the chapter's best correction, and "The Method on Trial" uses it. A source comment suggests the reading may have been the drafting model's. Only Michael knows. If it was, say so: a second model corrected a first, and a person decided.
+- [ ] **Slow or quick?** The preface says the work is slow and took hundreds of hours. Chapter 30 says "many cartridges, made quickly". More than twenty game repositories date from the three weeks after 25 November 2026, and anyone can look. Michael explains how both are true, or changes one.
+- [ ] **"Vibe coding" means two things across the books.** See also the item on "The Method on Trial" above. Decide the word once for all three.
+- [ ] **Say whether theory found the fault or named it later.** Most case files have a section called "What the theory said was wrong", and in many of them play or measurement found it first. Rename the heading, or mark each one. Chapter 10 needs it most.
+- [ ] **Cut.** The book is about 172,000 words. Candidates: the frameworks in chapter 10 that changed no game; "The Empty Shelf", which surveys ten games and follows none; the two unfinished projects in chapter 13, which could move to Part V; the house tooling in chapters 19 and 28; the shared skeleton of the card starters in Appendix A.
+- [ ] **"It spends most of its time on one question"** (preface, on open worlds) is not true by length. Part IV is about a sixth of the book. Reword it.
+- [ ] **Put sources where readers can see them.** Chapter 31 cites "the research notes" and keeps the authors' names in comments. Appendices H and J say in comments that they were written from memory, and that a listing does not mean I have read the work. Say both in the text.
+- [ ] **The awards proposal in chapter 31 asks for this book's own workflow**: a log, a provenance card and the playtest kit. Say so there, and say which of my games would qualify today.
+- [ ] **Reported by the audit's readers and not yet checked:** chapter 16 says RAM runs out first and chapter 15 says display time and ROM do; chapter 15 calls E7 the safe choice everywhere and chapter 16 has it unconfirmed on the 2600+; chapter 30 gives a different cause for the end of the awards from chapter 31 and Appendix D; chapter 10 points to chapter 11 for *Adventure*'s one-item limit, and chapter 11 to chapter 10 for twenty-minute sessions, and neither is there.
 
 ## Decisions made while drafting
 
