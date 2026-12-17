@@ -77,9 +77,9 @@ The last command lists the optional helpers it found. Gopher2600 supplies the di
 
 It is at version 0.1. Read "Known problems" in its README before you rely on a number from `measure`. <!-- CHECK: version, Node requirement and known problems at release; from the README of 2026-12-17. The commands have not been run for this book -->
 
-## The two patchers
+## Title Cart and the two patchers
 
-@sec-your-own-copy describes two web pages that add new parts to an old game: [one for *Combat*](https://twenty-seven-fields.retroverse.studio/combat-patcher.html) and [one for *Berzerk*](https://mind-the-walls.retroverse.studio/patcher.html). Each needs your own ROM, which stays on your computer. Neither page contains the original game.
+@sec-your-own-copy describes three web pages that work on a ROM you own. [Title Cart](https://title-cart.retroverse.studio/) adds a title screen and a menu to most 2K and 4K games, and changes nothing about how they play. It can be downloaded and used with the internet switched off. The other two add new parts to one game each: [one for *Combat*](https://twenty-seven-fields.retroverse.studio/combat-patcher.html) and [one for *Berzerk*](https://mind-the-walls.retroverse.studio/patcher.html). All three need your own ROM, which stays on your computer. None of them contains an original game.
 
 ## AI tools
 

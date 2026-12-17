@@ -4,7 +4,7 @@
 
 The other games in Part V started from an empty cartridge. These two started from full ones. *Combat* (Atari, 1977) now has a computer opponent, a title and a menu. *Berzerk* (Atari, 1982) now has rooms that stay where they are. Both changes are patches: a small program of ours, added to a ROM the player already owns.
 
-Each patch is also where a new game started. *Twenty-Seven Fields* is an open world inspired by *Combat*, and *Mind the Walls* is one inspired by *Berzerk*. They are separate games and need nobody's ROM. @sec-open-is-a-feeling follows them, and says why I picked those two cartridges. This chapter is about the patches, because directing a model to change somebody else's program is a different job from directing it to write one.
+Each patch is also where a new game started. *Twenty-Seven Fields* is an open world inspired by *Combat*, and *Mind the Walls* is one inspired by *Berzerk*. They are separate games and need nobody's ROM. @sec-open-is-a-feeling follows them, and says why I picked those two cartridges. This chapter is about the patches, and the tool that came out of them, because directing a model to change somebody else's program is a different job from directing it to write one.
 
 <!-- CHECK: drafted 2026-12-17 from twenty-seven-fields (commit acc5614) and mind-the-walls (commit f7d8927, brought up to 158c897 the same day for the second player): each project's README.md, JOURNAL.md and AI-USE.md, opponent/README.md, docs/patcher-ideas.md, patch/README.md and docs/the-original.md. Both were public and a day old or less. No figure was re-run for the book. Michael to confirm them, and to add what he finds when he plays. -->
 
@@ -105,6 +105,41 @@ Patching first has that use. The old cartridge shows you where it ends, and the 
 
 **Drawing and mixing.** The *Combat* page now lets you draw two mazes and the clouds, and change the rules of any of the 27 games. The original keeps each game's rules in one byte, with room for mixes it never used. A test plays all 100 mixes on offer, 36 for tanks and 64 for planes.
 
+## A title for a game it has never seen
+
+Both patches began with a title and a menu, each made by hand for one game. Most early 2600 games could use the same. They open straight on the game, and you pick a variation by its number in the manual. I asked for a tool that could do it for any of them, and I set the limit in the first message: "just a simple title screen", some of the game's own characters moving on it, and the console's switches as choices. Nothing about how a game plays was to change.
+
+The result is [Title Cart](https://title-cart.retroverse.studio/). It is a web page, like the other two, and your ROM stays on your computer. <!-- CHECK: drafted 2026-12-17 from title-cart's README.md, JOURNAL.md, AI-USE.md and docs/how-it-works.md at commit b1c0d85, with later fixes in the working folder. The counts are from its README. The whole collection was being run again that evening, so take the figures from the README again before release. -->
+
+An earlier note of ours had guessed that every game would need a small file of facts, written by somebody with the manual. The model found a way round that. The page learns a game by playing it. It presses SELECT until the games come round again, and notes which bytes of RAM changed. It plays the same few seconds with a switch each way and compares. It watches what the sprites draw, and those drawings become the characters on the title.
+
+Then it adds the title in a second 4K bank. A 2600 game can only learn about the switches by reading one address, and the instruction that reads it is three bytes long. So is an instruction that changes banks. The page puts one in place of the other, and the game asks the menu about the switches without knowing it.
+
+On 17 December it was given 372 files of 2K and 4K.
+
+| Files | What they got |
+|---:|---|
+| 269 | A title where you pick a game and the button starts it |
+| 75 | A title where the button opens the game, and you may have to press RESET there |
+| 16 | A title, and then the game opens as it always did |
+| 12 | No title |
+
+: Title Cart's own count, from a few seconds of each game in an emulator.
+
+### The check that never looked at the screen
+
+Before it offers a cartridge, the page plays it beside the original. At first that check compared memory. *Breakout* passed it perfectly, with its side walls standing in the middle of the screen. The game puts the walls in place once, when the power comes on, and the title had moved them. Memory was right and the picture was wrong, and nothing had looked at the picture.
+
+So the check now looks at the picture as well, and it was tried on cartridges broken on purpose to see that it noticed. The first version of that went too far the other way. It refused European games that were fine, because the emulator had drawn them sixteen lines higher.
+
+This is the limit of "the original is the test". The original can only correct what you compare.
+
+### What it cannot know
+
+The page chose characters by how much they moved. Given *Combat*, it sent planes across the top of a tank game, because the planes of the later games move most. It now prefers the shapes from the game the title opens with. That is a better rule, and it is still a rule. The page does not know what a game is about, so it shows you what it found and you choose.
+
+I said to pick a game that somebody has already explained. Title Cart works on games nobody has explained to it, and the difference is in how much it changes. A title needs to know how a game starts. A computer opponent needs to know what a tank is. **The less you change, the less you have to understand.**
+
 ## Saying who was first
 
 Other people have been changing these games for more than twenty years. The scene calls the results hacks, which here only means a modified version of a game. Zach Matley gave *Combat* a computer opponent in 2003 and new playfields in 2004. Pixellated Ghost mixed its rules in *Combat Plus* in 2003. Nick Bild made another computer opponent in 2022. Mike Mika gave *Berzerk* its voices in 2002, and Dennis Debro and John Payson gave its robots diagonal shots in 2006. Atari now sells a version of *Berzerk* with both. <!-- CHECK: names and years as given in the two projects' files, which took them from AtariAge's hack pages and Atari's site on 2026-12-17 -->
@@ -157,7 +192,7 @@ Start from a game somebody has already explained in public. The comments are wor
 
 Count the places you change in the original, and try to bring the number down. Eighteen bytes can be checked one by one. A rewrite has to be tested like a new game.
 
-Run every test on the original as well. It tells you which faults are yours, and it tells you when a test cannot see what it is looking for.
+Run every test on the original as well. It tells you which faults are yours, and it tells you when a test cannot see what it is looking for. Compare the picture and the memory, since either can be right when the other is wrong.
 
 Write down what will not fit. It may be the best idea you have, waiting for a cartridge of its own.
 
@@ -172,6 +207,7 @@ Apart from my own first look at *Combat*, nobody has judged either patch by play
 | "It doesn't feel like the old game any more." | The patch reached into the moment loop (@sec-design-theory) | List every byte changed in the original. Put back any that affect moving, shooting or being hit, and drive the game from its inputs. |
 | "Easy and hard are the same." | Levels that change how often it acts and not what it knows (@sec-game-theory-on-the-2600) | Change how often the computer looks for the player. Show me hits for and against at each level, for three kinds of scripted player. |
 | "It shoots me when it shouldn't be able to see me." | Hidden information that only one side can see (@sec-game-theory-on-the-2600) | List everything the computer player reads. Remove anything that is not on the screen. |
+| "The test passed and the screen is wrong." | A check that compares one thing and is trusted for another (@sec-checking-the-work) | Say what the test compares and what it never looks at. Add the picture. Then break a copy on purpose and show me the test failing. |
 | "The test fails and I can't find the bug." | A fault that was there before you came | Run the same test on the untouched ROM. Report only the differences. |
 | "I went back and it had all reset." | Persistence the old game has no room for (@sec-open-is-a-feeling) | Say what would have to be remembered and how many bytes it takes. If they are not free, stop and tell me. |
 | "Hasn't somebody done this already?" | Prior art nobody looked for | Search the hack lists for this game. Give names, years and links, say what you could not open, and do not download the files. |

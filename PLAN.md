@@ -65,6 +65,7 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 | 57 | The biggest gap, stated up front: nobody but Michael has judged any of the games | Preface, new section "What this version cannot show yet" | Drafted 2026-12-17. Update it when the first outside playtests are in |
 | 58 | How to contribute: what would help most, where to send it, how it is credited | New page `contribute.qmd`, before the acknowledgments | Drafted 2026-12-17 |
 | 59 | Why *Combat* and *Berzerk* were chosen, in Michael's words; the patches and the open worlds treated as separate things, as the project pages now do; how *Dot & Dash*'s arcade game came about | Chapter 13, "Opening an arena"; "Your Own Copy"; "The Empty Shelf" | Drafted 2026-12-17 |
+| 60 | Title Cart: a title for a game it has never seen, the check that never looked at the screen, and what a tool cannot know about a game | "Your Own Copy", new section, a diagnosis row; Appendix E | Drafted 2026-12-17 |
 
 ## Still to do
 
@@ -114,6 +115,7 @@ Found while asking whether *Combat* could become an open world (project `twenty-
 
 - [ ] "Your Own Copy" has no play results. Michael adds how the three levels feel in *Combat*, and how *Berzerk* feels with the doors open.
 - [ ] Confirm the chapter's figures. They were copied from the two projects' files and not re-run.
+- [ ] Title Cart's counts (372 files, 269, 75, 16, 12) are from its README on 2026-12-17, before its two late fixes were tried on the whole collection. Take them again when it has settled.
 - [ ] The new paragraph on patches in chapter 2 goes to whoever reads the genre-or-clone section for legal sense.
 - [ ] When Cartographer's `measure` is fixed, cut the warning in "The Bench" and chapter 27.
 - [ ] Chapter 27 said Cartwright would write Cartographer's description files, quoting a line that is no longer in Cartographer's docs. It is now a paraphrase. Michael confirms the plan or cuts it.
@@ -144,6 +146,8 @@ The audit asked if the book lives up to its title, and if it is a case study of 
 - [ ] **Reported by the audit's readers and not yet checked:** chapter 16 says RAM runs out first and chapter 15 says display time and ROM do; chapter 15 calls E7 the safe choice everywhere and chapter 16 has it unconfirmed on the 2600+; chapter 30 gives a different cause for the end of the awards from chapter 31 and Appendix D; chapter 10 points to chapter 11 for *Adventure*'s one-item limit, and chapter 11 to chapter 10 for twenty-minute sessions, and neither is there.
 
 ## Decisions made while drafting
+
+- "Hack" and "patch" are both fine (Michael, 2026-12-17, who had first worried that "hack" was loaded). The book says "patch" for our own work and explains "hack" once. The project pages may say "hack".
 
 - Persistence is the ground the seven pillars stand on, and not an eighth pillar (Michael, 2026-12-17). It cannot be asked for alone, and no other pillar can cover for it. Goals, gates, discovery and systems depend on it; readable space and traversal are better for it. The test in chapter 13 keeps its three parts, with "go back and look" as the follow-up.
 
