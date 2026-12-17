@@ -126,7 +126,7 @@ Some words turn up in every conversation about games and do not name a kind of g
 
 **Real-time, turn-based.** Pacing. Either can be laid on most families, and changing it changes the game. *Phosphor Deep* and *Wake Diver* are turn-based on a console that is nearly always real-time.
 
-**Open world, linear, level-based, endless.** Layouts. @sec-open-is-a-feeling sorts 2600 games along this line.
+**Open world, linear, level-based, endless.** Layouts. @sec-open-is-a-feeling sorts 2600 games along this line, and sets this book's meaning of "open world" beside the everyday one, with sandbox, non-linear and Metroidvania.
 
 **Conquest, survival, exploration, collection.** Goals. "Conquest" names what a wargame, an RTS and a 4X have in common.
 

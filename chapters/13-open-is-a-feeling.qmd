@@ -18,6 +18,21 @@ The third is **expected to pay off**. The player believes that going somewhere w
 
 Fail any one of the three and the world feels like a corridor, whatever the map says. Fail the first and there is nothing to choose. Fail the second and the choice is blind. Fail the third and the choice is not worth making. Size touches none of the three parts directly, so "make the world bigger" rarely fixes a game that feels closed.
 
+## What most people mean by it
+
+Say "open world" to most players and they picture a big map they can roam as they like. This book's meaning is stricter about choice and asks nothing about size. It lets in small worlds full of locked doors, as long as the player has real choices about where to go next. By that measure *Adventure* is an open world. Many players would call it an action-adventure, and some would say Metroidvania. They are not wrong. The words answer different questions.
+
+| Word | What it usually means | Open in this book's sense? |
+|---|---|---|
+| Open world, in everyday use | A large map the player can roam freely, mostly from the start | Only if the places differ and going to them pays. A big map can fail |
+| Sandbox | A world or a set of systems to play with, where the player sets the goals | Often. But it can be one screen with nowhere to go, like a paint program |
+| Non-linear | The order of events or levels is not fixed | Partly. Choosing level 3 before level 2 from a menu is non-linear, and it is not a world |
+| Metroidvania | One connected map that opens up as the player finds abilities. The name joins *Metroid* and *Castlevania* | Yes, if two or more ways are open at most stages |
+
+<!-- CHECK: these four definitions are common usage, written from memory. Michael to confirm he is happy to stand behind them. -->
+
+I use this meaning because a huge map is the thing a 2600 cannot offer, and choice is the thing it can. The difference also matters when you brief a model. A model has read the everyday meaning far more often than this one, so "make it an open world" gets you more rooms. Ask for several credible next moves, easy to tell apart, each with a reason to go.
+
 ## Real space and perceived space
 
 A designer controls two quantities that are only loosely linked. Real space is what the cartridge stores: screens, rooms, tables of playfield graphics. Perceived space is what the player believes exists, and how many distinct places they can recall afterwards.
@@ -79,6 +94,106 @@ A racing game with forks, towns, and upgrades bought between them would be an op
 
 When a model hands you an endless game and you wanted an open one, these three words are the brief. Ask for one of them at a time and play each before adding the next.
 
+## Opening an arena
+
+*Combat* fails the test at the same part as *Enduro*, for the opposite reason. *Enduro* has a route and gives the player no say in it. *Combat* asks for a decision every second (@sec-game-theory-on-the-2600) and has no route at all. When the time runs out the score is the only thing that has changed, and the next round starts as if the last one never happened.
+
+So the additions are different. A fork is no use in a place with no road. An arena can be opened with these three.
+
+**Doors** are gaps in the walls, so that there is somewhere to leave for. Doors are not enough by themselves. Every room in *Berzerk* has ways out, and through each one is another room of walls and robots. That is an arena repeated. A door counts toward openness when the place behind it offers something the last place did not. <!-- CHECK: Berzerk's rooms and exits on the 2600, from memory; confirm against the manual or by play -->
+
+**A reason to win that lies outside the arena** changes what a fight is for. In a duel the win is the goal. In a world the win has to buy something the player wants for another purpose, such as a safe crossing, some time, or a person who will now talk. Ask what the player does in the minute after winning. If the answer is "starts another fight", it is still an arena.
+
+**A rival who exists when the fight is over** gives the world somebody in it. In an arena the other tank is only there to be shot at. Let it move about the map by one simple rule, as *Adventure*'s bat does, and it becomes someone the player can avoid, follow, or meet by surprise.
+
+Leave the fight itself alone. It is the part that already works. @sec-design-theory says the moment loop must stand up without a map, and an arena game is a moment loop with nothing else attached.
+
+### *Twenty-Seven Fields*, so far
+
+I asked whether *Combat* could become an open world, and the answer is being built as *Twenty-Seven Fields*. It is one of the youngest games in this book. Most of it is a proposal, and one small test cartridge exists.
+
+<!-- CHECK: drafted 2026-12-17 from twenty-seven-fields' JOURNAL.md, docs/ideas.md, first-drive/README.md and first-drive/src at commit 6756b0d. Michael to confirm the account of his own play, and to add what later sessions find. -->
+
+The concept starts from an odd rule in the original. A tank that is hit in *Combat* is never destroyed. It spins, and the fight goes on. The design takes that as the truth about a country: nothing is ever destroyed in this war, and when a bell rings everyone gets up and it starts again. Here are the three additions, in the plan and in the cartridge.
+
+| Addition | In the plan | In the test cartridge |
+|---|---|---|
+| Doors | Drive off the edge of the screen and you are in the next place | Built: nine places, ten ways between them |
+| A reason outside the arena | A fight buys quiet, and the quiet is spent crossing the field, searching it or bringing someone over | Half built: three hits send the rival away until the bell, and the tank goes twice as fast in a quiet place |
+| A rival who goes on existing | One driver who roams the country, takes fields back, and can later be met without a shot | Not built: the rival waits in each field and never leaves it |
+
+The bell rings every two minutes. Then all five fields are fought over again, so a win is a stretch of time and the player has to decide where to spend it.
+
+```
+MILL FIELD ---- THE FORD ----- NORTH FIELD
+    |                               |
+THE FARM ------ CROSS FIELD --- THE TOWN
+    |               |               |
+THE DEPOT ----- SOUTH FIELD     THE MARSH
+```
+
+Run the three-part test on that map. The player starts at the depot with two ways out, one to a quiet farm and one straight into a fight, so there are several credible moves from the first second. Every way to the town crosses at least one field, and there are three sensible ways to go. The places can be told apart, because each has its own ground colour, its own hedges and its name under the picture. The third part is thin. A wrecked tank stands at the farm, in a country where nothing is destroyed, and that is a good first promise. But the wreck and the two people have a line or two each, and no place gives the player anything to carry away. The test says what to build next: something worth arriving for.
+
+The first play turned up a lesson about doors. I noticed blocks in the outer wall in a different shade, drove the tank into one, and wondered if it was the way to the map. It was a colour fault, and there was no map. Once a world has doors, the player reads every odd mark on a wall as a promise of one. The fault was fixed, and the map I had been looking for was added.
+
+The rival needed tuning in a way a duel does not. The first one that worked hit a wandering player 109 times and was hit once. In an arena that is a hard opponent. In a world it might as well be a locked door, because the player cannot get across. The rival now looks up only now and then, and waits a moment after it scores. Set a rival in an open world by whether a player can get past it.
+
+### Keep the arena game too
+
+The old game could not simply be extended. *Combat*'s two players use both of the console's main sprites, its arenas have no way out, and its program has no idea of a place. A world wrapped round it would be a menu between fights. So the project has two halves. One is a patch that gives the original a computer opponent, for people who own the ROM. The other is a new program with its own fields, pictures and name.
+
+The halves help each other. The patch answers the first question any opened arena has to answer, which is whether the computer is worth fighting. If it is not, no map will help. *Dot & Dash* was made in the same order, the arcade game first (@sec-the-empty-shelf).
+
+Here is the request to a model, with the three additions kept apart.
+
+```
+This is a one-screen duel. I want to open it into a world. Keep the
+controls and the fight as they are.
+
+Propose each of these separately, smallest version first:
+1. Doors: which places does this arena lead to, and what does each
+   have that the arena does not?
+2. A reason to win: what does winning buy that the player spends
+   somewhere else? How long does it last?
+3. The rival: where is it when nobody is fighting it, and what one
+   rule moves it?
+
+Then say what the player does in the minute after winning a fight.
+Do not write code. I will pick one addition to build and play first.
+```
+
+I have begun asking the same thing of *Berzerk*. It already has doors, and its robots are already there to fight, so the work falls almost entirely on the second addition: a reason to be in a room. It is too early to report. <!-- CHECK: Michael says this game is in its early stages (2026-12-17). The only file read for this was retroverse/ideas/berzerk-open-world.md. Update when there is something to play. -->
+
+## A list of variations is not a world
+
+*Combat* has 27 numbered games, chosen with the SELECT switch: plain tanks, mazes, bouncing shells, invisible tanks, biplanes, jets. When I asked how it could become a world, the model's first answer was a map of nine fields by three with one variation in each. A concept I brought from another model had done the same, with the sectors in number order, a rank to unlock each group, and four tasks in every one. That comes to 108 tasks, most of them the same task with a new label.
+
+It is a tempting map to draw, because the content already exists and there is exactly one square for each piece of it. My answer is in the journal: "I don't want the map to turn into a visual of the console buttons. The world is the reason, not an easier way to play the variations."
+
+In the terms of the test, such a map passes the first two parts and fails the third. The player can go to any square, and each one plays differently. But every square pays the same thing, a fight under another rule, and the SELECT switch gives that without the drive.
+
+The check is quick. **Take the fights out. Is there still a reason to go there?** If not, the place is a menu entry.
+
+Run it on the nine places of the test cartridge. The depot passes, since it is where the player wakes after losing every shield. The farm passes because of the wreck. The ford and the town have a person each, with a line or two to say, and pass weakly. The five fields have nothing in them but the rival. Four of those are at least on the way to somewhere, so they do the work of a route. The marsh is a dead end with a fight in it, and as the cartridge stands it fails.
+
+A variation can still become a place. Start from the place and let the rule follow from it. The marsh has mist, so you see the other tank only when it fires or is hit, which is *Combat*'s invisible-tank rule with a cause. In the plan, a quarry's stone throws shells back. Nobody ever has to say "variation 10". Then give the place one thing found nowhere else, which is the rule @sec-pillars-and-gates gives for dead ends.
+
+A list has one more habit that a world should drop. It asks to be finished. Once the player sees 27 squares they will feel they owe the game 27 visits, and I worried early on that this would become a grind. The plan now needs about seven of the 27 fields to finish the story, offers more clues than anyone has to find, and never counts fields won as progress.
+
+## Go back and look
+
+The definition at the top of this chapter says the game honours the player's decision. None of the three parts checks that. They describe one moment, before the player moves, and whether the world kept what the player did can only be seen on a second visit.
+
+So there is one more question, asked later. **Leave a place you have changed, come back, and look. Is it still changed?**
+
+I have kept it apart from the test and not made it a fourth part. A world that forgets everything can still feel open for its first few minutes, because nothing has been undone yet. The damage comes through the third part. Each time the player returns and finds no sign of what they did, they expect a little less of the next detour, and in the end they stop leaving the path. @sec-pillars-and-gates says which parts of a world depend on it.
+
+Asking the question does not mean that everything must stay. A world needs some things to reset, or it runs out of things to do. *Twenty-Seven Fields* splits the two on purpose: the war resets and the country does not. Its fields are fought over again at each bell, while a mended bridge or a moved family is meant to stay as the player left it. The test cartridge has only the start of this. One byte holds which fields are quiet, and the bell wipes it. Nine more hold which places the player has seen, and nothing wipes those until a new game. *Last Spur* sits in between, since a cut wire stays cut until someone mends it.
+
+The player has to be able to tell which is which. The bell does that job here, and a bar at the top of the screen shows how long is left. A player will accept a reset they heard coming. One they discover by walking back looks like a fault.
+
+This is about one sitting. Keeping a world after the console is switched off is a separate problem, with its own costs (@sec-where-it-plays).
+
 ## Testing a design before you play it
 
 The three-part test works on paper too, so you can use it before any code exists. Give the model the design and ask it to walk the test at fixed moments.
@@ -94,10 +209,13 @@ At each moment, list:
    playfield shape, a landmark, a sound).
 3. What the player has reason to expect from each, and what has
    taught them to expect it.
+4. What the player has changed by now, and whether they would see
+   it if they went back.
 
 Flag any moment with fewer than two credible moves, any two moves
-that look the same, and any move with no expected payoff. Do not
-write code. Do not propose fixes yet.
+that look the same, any move with no expected payoff, and any change
+the world forgets without warning. Do not write code. Do not
+propose fixes yet.
 ```
 
 A model asked to check a design will often start improving it in the same breath, and then you cannot tell which problems it found from which ones it solved without saying so. The last two lines of the prompt stop that. Keep the finding and the fixing in separate turns.
@@ -124,5 +242,12 @@ The RetroVerse specs plan for the same thing. In *Long Haul*, the story's first 
 | "I had choices, but none seemed worth taking." | No expected payoff; trust never built in the opening | Make the first two detours in the opening pay something visible within a minute each. |
 | "It's just a road." | An endless game: one route, no destinations | Add forks that differ in hazard and reward. Then add one destination worth reaching. Build and play after each. |
 | "The forks all came back to the same place." | Forks without destinations (*River Raid*'s channels) | Make each branch lead somewhere the other does not, or cost something the other does not. |
+| "I won, and then there was just another fight." | An arena with no reason outside it | Say what a win buys and where the player spends it. Make it last long enough to use. |
+| "There are doors, but every room is the same fight." | An arena repeated (*Berzerk*) | For each door, name one thing behind it that this room does not have. Cut the doors with no answer. |
+| "The map is just a menu." | Variations laid out as places | For each place, take the fight out and say why the player would still go. Cut or change every place with no answer. |
+| "I feel I have to do every one of them." | A list presented as a world; completion counted as progress | Say how few places the main goal needs. Stop showing a count, and offer more clues than the player has to find. |
+| "The other tank only exists when I'm shooting at it." | A rival with no life outside the fight | Give the rival a place on the map and one rule that moves it. Let the player see where it has been. |
+| "I can't get across, so I stopped trying." | A rival tuned for a duel and used as a gate | Measure how often a careless player gets through. Slow how often the rival looks before you change its aim. |
 | "Nothing I did stuck." | No persistence | Store one change the player makes, such as a mended pole or a lit beacon, and show it when they return. |
+| "I cleared that place and it was full again." | A reset the player was not told about | List everything that resets and everything that stays. Give the reset a sound or a sign the player notices before it happens. |
 | "The darkness made every room feel the same." | A deliberate break of the second part with nothing carrying the load (*Haunted House* done badly) | Keep the one rule, but give each room a door layout or sound the player can learn without seeing it. |

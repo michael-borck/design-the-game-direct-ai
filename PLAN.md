@@ -47,6 +47,11 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 | 39 | Build 0.4, before and after: what the fixes did, and how clearer words cancelled the late raise | "Two Answers, Four Bars", "After the audits" | Drafted 2026-12-16 |
 | 40 | SwipeVerse credited as the source of *Many Worlds*, with links; the résumé deck as an example of renaming the bars | "Two Answers, Four Bars", chapters 5 and 20, "What I Wanted to Find Out", Appendix A | Drafted 2026-12-16 |
 | 41 | The book as a case study of *Conversation, Not Delegation* and *The Human Edge*: where the method held, where it strained, what the games added | New chapter closing Part V, "The Method on Trial" (`27a-`), and the preface | Drafted 2026-12-16 |
+| 42 | Opening an arena: doors, a reason to win outside the arena, a rival who exists when the fight is over. *Twenty-Seven Fields* as the worked example, with its first test cartridge put through the test | Chapter 13, new section | Drafted 2026-12-17 |
+| 43 | A list of variations is not a world: the "take the fights out" check, run on the nine places | Chapter 13, new section | Drafted 2026-12-17 |
+| 44 | Persistence as a follow-up question, "go back and look"; why it is not an eighth pillar, with what each pillar has to keep; a fourth item in the design-walk prompt | Chapters 13 and 14, two new sections | Drafted 2026-12-17 |
+| 45 | The everyday meaning of "open world" beside this book's, with sandbox, non-linear and Metroidvania | Chapter 13, new section; Appendices H and I | Drafted 2026-12-17 |
+| 46 | Seven diagnosis rows in chapter 13, three of them also in Appendix B with the persistence row that was missing there; open-world and arena duel cards to match | Chapter 13, Appendices A and B | Drafted 2026-12-17 |
 
 ## Still to do
 
@@ -80,16 +85,21 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 - [ ] "What I Wanted to Find Out" is in Michael's voice and built from one note. He rewrites what is not his, and settles the order of *B3/S23*, the labs and *Please Go On*.
 - [ ] The swipe cards card's "Minimum tier" guesses that one deck would fit in 8K. Nobody has tried.
 
-### Open-world gaps, noted 2026-12-17
+### Open-world gaps, noted and drafted 2026-12-17
 
-Found while asking whether *Combat* could become an open world (project `twenty-seven-fields`). The definition in chapter 13 holds. Nothing here is drafted.
+Found while asking whether *Combat* could become an open world (project `twenty-seven-fields`). The definition in chapter 13 holds. All four are drafted (rows 42 to 46), from that project's files at commit 6756b0d. What is left:
 
-- [ ] **Opening an arena** (chapter 13). The spectrum table files *Combat* under Arena, "one place, no routes", and the chapter then shows how to open an *endless* game with forks, destinations and persistence. There is no matching section for an arena. Starting points: doors in the walls, so there is somewhere to leave for; a reason to win that lies outside the arena; a rival who exists when the fight is over. If *Twenty-Seven Fields* gets built, it is the worked example, as *Last Spur* is for the endless case.
-- [ ] **Persistence is missing from the test and the pillars** (chapters 13 and 14). Chapter 13 says the game "honours the decision", but none of the three parts of the test asks whether anything stays changed, and it is not one of the seven pillars. It does appear in the endless-game section, the diagnosis table, the open-world genre card and chapters 15 and 16. Decide: a fourth part of the test ("and it sticks"), an eighth pillar, or a sentence saying why it is neither.
-- [ ] **The everyday meaning of "open world"** (chapter 13 or the glossary). Most readers take it to mean a big map you roam freely. The book's meaning is about choice, and takes in small gated worlds such as *Adventure*, which others would call a Metroidvania or an action-adventure. One paragraph setting the two meanings side by side, with sandbox and non-linear, would head off the argument. None of those words is explained beside "open world" now.
-- [ ] **A list of variations is not a world** (chapter 13 or 14, perhaps a diagnosis row). The trap this project nearly fell into: a map whose places are the game's SELECT settings. What the player notices: "The map is just a menu." Test: take the fights out, and ask whether there is still a reason to go there.
+- [x] Persistence settled by Michael, 2026-12-17: a follow-up question to the three-part test, and not an eighth pillar. See the decisions below.
+- [ ] Michael checks the account of his first play of the test cartridge in "Opening an arena", and the everyday definitions of open world, sandbox, non-linear and Metroidvania.
+- [ ] Check *Berzerk*'s rooms and exits. Both mentions of them are from memory.
+- [ ] Update "Opening an arena" as *Twenty-Seven Fields* grows. The draft says the rival does not roam yet, that nothing is given to the player for arriving, and that the marsh fails the "take the fights out" check. Each should change or be explained.
+- [ ] The four questions in `twenty-seven-fields/first-drive/README.md` (two speeds, whether a fight is worth having, two minutes between bells, the rival's strength) have no answers from play yet. Put them in when they do.
+- [ ] The *Berzerk* game has one paragraph, which says only that it has started. The only source read was `retroverse/ideas/berzerk-open-world.md`. If it gets a test cartridge it is the second worked example, for an arena that already has doors.
+- [ ] If *Twenty-Seven Fields* is finished, it wants a case file in Part V. Chapter 13 carries only what the argument needs.
 
 ## Decisions made while drafting
+
+- Persistence is the ground the seven pillars stand on, and not an eighth pillar (Michael, 2026-12-17). It cannot be asked for alone, and no other pillar can cover for it. Goals, gates, discovery and systems depend on it; readable space and traversal are better for it. The test in chapter 13 keeps its three parts, with "go back and look" as the follow-up.
 
 - Keepers' purpose, in Michael's words of 2026-12-14: it began as a gap in the 2600 catalogue, and six games were a way to look for a simple pattern. Three aims: the player walks to things in place of text menus, decisions are meaningful, and the world shows its state so that not every decision needs a menu. "The Empty Shelf" now opens its account of Keepers with this.
 

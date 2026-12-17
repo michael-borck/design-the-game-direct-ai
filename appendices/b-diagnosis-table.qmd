@@ -22,6 +22,8 @@ When you play a build, write down what you feel in plain words. Then find the cl
 | "There was only one way to go." | A corridor; one open edge in the gate graph (@sec-pillars-and-gates) | Keep two routes open at every stage. Let two items be found in either order. |
 | "Exploring is a waste of time." | Dead ends that don't pay | Put a key, a secret, a shortcut or a view at every dead end. |
 | "Walking back takes forever." | No loops | Add a one-way shortcut from a far place back to the hub. |
+| "I won, and then there was just another fight." | An arena with no reason outside it (@sec-open-is-a-feeling) | Say what a win buys and where the player spends it. Make it last long enough to use. |
+| "The map is just a menu." | Variations laid out as places (@sec-open-is-a-feeling) | For each place, take the fight out and say why the player would still go. Cut or change every place with no answer. |
 | "I'm moving a counter, not going anywhere." | Traversal with no texture (Collateral, @sec-collateral-to-long-haul) | Make the crossing itself a small timing or skill problem. |
 
 ## Feel and fairness
@@ -47,6 +49,8 @@ When you play a build, write down what you feel in plain words. Then find the cl
 | What you notice | The theory behind it | What to tell the model |
 |---|---|---|
 | "Nothing happens unless I do it." | No systemic agent | Add one wandering agent with one rule that changes the world. |
+| "Nothing I did stuck." | No persistence (@sec-open-is-a-feeling) | Store one change the player makes and show it when they return. |
+| "I cleared that place and it was full again." | A reset the player was not told about (@sec-open-is-a-feeling) | List everything that resets and everything that stays. Give the reset a sound or a sign the player notices before it happens. |
 | "Once was enough." | No variation | Add game variations on the console switches, or seed the world differently each game. |
 | "The winner is always the same." | Dominant strategy (@sec-game-theory-on-the-2600) | Give the strong move a counter, or a cost that grows each time it is used. |
 | "Whoever gets ahead early has won." | Positive feedback with no brake (@sec-game-theory-on-the-2600) | Count how often the halfway leader wins. Add a cost that grows with the lead, or shorten the game. |

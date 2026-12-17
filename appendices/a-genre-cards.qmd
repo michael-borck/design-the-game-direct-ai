@@ -54,6 +54,8 @@ There are fifteen cards: open world, arena duel, endless runner, maze, single-sc
 
 - [ ] If a full game runs past twenty minutes, there is a password or SaveKey save.
 - [ ] Only changes are stored. The untouched world comes from the seed.
+- [ ] The player can leave a place they changed, come back, and see the change.
+- [ ] What resets is listed, and the player is warned before it happens.
 
 ### Traps
 
@@ -63,6 +65,7 @@ There are fifteen cards: open world, arena duel, endless runner, maze, single-sc
 | Identical rooms | "I'm lost and nothing looks different." | One colour or shape per region. |
 | Empty detours | "Exploring is a waste." | Make every dead end pay. |
 | Board-game travel | "I'm moving a counter, not going anywhere." | Make the crossing itself playable. |
+| A menu drawn as a map | "The map is just a menu." | Take the fight or the puzzle out of each place. Cut or change any place with no other reason to visit. |
 | A wall of text | "I stopped reading." | Tell story through places and objects. Leave the rest to the manual. |
 
 ### Brief starter
@@ -84,6 +87,7 @@ Regions, each with its own colour and shape: [ ]
 Gates: [item / ability / power / knowledge / timing], each shown before
 its key.
 One wandering agent and its rule: [ ]
+What stays changed, and what resets and when: [ ]
 How travel feels on a single screen: [ ]
 Save: [none / password / SaveKey]
 
@@ -160,6 +164,7 @@ See @sec-open-is-a-feeling to @sec-the-retroverse-pattern for the reasoning behi
 | A tell that never bluffs | "The tell gives it away every time." | Test four bluff rates with two computer habits. Keep the rate where neither wins outright. |
 | Pile on the leader | "Everyone piles on the leader, then it's random." | Remove players as they lose, shorten the game, or score each castle broken. |
 | Balance by simulation alone | "The model says it's balanced, but its players are hopeless." | Stop when the model's player loses whatever it does, and ask for a playtest. |
+| An open world was wanted | "I won, and then there was just another fight." | Add doors, a reason to win that lies outside the arena, and a rival with a life of its own (@sec-open-is-a-feeling). Play after each. |
 
 ### Brief starter
 

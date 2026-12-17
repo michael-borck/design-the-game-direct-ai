@@ -156,11 +156,19 @@ Design theory asks why a game holds a person (@sec-design-theory).
 
 **Horizon goal.** The one long-range aim of a game, stated in a sentence.
 
-**Open world.** A world where the player holds several credible next moves, can tell them apart, and expects each to pay off (@sec-open-is-a-feeling).
+**Metroidvania.** A game on one connected map that opens up as the player finds abilities. Named after *Metroid* and *Castlevania*.
+
+**Non-linear.** A game whose events or levels can be taken in more than one order. Not every non-linear game has a world in it (@sec-open-is-a-feeling).
+
+**Open world.** In this book, a world where the player holds several credible next moves, can tell them apart, and expects each to pay off. In everyday use, a large map the player can roam freely (@sec-open-is-a-feeling).
+
+**Persistence.** What stays changed after the player has changed it. The test is to leave, come back and look (@sec-open-is-a-feeling).
 
 **Procedural generation.** Building a world from a rule and a seed, with nothing stored. *Pitfall!*'s 255 screens are made this way.
 
 **Real-time.** The game moves whether or not the player acts.
+
+**Sandbox.** A world or a set of systems to play with, where the player sets the goals. It overlaps with *open world*, and with *toy*.
 
 **Seed.** The starting number a generator works from. The same seed gives the same world.
 
