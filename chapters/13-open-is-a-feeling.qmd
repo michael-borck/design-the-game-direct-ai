@@ -33,6 +33,18 @@ Say "open world" to most players and they picture a big map they can roam as the
 
 I use this meaning because a huge map is the thing a 2600 cannot offer, and choice is the thing it can. The difference also matters when you brief a model. A model has read the everyday meaning far more often than this one, so "make it an open world" gets you more rooms. Ask for several credible next moves, easy to tell apart, each with a reason to go.
 
+### Which one was first?
+
+People disagree, and the answer depends on what they count.
+
+- [Guinness World Records](https://www.guinnessworldrecords.com/world-records/88383-first-open-world-videogame) gives it to *Elite* (1984).
+- [Den of Geek](https://www.denofgeek.com/games/first-open-world-game-ever-history/) calls *Ultima* (1981) the first open-world role-playing game. It names two arcade games from the 1970s that let you move around a larger space, *Jet Rocket* and *Western Gun*, and says there was little to do in them.
+- On the 2600, I would look at *Superman* (1979) and *Adventure* (1980). Both have a small world you can cross in any order you like. *Superman* reached the shops first, although it was built on *Adventure*'s code.
+
+<!-- CHECK: both articles read 2026-12-17. Den of Geek is by Aaron Greenbaum, 13 May 2022, and says "essentially" the first open-world RPG. The 2600 dates are from Wikipedia: Superman, September 1979; Adventure, March 1980. Choosing these two for the 2600 is this book's view, and neither article mentions them. Michael to confirm he agrees. -->
+
+Nobody in this argument is counting quite the same thing. This book counts choices, and by that count two 4K cartridges were there before *Ultima* and *Elite*. I would not call either of them the first. They are early, and they are small enough to take apart and learn from.
+
 ## Real space and perceived space
 
 A designer controls two quantities that are only loosely linked. Real space is what the cartridge stores: screens, rooms, tables of playfield graphics. Perceived space is what the player believes exists, and how many distinct places they can recall afterwards.
@@ -100,7 +112,11 @@ When a model hands you an endless game and you wanted an open one, these three w
 
 So the additions are different. A fork is no use in a place with no road. An arena can be opened with these three.
 
-**Doors** are gaps in the walls, so that there is somewhere to leave for. Doors are not enough by themselves. Every room in *Berzerk* has ways out, and through each one is another room of walls and robots. On the 2600 the next room is one of four wall plans picked at random, and the one you left is forgotten. That is an arena repeated. A door counts toward openness when the place behind it offers something the last place did not.
+**Doors** are gaps in the walls, so that there is somewhere to leave for. Doors are not enough by themselves. Every room in *Berzerk* has ways out, and through each one is another room of walls and robots. On the 2600 the next room is one of four wall plans picked at random, and the one you left is forgotten. That is an arena repeated.
+
+The arcade game of 1980 was closer to a world. It worked out each room's walls [from the room's place on a map](https://en.wikipedia.org/wiki/Berzerk_(video_game)), so a room you went back to had the same walls. It had the map of an open world and no reason to explore it. The 2600 version lost the map as well. <!-- CHECK: Wikipedia says the rooms had a seed based on x and y co-ordinates. That the walls are the same on a second visit is from the Retro Reverie blog's account of the maze code, read 2026-12-17. The last two sentences are this book's judgement. -->
+
+A door counts toward openness when the place behind it offers something the last place did not.
 
 **A reason to win that lies outside the arena** changes what a fight is for. In a duel the win is the goal. In a world the win has to buy something the player wants for another purpose, such as a safe crossing, some time, or a person who will now talk. Ask what the player does in the minute after winning. If the answer is "starts another fight", it is still an arena.
 
@@ -168,9 +184,9 @@ Then say what the player does in the minute after winning a fight.
 Do not write code. I will pick one addition to build and play first.
 ```
 
-### *Mind the Walls*, on paper
+### *Mind the Walls*, nine rooms in
 
-I have asked the same thing of *Berzerk*. The answer is called *Mind the Walls*. Its arcade half is a patch that runs (@sec-your-own-copy). Its open world has no code yet, so this is a design and nothing more. <!-- CHECK: from mind-the-walls/docs/ideas.md at commit f7d8927, where everything is a proposal unless listed as Michael's. The story's secrets are left out here on purpose, because that file is marked as giving them away. Michael to say whether this much is too much. -->
+I have asked the same thing of *Berzerk*. The answer is called *Mind the Walls*. Its arcade half is a patch that runs (@sec-your-own-copy). Its open world has a design, and a first test cartridge of nine rooms with no story in it. The design comes first here, then what the cartridge has shown. <!-- CHECK: the design is from mind-the-walls/docs/ideas.md, where everything is a proposal unless listed as Michael's, and the cartridge from nine-rooms/README.md and JOURNAL.md part 9, at commit 158c897. The story's secrets are left out here on purpose, because ideas.md is marked as giving them away. Michael to say whether this much is too much. -->
 
 *Berzerk* already has doors, so the work falls on the second addition, a reason to win. It came from putting two facts about the old game together. The room you leave is forgotten, and clearing a room earns points and nothing else. Suppose the robots are the staff, and they are the ones who rebuild each room behind you. Then a room with nobody left in it to change it will hold still. The fight buys a place that will be there when you come back, on a map that otherwise keeps coming undone.
 
@@ -178,7 +194,11 @@ There is a second way to buy it. Find out what the room is for, bring what is mi
 
 The third addition was in the original too. Its chaser comes when you stay too long, cannot be stopped in some games and goes through walls. Here he walks you out and never kills you, and where he passes through a wall he leaves a gap. The thing the player runs from is also a key.
 
-The design's own weak point is the second part of the test, telling the moves apart. Rooms that keep changing are hard to know one from another. The plan answers with a fixed colour for each department and one landmark room in each that never changes. Whether that is enough is one of four questions its first test cartridge is meant to settle.
+The design's own weak point is the second part of the test, telling the moves apart. Rooms that keep changing are hard to know one from another. The plan answers with a fixed colour for each department and one landmark room in each that never changes. Whether a player can tell that a room has changed, or only feels lost, is one of four questions the test cartridge was built to answer.
+
+The cartridge leaves some of the design out. It has no gun, so the only way to make a room hold still is to stand quietly beside its robot until it stops work. The walls warm up while you stand there, and when they are hot the watchman comes. That is the whole game: staying is how you win a room, and staying is what brings him.
+
+A script has played it, and found two faults that the design could not show. The watchman walked too fast for anyone to lead him through a wall and get round him, so he was slowed by about a quarter. And the one room with no open way in could be shut for good, by winning over the robot inside it through the wall. The script also made all six of the open rooms hold still in about a minute, which may mean they are too easy. The four questions are about whether it is any fun, and a script cannot answer those. They are waiting for a person to play it.
 
 ## A list of variations is not a world
 

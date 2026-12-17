@@ -56,9 +56,11 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 | 48 | A patch holds only your own code; how that sits beside "leave the original program alone" | Chapter 2, one paragraph in the genre-or-clone section | Drafted 2026-12-17 |
 | 49 | A pointer to the patching chapter for readers who want to change an old game | Chapter 4, one table row | Done 2026-12-17 |
 | 50 | *Twenty-Seven Fields* brought up to date: the mender, the bridge, running against fighting | Chapter 13, three places and a diagnosis row | Drafted 2026-12-17 |
-| 51 | *Mind the Walls* as the second worked example, from its design only, without the story's secrets | Chapter 13, new section | Drafted 2026-12-17 |
+| 51 | *Mind the Walls* as the second worked example, from its design and its nine-room test cartridge, without the story's secrets | Chapter 13, new section | Drafted 2026-12-17 |
 | 52 | Cartographer refreshed to 2026-12-17: eight commands, ten rooms in one run, `verify`, and the measures that are not to be trusted yet | Chapters 7 and 27, "The Bench", Appendix E with install steps | Done 2026-12-17 |
 | 53 | Three diagnosis rows and a glossary entry for *patch* | Appendices B and I | Done 2026-12-17 |
+| 54 | Who made the first open world, and why the answers differ: *Elite*, *Ultima*, and *Superman* and *Adventure* on the 2600 | Chapter 13, short section after the definitions | Drafted 2026-12-17 |
+| 55 | The arcade *Berzerk*'s map set against the 2600's forgotten rooms; the second player and the new byte count in the *Berzerk* patch | Chapter 13, "Opening an arena"; "Your Own Copy" | Drafted 2026-12-17 |
 
 ## Still to do
 
@@ -101,7 +103,7 @@ Found while asking whether *Combat* could become an open world (project `twenty-
 - [x] Check *Berzerk*'s rooms and exits. Done 2026-12-17 from `mind-the-walls/docs/the-original.md`, which found them by running the ROM: four wall plans, nothing remembered.
 - [ ] Update "Opening an arena" as *Twenty-Seven Fields* grows. Brought up to the mender's errand on 2026-12-17. The rival still does not roam, the marsh still fails the "take the fights out" check, and the tuning of each field is part way.
 - [ ] The four questions in `twenty-seven-fields/first-drive/README.md` (two speeds, whether a fight is worth having, two minutes between bells, the rival's strength) have no answers from play yet. Put them in when they do.
-- [ ] *Mind the Walls* has a section drawn from its design document (row 51). When its first test cartridge exists, replace the plan with what play found. Michael to say whether the section gives away too much of the story.
+- [ ] *Mind the Walls* has a section drawn from its design document and from what a script found in the nine-room cartridge (row 51). When Michael has played it, add his answers to its four questions. Michael to say whether the section gives away too much of the story.
 - [ ] If *Twenty-Seven Fields* is finished, its open world wants a case file in Part V. "Your Own Copy" covers only the arcade patch.
 
 ### The patches and Cartographer, 2026-12-17

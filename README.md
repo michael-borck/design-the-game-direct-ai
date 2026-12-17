@@ -10,7 +10,7 @@ Second update, 2026-12-14: a look for what was still missing found six gaps. Add
 
 Update, 2026-12-15: *Many Worlds* joined the book as a new kind of game, the swipe-card game (a card, two answers, four bars). Added as first drafts: chapter "Two Answers, Four Bars" (Part V, file `26b-`), a swipe cards genre card (Appendix A now has fifteen), and short passages in chapters 10 and 17 and in "Dice in the Cartridge". `tools/many_worlds_counts.py` produces the chapter's counts. `PLAN.md` rows 28 to 35 have the list and what Michael still has to confirm.
 
-Update, 2026-12-17: chapter "Your Own Copy" (Part V, file `26c-`) is a first draft of a case file for two patches, a computer opponent for *Combat* and rooms that stay put for *Berzerk*. Chapter 13 follows their open-world halves, *Twenty-Seven Fields* and *Mind the Walls*. Cartographer was brought up to date in chapters 7, 27, "The Bench" and Appendix E. `PLAN.md` rows 47 to 53 have the list.
+Update, 2026-12-17: chapter "Your Own Copy" (Part V, file `26c-`) is a first draft of a case file for two patches, a computer opponent for *Combat* and rooms that stay put and a second player for *Berzerk*. Chapter 13 follows their open-world halves, *Twenty-Seven Fields* and *Mind the Walls*. Cartographer was brought up to date in chapters 7, 27, "The Bench" and Appendix E. `PLAN.md` rows 47 to 55 have the list.
 
 ## What it is
 

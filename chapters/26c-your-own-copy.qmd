@@ -6,7 +6,7 @@ The other games in Part V started from an empty cartridge. These two started fro
 
 Each patch is also the arcade half of a larger project. *Twenty-Seven Fields* grows an open world out of *Combat*, and *Mind the Walls* does the same for *Berzerk*. @sec-open-is-a-feeling follows the open worlds. This chapter is about the patches, because directing a model to change somebody else's program is a different job from directing it to write one.
 
-<!-- CHECK: drafted 2026-12-17 from twenty-seven-fields (commit acc5614) and mind-the-walls (commit f7d8927): each project's README.md, JOURNAL.md and AI-USE.md, opponent/README.md, docs/patcher-ideas.md, patch/README.md and docs/the-original.md. Both were public and a day old or less. No figure was re-run for the book. Michael to confirm them, and to add what he finds when he plays. -->
+<!-- CHECK: drafted 2026-12-17 from twenty-seven-fields (commit acc5614) and mind-the-walls (commit f7d8927, brought up to 158c897 the same day for the second player): each project's README.md, JOURNAL.md and AI-USE.md, opponent/README.md, docs/patcher-ideas.md, patch/README.md and docs/the-original.md. Both were public and a day old or less. No figure was re-run for the book. Michael to confirm them, and to add what he finds when he plays. -->
 
 ## What was asked for
 
@@ -24,9 +24,8 @@ Both requests were to extend a real cartridge and not to reinvent it. The tanks 
 |---|---|---|
 | The original | 2K | 4K, and full |
 | Patched | 4K with one byte free, or 8K with a fuller title | 8K |
-| Changed inside the original | Four places for the opponent, two more for the 4K menu | Fifteen bytes, in seven places |
-| What is new | A computer opponent at three levels, a title, a menu, drawn mazes, mixed rules | Rooms with a fixed place on a map, doors that can stay open, a title, a menu |
-| Still to come | | The second player |
+| Changed inside the original | Four places for the opponent, two more for the 4K menu | Eighteen bytes, in eight places |
+| What is new | A computer opponent at three levels, a title, a menu, drawn mazes, mixed rules | Rooms with a fixed place on a map, doors that can stay open, a title, a menu, a second player |
 
 : The two patches on 17 December 2026.
 
@@ -35,6 +34,8 @@ The opponent never touches the rules. It moves the second joystick. The original
 *Berzerk* picks each new room at random and forgets the old one. At the point where it would pick, the patched game steps into a second bank, works out the room from its place on a map, and steps back. The map is 256 rooms each way and takes two bytes of RAM, one across and one down. The console has 128 bytes and the original uses nearly all of them. These two it never touches.
 
 So my question had a short answer. The rooms were not a rewrite. The first version changed nine bytes.
+
+The second player in *Berzerk* is the chaser. Push the other joystick and it is yours, and if you let go for five seconds the computer takes it back. The original's chaser moves ten steps a second while there are robots left, against the walker's 26. That is a fair speed for something that never gives up and a dull one for a person, so a person gets 22.
 
 ### Somebody else's map
 
@@ -154,7 +155,7 @@ After that it is the loop from Part II. Add one change, run the same script on b
 
 Start from a game somebody has already explained in public. The comments are worth more than the code.
 
-Count the places you change in the original, and try to bring the number down. Fifteen bytes can be checked one by one. A rewrite has to be tested like a new game.
+Count the places you change in the original, and try to bring the number down. Eighteen bytes can be checked one by one. A rewrite has to be tested like a new game.
 
 Run every test on the original as well. It tells you which faults are yours, and it tells you when a test cannot see what it is looking for.
 
