@@ -550,14 +550,20 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/26c-your-own-copy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Your Own Copy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/27-the-workbench.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">The Workbench</span></span></a>
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">The Workbench</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/27a-the-method-on-trial.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">The Method on Trial</span></span></a>
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">The Method on Trial</span></span></a>
   </div>
 </li>
       </ul>
@@ -574,25 +580,25 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/28-a-studio-of-one.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">A Studio of One</span></span></a>
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">A Studio of One</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/29-the-world-outside-the-cartridge.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The World Outside the Cartridge</span></span></a>
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">The World Outside the Cartridge</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/30-after-the-awards.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">After the Awards</span></span></a>
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">After the Awards</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/31-new-filters.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">New Filters for Quality</span></span></a>
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">New Filters for Quality</span></span></a>
   </div>
 </li>
       </ul>
@@ -862,7 +868,7 @@ it fails on the old ROM and passes on the new one.</code></pre>
 </section>
 <section id="an-explorer-that-plays-the-rom" class="level2" data-number="8.8">
 <h2 data-number="8.8" class="anchored" data-anchor-id="an-explorer-that-plays-the-rom"><span class="header-section-number">8.8</span> An explorer that plays the ROM</h2>
-<p>Everything above needs either the source code or a model of the rules. Cartographer needs neither. It is a RetroVerse toolkit that takes a finished ROM, any ROM, and studies it from outside. Version 0.1 was built in December 2026. <!-- CHECK: Cartographer's status at release; this describes v0.1 as of 2026-12-13 from its README --> It has six commands.</p>
+<p>Everything above needs either the source code or a model of the rules. Cartographer needs neither. It is a RetroVerse toolkit that takes a finished ROM, any ROM, and studies it from outside. Version 0.1 was built in December 2026. <!-- CHECK: Cartographer's status at release; this describes v0.1 as of 2026-12-17 from its README --> It is free, the code is public, and <a href="../appendices/e-tools-and-setup.html" class="quarto-xref"><span>Appendix E</span></a> says how to install it. It has eight commands.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -876,20 +882,28 @@ it fails on the old ROM and passes on the new one.</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>probe</code></td>
-<td>Disassembles the ROM and tries the controls and switches to see which ones it answers to</td>
+<td><code>doctor</code></td>
+<td>Says which optional helper programs it found on your computer</td>
 </tr>
 <tr class="even">
+<td><code>probe</code></td>
+<td>Reads a disassembly of the ROM and tries the controls and switches to see which ones it answers to</td>
+</tr>
+<tr class="odd">
 <td><code>read</code></td>
 <td>Takes the manual, as a PDF or a web page, pulls out the controls, goals and variations, and checks them against what <code>probe</code> found</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>play</code></td>
 <td>Runs the ROM headless with a player (one that does nothing, a random one, a scripted one, an explorer, or a recorded human) and logs the inputs, the RAM, the frame lengths and the sound</td>
 </tr>
+<tr class="odd">
+<td><code>verify</code></td>
+<td>Plays the same inputs through a second emulator, Gopher2600, and says whether the memory and the frame lengths match at every step</td>
+</tr>
 <tr class="even">
 <td><code>measure</code></td>
-<td>Turns those logs into numbers: how quickly the game answers a press, how much flickers, how long a restart takes, how far a good player beats a random one</td>
+<td>Turns those logs into numbers: how much flickers, how long a restart takes, how far a good player beats a random one, how quickly the game answers a press (not yet to be trusted, see below)</td>
 </tr>
 <tr class="odd">
 <td><code>kernel</code></td>
@@ -901,8 +915,10 @@ it fails on the old ROM and passes on the new one.</code></pre>
 </tr>
 </tbody>
 </table>
-<p>The explorer in <code>play</code> follows Go-Explore, the method that first got through <em>Montezuma’s Revenge</em>: keep a list of the situations reached so far, go back to one, and explore from there. <!-- CHECK: Ecoffet and colleagues, Go-Explore, 2019, published in Nature in 2021 --> So far it has solved the first room of <em>Stella Was Alone</em>, and solving a run of rooms is the next piece of work.</p>
-<p>Two of its decisions are worth borrowing for any tool. Generative AI does not play the games. The players are older methods that need no training, and a model is used only to read a manual or summarise a report. And every measure is reported as a number whose meaning is a guess until someone compares it with people playing. A responsiveness figure is a count of frames between press and movement. Whether that count feels sluggish is for a player to say.</p>
+<p>The explorer in <code>play</code> follows Go-Explore, the method that first got through <em>Montezuma’s Revenge</em>: keep a list of the situations reached so far, go back to one, and explore from there. <!-- CHECK: Ecoffet and colleagues, Go-Explore, 2019, published in Nature in 2021 --> On 17 December 2026 it finished all ten rooms of <em>Stella Was Alone</em> in one run. It finds a way and not the best way: in the rooms with two shapes it used 5 to 16 jumps where the game’s own solver plans 2 to 7 moves. It also needed help. Someone had to tell it which bytes of RAM say where the player is, and which one counts the rooms. Those names came from the game’s source, so the explorer gets furthest on a game you wrote.</p>
+<p><code>verify</code> is there because one emulator can be wrong. Fifteen RetroVerse cartridges have been played through both, with a few hundred frames of random joystick each, and the two agreed on every byte compared. The README adds that this “does not prove the two emulators agree everywhere.” There are games it cannot judge at all. On the original <em>Combat</em> the two disagree from early on, because the game uses memory it never clears (<a href="26c-your-own-copy.html" class="quarto-xref"><span>Chapter 34</span></a>).</p>
+<p>Two of its decisions are worth borrowing for any tool. Generative AI does not play the games. The players are older methods that need no training, and a model is used only to read a manual or summarise a report. And every measure is reported as a number whose meaning is a guess until someone compares it with people playing. A restart time is a count of frames. Whether that count is too long is for a player to say.</p>
+<p>One of the measures is wrong today, and the README says which. A review on 15 December found that <code>measure</code> counts any change in RAM as an answer to the joystick, so its latency and response figures “say nothing about responsiveness.” A timer ticking over looks like a reply. Until that is fixed, count those frames by hand, from the press to the first changed pixel (<a href="10b-the-hand-before-the-head.html" class="quarto-xref"><span>Chapter 13</span></a>). <!-- CHECK: the "Known problems" list in Cartographer's README at release. If measure has been fixed, cut this paragraph and the note in the table --> Any measuring tool deserves the same treatment as the model’s other work: ask what it counts before you use the number.</p>
 <p>For a designer, the use is comparison. Run the same measures on your build and on a classic of the same family that you own, and you have a row of differences to ask about. Your restart takes four seconds and theirs takes one. Your random player lasts as long as your careful one and theirs does not. Each difference is a question for the diagnosis table (<a href="../appendices/b-diagnosis-table.html" class="quarto-xref"><span>Appendix B</span></a>).</p>
 </section>
 <section id="reading-manuals-pages-and-threads" class="level2" data-number="8.9">

@@ -550,14 +550,20 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/26c-your-own-copy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Your Own Copy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/27-the-workbench.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">The Workbench</span></span></a>
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">The Workbench</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/27a-the-method-on-trial.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">The Method on Trial</span></span></a>
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">The Method on Trial</span></span></a>
   </div>
 </li>
       </ul>
@@ -574,25 +580,25 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/28-a-studio-of-one.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">A Studio of One</span></span></a>
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">A Studio of One</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/29-the-world-outside-the-cartridge.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The World Outside the Cartridge</span></span></a>
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">The World Outside the Cartridge</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/30-after-the-awards.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">After the Awards</span></span></a>
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">After the Awards</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/31-new-filters.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">New Filters for Quality</span></span></a>
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">New Filters for Quality</span></span></a>
   </div>
 </li>
       </ul>
@@ -870,7 +876,7 @@ show me which pass.</code></pre>
 </section>
 <section id="lockstep" class="level2" data-number="7.4">
 <h2 data-number="7.4" class="anchored" data-anchor-id="lockstep"><span class="header-section-number">7.4</span> Lockstep</h2>
-<p>Every RetroVerse 2600 game from <em>Stella’s Evolution</em> on was built with a Python model beside it. The method has a name, Lockstep, and its own repository. The guide there is still an outline, so what follows is drawn from the games. <a href="27-the-workbench.html" class="quarto-xref"><span>Chapter 34</span></a> says where the guide stands. There are five steps. The third, asking the model questions, is simulation, and has its own section below.</p>
+<p>Every RetroVerse 2600 game from <em>Stella’s Evolution</em> on was built with a Python model beside it. The method has a name, Lockstep, and its own repository. The guide there is still an outline, so what follows is drawn from the games. <a href="27-the-workbench.html" class="quarto-xref"><span>Chapter 35</span></a> says where the guide stands. There are five steps. The third, asking the model questions, is simulation, and has its own section below.</p>
 <section id="mock-the-screens" class="level3" data-number="7.4.1">
 <h3 data-number="7.4.1" class="anchored" data-anchor-id="mock-the-screens"><span class="header-section-number">7.4.1</span> Mock the screens</h3>
 <p>Before any kernel exists, draw the screens at the 2600’s real proportions. The screen is 160 colour clocks across, and a clock is about 1.6 times as wide as a line is tall, so a square on paper is not a square on the television. <em>Collateral</em>’s mock script draws on that grid, two TV lines to a row, in the lab kit’s 3 by 5 font. <em>Still Life</em> mocked one made-up moment of its two-player screen to see whether two wells would fit side by side and still read.</p>
@@ -1043,7 +1049,9 @@ would change and why.</code></pre>
 <section id="a-tool-that-needs-no-model-cartographer" class="level3" data-number="7.8.1">
 <h3 data-number="7.8.1" class="anchored" data-anchor-id="a-tool-that-needs-no-model-cartographer"><span class="header-section-number">7.8.1</span> A tool that needs no model: Cartographer</h3>
 <p>Every check above needs a model of the game. Cartographer does not. It plays any 2600 ROM by itself in an emulator, saving and reloading the machine’s state, and reports what it found: which controls and switches the game answers to, what it could reach, how the game measures on things like restart time and flicker, and any frame that is not 262 lines. Its explorer follows Go-Explore, the method that solved <em>Montezuma’s Revenge</em>: keep a list of the situations reached so far, go back to one, and explore from there.</p>
-<p>Its first version was built in December 2026, and <a href="07a-the-bench.html" class="quarto-xref"><span>Chapter 8</span></a> describes its six commands. <!-- CHECK: Cartographer's status at release; v0.1 as of 2026-12-13 --> The explorer has solved one room of <em>Stella Was Alone</em> so far. Two of its decisions can be borrowed now. Generative AI does not play the games. The search uses older methods that need no learning. Its measures of difficulty, findability and replay value are reported as numbers whose meanings stay guesses until someone compares them with people playing. Everything in this chapter has the same limit. The checks say the cartridge is correct and the rules are balanced. Whether a person can tell what to do, and wants to keep going, is the subject of <a href="08-play-and-diagnose.html" class="quarto-xref"><span>Chapter 9</span></a>.</p>
+<p>Its first version was built in December 2026, and <a href="07a-the-bench.html" class="quarto-xref"><span>Chapter 8</span></a> describes its commands. <!-- CHECK: Cartographer's status at release; v0.1 as of 2026-12-17 --></p>
+<p>Its best result so far is also a lesson in checking. On 17 December the explorer finished all ten rooms of <em>Stella Was Alone</em> in one run from the title screen, 6,271 frames, every one 262 lines long. Then the run was checked twice by things that had no part in making it. A second emulator, Gopher2600, held the same RAM at all 6,266 steps compared. The game’s own Python solver agreed with the cartridge on every frame of play. The explorer, the emulator and the solver are separate programs, so a fault in one has little chance of hiding in the others.</p>
+<p>Two of its decisions can be borrowed now. Generative AI does not play the games. The search uses older methods that need no learning. Its measures of difficulty, findability and replay value are reported as numbers whose meanings stay guesses until someone compares them with people playing. Everything in this chapter has the same limit. The checks say the cartridge is correct and the rules are balanced. Whether a person can tell what to do, and wants to keep going, is the subject of <a href="08-play-and-diagnose.html" class="quarto-xref"><span>Chapter 9</span></a>.</p>
 
 
 </section>
