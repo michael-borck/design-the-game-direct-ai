@@ -61,6 +61,26 @@ Stella opens a window, so an agent cannot use it to count lines. Two tools can.
 
 Whichever you use, check the checker once. Break the build on purpose and confirm the test fails (@sec-checking-the-work).
 
+## Cartographer
+
+Cartographer plays and measures a finished ROM, yours or one you own (@sec-the-bench). No route needs it. It earns its place once you have a build that others will play, or an old game you want to study. Its page is <https://cartographer.retroverse.studio/> and the code is at <https://github.com/retroverse-studios/cartographer>, free under the MIT licence. It needs Node.js 22 or later.
+
+```
+git clone https://github.com/retroverse-studios/cartographer.git
+cd cartographer
+npm install
+npm run build
+node dist/cli.js doctor
+```
+
+The last command lists the optional helpers it found. Gopher2600 supplies the disassembly behind `probe` and the second emulator in `verify`. Stella gives a second opinion on the cartridge type. Without them those checks are skipped and the report says so.
+
+It is at version 0.1. Read "Known problems" in its README before you rely on a number from `measure`. <!-- CHECK: version, Node requirement and known problems at release; from the README of 2026-12-17. The commands have not been run for this book -->
+
+## The two patchers
+
+@sec-your-own-copy describes two web pages that add new parts to an old game: [one for *Combat*](https://twenty-seven-fields.retroverse.studio/combat-patcher.html) and [one for *Berzerk*](https://mind-the-walls.retroverse.studio/patcher.html). Each needs your own ROM, which stays on your computer. Neither page contains the original game.
+
 ## AI tools
 
 The distinction that matters is in @sec-four-ways-in: a chat model you copy from, or a coding agent that runs the tools itself. The book's method does not depend on any of them. This table names some of the tools in use when this was written, so that a reader has somewhere to start. Expect it to be out of date.

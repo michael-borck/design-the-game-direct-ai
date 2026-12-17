@@ -60,6 +60,7 @@ book:
         - chapters/26-worlds-that-teach.qmd
         - chapters/26a-the-empty-shelf.qmd
         - chapters/26b-two-answers-four-bars.qmd
+        - chapters/26c-your-own-copy.qmd
         - chapters/27-the-workbench.qmd
         - chapters/27a-the-method-on-trial.qmd
     - part: "The scene"

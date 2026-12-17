@@ -10,6 +10,8 @@ Second update, 2026-12-14: a look for what was still missing found six gaps. Add
 
 Update, 2026-12-15: *Many Worlds* joined the book as a new kind of game, the swipe-card game (a card, two answers, four bars). Added as first drafts: chapter "Two Answers, Four Bars" (Part V, file `26b-`), a swipe cards genre card (Appendix A now has fifteen), and short passages in chapters 10 and 17 and in "Dice in the Cartridge". `tools/many_worlds_counts.py` produces the chapter's counts. `PLAN.md` rows 28 to 35 have the list and what Michael still has to confirm.
 
+Update, 2026-12-17: chapter "Your Own Copy" (Part V, file `26c-`) is a first draft of a case file for two patches, a computer opponent for *Combat* and rooms that stay put for *Berzerk*. Chapter 13 follows their open-world halves, *Twenty-Seven Fields* and *Mind the Walls*. Cartographer was brought up to date in chapters 7, 27, "The Bench" and Appendix E. `PLAN.md` rows 47 to 53 have the list.
+
 ## What it is
 
 A web-first book for the Atari 2600 homebrew community about making games by directing an AI model, with game theory and design theory as the language for judging and fixing what the model builds. Open worlds are the focus. The RetroVerse cartridges are the case files. It sits beside *Racing the Beam* and the assembly guides and does not replace them.
@@ -43,7 +45,7 @@ A web-first book for the Atari 2600 homebrew community about making games by dir
 - C. Sources: the research `.docx` files in the notebook were drafted with AI help. Check every citation before it goes into a chapter. The AtariAge response (an AI subforum and an "AI Assisted" label) was reported by Tom's Hardware but not yet checked against the forum.
 - E. Do not cite the Toner-Rodgers AI materials-discovery study from the slop notes; check its status (it is reported to have been withdrawn).
 - F. Chapter 4 and Appendix E name tools and versions as checked in December 2026. Their `<!-- CHECK -->` comments need a pass before release, and the appendix needs re-checking at each release.
-- H. Chapter 27 describes Cartwright as of 2026-12-09, from its README, `docs/IDEAS.md` and source. Re-check it and Appendix E against the tool at each release. Lockstep and Cartographer are drafts; update their status lines when either ships something.
+- H. Chapter 27 describes Cartwright as of 2026-12-09, from its README, `docs/IDEAS.md` and source. Re-check it and Appendix E against the tool at each release. Lockstep is a draft. Cartographer is public at v0.1 and its passages were refreshed on 2026-12-17; update both when either moves.
 - I. Appendix F and chapters 16 and 18 rest on a review that tested nothing on hardware. Re-check at each release, and replace "unconfirmed" cells for the 2600+ when someone has tested.
 - G. The cover is not yet recorded in `_cover_mocks/complete-set-v1/manifest.json`, which `check_cover_collection.py` reads.
 
@@ -55,7 +57,7 @@ A web-first book for the Atari 2600 homebrew community about making games by dir
 | II. The loop | 5 The Brief, 6 Directing the Model, 7 Checking the Model's Work, The Bench (file `07a-`), Play and Diagnose |
 | III. Theory as diagnosis | Game Theory on the 2600, Design Theory That Fits in 4K, What Board Games Know (file `10a-`), The Hand Before the Head (file `10b-`), Dice in the Cartridge (file `10c-`), Why the Hits Hit, Why the Misses Missed |
 | IV. Open worlds | 13 Open Is a Feeling, 14 Seven Pillars and a Gate Graph, 15 The Illusion Toolkit, 16 A World at Every Size, 17 Story, Text and Sound, 18 Where the Game Will Be Played, 19 The RetroVerse Pattern |
-| V. Case files | 20 Collateral to Long Haul, 21 Life as an Engine, 22 ELIZA as an Engine, 23 Six Cartridges One Journey, 24 Wake Diver, 25 Stella's Evolution, 26 Worlds That Teach, The Empty Shelf (file `26a-`), Two Answers, Four Bars (file `26b-`), 27 The Workbench |
+| V. Case files | 20 Collateral to Long Haul, 21 Life as an Engine, 22 ELIZA as an Engine, 23 Six Cartridges One Journey, 24 Wake Diver, 25 Stella's Evolution, 26 Worlds That Teach, The Empty Shelf (file `26a-`), Two Answers, Four Bars (file `26b-`), Your Own Copy (file `26c-`), 27 The Workbench |
 | VI. The scene | 28 A Studio of One, 29 The World Outside the Cartridge, 30 After the Awards, 31 New Filters for Quality |
 | Appendices | A Genre Cards, B Diagnosis Table, C Playtest Kit, D Provenance Card, E Tools and Setup, F Where Each Format Runs, G Two Checklists, H A Field Guide to Genres, I Glossary, J Further Reading |
 

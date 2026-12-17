@@ -100,7 +100,7 @@ When a model hands you an endless game and you wanted an open one, these three w
 
 So the additions are different. A fork is no use in a place with no road. An arena can be opened with these three.
 
-**Doors** are gaps in the walls, so that there is somewhere to leave for. Doors are not enough by themselves. Every room in *Berzerk* has ways out, and through each one is another room of walls and robots. That is an arena repeated. A door counts toward openness when the place behind it offers something the last place did not. <!-- CHECK: Berzerk's rooms and exits on the 2600, from memory; confirm against the manual or by play -->
+**Doors** are gaps in the walls, so that there is somewhere to leave for. Doors are not enough by themselves. Every room in *Berzerk* has ways out, and through each one is another room of walls and robots. On the 2600 the next room is one of four wall plans picked at random, and the one you left is forgotten. That is an arena repeated. A door counts toward openness when the place behind it offers something the last place did not.
 
 **A reason to win that lies outside the arena** changes what a fight is for. In a duel the win is the goal. In a world the win has to buy something the player wants for another purpose, such as a safe crossing, some time, or a person who will now talk. Ask what the player does in the minute after winning. If the answer is "starts another fight", it is still an arena.
 
@@ -110,13 +110,13 @@ Leave the fight itself alone. It is the part that already works. @sec-design-the
 
 ### *Twenty-Seven Fields*, so far
 
-I asked whether *Combat* could become an open world, and the answer is being built as *Twenty-Seven Fields*. It is one of the youngest games in this book. Most of it is a proposal, and one small test cartridge exists.
+I asked whether *Combat* could become an open world, and the answer is being built as *Twenty-Seven Fields*. It is one of the youngest games in this book. Most of it is a proposal. What exists is a test cartridge of nine places, and a larger one that has grown from it with the first errand in it.
 
-<!-- CHECK: drafted 2026-12-17 from twenty-seven-fields' JOURNAL.md, docs/ideas.md, first-drive/README.md and first-drive/src at commit 6756b0d. Michael to confirm the account of his own play, and to add what later sessions find. -->
+<!-- CHECK: drafted 2026-12-17 from twenty-seven-fields' JOURNAL.md, docs/ideas.md, first-drive/README.md and first-drive/src at commit 6756b0d, and brought up to date the same day from open-world/README.md and JOURNAL.md parts 9 and 10 at commit acc5614. Michael to confirm the account of his own play, and to add what later sessions find. -->
 
-The concept starts from an odd rule in the original. A tank that is hit in *Combat* is never destroyed. It spins, and the fight goes on. The design takes that as the truth about a country: nothing is ever destroyed in this war, and when a bell rings everyone gets up and it starts again. Here are the three additions, in the plan and in the cartridge.
+The concept starts from an odd rule in the original. A tank that is hit in *Combat* is never destroyed. It spins, and the fight goes on. The design takes that as the truth about a country: nothing is ever destroyed in this war, and when a bell rings everyone gets up and it starts again. Here are the three additions, in the plan and in the first test cartridge.
 
-| Addition | In the plan | In the test cartridge |
+| Addition | In the plan | In the first test cartridge |
 |---|---|---|
 | Doors | Drive off the edge of the screen and you are in the next place | Built: nine places, ten ways between them |
 | A reason outside the arena | A fight buys quiet, and the quiet is spent crossing the field, searching it or bringing someone over | Half built: three hits send the rival away until the bell, and the tank goes twice as fast in a quiet place |
@@ -134,6 +134,12 @@ THE DEPOT ----- SOUTH FIELD     THE MARSH
 
 Run the three-part test on that map. The player starts at the depot with two ways out, one to a quiet farm and one straight into a fight, so there are several credible moves from the first second. Every way to the town crosses at least one field, and there are three sensible ways to go. The places can be told apart, because each has its own ground colour, its own hedges and its name under the picture. The third part is thin. A wrecked tank stands at the farm, in a country where nothing is destroyed, and that is a good first promise. But the wreck and the two people have a line or two each, and no place gives the player anything to carry away. The test says what to build next: something worth arriving for.
 
+That was built next. There is no bridge at the ford, and the person there says to fetch the mender, who is in the town and wants a lift. Drive up close and he climbs in. Take him across the river and the bridge opens a new way into Cross Field, which stays open when the bell rings. Every way from the town to the ford crosses at least one field that is fought over, so at last there is something to do with the quiet that a fight buys.
+
+It also gave the player a way to refuse the fight. My own answer to the errand was to run for it. A script then drove each field with the mender aboard, and running through North Field by the left gap worked every time, in about two seconds. A field like that is a door with a tank standing near it. The first fix went too far, and running never worked anywhere. I asked for running to be a sound plan in some places, so each field's rival now has its own alertness, and the mender hangs on through one hit and gets out at the second. Running with him then worked 7 times in 10 through Mill Field, 1 in 10 through North Field and never through Cross Field. The tuning is not finished, and the North Field figure says little, since the script mostly ran out of time.
+
+Fields that differ in this way give the map a meaning it did not have. The player can learn which ones to run and which ones to fight, and choosing a road becomes a decision about the rival as well as the distance.
+
 The first play turned up a lesson about doors. I noticed blocks in the outer wall in a different shade, drove the tank into one, and wondered if it was the way to the map. It was a colour fault, and there was no map. Once a world has doors, the player reads every odd mark on a wall as a promise of one. The fault was fixed, and the map I had been looking for was added.
 
 The rival needed tuning in a way a duel does not. The first one that worked hit a wandering player 109 times and was hit once. In an arena that is a hard opponent. In a world it might as well be a locked door, because the player cannot get across. The rival now looks up only now and then, and waits a moment after it scores. Set a rival in an open world by whether a player can get past it.
@@ -142,7 +148,7 @@ The rival needed tuning in a way a duel does not. The first one that worked hit 
 
 The old game could not simply be extended. *Combat*'s two players use both of the console's main sprites, its arenas have no way out, and its program has no idea of a place. A world wrapped round it would be a menu between fights. So the project has two halves. One is a patch that gives the original a computer opponent, for people who own the ROM. The other is a new program with its own fields, pictures and name.
 
-The halves help each other. The patch answers the first question any opened arena has to answer, which is whether the computer is worth fighting. If it is not, no map will help. *Dot & Dash* was made in the same order, the arcade game first (@sec-the-empty-shelf).
+The halves help each other. The patch answers the first question any opened arena has to answer, which is whether the computer is worth fighting. If it is not, no map will help. @sec-your-own-copy is the case file for the patch. *Dot & Dash* was made in the same order, the arcade game first (@sec-the-empty-shelf).
 
 Here is the request to a model, with the three additions kept apart.
 
@@ -162,7 +168,17 @@ Then say what the player does in the minute after winning a fight.
 Do not write code. I will pick one addition to build and play first.
 ```
 
-I have begun asking the same thing of *Berzerk*. It already has doors, and its robots are already there to fight, so the work falls almost entirely on the second addition: a reason to be in a room. It is too early to report. <!-- CHECK: Michael says this game is in its early stages (2026-12-17). The only file read for this was retroverse/ideas/berzerk-open-world.md. Update when there is something to play. -->
+### *Mind the Walls*, on paper
+
+I have asked the same thing of *Berzerk*. The answer is called *Mind the Walls*. Its arcade half is a patch that runs (@sec-your-own-copy). Its open world has no code yet, so this is a design and nothing more. <!-- CHECK: from mind-the-walls/docs/ideas.md at commit f7d8927, where everything is a proposal unless listed as Michael's. The story's secrets are left out here on purpose, because that file is marked as giving them away. Michael to say whether this much is too much. -->
+
+*Berzerk* already has doors, so the work falls on the second addition, a reason to win. It came from putting two facts about the old game together. The room you leave is forgotten, and clearing a room earns points and nothing else. Suppose the robots are the staff, and they are the ones who rebuild each room behind you. Then a room with nobody left in it to change it will hold still. The fight buys a place that will be there when you come back, on a map that otherwise keeps coming undone.
+
+There is a second way to buy it. Find out what the room is for, bring what is missing, and the staff will leave it as it is. An emptied room goes cold and its walls still kill. A helped room goes warm and its walls are safe, but helping is slow. So the player has two prices for the same thing, and how they mostly paid decides which ending they can reach.
+
+The third addition was in the original too. Its chaser comes when you stay too long, cannot be stopped in some games and goes through walls. Here he walks you out and never kills you, and where he passes through a wall he leaves a gap. The thing the player runs from is also a key.
+
+The design's own weak point is the second part of the test, telling the moves apart. Rooms that keep changing are hard to know one from another. The plan answers with a fixed colour for each department and one landmark room in each that never changes. Whether that is enough is one of four questions its first test cartridge is meant to settle.
 
 ## A list of variations is not a world
 
@@ -174,7 +190,7 @@ In the terms of the test, such a map passes the first two parts and fails the th
 
 The check is quick. **Take the fights out. Is there still a reason to go there?** If not, the place is a menu entry.
 
-Run it on the nine places of the test cartridge. The depot passes, since it is where the player wakes after losing every shield. The farm passes because of the wreck. The ford and the town have a person each, with a line or two to say, and pass weakly. The five fields have nothing in them but the rival. Four of those are at least on the way to somewhere, so they do the work of a route. The marsh is a dead end with a fight in it, and as the cartridge stands it fails.
+Run it on the nine places of the first test cartridge. The depot passes, since it is where the player wakes after losing every shield. The farm passes because of the wreck. The ford and the town have a person each, with a line or two to say, and pass weakly. The five fields have nothing in them but the rival. Four of those are at least on the way to somewhere, so they do the work of a route. The marsh is a dead end with a fight in it, and it fails. The mender's errand has since given the town and the ford a stronger answer. It did nothing for the marsh.
 
 A variation can still become a place. Start from the place and let the rule follow from it. The marsh has mist, so you see the other tank only when it fires or is hit, which is *Combat*'s invisible-tank rule with a cause. In the plan, a quarry's stone throws shells back. Nobody ever has to say "variation 10". Then give the place one thing found nowhere else, which is the rule @sec-pillars-and-gates gives for dead ends.
 
@@ -188,7 +204,7 @@ So there is one more question, asked later. **Leave a place you have changed, co
 
 I have kept it apart from the test and not made it a fourth part. A world that forgets everything can still feel open for its first few minutes, because nothing has been undone yet. The damage comes through the third part. Each time the player returns and finds no sign of what they did, they expect a little less of the next detour, and in the end they stop leaving the path. @sec-pillars-and-gates says which parts of a world depend on it.
 
-Asking the question does not mean that everything must stay. A world needs some things to reset, or it runs out of things to do. *Twenty-Seven Fields* splits the two on purpose: the war resets and the country does not. Its fields are fought over again at each bell, while a mended bridge or a moved family is meant to stay as the player left it. The test cartridge has only the start of this. One byte holds which fields are quiet, and the bell wipes it. Nine more hold which places the player has seen, and nothing wipes those until a new game. *Last Spur* sits in between, since a cut wire stays cut until someone mends it.
+Asking the question does not mean that everything must stay. A world needs some things to reset, or it runs out of things to do. *Twenty-Seven Fields* splits the two on purpose: the war resets and the country does not. Its fields are fought over again at each bell, while a mended bridge or a moved family is meant to stay as the player left it. The bridge already does, in the larger cartridge, and it costs two bytes. The first test cartridge had only the start of this. One byte holds which fields are quiet, and the bell wipes it. Nine more hold which places the player has seen, and nothing wipes those until a new game. *Last Spur* sits in between, since a cut wire stays cut until someone mends it.
 
 The player has to be able to tell which is which. The bell does that job here, and a bar at the top of the screen shows how long is left. A player will accept a reset they heard coming. One they discover by walking back looks like a fault.
 
@@ -248,6 +264,7 @@ The RetroVerse specs plan for the same thing. In *Long Haul*, the story's first 
 | "I feel I have to do every one of them." | A list presented as a world; completion counted as progress | Say how few places the main goal needs. Stop showing a count, and offer more clues than the player has to find. |
 | "The other tank only exists when I'm shooting at it." | A rival with no life outside the fight | Give the rival a place on the map and one rule that moves it. Let the player see where it has been. |
 | "I can't get across, so I stopped trying." | A rival tuned for a duel and used as a gate | Measure how often a careless player gets through. Slow how often the rival looks before you change its aim. |
+| "I never fight, I just drive past." | The safe way round costs nothing | Have a script cross each place running and fighting, and show me both success rates. Let running work in some places and not in others. |
 | "Nothing I did stuck." | No persistence | Store one change the player makes, such as a mended pole or a lit beacon, and show it when they return. |
 | "I cleared that place and it was full again." | A reset the player was not told about | List everything that resets and everything that stays. Give the reset a sound or a sign the player notices before it happens. |
 | "The darkness made every room feel the same." | A deliberate break of the second part with nothing carrying the load (*Haunted House* done badly) | Keep the one rule, but give each room a door layout or sound the player can learn without seeing it. |

@@ -117,6 +117,7 @@ Most readers should start one route lower than they think. The point of a first 
 | Learn what the code looks like and watch it run | Route 2 |
 | Make a complete small game of your own design | Route 3 |
 | Build a world larger than 4K, or rules too big to test by hand | Route 4 |
+| Change an old game you own | @sec-your-own-copy, after a small game or two of your own. It uses the tools of route 3 and somebody's published disassembly |
 | Write every cycle yourself | The books in @sec-standing-on-shoulders. Parts III and IV still apply |
 
 Whatever the route, the rest of the book is about three things that carry over. Write down what the game is before you ask for it. Change one thing at a time. Play what you get, and say what is wrong in words precise enough to act on.

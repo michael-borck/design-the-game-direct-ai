@@ -24,6 +24,7 @@ When you play a build, write down what you feel in plain words. Then find the cl
 | "Walking back takes forever." | No loops | Add a one-way shortcut from a far place back to the hub. |
 | "I won, and then there was just another fight." | An arena with no reason outside it (@sec-open-is-a-feeling) | Say what a win buys and where the player spends it. Make it last long enough to use. |
 | "The map is just a menu." | Variations laid out as places (@sec-open-is-a-feeling) | For each place, take the fight out and say why the player would still go. Cut or change every place with no answer. |
+| "I never fight, I just drive past." | The safe way round costs nothing (@sec-open-is-a-feeling) | Have a script cross each place running and fighting, and show me both success rates. Let running work in some places and not in others. |
 | "I'm moving a counter, not going anywhere." | Traversal with no texture (Collateral, @sec-collateral-to-long-haul) | Make the crossing itself a small timing or skill problem. |
 
 ## Feel and fairness
@@ -36,6 +37,8 @@ When you play a build, write down what you feel in plain words. Then find the cl
 | "It feels sluggish." | A frame or more between the press and the picture (@sec-game-feel) | Count the frames from press to first changed pixel. Read, move and draw in one frame. |
 | "It feels like ice." | Stopping takes as long as starting (@sec-game-feel) | Take speed off faster than it goes on, and faster still when the stick is reversed. |
 | "That didn't touch me." | Pixel-exact collision on the whole picture (@sec-game-feel) | Test the player against hazards with a box smaller than the figure. |
+| "It doesn't feel like the old game any more." | A patch that reached into the moment loop (@sec-your-own-copy) | List every byte changed in the original. Put back any that affect moving, shooting or being hit. |
+| "Easy and hard are the same." | Levels that change how often the computer acts and not what it knows (@sec-your-own-copy) | Change how often it looks for the player. Show me hits for and against at each level, for three kinds of scripted player. |
 | "It's just luck." | Few large rolls, or luck after the choice (@sec-randomness) | Replace one big roll with several small ones, and move the chance before the decision. |
 | "The game is cheating." | A long streak from fair dice (@sec-randomness) | Draw from a deck so every outcome turns up, or cap the length of a run. |
 | "This world can't be finished." | A seed that builds an unwinnable game (@sec-randomness) | Run a solver over every seed and reject or repair the ones that fail. |

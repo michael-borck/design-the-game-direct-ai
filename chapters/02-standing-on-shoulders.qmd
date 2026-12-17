@@ -115,11 +115,13 @@ The working line is between an idea and one telling of it. Broadly, the rules an
 
 : Borrowing from a game without copying it.
 
-Three habits keep a project on the right side.
+Four habits keep a project on the right side.
 
 **Start from the family.** Brief the model on a kind of game and your own rule for it (@sec-genre-cards). A brief that says "make it like" a named game invites a copy, and a model will supply one fluently. If the result could be mistaken for the original in a screenshot, it is too close, whatever it is called.
 
 **Study by measuring.** Reading how a cartridge behaves is study. Its restart time, its ramp and its use of the two sound channels are all things you may learn from (@sec-the-bench). Lifting its code or its pictures into your own cartridge is something else. The RetroVerse repositories carry one rule for this: no commercial ROMs.
+
+**Patch a copy the player owns.** There is one way to build on an old program without passing it on. A patch holds only your own code and a list of the places it goes. The player supplies the ROM, and the two are joined on the player's computer. Nothing of the original is in what you publish, and the last row of the table still holds. The homebrew scene has shared modified versions of old cartridges for decades, often as whole ROMs. It calls them hacks, with no harm meant by the word. A patch is the more careful form. It does not settle every question: the name on the title screen is still a mark, and somebody else's modified version is still their work. @sec-your-own-copy follows two patches made this way. <!-- CHECK: drafted 2026-12-17. Include this paragraph in the qualified reading asked for above. Whether a player may patch a copy, and how they came by the ROM, differs by country. -->
 
 **Say what you built on.** Credit the books, the tools and the people, and record what the model was given (@sec-provenance-card). It costs a paragraph. In a scene this small it is also how you would want to be treated.
 

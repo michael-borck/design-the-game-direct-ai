@@ -1,0 +1,176 @@
+# Your Own Copy {#sec-your-own-copy}
+
+> Change as little of the old game as you can, and use the original to check your work.
+
+The other games in Part V started from an empty cartridge. These two started from full ones. *Combat* (Atari, 1977) now has a computer opponent, a title and a menu. *Berzerk* (Atari, 1982) now has rooms that stay where they are. Both changes are patches: a small program of ours, added to a ROM the player already owns.
+
+Each patch is also the arcade half of a larger project. *Twenty-Seven Fields* grows an open world out of *Combat*, and *Mind the Walls* does the same for *Berzerk*. @sec-open-is-a-feeling follows the open worlds. This chapter is about the patches, because directing a model to change somebody else's program is a different job from directing it to write one.
+
+<!-- CHECK: drafted 2026-12-17 from twenty-seven-fields (commit acc5614) and mind-the-walls (commit f7d8927): each project's README.md, JOURNAL.md and AI-USE.md, opponent/README.md, docs/patcher-ideas.md, patch/README.md and docs/the-original.md. Both were public and a day old or less. No figure was re-run for the book. Michael to confirm them, and to add what he finds when he plays. -->
+
+## What was asked for
+
+*Combat* needs two people. I wanted to play it alone, at three levels of difficulty, and I wanted a title with a gradient and a menu that gave the games names. I asked for a larger cartridge, or, "if you can magically", for all of it in 4K.
+
+For *Berzerk* I asked for three things, each one a choice: rooms that stay put, a title with a menu, and a second player who takes over the chaser by picking up the other joystick. I also asked whether the rooms would need "a basic rewrite".
+
+Both requests were to extend a real cartridge and not to reinvent it. The tanks should turn, drive, shoot and spin as they did in 1977, or there was no reason to start from *Combat* at all.
+
+## What the model built
+
+### The smallest change that works
+
+| | *Combat* | *Berzerk* |
+|---|---|---|
+| The original | 2K | 4K, and full |
+| Patched | 4K with one byte free, or 8K with a fuller title | 8K |
+| Changed inside the original | Four places for the opponent, two more for the 4K menu | Fifteen bytes, in seven places |
+| What is new | A computer opponent at three levels, a title, a menu, drawn mazes, mixed rules | Rooms with a fixed place on a map, doors that can stay open, a title, a menu |
+| Still to come | | The second player |
+
+: The two patches on 17 December 2026.
+
+The opponent never touches the rules. It moves the second joystick. The original reads that joystick and does what it always did, so the computer's tank turns, drives and shoots under the same rules as a person's. If somebody touches the real joystick, the computer hands over until the next game.
+
+*Berzerk* picks each new room at random and forgets the old one. At the point where it would pick, the patched game steps into a second bank, works out the room from its place on a map, and steps back. The map is 256 rooms each way and takes two bytes of RAM, one across and one down. The console has 128 bytes and the original uses nearly all of them. These two it never touches.
+
+So my question had a short answer. The rooms were not a rewrite. The first version changed nine bytes.
+
+### Somebody else's map
+
+Neither patch could have been made without people who took these games apart and published what they found. Harry Dodgson, Nick Bensema and Roger Williams wrote the commented disassembly of *Combat*. Dennis Debro wrote the one for *Berzerk*. A disassembly with comments says what each part of the program does and what each byte of RAM is for, and a model can work from that. A bare disassembly gives it the instructions and leaves it to guess the meaning (@sec-the-bench).
+
+Even a good map gets checked against the ground. The notes on *Berzerk* marked two bytes of RAM as unused. The model confirmed that by looking for any instruction that touches them, and found none. The disassembly would not build with today's assembler, so the places to change were found by searching the ROM for their bytes.
+
+That affects which old game you choose. Pick one that somebody has already explained.
+
+### The page that does the patching
+
+Each game has a web page that does the work. You give it your own ROM, choose what to add, and play the result there or save it for an emulator or a flash cartridge. The file never leaves your computer. The page holds only our part, and a test fails if any eight bytes in a row match the original.
+
+That test has been useful twice. Both times it stopped on ordinary code that many 2600 games share: the lines that start a television frame in one patch, and the usual way of drawing six columns of letters in the other. Ours were rewritten. Loosening the test would have been quicker, and then it would have meant less.
+
+I had hoped people could play the patched game online without a ROM of their own, "assume we can hide the rom". The model turned that down, and it was right. A browser has to download a game to run it, so nothing is hidden, and a patched copy is still a copy. A short animated picture does that job on the landing page.
+
+## The original is the test
+
+@sec-checking-the-work compares a cartridge with a Python model of its rules. A patch has something better to compare with. The original is sitting there, it runs, and it is right by definition.
+
+The walk test for *Berzerk* is the clearest example. A script takes ten walks, from two rooms long to eight, and each one ends in the room where it began. On the original it found the same room 0 times. On the patched game it found the same room 10 times. Both numbers matter. Without the first, nobody could say how much of the second was luck.
+
+The comparison also corrects this book. I have said many times that a frame is 262 lines, and a build that breaks that rule fails. Patched *Combat* has frames of 263 lines in the emulator the tests use, and so does the cartridge Atari shipped. A model told to enforce 262 would report a fault that is not ours, and might "fix" the one part nobody should touch. For a patch, the rule is **no worse than the original**: measure the original first, and account for anything that differs from it. Both patches have a difference to account for. Going between the title and a game can make a frame or two the wrong length, by a few lines in *Combat* and a single line in *Berzerk*, and the README of each patch says so.
+
+Sometimes the comparison says that a test can tell you nothing. Cartographer can play the same inputs through a second emulator and compare memory (@sec-the-bench). On patched *Combat* the two emulators disagreed. They disagreed on the untouched 1977 ROM too, from the same step, because it uses memory it never clears at power-on. Without that second run we would have gone hunting for a bug we did not have.
+
+## What the theory said was wrong
+
+### An opponent has to be beatable for a reason
+
+The first three levels of the *Combat* opponent were alike. In the open field they scored 12, 12 and 16 hits. The lower levels fired less often, but every shot they took still hit.
+
+@sec-game-theory-on-the-2600 says what was missing. A duel is a guess about what the other player will do next, and this opponent never had to guess. It always knew where you were. The fix was to make it slow to notice. Easy looks for you every four seconds, normal looks every second, and hard never stops looking. Now the player has something to find out: keep moving, and the easy one shoots at where you were.
+
+| A scripted player who | Easy | Normal | Hard |
+|---|---|---|---|
+| Stands still | 18–0 | 33–0 | 39–0 |
+| Wanders, fires a little | 19–7 | 27–5 | 44–3 |
+| Wanders, fires a lot | 10–21 | 33–11 | 43–5 |
+
+: Hits by the computer and by the player, added up over games 1 to 5.
+
+The levels now differ. A script that wanders at random and fires often beats easy two to one, and nothing scripted gets near the other two. The table cannot say whether normal is a good game or only a hard one. That takes a person.
+
+The invisible-tank games needed the same care. The computer could read the hidden tank's position from memory, and it does not. It uses what is on the screen and heads for the place it last saw you. A computer player that knows what you cannot is cheating, even when nobody can prove it.
+
+### Half a world that remembers
+
+Take the question from @sec-open-is-a-feeling to the patched *Berzerk*: leave a place you have changed, come back, and look.
+
+The first test of the rooms walked out of one and could not get back in. The original shuts the door behind you. A room that stays is no use if you can never return to it, so the doors had to change as well, one byte each. Whether they stay open is the player's choice.
+
+The robots still fail the question. Clear a room, leave, come back, and they are standing there again. The game would have to remember which rooms were emptied, and there is no memory left for it. The usual cure is a cartridge with 128 more bytes, but that kind puts its memory at addresses where *Berzerk* already has instructions. Moving those would be the rewrite I had asked about.
+
+So the patch stops there, and its documents say so under a heading called "What will not fit". The idea was not lost. In *Mind the Walls* the robots are the staff who rebuild the rooms, so an emptied room holds still. What the patch could not hold became the main rule of the open world.
+
+Patching first has that use. The old cartridge shows you where it ends, and the new game can start from there.
+
+## What changed
+
+**The routes.** The opponent's first tables sent it back and forth between two places, and 3,484 of 10,800 test drives arrived. The design was changed to a few turning points in each maze, and 3,956 of 4,000 arrived. Storing the routes another way, to save 392 bytes for the title, brought it to 4,000 of 4,000.
+
+**A free point.** Every 8K game of *Combat* began with the player one hit ahead. The little chase on the title screen fires a shell across a tank, the console remembers that the two touched, and the game read that as a hit. The tests had missed it because none of them looked at the score in the first second. It turned up while a picture was being recorded for the web page. There is a test for it now, and it fails on the old build.
+
+**The name on the title.** *Combat* and *Berzerk* are Atari's names. The titles say TANKS and ROBOTS unless the player types another word.
+
+**Drawing and mixing.** The *Combat* page now lets you draw two mazes and the clouds, and change the rules of any of the 27 games. The original keeps each game's rules in one byte, with room for mixes it never used. A test plays all 100 mixes on offer, 36 for tanks and 64 for planes.
+
+## Saying who was first
+
+Other people have been changing these games for more than twenty years. The scene calls the results hacks, which here only means a modified version of a game. Zach Matley gave *Combat* a computer opponent in 2003 and new playfields in 2004. Pixellated Ghost mixed its rules in *Combat Plus* in 2003. Nick Bild made another computer opponent in 2022. Mike Mika gave *Berzerk* its voices in 2002, and Dennis Debro and John Payson gave its robots diagonal shots in 2006. Atari now sells a version of *Berzerk* with both. <!-- CHECK: names and years as given in the two projects' files, which took them from AtariAge's hack pages and Atari's site on 2026-12-17 -->
+
+I asked whether the patcher could offer some of their work, with thanks. The answer took a few rounds to get straight, and this is where it ended.
+
+| | What we do |
+|---|---|
+| An idea, such as mixed rules or diagonal shots | Write our own version, and say who did it first |
+| Their code, drawings or sound | Leave it alone unless the author says yes. Credit is not permission |
+| Their files | For *Combat*, never opened: the work went from public descriptions. For *Berzerk*, some were run to see what they do, and nothing was copied |
+| Something we could not find, such as earlier rooms that stay put | Say where we looked, and ask to be corrected |
+
+: The line the two projects keep.
+
+The third row matters more when a model is doing the work. If it never opened a file, nobody has to wonder whether it copied. *Berzerk* did not keep to that. An old version with voices was run to find out how it speaks, and the published source of the diagonal shots was read and found to state no licence. Nothing from either is in the patch, but that has to be taken on trust, and the *Combat* way is the one I would ask for next time. <!-- CHECK: Michael to agree or cut the last clause. The facts are from mind-the-walls/docs/the-original.md -->
+
+The last row took some effort. The walk test was run on the modified versions of *Berzerk* in my own collection. None of the 34 that could be tested kept their rooms, and 10 more could not be tested that way. The project's notes say what that covers and what it does not.
+
+Where the credit sits matters as well. The first version of the *Combat* page thanked people at the foot, and I sent it back because that was too far from the buttons. The box is now beside Play, and it lists what went in, what was left out and why.
+
+<!-- CHECK: this chapter is not legal advice. @sec-genre-or-clone has the general caution, and the passage on patches there should be read by someone qualified before release. -->
+
+## Asking for a patch
+
+A model given somebody else's program wants to improve it. The request has to hold it to the edges.
+
+```
+This folder has a ROM I own and a link to its commented
+disassembly. I want to add one thing: [the change].
+
+Before you write any code:
+1. Run the original for two minutes with a scripted player. Record
+   frame length, RAM use and anything odd. This is the baseline.
+2. List the places in the original that must change, smallest first.
+   For each, give the address, the bytes there now and why.
+3. Say where our code will live, and which RAM the original never
+   touches. Prove the RAM is free. Do not trust the comments.
+4. List what will not fit, and why.
+
+Leave everything else as it is, faults included. Never commit the
+ROM or a patched copy. Stop after the list.
+```
+
+After that it is the loop from Part II. Add one change, run the same script on both versions, and play.
+
+## What to carry forward
+
+Start from a game somebody has already explained in public. The comments are worth more than the code.
+
+Count the places you change in the original, and try to bring the number down. Fifteen bytes can be checked one by one. A rewrite has to be tested like a new game.
+
+Run every test on the original as well. It tells you which faults are yours, and it tells you when a test cannot see what it is looking for.
+
+Write down what will not fit. It may be the best idea you have, waiting for a cartridge of its own.
+
+Ship only your own part, and put the credits where people will see them.
+
+Apart from my own first look at *Combat*, nobody has judged either patch by playing it. <!-- CHECK: Michael has played the 4K Combat patch ("keeping it in 4K is awesome"). How the three levels feel, and how Berzerk feels with its doors open, are listed as open in the two journals. Replace this paragraph when he reports. --> The checks say the tanks still drive and the rooms stay put. Whether the easy opponent is fun to beat, and whether *Berzerk* is better or only safer with a way back, are still open.
+
+## Diagnosis
+
+| What you notice | The theory behind it | What to tell the model |
+|---|---|---|
+| "It doesn't feel like the old game any more." | The patch reached into the moment loop (@sec-design-theory) | List every byte changed in the original. Put back any that affect moving, shooting or being hit, and drive the game from its inputs. |
+| "Easy and hard are the same." | Levels that change how often it acts and not what it knows (@sec-game-theory-on-the-2600) | Change how often the computer looks for the player. Show me hits for and against at each level, for three kinds of scripted player. |
+| "It shoots me when it shouldn't be able to see me." | Hidden information that only one side can see (@sec-game-theory-on-the-2600) | List everything the computer player reads. Remove anything that is not on the screen. |
+| "The test fails and I can't find the bug." | A fault that was there before you came | Run the same test on the untouched ROM. Report only the differences. |
+| "I went back and it had all reset." | Persistence the old game has no room for (@sec-open-is-a-feeling) | Say what would have to be remembered and how many bytes it takes. If they are not free, stop and tell me. |
+| "Hasn't somebody done this already?" | Prior art nobody looked for | Search the hack lists for this game. Give names, years and links, say what you could not open, and do not download the files. |

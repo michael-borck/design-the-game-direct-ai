@@ -52,6 +52,13 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 | 44 | Persistence as a follow-up question, "go back and look"; why it is not an eighth pillar, with what each pillar has to keep; a fourth item in the design-walk prompt | Chapters 13 and 14, two new sections | Drafted 2026-12-17 |
 | 45 | The everyday meaning of "open world" beside this book's, with sandbox, non-linear and Metroidvania | Chapter 13, new section; Appendices H and I | Drafted 2026-12-17 |
 | 46 | Seven diagnosis rows in chapter 13, three of them also in Appendix B with the persistence row that was missing there; open-world and arena duel cards to match | Chapter 13, Appendices A and B | Drafted 2026-12-17 |
+| 47 | Case file for the two patches: the smallest change, the original as the test, what would not fit, who was first, a prompt | New chapter in Part V, "Your Own Copy" (`26c-`) | Drafted 2026-12-17 |
+| 48 | A patch holds only your own code; how that sits beside "leave the original program alone" | Chapter 2, one paragraph in the genre-or-clone section | Drafted 2026-12-17 |
+| 49 | A pointer to the patching chapter for readers who want to change an old game | Chapter 4, one table row | Done 2026-12-17 |
+| 50 | *Twenty-Seven Fields* brought up to date: the mender, the bridge, running against fighting | Chapter 13, three places and a diagnosis row | Drafted 2026-12-17 |
+| 51 | *Mind the Walls* as the second worked example, from its design only, without the story's secrets | Chapter 13, new section | Drafted 2026-12-17 |
+| 52 | Cartographer refreshed to 2026-12-17: eight commands, ten rooms in one run, `verify`, and the measures that are not to be trusted yet | Chapters 7 and 27, "The Bench", Appendix E with install steps | Done 2026-12-17 |
+| 53 | Three diagnosis rows and a glossary entry for *patch* | Appendices B and I | Done 2026-12-17 |
 
 ## Still to do
 
@@ -91,11 +98,20 @@ Found while asking whether *Combat* could become an open world (project `twenty-
 
 - [x] Persistence settled by Michael, 2026-12-17: a follow-up question to the three-part test, and not an eighth pillar. See the decisions below.
 - [ ] Michael checks the account of his first play of the test cartridge in "Opening an arena", and the everyday definitions of open world, sandbox, non-linear and Metroidvania.
-- [ ] Check *Berzerk*'s rooms and exits. Both mentions of them are from memory.
-- [ ] Update "Opening an arena" as *Twenty-Seven Fields* grows. The draft says the rival does not roam yet, that nothing is given to the player for arriving, and that the marsh fails the "take the fights out" check. Each should change or be explained.
+- [x] Check *Berzerk*'s rooms and exits. Done 2026-12-17 from `mind-the-walls/docs/the-original.md`, which found them by running the ROM: four wall plans, nothing remembered.
+- [ ] Update "Opening an arena" as *Twenty-Seven Fields* grows. Brought up to the mender's errand on 2026-12-17. The rival still does not roam, the marsh still fails the "take the fights out" check, and the tuning of each field is part way.
 - [ ] The four questions in `twenty-seven-fields/first-drive/README.md` (two speeds, whether a fight is worth having, two minutes between bells, the rival's strength) have no answers from play yet. Put them in when they do.
-- [ ] The *Berzerk* game has one paragraph, which says only that it has started. The only source read was `retroverse/ideas/berzerk-open-world.md`. If it gets a test cartridge it is the second worked example, for an arena that already has doors.
-- [ ] If *Twenty-Seven Fields* is finished, it wants a case file in Part V. Chapter 13 carries only what the argument needs.
+- [ ] *Mind the Walls* has a section drawn from its design document (row 51). When its first test cartridge exists, replace the plan with what play found. Michael to say whether the section gives away too much of the story.
+- [ ] If *Twenty-Seven Fields* is finished, its open world wants a case file in Part V. "Your Own Copy" covers only the arcade patch.
+
+### The patches and Cartographer, 2026-12-17
+
+- [ ] "Your Own Copy" has no play results. Michael adds how the three levels feel in *Combat*, and how *Berzerk* feels with the doors open.
+- [ ] Confirm the chapter's figures. They were copied from the two projects' files and not re-run.
+- [ ] The new paragraph on patches in chapter 2 goes to whoever reads the genre-or-clone section for legal sense.
+- [ ] When Cartographer's `measure` is fixed, cut the warning in "The Bench" and chapter 27.
+- [ ] Chapter 27 said Cartwright would write Cartographer's description files, quoting a line that is no longer in Cartographer's docs. It is now a paraphrase. Michael confirms the plan or cuts it.
+- [ ] "What I Wanted to Find Out" does not mention the two patches. It is in Michael's voice, so he decides whether they belong there.
 
 ## Decisions made while drafting
 

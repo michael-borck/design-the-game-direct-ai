@@ -206,6 +206,8 @@ Design theory asks why a game holds a person (@sec-design-theory).
 
 **Frame.** One full picture. An NTSC console expects 262 scanlines in each, about sixty times a second.
 
+**Hack.** The scene's word for a modified version of an existing game. It has nothing to do with breaking into anything. See *patch*.
+
 **Kernel.** The part of a program that draws the picture, line by line, in step with the television.
 
 **LFSR.** Linear feedback shift register. A few instructions that step a byte through a long scrambled run of values. The usual source of random numbers on the console. @sec-randomness.
@@ -213,6 +215,8 @@ Design theory asks why a game holds a person (@sec-design-theory).
 **Missile.** One of two thin objects, each tied to a player's colour.
 
 **NTSC and PAL.** The two television standards. They differ in lines per frame, frames per second and colours.
+
+**Patch.** A set of changes to an existing ROM, published without the ROM. The player supplies their own copy (@sec-your-own-copy).
 
 **Player.** One of two sprites, eight dots wide. Nearly everything that moves on a 2600 screen is a player.
 

@@ -126,20 +126,26 @@ Check the checker in the same breath. A gate that cannot fail is worse than none
 
 ## An explorer that plays the ROM
 
-Everything above needs either the source code or a model of the rules. Cartographer needs neither. It is a RetroVerse toolkit that takes a finished ROM, any ROM, and studies it from outside. Version 0.1 was built in December 2026. <!-- CHECK: Cartographer's status at release; this describes v0.1 as of 2026-12-13 from its README --> It has six commands.
+Everything above needs either the source code or a model of the rules. Cartographer needs neither. It is a RetroVerse toolkit that takes a finished ROM, any ROM, and studies it from outside. Version 0.1 was built in December 2026. <!-- CHECK: Cartographer's status at release; this describes v0.1 as of 2026-12-17 from its README --> It is free, the code is public, and @sec-tools-and-setup says how to install it. It has eight commands.
 
 | Command | What it does |
 |---|---|
-| `probe` | Disassembles the ROM and tries the controls and switches to see which ones it answers to |
+| `doctor` | Says which optional helper programs it found on your computer |
+| `probe` | Reads a disassembly of the ROM and tries the controls and switches to see which ones it answers to |
 | `read` | Takes the manual, as a PDF or a web page, pulls out the controls, goals and variations, and checks them against what `probe` found |
 | `play` | Runs the ROM headless with a player (one that does nothing, a random one, a scripted one, an explorer, or a recorded human) and logs the inputs, the RAM, the frame lengths and the sound |
-| `measure` | Turns those logs into numbers: how quickly the game answers a press, how much flickers, how long a restart takes, how far a good player beats a random one |
+| `verify` | Plays the same inputs through a second emulator, Gopher2600, and says whether the memory and the frame lengths match at every step |
+| `measure` | Turns those logs into numbers: how much flickers, how long a restart takes, how far a good player beats a random one, how quickly the game answers a press (not yet to be trusted, see below) |
 | `kernel` | Watches what is written to the TIA on each line and says what kind of display routine the game uses |
 | `batch` | Does all of that for a folder of ROMs and writes one report |
 
-The explorer in `play` follows Go-Explore, the method that first got through *Montezuma's Revenge*: keep a list of the situations reached so far, go back to one, and explore from there. <!-- CHECK: Ecoffet and colleagues, Go-Explore, 2019, published in Nature in 2021 --> So far it has solved the first room of *Stella Was Alone*, and solving a run of rooms is the next piece of work.
+The explorer in `play` follows Go-Explore, the method that first got through *Montezuma's Revenge*: keep a list of the situations reached so far, go back to one, and explore from there. <!-- CHECK: Ecoffet and colleagues, Go-Explore, 2019, published in Nature in 2021 --> On 17 December 2026 it finished all ten rooms of *Stella Was Alone* in one run. It finds a way and not the best way: in the rooms with two shapes it used 5 to 16 jumps where the game's own solver plans 2 to 7 moves. It also needed help. Someone had to tell it which bytes of RAM say where the player is, and which one counts the rooms. Those names came from the game's source, so the explorer gets furthest on a game you wrote.
 
-Two of its decisions are worth borrowing for any tool. Generative AI does not play the games. The players are older methods that need no training, and a model is used only to read a manual or summarise a report. And every measure is reported as a number whose meaning is a guess until someone compares it with people playing. A responsiveness figure is a count of frames between press and movement. Whether that count feels sluggish is for a player to say.
+`verify` is there because one emulator can be wrong. Fifteen RetroVerse cartridges have been played through both, with a few hundred frames of random joystick each, and the two agreed on every byte compared. The README adds that this "does not prove the two emulators agree everywhere." There are games it cannot judge at all. On the original *Combat* the two disagree from early on, because the game uses memory it never clears (@sec-your-own-copy).
+
+Two of its decisions are worth borrowing for any tool. Generative AI does not play the games. The players are older methods that need no training, and a model is used only to read a manual or summarise a report. And every measure is reported as a number whose meaning is a guess until someone compares it with people playing. A restart time is a count of frames. Whether that count is too long is for a player to say.
+
+One of the measures is wrong today, and the README says which. A review on 15 December found that `measure` counts any change in RAM as an answer to the joystick, so its latency and response figures "say nothing about responsiveness." A timer ticking over looks like a reply. Until that is fixed, count those frames by hand, from the press to the first changed pixel (@sec-game-feel). <!-- CHECK: the "Known problems" list in Cartographer's README at release. If measure has been fixed, cut this paragraph and the note in the table --> Any measuring tool deserves the same treatment as the model's other work: ask what it counts before you use the number.
 
 For a designer, the use is comparison. Run the same measures on your build and on a classic of the same family that you own, and you have a row of differences to ask about. Your restart takes four seconds and theirs takes one. Your random player lasts as long as your careful one and theirs does not. Each difference is a question for the diagnosis table (@sec-diagnosis-table).
 
