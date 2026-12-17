@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Making Atari 2600 homebrew games by directing an AI model, with game theory and design theory as the language for judging and fixing them. Open worlds are the focus; the RetroVerse cartridges are the case files.">
+
+<title>33&nbsp; Two Answers, Four Bars – Design the Game, Direct the AI</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/27-the-workbench.html" rel="next">
+<link href="../chapters/26a-the-empty-shelf.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-37a0ccb6f5b9899fcb884e11bb6f7458.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../book-design.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/19a-what-i-wanted-to-find-out.html">Case files</a></li><li class="breadcrumb-item"><a href="../chapters/26b-two-answers-four-bars.html"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Two Answers, Four Bars</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Design the Game, Direct the AI</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/michael-borck/design-the-game-direct-ai" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Design the Game, Direct the AI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../copyright.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Copyright</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Why the 2600</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-the-machine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The Machine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-standing-on-shoulders.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Standing on Shoulders</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-why-the-2600-suits-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Why the 2600 Suits Directing a Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-four-ways-in.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Four Ways In</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">The loop</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-the-brief.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Brief</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-directing-the-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Directing the Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-checking-the-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Checking the Model’s Work</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07a-the-bench.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Bench</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-play-and-diagnose.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Play and Diagnose</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Theory as diagnosis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-game-theory-on-the-2600.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Game Theory on the 2600</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-design-theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Design Theory That Fits in 4K</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10a-what-board-games-know.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">What Board Games Know</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10b-the-hand-before-the-head.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">The Hand Before the Head</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10c-dice-in-the-cartridge.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Dice in the Cartridge</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-why-the-hits-hit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Why the Hits Hit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-why-the-misses-missed.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Why the Misses Missed</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Open worlds</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-open-is-a-feeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Open Is a Feeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-pillars-and-gates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Seven Pillars and a Gate Graph</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-illusion-toolkit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">The Illusion Toolkit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-a-world-at-every-size.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">A World at Every Size</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-story-text-and-sound.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Story, Text and Sound</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-where-the-game-will-be-played.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Where the Game Will Be Played</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-the-retroverse-pattern.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">The RetroVerse Pattern</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Case files</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19a-what-i-wanted-to-find-out.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">What I Wanted to Find Out</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-collateral-to-long-haul.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Collateral to Long Haul</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-life-as-an-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Life as an Engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-eliza-as-an-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">ELIZA as an Engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-deep-six.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Six Cartridges, One Journey</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-wake-diver.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Wake Diver</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-stellas-evolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Stella’s Evolution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-worlds-that-teach.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Worlds That Teach</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26a-the-empty-shelf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">The Empty Shelf</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26b-two-answers-four-bars.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Two Answers, Four Bars</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-the-workbench.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">The Workbench</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27a-the-method-on-trial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">The Method on Trial</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">The scene</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/28-a-studio-of-one.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">A Studio of One</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/29-the-world-outside-the-cartridge.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The World Outside the Cartridge</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/30-after-the-awards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">After the Awards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/31-new-filters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">New Filters for Quality</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/32-afterword.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Afterword</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-genre-cards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Genre Cards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-diagnosis-table.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Diagnosis Table</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-playtest-kit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Playtest Kit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-provenance-card.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Provenance Card</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-tools-and-setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Tools and Setup</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-where-each-format-runs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Where Each Format Runs</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/g-two-checklists.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Two Checklists</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/h-genre-field-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">H</span>&nbsp; <span class="chapter-title">A Field Guide to Genres</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/i-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">I</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/j-further-reading.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">J</span>&nbsp; <span class="chapter-title">Further Reading</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../acknowledgments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Acknowledgments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about-author.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About the Author</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-family" id="toc-the-family" class="nav-link active" data-scroll-target="#the-family"><span class="header-section-number">33.1</span> The family</a></li>
+  <li><a href="#what-was-asked-for" id="toc-what-was-asked-for" class="nav-link" data-scroll-target="#what-was-asked-for"><span class="header-section-number">33.2</span> What was asked for</a></li>
+  <li><a href="#what-the-model-built" id="toc-what-the-model-built" class="nav-link" data-scroll-target="#what-the-model-built"><span class="header-section-number">33.3</span> What the model built</a>
+  <ul class="collapse">
+  <li><a href="#one-picture-for-everything" id="toc-one-picture-for-everything" class="nav-link" data-scroll-target="#one-picture-for-everything"><span class="header-section-number">33.3.1</span> One picture for everything</a></li>
+  <li><a href="#what-the-player-is-told" id="toc-what-the-player-is-told" class="nav-link" data-scroll-target="#what-the-player-is-told"><span class="header-section-number">33.3.2</span> What the player is told</a></li>
+  <li><a href="#sixty-characters" id="toc-sixty-characters" class="nav-link" data-scroll-target="#sixty-characters"><span class="header-section-number">33.3.3</span> Sixty characters</a></li>
+  <li><a href="#a-story-from-one-byte" id="toc-a-story-from-one-byte" class="nav-link" data-scroll-target="#a-story-from-one-byte"><span class="header-section-number">33.3.4</span> A story from one byte</a></li>
+  <li><a href="#a-card-drawn-over-several-frames" id="toc-a-card-drawn-over-several-frames" class="nav-link" data-scroll-target="#a-card-drawn-over-several-frames"><span class="header-section-number">33.3.5</span> A card drawn over several frames</a></li>
+  <li><a href="#decks-as-text" id="toc-decks-as-text" class="nav-link" data-scroll-target="#decks-as-text"><span class="header-section-number">33.3.6</span> Decks as text</a></li>
+  </ul></li>
+  <li><a href="#what-the-theory-said-was-wrong" id="toc-what-the-theory-said-was-wrong" class="nav-link" data-scroll-target="#what-the-theory-said-was-wrong"><span class="header-section-number">33.4</span> What the theory said was wrong</a>
+  <ul class="collapse">
+  <li><a href="#the-four-checks-counted" id="toc-the-four-checks-counted" class="nav-link" data-scroll-target="#the-four-checks-counted"><span class="header-section-number">33.4.1</span> The four checks, counted</a></li>
+  <li><a href="#a-story-that-can-be-learned-by-heart" id="toc-a-story-that-can-be-learned-by-heart" class="nav-link" data-scroll-target="#a-story-that-can-be-learned-by-heart"><span class="header-section-number">33.4.2</span> A story that can be learned by heart</a></li>
+  <li><a href="#one-ending-out-of-eight" id="toc-one-ending-out-of-eight" class="nav-link" data-scroll-target="#one-ending-out-of-eight"><span class="header-section-number">33.4.3</span> One ending out of eight</a></li>
+  <li><a href="#fair-is-a-smaller-word-than-fun" id="toc-fair-is-a-smaller-word-than-fun" class="nav-link" data-scroll-target="#fair-is-a-smaller-word-than-fun"><span class="header-section-number">33.4.4</span> Fair is a smaller word than fun</a></li>
+  <li><a href="#reading-a-screen-that-flickers" id="toc-reading-a-screen-that-flickers" class="nav-link" data-scroll-target="#reading-a-screen-that-flickers"><span class="header-section-number">33.4.5</span> Reading a screen that flickers</a></li>
+  </ul></li>
+  <li><a href="#what-changed" id="toc-what-changed" class="nav-link" data-scroll-target="#what-changed"><span class="header-section-number">33.5</span> What changed</a>
+  <ul class="collapse">
+  <li><a href="#after-the-audits" id="toc-after-the-audits" class="nav-link" data-scroll-target="#after-the-audits"><span class="header-section-number">33.5.1</span> After the audits</a></li>
+  </ul></li>
+  <li><a href="#what-to-carry-forward" id="toc-what-to-carry-forward" class="nav-link" data-scroll-target="#what-to-carry-forward"><span class="header-section-number">33.6</span> What to carry forward</a></li>
+  <li><a href="#diagnosis" id="toc-diagnosis" class="nav-link" data-scroll-target="#diagnosis"><span class="header-section-number">33.7</span> Diagnosis</a></li>
+  </ul>
+<div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://2600.retroverse.studio/"><i class="bi bi-globe2"></i>RetroVerse 2600</a></li><li><a href="https://books.borck.education"><i class="bi bi-collection"></i>All Books</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/19a-what-i-wanted-to-find-out.html">Case files</a></li><li class="breadcrumb-item"><a href="../chapters/26b-two-answers-four-bars.html"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Two Answers, Four Bars</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-many-worlds" class="quarto-section-identifier"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Two Answers, Four Bars</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>A card, two answers and four bars make a whole game, if both answers cost something.</p>
+</blockquote>
+<p>This case file follows one cartridge, <em>Many Worlds</em>, which holds six small games. Each is a deck of cards. A card asks a question and offers two answers. Every answer moves some of four bars, and a bar that empties or fills ends the run. The player’s hands do nothing harder than push left or right and press the button.</p>
+<p>It is here because of one sentence in <a href="10-design-theory.html" class="quarto-xref"><span>Chapter 11</span></a>: a game is a series of interesting decisions. Most cartridges in this book wrap their decisions in something else, such as a jump, a map or a clock. This kind of game has nothing else. If the decisions are dull, no other part of the game can make up for them. That makes it the cleanest place in the book to hold a game to Sid Meier’s four checks, and here the checks can be counted.</p>
+<!-- CHECK: drafted 2026-12-15 from the game's README.md, AI-USE.md, docs/how-it-works.md, docs/manual.md, docs/adding-a-deck.md and docs/00-original-spec.md as they stood that day (build 0.3), and brought up to date on 2026-12-16 for the scanline picture. The counts in "What the theory said was wrong" were made the same day by tools/many_worlds_counts.py in this book's repository, which plays the decks with the game's own Python rules. I have not played the decks for this chapter. Michael to confirm every figure and to add what play has found. -->
+<section id="the-family" class="level2" data-number="33.1">
+<h2 data-number="33.1" class="anchored" data-anchor-id="the-family"><span class="header-section-number">33.1</span> The family</h2>
+<p>The kind of game is recent, and it has a clear parent. <em>Reigns</em> came out in August 2016. The player is a monarch. A card arrives with a request, and the player swipes it left or right on a telephone, a gesture borrowed from a dating app. Four meters stand for the church, the people, the army and the treasury, and the reign ends when any one of them empties or fills. <!-- Checked 2026-12-16 against Wikipedia: August 2016, Nerial, published by Devolver Digital, the four meters, and Tinder as the influence on the swipe. --> Its ancestors go back a long way. <em>Hamurabi</em>, a text game written for a minicomputer in 1968 and later spread in BASIC, asked a ruler a few questions each year about grain and land and reported who had starved. <!-- Checked 2026-12-16 against Wikipedia: Doug Dyment, 1968, for the PDP-8; David Ahl's BASIC version later. --></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>The family</td>
+<td>Swipe-card games, a branch of interactive story</td>
+</tr>
+<tr class="even">
+<td>What the player does</td>
+<td>Reads a card, takes one of two answers, lives with it</td>
+</tr>
+<tr class="odd">
+<td>The decision at its heart</td>
+<td>Which loss to accept</td>
+</tr>
+<tr class="even">
+<td>Where it grew up</td>
+<td>Telephones, from <em>Reigns</em> on</td>
+</tr>
+<tr class="odd">
+<td>The 2600’s own shelf</td>
+<td>Bare, as far as three web searches show</td>
+</tr>
+</tbody>
+</table>
+<p>The last row needs its limits stated. On 16 December 2026 a model searched the web for a 2600 game with two-answer cards and bars, for a branching text adventure, and for a kingdom-management game. It found none with these rules. It found mention of two homebrew text adventures, <em>Dark Mage</em> and <em>Fellowship of the Ring</em>, so the 2600 has told stories in words before. AtariAge’s forum pages, where an unfinished game would be announced, refused to open. “I have not found one” is as far as this goes, and the forum is the place to ask. <!-- CHECK: open AtariAge's yearly homebrew lists by hand, look at Kingdom Duel (Steve Engelhardt, 2026), and ask on the forum. The two text adventures are known only from a search summary. --></p>
+<p>So this is an old question from <a href="26a-the-empty-shelf.html" class="quarto-xref"><span>Chapter 32</span></a> with the usual answer. The family exists already, and what is new is the machine. Of every family in <a href="../appendices/h-genre-field-guide.html" class="quarto-xref"><span>Appendix H</span></a>, this one asks least of a 2600. Nothing on the screen moves by itself. Nothing is timed. The whole game needs three of the five things a joystick can say. The only thing it wants that the console lacks is words.</p>
+<p><em>Many Worlds</em> came out of an earlier game of mine. <a href="https://swipeverse.app/">SwipeVerse</a> is a RetroVerse Studios game for the web, with the same cards, the same two answers and four bars called Power, Wealth, People and Knowledge. It holds several worlds, which it calls realities, and it lets a player build new ones. The cartridge took its rules from there and the idea that a world is a deck you can swap.</p>
+<p>I had already used that idea for something that was not a game. <a href="https://resume.borck.dev/">My résumé</a> is one file of facts shown in some thirty ways, from a plain PDF to a dungeon you walk through, and one of them is a SwipeVerse deck called “The Candidate”. The turning points of my career are the cards, and the bars are Impact, Delivery, Trust and Expertise. The rules did not change. Four new names on the bars, and cards to suit them, turned a game about ruling a kingdom into one about a working life. <!-- CHECK: from resume.borck.dev and swipeverse.app, read 2026-12-16. The page says 32 ways and lists a few more. Michael to confirm he wants the résumé in the book, that SwipeVerse and the résumé deck both came before Many Worlds, and that the idea came from SwipeVerse. --></p>
+<p>That is worth knowing before you write a brief for this family. The names of the bars say what the game is about, because they are the things the player is afraid of losing. Choose them first.</p>
+<p>The rules are borrowed, and <a href="02-standing-on-shoulders.html#sec-genre-or-clone" class="quarto-xref"><span>Section 2.6</span></a> says rules may be. The decks, the pictures and the name are new. One deck sits close to the parent: <em>The Uneasy Crown</em> has a monarch and four bars called ARMY, GOLD, FOLK and FAITH, which are <em>Reigns</em>’s four under other names. The other five decks are a city block, a cat, an intern, a pizza courier and an unsold game cartridge. The cartridge’s credits say its rules “follow the swipe-a-card games that came before it” and name none of them. It has no <code>PRIOR-ART.md</code> yet. By this book’s own advice it should have one, and the file should name <em>Reigns</em>. <!-- CHECK: Michael to decide whether the Crown deck stays as a nod to the parent, and to write the prior-art file --></p>
+</section>
+<section id="what-was-asked-for" class="level2" data-number="33.2">
+<h2 data-number="33.2" class="anchored" data-anchor-id="what-was-asked-for"><span class="header-section-number">33.2</span> What was asked for</h2>
+<p>The first document was a spec for a port, called SwipeVerse 2600. It asked for one theme on a 32K cartridge, with the web game’s decks compiled from an export. A question would have four lines of twelve characters, and an answer five characters. The story would be a fixed graph of 40 to 60 cards. The spec said that “no random draw is needed for the core game”.</p>
+<p>The spec knew where it was weak. It listed as a risk that 48 characters “are too little for existing SwipeVerse cards”, and it gave the cheapest test there is: “Rewrite 20 web cards on paper before any code.”</p>
+<p>Most of that changed, and nearly every change began with a question from me. The game’s own design document keeps the list, and the Michael in it is me. I asked for one cartridge with a menu of decks. I asked for the fine picture throughout, since nothing moves and nothing is timed. I asked whether the bars were obvious, and for icons and colour. I asked for a story that branches and for answers that mean something. I asked for the trick <em>Pitfall!</em> used. And I asked for short, fun decks written for the Atari, in place of the web game’s.</p>
+<p>The house rule held. The spec offered a second route, with an ARM chip in the cartridge to draw the text, and it was not taken. The console’s 6507 does everything.</p>
+</section>
+<section id="what-the-model-built" class="level2" data-number="33.3">
+<h2 data-number="33.3" class="anchored" data-anchor-id="what-the-model-built"><span class="header-section-number">33.3</span> What the model built</h2>
+<p>This section describes build 0.3, the cartridge the counts below were made on. “After the audits”, near the end, says what build 0.4 changed.</p>
+<section id="one-picture-for-everything" class="level3" data-number="33.3.1">
+<h3 data-number="33.3.1" class="anchored" data-anchor-id="one-picture-for-everything"><span class="header-section-number">33.3.1</span> One picture for everything</h3>
+<p>The cartridge is 128K of the 3E kind, with 1K of RAM in the cartridge. The whole screen is one picture of 96 dots by 80 rows held in that RAM, and the words are dots in it like everything else. The lab kit already had that picture and a text routine (<a href="26-worlds-that-teach.html" class="quarto-xref"><span>Chapter 31</span></a>). The game itself is 1,794 bytes, in one 2K slice of the cartridge. The rest is decks, pictures and the kit.</p>
+<p>From the top, the screen has four bars, a picture of 25 rows, a question of three lines and two answers. The picture is drawn in two halves on alternate frames, so it flickers at 30 Hz, as <em>B3/S23</em>’s does (<a href="21-life-as-an-engine.html" class="quarto-xref"><span>Chapter 26</span></a>). Pushing up or down on the title changes to a picture in scanlines, which does not flicker.</p>
+<p>The kit’s picture has one colour. This cartridge changes the colour at the start of each line, which gives every row of the picture its own. A row can still have only one. That limit made the layout. The spec had four bars side by side, and four colours need four rows, so the bars are stacked.</p>
+<p>The colour then does work that would otherwise cost drawing. When the player picks an answer, the bars it would move go bright and the others go dim. A bar within three points of either end flashes white. The design document says what this costs: “None of that draws anything. It is four bytes of colour, set once a frame.”</p>
+</section>
+<section id="what-the-player-is-told" class="level3" data-number="33.3.2">
+<h3 data-number="33.3.2" class="anchored" data-anchor-id="what-the-player-is-told"><span class="header-section-number">33.3.2</span> What the player is told</h3>
+<p>The player pushes left or right, and that answer lights up. So do the bars it would move, with a short dash under a small change and a long one under a big change. The manual states the rule that the game turns on: “Nothing says which way the stat will go. You have to work that out from the words.”</p>
+<p>This is the information gap of <a href="10-design-theory.html" class="quarto-xref"><span>Chapter 11</span></a>, set on purpose. The player knows that GOLD and FOLK will move, and how far. Whether the gold goes up is for the player to judge from “RAISE THE TAXES”. Fire commits the answer. Nothing is held down, which also suits a voice joystick that sends single pushes.</p>
+</section>
+<section id="sixty-characters" class="level3" data-number="33.3.3">
+<h3 data-number="33.3.3" class="anchored" data-anchor-id="sixty-characters"><span class="header-section-number">33.3.3</span> Sixty characters</h3>
+<p>A line holds 24 cells, and a question has three lines. Because lines break between words, that is about 60 characters. The web game’s cards average 110 to 190. So the web decks were not ported. New ones were written for the screen, in capitals, with jokes short enough to fit.</p>
+<p>The deck compiler counts cells and wraps the words. When a line is too long it says which deck, which card and about how much to cut, and it lists every problem in one go. The font’s M and W are five dots wide and take two cells each, because at three dots an M, a W and an H look alike. The compiler counts those too.</p>
+<p>The web game’s paintings were tried as well. The design document’s verdict on them is short: “At this size and one colour a row they are noise.” The cartridge’s pictures are drawn at 96 by 25 from shapes typed as text.</p>
+</section>
+<section id="a-story-from-one-byte" class="level3" data-number="33.3.4">
+<h3 data-number="33.3.4" class="anchored" data-anchor-id="a-story-from-one-byte"><span class="header-section-number">33.3.4</span> A story from one byte</h3>
+<p>A deck has 20 to 22 cards. A run begins with the same first card, draws eight more from a pool, and ends on a finale. Some answers lead straight into a scene of two or three cards. A run shows about eleven cards.</p>
+<p>Two things decide which cards a run sees. The first is a set of up to eight flags. An answer can set one, and a card can need one. Spare the witch on one card and she comes back later with a cure. That later card never appears in a run where the player handed her over.</p>
+<p>The second is the draw. The game keeps one byte. Every answer adds 1 for left or 2 for right and puts the byte through one turn of a shift register, the kind <a href="10c-dice-in-the-cartridge.html" class="quarto-xref"><span>Chapter 14</span></a> describes. The byte then picks the next card from those that can be shown. Nothing in this is random. The same answers always tell the same story, and one different answer changes every draw after it. The design document puts it in four words: “the answers are the seed.”</p>
+<p>I had asked for the trick <em>Pitfall!</em> uses to make its jungle (<a href="15-illusion-toolkit.html" class="quarto-xref"><span>Chapter 19</span></a>). The 2600 has no clock to take a seed from. And the document gives a second reason, which is about stories: “a story should be the same story when told the same way.”</p>
+</section>
+<section id="a-card-drawn-over-several-frames" class="level3" data-number="33.3.5">
+<h3 data-number="33.3.5" class="anchored" data-anchor-id="a-card-drawn-over-several-frames"><span class="header-section-number">33.3.5</span> A card drawn over several frames</h3>
+<p>Drawing a card takes far longer than the time a frame leaves free. So the game draws in pieces and does one piece whenever the timer says there is room. Each piece was measured and then given a margin.</p>
+<table class="caption-top table">
+<caption>Four of the pieces a card is drawn in, from the game’s design document.</caption>
+<thead>
+<tr class="header">
+<th>Piece</th>
+<th>Measured</th>
+<th>The game allows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One card of a draw from the pool</td>
+<td>11.5 ticks of 64 cycles</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>A bar’s icon and name</td>
+<td>23.2</td>
+<td>26</td>
+</tr>
+<tr class="odd">
+<td>A column of the picture</td>
+<td>12.5</td>
+<td>16</td>
+</tr>
+<tr class="even">
+<td>Half a line of words</td>
+<td>26.9</td>
+<td>35</td>
+</tr>
+</tbody>
+</table>
+<p>While a part of the screen is being drawn its colour is black, so a card appears whole. The slowest screen, a deck’s cover, takes 11 frames from the push of the stick.</p>
+</section>
+<section id="decks-as-text" class="level3" data-number="33.3.6">
+<h3 data-number="33.3.6" class="anchored" data-anchor-id="decks-as-text"><span class="header-section-number">33.3.6</span> Decks as text</h3>
+<p>A deck is a folder with one text file and some pictures of 96 by 25. Adding one changes no assembly (<a href="29-the-world-outside-the-cartridge.html" class="quarto-xref"><span>Chapter 37</span></a>). The rules of the game exist twice: in the cartridge, and in a Python class the compiler shares. A test drives the ROM with the joystick beside that class and compares two runs of every deck card by card, down to the dots of the picture (<a href="07-checking-the-work.html" class="quarto-xref"><span>Chapter 7</span></a>).</p>
+<p>That arrangement paid for itself when the decks were written. Five of the six were grown to their present size by separate sessions with a model, each given one deck and the checks it had to pass. A session could not break the game, because it never touched the game. It could only write cards that the compiler would accept and the simulator would call fair.</p>
+</section>
+</section>
+<section id="what-the-theory-said-was-wrong" class="level2" data-number="33.4">
+<h2 data-number="33.4" class="anchored" data-anchor-id="what-the-theory-said-was-wrong"><span class="header-section-number">33.4</span> What the theory said was wrong</h2>
+<p>A deck is small enough to count whole. With eleven or so cards in a run and two answers to each, a deck has a few hundred runs in it, and a program can play every one. I did that for this chapter, and held the six decks to the four checks.</p>
+<section id="the-four-checks-counted" class="level3" data-number="33.4.1">
+<h3 data-number="33.4.1" class="anchored" data-anchor-id="the-four-checks-counted"><span class="header-section-number">33.4.1</span> The four checks, counted</h3>
+<p><strong>No option is obviously best.</strong> The simulator has a careful player, who can see what every answer does and takes the one that leaves the bars nearest the middle. I looked at which answer that player would call safer, card by card, across runs played by a coin. On 14 of the 127 cards, the same answer was the safer one in nine visits out of ten. Two of those 14 are opening cards, which are always met with every bar at half. One deck, <em>Landfill 1983</em>, had no such card.</p>
+<p>The reason so few answers are always right is the rule that both ends are fatal. An answer that fills the treasury is a rescue when the vault is bare and a death when it is nearly full. The right answer depends on where the bars stand, so no card can be learned once and answered the same way for ever. That one rule is the best idea in the family.</p>
+<p>The deck guide asks for a second habit: “the good ones give with one hand and take with the other.” In five decks, 211 of 212 answers move at least one bar up and one down. <em>Landfill 1983</em> is the exception again, with 11 of its 42 answers moving bars one way only.</p>
+<p><strong>No option is a blind guess.</strong> This is the check the family can fail most easily. The simulator’s two players mark the ends. A coin wins 26% to 31% of runs, depending on the deck. The careful player wins every run. A real player sits between them, and where depends on how much the screen and the words tell.</p>
+<p>I added a third player who uses only what the screen shows and reads no words. It knows which bars an answer would move, and whether each move is small or large. It does not know which way. It avoids the answer that moves a flashing bar, and after that an answer that makes a large move on a bar near an end.</p>
+<table class="caption-top table">
+<caption>Three players on each deck. The coin’s share is exact, counted over every run. The middle column is from 4,000 runs and moves a point or two between trials.</caption>
+<thead>
+<tr class="header">
+<th>Deck</th>
+<th>A coin wins</th>
+<th>The screen alone</th>
+<th>Sees every effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The Uneasy Crown</td>
+<td>27%</td>
+<td>about 47%</td>
+<td>100%</td>
+</tr>
+<tr class="even">
+<td>Neon Alley</td>
+<td>31%</td>
+<td>about 42%</td>
+<td>100%</td>
+</tr>
+<tr class="odd">
+<td>Cat Overlord</td>
+<td>27%</td>
+<td>about 33%</td>
+<td>100%</td>
+</tr>
+<tr class="even">
+<td>Doom Inc Intern</td>
+<td>27%</td>
+<td>about 34%</td>
+<td>100%</td>
+</tr>
+<tr class="odd">
+<td>Pizza Rocket</td>
+<td>26%</td>
+<td>about 31%</td>
+<td>100%</td>
+</tr>
+<tr class="even">
+<td>Landfill 1983</td>
+<td>31%</td>
+<td>about 36%</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<p>Game theory has a name for what this table measures. The <strong>value of information</strong> is how much better a player does with a piece of knowledge than without it. Sight of every effect is worth about 70 runs in a hundred over a coin.</p>
+<p>The lights and dashes are worth between 5 and 20 points. Everything from there to the top has to come from the words. So the question for this check is whether a player who reads “SELL A FEW TITLES” expects the army to shrink.</p>
+<p>A second audit, made in the game’s own repository, tried to answer it. A model was given the cards without the effects and asked to guess which way each bar would go. It was right 91% of the time. A computer player using those guesses, and balancing the bars as well as they can be balanced, won between 93% and 100% of its runs.</p>
+<p>So the decks pass this check, and passing it uncovers the opposite fault. A player who reads the words well nearly always wins. Once every answer can be read and one of them is plainly safer for the bars as they stand, the player is doing a small sum on each card, and the tension of the run has gone. A card needs words clear enough to reason from and bars tight enough that the reasoning can still end in a loss.</p>
+<p>That figure is a ceiling. The reader was a model, reading cards that a model wrote, and it never misjudged a bar. People will do worse, and only people can say by how much. The playtest is cheap: before each press of fire, the player says which way each lit bar will go, and someone keeps count (<a href="../appendices/c-playtest-kit.html" class="quarto-xref"><span>Appendix C</span></a>). A card where players guess wrong more than half the time is a blind guess, whatever its words say. <!-- CHECK: the 91% and the 93% to 100% are from the Many Worlds session's audit, reported by Michael on 2026-12-16. They have not been re-run for the book. --></p>
+<p><strong>The result lasts.</strong> I took runs played by a coin, changed one of the first four answers, kept every other answer the same, and compared what followed. In every pair, the later cards differed. A card came up in the same place in both runs between 6% and 19% of the time.</p>
+<p>That sounds like a pass, and it is half of one. The change comes from the shift register, and no player can foresee where one turn of it leads. From the player’s seat a different answer brings a different shuffle. It makes a second run unlike the first. It does not make the player feel that the dragon is here because of what they said to the knight.</p>
+<p>The flags do that, and there are few of them. In each deck, 3 to 5 answers of 40 to 44 set a flag, and 4 or 5 cards need one. So the manual’s promise that “your answers steer the story” is true in two ways, and the player can only feel one. The bars are the third thing that lasts, and the player watches those all the time.</p>
+<p><strong>The options differ in kind.</strong> Each answer moves different bars, which is a difference in kind as far as the rules go. Whether one answer feels like the cautious cat and the other like the bold cat is a matter for the writing, and for play.</p>
+</section>
+<section id="a-story-that-can-be-learned-by-heart" class="level3" data-number="33.4.2">
+<h3 data-number="33.4.2" class="anchored" data-anchor-id="a-story-that-can-be-learned-by-heart"><span class="header-section-number">33.4.2</span> A story that can be learned by heart</h3>
+<p>Counting every run turned up something the simulator’s averages hide.</p>
+<table class="caption-top table">
+<caption>Every run of each deck, counted by <code>tools/many_worlds_counts.py</code> on 2026-12-15.</caption>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Deck</th>
+<th>Cards</th>
+<th>Every run there is</th>
+<th>Runs with a good ending</th>
+<th>A coin wins</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The Uneasy Crown</td>
+<td>20</td>
+<td>532</td>
+<td>346</td>
+<td>27%</td>
+</tr>
+<tr class="even">
+<td>Neon Alley</td>
+<td>21</td>
+<td>698</td>
+<td>553</td>
+<td>31%</td>
+</tr>
+<tr class="odd">
+<td>Cat Overlord</td>
+<td>22</td>
+<td>580</td>
+<td>434</td>
+<td>27%</td>
+</tr>
+<tr class="even">
+<td>Doom Inc Intern</td>
+<td>22</td>
+<td>444</td>
+<td>344</td>
+<td>27%</td>
+</tr>
+<tr class="odd">
+<td>Pizza Rocket</td>
+<td>21</td>
+<td>498</td>
+<td>373</td>
+<td>26%</td>
+</tr>
+<tr class="even">
+<td>Landfill 1983</td>
+<td>21</td>
+<td>1,443</td>
+<td>1,110</td>
+<td>31%</td>
+</tr>
+</tbody>
+</table>
+<p>Two thirds or more of the stories in each deck end well, and a coin wins fewer than a third of its runs. Both are true because the bad stories are short. A run can end on its third or fourth answer, and a coin walks into those often. In <em>Doom Inc Intern</em> a coin loses 44% of its runs within five answers. In <em>Landfill 1983</em> it loses 15%.</p>
+<p>The same count shows what a fixed game costs. Since the same answers always tell the same story, a winning line wins every time. Four of the lines need no thought. Pushing left at every card wins <em>The Uneasy Crown</em> in ten answers. Pushing right at every card wins <em>Neon Alley</em>, <em>Doom Inc Intern</em> and <em>Pizza Rocket</em>. The careful computer player shows the same thing from the other side: in 4,000 runs of <em>The Uneasy Crown</em> it met 11 of the 20 cards, because it gives the same answers and so reads the same story.</p>
+<p><a href="10c-dice-in-the-cartridge.html" class="quarto-xref"><span>Chapter 14</span></a> tells this story about the arcade <em>Pac-Man</em>, whose players learned routes. A fixed game rewards study, and some players enjoy that. Here it has a cost the arcade game did not have. A player who has found a line that wins has no more reason to read the cards.</p>
+<p>My first reading of this was wrong, and the correction is worth more than the finding. I took the four one-way wins for a fault in the decks, and the cure looked simple: seed the draw from the moment the player first presses fire, so that no line wins twice.</p>
+<p>The second audit asked what luck alone would give. A coin wins more than a quarter of its runs. There are twelve one-way runs, two to a deck, so three or four of them should win by chance. Four did. Those wins proved nothing by themselves.</p>
+<p>Then it tried the cure. It played each deck from all 256 starting values of the byte, pushing one way throughout.</p>
+<table class="caption-top table">
+<caption>Share of runs won from all 256 seeds, before the decks were changed. Re-run for this book by <code>tools/many_worlds_seeds.py</code>; the coin’s column moves a point or so between trials.</caption>
+<thead>
+<tr class="header">
+<th>Deck</th>
+<th>Always left</th>
+<th>Always right</th>
+<th>A coin</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The Uneasy Crown</td>
+<td>39%</td>
+<td>32%</td>
+<td>25%</td>
+</tr>
+<tr class="even">
+<td>Neon Alley</td>
+<td>63%</td>
+<td>48%</td>
+<td>33%</td>
+</tr>
+<tr class="odd">
+<td>Cat Overlord</td>
+<td>1%</td>
+<td>9%</td>
+<td>24%</td>
+</tr>
+<tr class="even">
+<td>Doom Inc Intern</td>
+<td>38%</td>
+<td>63%</td>
+<td>35%</td>
+</tr>
+<tr class="odd">
+<td>Pizza Rocket</td>
+<td>24%</td>
+<td>65%</td>
+<td>29%</td>
+</tr>
+<tr class="even">
+<td>Landfill 1983</td>
+<td>0%</td>
+<td>2%</td>
+<td>33%</td>
+</tr>
+</tbody>
+</table>
+<p>Here was a real fault, and the fixed story had been hiding it. In some decks the effects on one side cancel out, so a player who holds the stick that way stays safe without reading a word. Seeding alone would have put that on show in every run. The remedy is to swap the left and right answers on 8 to 12 cards in each deck. In the audit’s trial that brought every one-way rate down to 22% or less, and no story changed.</p>
+<p>The two changes belong together. The swaps take away the safe side, and the seed takes away the line learned by heart. <!-- CHECK: the swap result is from the Many Worlds session's audit of 2026-12-16 and has not been re-run for the book. Michael is applying both changes; replace this with the new build's figures. --></p>
+</section>
+<section id="one-ending-out-of-eight" class="level3" data-number="33.4.3">
+<h3 data-number="33.4.3" class="anchored" data-anchor-id="one-ending-out-of-eight"><span class="header-section-number">33.4.3</span> One ending out of eight</h3>
+<p>Each deck has eight written losses, two for each bar. In <em>The Uneasy Crown</em>, 186 stories end badly. Of those, 109 end with no gold, one ends with too much faith and two with too much gold. The simulator prints the same fact from the coin’s side: no gold ends 30% of a coin’s runs. A player of that deck will read one bad ending many times and may never read three of the others. The words for those cost ROM and someone’s care, and the numbers keep them off the screen.</p>
+</section>
+<section id="fair-is-a-smaller-word-than-fun" class="level3" data-number="33.4.4">
+<h3 data-number="33.4.4" class="anchored" data-anchor-id="fair-is-a-smaller-word-than-fun"><span class="header-section-number">33.4.4</span> Fair is a smaller word than fun</h3>
+<p>The design document is plain about what its checks leave out. Programs cannot say “how the sound sounds, how the picture looks on a television, and whether the decks are fun. Those are judged by playing.” I have played the cartridge in Stella, in a browser and from a Harmony cartridge on a console. <!-- CHECK: Michael to add what he found when he played the decks, and which of the predictions in this section play has confirmed or overturned --> The counts above are the same kind of evidence as the simulator’s, so everything in this section is a measurement of the rules and a prediction about people (<a href="07-checking-the-work.html" class="quarto-xref"><span>Chapter 7</span></a>).</p>
+</section>
+<section id="reading-a-screen-that-flickers" class="level3" data-number="33.4.5">
+<h3 data-number="33.4.5" class="anchored" data-anchor-id="reading-a-screen-that-flickers"><span class="header-section-number">33.4.5</span> Reading a screen that flickers</h3>
+<p>The first spec kept the flickering picture away from text. It called the flicker “fine for a picture you look at for a few seconds and tiring for a screen you read for minutes.” The cartridge went the other way, at my request, and for its first three builds every word was in the flickering picture.</p>
+<p>On 15 December a second way of drawing was added. It puts every dot on every frame, one line tall with a dark line under it, and nothing flickers. The manual gives the price: “The picture is dimmer, and neighbouring letters sit a line apart.” The player chooses on the title, and the cartridge starts with the solid picture. The game is all reading, so which picture should come first is still worth asking a playtester (<a href="18-where-the-game-will-be-played.html" class="quarto-xref"><span>Chapter 22</span></a>, <a href="18-where-the-game-will-be-played.html#sec-who-can-play" class="quarto-xref"><span>Section 22.6</span></a>).</p>
+</section>
+</section>
+<section id="what-changed" class="level2" data-number="33.5">
+<h2 data-number="33.5" class="anchored" data-anchor-id="what-changed"><span class="header-section-number">33.5</span> What changed</h2>
+<p>The record of changes is the table at the end of the game’s design document, which sets the spec beside what was built.</p>
+<p>The name went first. The reason given is one line: “Nobody swipes a joystick.” The cartridge holds many decks, and every answer sends the story down another, so it became <em>Many Worlds</em>.</p>
+<p>The cartridge grew from 32K to 128K, because the lab kit’s picture and text already ran on the larger kind and a whole screen of dots in RAM made every layout the same problem. The spec’s two screens, one fine and one steady, became one fine screen. A question went from four lines of twelve to three lines of 24, and an answer from 5 characters to 22.</p>
+<p>The bars went from sixteen steps to twenty-one. A bar is 60 dots, and three dots to a point fills it. The number came from the picture.</p>
+<p>The fixed graph of 40 to 60 cards became about 20 cards with a pool, flags and a finale. That change is the one that made room for six decks, and it came from my asking for answers that mean something.</p>
+<p>Hold-and-fire became push-then-fire. The web decks and paintings gave way to new ones.</p>
+<section id="after-the-audits" class="level3" data-number="33.5.1">
+<h3 data-number="33.5.1" class="anchored" data-anchor-id="after-the-audits"><span class="header-section-number">33.5.1</span> After the audits</h3>
+<p>The two audits led to build 0.4. Six things changed at once.</p>
+<ul>
+<li>Left and right answers were swapped on some cards, so that neither side is safe to hold.</li>
+<li>Each run is now a new tale. The byte starts from the frame count when fire is pressed, and RESET tells the same tale again. Within a tale the same answers still tell the same story, so a player can go back and find out what sparing the witch would have done.</li>
+<li>The stakes rise. From the fourth card drawn, every effect is one point bigger, and two points bigger with the left difficulty switch at A. The dashes show the raised size, in three lengths now in place of two, so the screen does not hide the change.</li>
+<li>The gold in <em>The Uneasy Crown</em> was rebalanced.</li>
+<li>Eighteen cards were added, and every one depends on an earlier answer. A deck has 23 to 25 cards.</li>
+<li>The answers the model reader had misread were reworded.</li>
+</ul>
+<table class="caption-top table">
+<caption>Runs won in a hundred, before and after, over all 256 seeds. “Best one-way” is the better of always left and always right. The switch did nothing before, so that column has one figure.</caption>
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Deck</th>
+<th>Coin</th>
+<th>Best one-way</th>
+<th>Reader, ordinary</th>
+<th>Reader, switch at A</th>
+<th>Reader’s wins that met a returning card</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The Uneasy Crown</td>
+<td>23 to 25</td>
+<td>39 to 18</td>
+<td>94 to 92</td>
+<td>78</td>
+<td>23 to 41</td>
+</tr>
+<tr class="even">
+<td>Neon Alley</td>
+<td>34 to 16</td>
+<td>63 to 11</td>
+<td>97 to 88</td>
+<td>72</td>
+<td>39 to 64</td>
+</tr>
+<tr class="odd">
+<td>Cat Overlord</td>
+<td>23 to 13</td>
+<td>9 to 8</td>
+<td>93 to 92</td>
+<td>72</td>
+<td>40 to 48</td>
+</tr>
+<tr class="even">
+<td>Doom Inc Intern</td>
+<td>34 to 17</td>
+<td>63 to 12</td>
+<td>96 to 97</td>
+<td>83</td>
+<td>43 to 46</td>
+</tr>
+<tr class="odd">
+<td>Pizza Rocket</td>
+<td>29 to 14</td>
+<td>65 to 10</td>
+<td>94 to 89</td>
+<td>68</td>
+<td>41 to 56</td>
+</tr>
+<tr class="even">
+<td>Landfill 1983</td>
+<td>33 to 16</td>
+<td>2 to 9</td>
+<td>99 to 95</td>
+<td>76</td>
+<td>57 to 75</td>
+</tr>
+</tbody>
+</table>
+<p>Three of the changes did what they were for. No one-way player beats a coin in any deck. More winning runs meet a card that the player’s own choice brought back. And in <em>The Uneasy Crown</em>, running out of gold fell from half of a coin’s losses to a fifth.</p>
+<p>The fourth did less than it seems. The raise was meant to make a good reader lose sometimes. On the old decks, one extra point took the reader down to between 77% and 95%. On the new decks it wins between 88% and 97%. The rewording is the reason: the model reader now guesses 96% of the directions correctly, up from 91%, and the clearer words gave back most of what the raise took away. Two good changes pulled against each other, and only a table with every change in it showed that. With the switch at A, the reader wins between 68% and 83%, and that is closer to a game.</p>
+<p>Which setting should be the ordinary one is a question for people. The reader is a model that weighs four bars perfectly and never gets bored or greedy. If people at B win most of their runs on the second evening, the two settings should change places. <!-- CHECK: build 0.4 figures were sent by the Many Worlds session on 2026-12-16, before steps 3 to 5 were committed. The one-way and coin figures were re-run for this book with tools/many_worlds_seeds.py and agree; the reader's figures agree with that repository's tools/sim.py. Michael to confirm what shipped, and to decide the default. --></p>
+</section>
+</section>
+<section id="what-to-carry-forward" class="level2" data-number="33.6">
+<h2 data-number="33.6" class="anchored" data-anchor-id="what-to-carry-forward"><span class="header-section-number">33.6</span> What to carry forward</h2>
+<p>When the game is only decisions, count them. A deck of twenty cards has a few hundred runs, and a program can play them all in a second. Then ask what luck would have given before you call a result a fault. One direction won four of the six decks, which meant little. The same test from 256 seeds found the real trouble.</p>
+<p>Make both ends fatal. A bar that kills only when empty has a right answer on every card. A bar that kills at both ends has a right answer that moves.</p>
+<p>Decide what the preview shows, and then measure what it is worth. Build a computer player that sees only what the screen shows. The gap between it and a player who sees everything is the work the words have to do. When you change the words and the stakes together, measure them together. Then build a player that reads the words. If it nearly always wins, the writing is clear and the game is too easy, and the stakes are the thing to change.</p>
+<p>Write for the screen. Count the characters before any code, on paper, as the spec said. Sixty characters is a different kind of writing from 150, and cutting a long card down does not produce it.</p>
+<p>Keep the rules in a model and the content in a text file. Then a deck can be written, checked and balanced by a session that never sees the assembly, and a reader can add one too.</p>
+<p>Tell apart the two kinds of consequence. A draw that depends on the answers gives variety. A flag gives the player a story about their own choice. A deck needs more of the second than it seems to.</p>
+<p>Count the endings as well as the wins. An ending that one story in five hundred reaches is words nobody will read.</p>
+</section>
+<section id="diagnosis" class="level2" data-number="33.7">
+<h2 data-number="33.7" class="anchored" data-anchor-id="diagnosis"><span class="header-section-number">33.7</span> Diagnosis</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What you notice</th>
+<th>The theory behind it</th>
+<th>What to tell the model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“I just pick whichever. It doesn’t seem to matter.”</td>
+<td>A blind guess: the words do not say which way the bars go (<a href="10-design-theory.html" class="quarto-xref"><span>Chapter 11</span></a>)</td>
+<td>For each answer, list the bars it moves and the way a reader would expect from the words alone. Mark every answer where the two disagree, and rewrite the words.</td>
+</tr>
+<tr class="even">
+<td>“One answer is always the right one.”</td>
+<td>A dominant answer (<a href="09-game-theory-on-the-2600.html" class="quarto-xref"><span>Chapter 10</span></a>)</td>
+<td>Play the deck with a coin. For each card, report how often each answer leaves the bars nearer the middle. Change any card where one answer is the safer nine times in ten.</td>
+</tr>
+<tr class="odd">
+<td>“I found a way to win and now I do that.”</td>
+<td>A fixed game with a short winning line (<a href="10c-dice-in-the-cartridge.html" class="quarto-xref"><span>Chapter 14</span></a>)</td>
+<td>Play every run of the deck. Report whether all left, all right or left-right in turn reaches a good ending. Then play always left and always right from every seed, beside a coin. Where one side wins more than the coin, swap answers between the sides before you seed the draw.</td>
+</tr>
+<tr class="even">
+<td>“I read the cards and I never lose.”</td>
+<td>Clear words and slack bars: each card is a sum with one answer (<a href="10-design-theory.html" class="quarto-xref"><span>Chapter 11</span></a>)</td>
+<td>Play a reader who guesses each bar’s direction from the words alone. Report its wins with every effect raised by 1, and by 2, from the fourth draw on. Show me the table before changing a card.</td>
+</tr>
+<tr class="odd">
+<td>“I always die the same way.”</td>
+<td>One bar under more pressure than the others</td>
+<td>Count the endings over every run. Report each bad ending’s share, and move effects from the commonest bar to the rarest until none is below one in twenty.</td>
+</tr>
+<tr class="even">
+<td>“It was over before I knew the rules.”</td>
+<td>Losses too early for a new player</td>
+<td>Report the share of a coin’s runs lost within five answers. Make the first three cards’ effects smaller.</td>
+</tr>
+<tr class="odd">
+<td>“Nothing I did came back.”</td>
+<td>Variety without consequence: the draw changes and no flag is set</td>
+<td>Count the answers that set a flag and the cards that need one. Add two pairs, with the second card naming what the player did.</td>
+</tr>
+<tr class="even">
+<td>“The second go was the same as the first.”</td>
+<td>Too few cards for the length of a run</td>
+<td>Report how many different cards 20 runs show. Add cards to the pool, or draw fewer of them in a run.</td>
+</tr>
+<tr class="odd">
+<td>“I can’t tell what the bars are.”</td>
+<td>Meaning carried by a bar with no name (<a href="18-where-the-game-will-be-played.html#sec-who-can-play" class="quarto-xref"><span>Section 22.6</span></a>)</td>
+<td>Give each bar an icon, a name and its own colour, one to a row. Check them on the black-and-white switch.</td>
+</tr>
+<tr class="even">
+<td>“The words don’t fit, so the model shortened them and now they’re flat.”</td>
+<td>A port where a rewrite was needed (<a href="17-story-text-and-sound.html" class="quarto-xref"><span>Chapter 21</span></a>)</td>
+<td>Give the limit in cells before any card is written. Write new cards to the limit. Do not cut old ones down.</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/michael-borck\.github\.io\/design-the-game-direct-ai");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/26a-the-empty-shelf.html" class="pagination-link" aria-label="The Empty Shelf">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">The Empty Shelf</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/27-the-workbench.html" class="pagination-link" aria-label="The Workbench">
+        <span class="nav-page-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">The Workbench</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
