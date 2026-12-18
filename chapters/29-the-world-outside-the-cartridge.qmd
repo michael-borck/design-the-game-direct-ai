@@ -82,7 +82,7 @@ A hint book is the one extra that is meant to spoil, so the third rule bends. It
 
 ## Things to hold
 
-Wake Diver's page offers twelve models to print: each of Calder's six ships as she was, a waterline model on a plinth with her name on a plaque, and as a wreck, listing and half sunk in sand. They print plinth down with no supports, up to 172 mm long.
+Wake Diver's page offers twelve models to print: each of Calder's six ships as she was, a waterline model on a plinth with her name on a plaque, and as a wreck, listing and half sunk in sand. They print plinth down with no supports, up to 172 mm long. Several other games have files to print as well, and each game's page on [the hub](https://2600.retroverse.studio/) lists what it has.
 
 A model made these too. Asking an image model for a 3D shape gives a picture of one. Asking a coding model for a script gives a shape. `tools/ship_models.py` builds each ship from simple solids, joins them into one closed mesh and writes the STL. The lettering on each plaque is raised in the game's own font. The script's notes say what it guarantees: each model is one closed mesh, nothing overhangs more than a short span, and each ship fits a 180 mm bed. Those are claims a build can test. The notes are also honest about sources. "Nothing in the game says how they looked, so they follow the paintings and Calder's notes."
 
