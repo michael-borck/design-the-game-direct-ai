@@ -4,11 +4,15 @@
 
 A 2600 game was never only a ROM. It came in a box with a painting on the front, a booklet inside and a label on the cartridge, and a few came with a comic or a poster. @sec-design-theory gives the reason this mattered more on the 2600 than on later machines. The screen could show a square and a few bands of colour, so the manual and the box had to supply the world those shapes stood for. @sec-illusion-toolkit counts them among the tools that make a small game feel large, and they cost no ROM.
 
-A homebrew can do the same, and a model makes it cheap. That cheapness is the problem @sec-new-filters raises. A manual with a backstory, a box in the old catalogue style and a landing page with a map each once took weeks, so each was a fair sign of care. A model now produces all three in an afternoon, so they tell a judge nothing about the game.
+The world went further than the box. DC Comics wrote *Atari Force*, five small comics packed in 1982 with *Defender*, *Berzerk*, *Star Raiders*, *Phoenix* and *Galaxian*. Kid Stuff Records sold story albums of *Missile Command*, *Asteroids* and *Yars' Revenge*. "Pac-Man Fever", a song about the arcade games, reached number 9 in the American charts that year and became an album. <!-- CHECK: from Wikipedia's articles on Atari Force, Kid Stuff Records and Pac-Man Fever (song), and AtariAge's Kid Stuff page, read 2026-12-18. Sources differ on whether every Berzerk box had its comic, and on the year of Asteroids. --> Each of those took a publisher, a record label or a band. A big studio still works this way. A game comes out with a soundtrack album, a collector's edition with a figure and a book of its art, and more to download for months afterwards.
 
-This chapter accepts that and asks what the extras are still good for. The answer it works from is that they serve the player who already has the game. A judge deciding whether the game is worth playing should look at the playtest record. A player who has decided, and likes it, wants more of the world, and the extras are where that goes. The chapter covers what RetroVerse has made, the rules those pieces follow, and what nobody has made yet.
+A model now does much of that work for one person. Around these games I have added songs, comics, figures to print, hint books, maps and a kit for changing a game's colours, and I am building a radio station to play the songs. I could have made none of it before without a team of artists and musicians. A model helps me make the game, and it also lets me make a world around it.
 
-## Four rules for anything outside the ROM
+That has a cost as well, and @sec-new-filters names it. A manual with a backstory, a box in the old catalogue style and a landing page with a map each once took weeks, so each was a fair sign of care. A model now produces all three in an afternoon, so they tell a judge nothing about the game.
+
+This chapter accepts that and asks what the extras are still good for. The answer it works from is that they serve the player who already has the game. A judge deciding whether the game is worth playing should look at the playtest record. A player who has decided, and likes it, wants more of the world, and the extras are where that goes. The chapter covers the rules those pieces follow, what RetroVerse has made, and what is still missing.
+
+## Five rules for anything outside the ROM
 
 The cartridges arrived at these one decision at a time. They are gathered here because every later section leans on them.
 
@@ -19,6 +23,8 @@ The cartridges arrived at these one decision at a time. They are gathered here b
 **Spoil nothing the game hides.** Anything outside the ROM can be read before the game is played. Long Haul's spec says a poster "shows only what is the same in every galaxy" and "does not mark the blind spot or the waypoints, which would spoil the search." Deep Six's manuals "keep to one page of story each and hint."
 
 **Log how it was made.** Every painting, model and page has a record of the tool, the prompt and where the result missed. It is the decision log's habit (@sec-directing-the-model) applied to art. It also fills in most of a provenance card (@sec-provenance-card).
+
+**Check it the way you check the game.** Each kind of extra can have a test of its own, as a cartridge does. Each take of a song is transcribed and compared with its lyrics. A model for a printer has to be one closed mesh that fits the bed. A player's hack is played beside the shipped game, frame for frame. A comic keeps its hero the same by giving the image model pictures of him to copy. None of these tests says whether the thing is good. They catch the faults a person stops noticing by the tenth listen.
 
 ## The page
 
@@ -68,6 +74,12 @@ The spec is firm that there is no printed chart, because "the sea changes with t
 
 Deep Six's hub does a smaller version of the same job. Its map is one circle, the world cut in half and drawn in the 2600's palette, with the path of all six games running through it. A place whose cartridge is not released yet is dark. Six separate ROMs share no memory, and the map is the one place where a player sees them as a single journey.
 
+## Hint books and maps
+
+Players in the 1980s bought hint books, or wrote to the maker when they were stuck. *Last Spur* has one, as a web page and a PDF, with hints that get stronger one at a time and a walkthrough behind a warning. *Lot & Block* has a page of strategy, and survey maps of its five lands with a planning pad to print. <!-- CHECK: last-spur/HINT-BOOK.md and site/hint-book.pdf; lot-and-block/site/strategy.html and site/maps/, 2026-12-18 -->
+
+A hint book is the one extra that is meant to spoil, so the third rule bends. It has to say so on its cover and let the reader stop. The first page of *Last Spur*'s tells anyone who has not yet ridden into its first town to close the book and go and play.
+
 ## Things to hold
 
 Wake Diver's page offers twelve models to print: each of Calder's six ships as she was, a waterline model on a plinth with her name on a plaque, and as a wreck, listing and half sunk in sand. They print plinth down with no supports, up to 172 mm long.
@@ -88,15 +100,29 @@ A printed object suits an open world because the player has spent hours picturin
 
 <!-- CHECK: drafted 2026-12-15 from stake-and-claim/extras/README.md and tabletop/README.md. Michael to say whether he has printed any of it. -->
 
+## Comics
+
+*County Seat* was the first of these games with a comic. It is called *The Count*: eight pages to go in the box, each showing one rule of the game, with the words kept in a text file and set over the paintings by a script. The pictures took sixteen paintings for twelve places. The first "surveyor's instrument" was a saxophone on a tripod, one prairie was a canyon, and the image model writes nonsense on any shop sign it paints. No face in it is close, because the model cannot keep a face the same from picture to picture. The words are still a draft. <!-- CHECK: drafted 2026-12-15 from county-seat/COMIC.md and MAKING-OF.md -->
+
+The comics led me to make Panelwright, a tool for making a comic one panel at a time. The script is a text file. Each panel's picture is asked for with pictures of the character to copy, and the tool lays out the pages and sets the captions and balloons. It was made for pack-in comics like Atari's, and so far it has finished one comic, a four-page example. *Wake Diver* has the first script of a comic for each wreck, and a character sheet for Ruth Calder whose rule is that "her kit carries her identity, and her face is rare." *Last Spur* has a plan for four issues. All of these are drafts. <!-- CHECK: from panelwright/README.md, wake-diver/docs/comics/ and last-spur/COMICS.md, 2026-12-18 --> Deep Six's faceless hero is partly a response to what image models are bad at. A character with no face is easier to keep the same across thirty panels.
+
+## Songs, and a station
+
+The 2600 has two sound channels, and *Third Voice* is named as the third. It is a song for each game, to listen to and download with its lyrics, and never in the cartridge. Thirty-five are planned and all have been sung. Four are out, on the pages of *Last Spur*, *Wake Diver*, *County Seat* and *Lot & Block*. The models wrote the words and did the singing and the playing, and I choose which take is released by listening to it. <!-- CHECK: from third-voice/README.md and songs.json, 2026-12-18: 4 songs "in album", 31 "sung" -->
+
+A song can be checked the way a cartridge can, in part. A script transcribes each take and compares it with the lyrics, because a singing model drops words and invents others. Nothing but a listener can say whether the song is any good.
+
+The songs feed two more projects, both only begun. *Cartridge Classics* will be tribute songs about twenty of the classic games this book studies, about the games and copying nothing from them. *Switchbox Radio* is an internet radio station, named after the switch box on the back of a TV that chose between the aerial and the Atari. It will play the songs day and night, with hosts between them who talk about the games and the 2600's history. Its brief has rules for being open about what it is. A host never claims to be a real person, one station ID says the station is made with AI models, and the only ads are parodies for businesses from the games' worlds. Nothing is on air yet. <!-- CHECK: from cartridge-classics/README.md and BRIEF.md, and switchbox-radio/README.md and BRIEF.md, 2026-12-18 -->
+
+Kid Stuff needed a studio, actors and a pressing plant to put *Yars' Revenge* on a record. These songs needed a model and a person to listen to every take.
+
 ## What nobody has made yet
 
-The list of what is missing is longer than the list of what exists.
-
-Comics were on it until *County Seat*. *Yars' Revenge* and the *Swordquest* games shipped with them (@sec-design-theory), and Deep Six's decision 58 names comics among the places its hero will appear. *County Seat*'s is called *The Count*: eight pages to go in the box, each showing one rule of the game, with the words kept in a text file and set over the paintings by a script. The pictures took sixteen paintings for twelve places. The first "surveyor's instrument" was a saxophone on a tripod, one prairie was a canyon, and the image model writes nonsense on any shop sign it paints. No face in it is close, because the model cannot keep a face the same from picture to picture. The words are still a draft. <!-- CHECK: drafted 2026-12-15 from county-seat/COMIC.md and MAKING-OF.md --> Deep Six's faceless hero is partly a response to what image models are bad at. A character with no face is easier to keep the same across thirty panels.
+Some things are still missing.
 
 The patch is on it. Activision mailed a cloth patch to anyone who sent a photo of a high score (@sec-why-the-hits-hit). Deep Six grades each run from one to four pips, and its bible suggests "a small embroidered-patch design, shown in the manual, for a four-pip run." Nobody has drawn one. A printable badge costs an afternoon and gives a score somewhere to go, which is where these cartridges are weakest.
 
-So are the smaller paper things. The ELIZA notebook describes a keyword hunt in which a card "ticks each reply off as you find it". That card is a feelie that also teaches how the program works (@sec-eliza-as-an-engine). A chart to fill in by hand would suit Long Haul, since each seed's galaxy is the player's own. A soundtrack is missing everywhere. The only audio in any repo outside a ROM is one tune preview for *Stella Was Alone*.
+So are the smaller paper things. The ELIZA notebook describes a keyword hunt in which a card "ticks each reply off as you find it". That card is a feelie that also teaches how the program works (@sec-eliza-as-an-engine). A chart to fill in by hand would suit Long Haul, since each seed's galaxy is the player's own.
 
 Six games have no box at all: Long Haul, Last Spur, Collateral, Phosphor Deep, Still Life and Agar. Long Haul has no manual. That is the right order, because those games are still being played into shape and a box painted now would promise a game that may change.
 
@@ -106,11 +132,17 @@ The last kind of extra is one the player makes. *Many Worlds* is built for it. A
 
 This is the strongest form of everything above. A manual tells the player about the world and a deck lets them write part of it. It also needs the most care in the cartridge. The build has to accept a stranger's content, still fit the ROM and still keep every frame at 262 lines, so the checks in @sec-checking-the-work matter more here than anywhere.
 
+*Hack Kit* is a smaller step the same way. Its page changes the colours of a RetroVerse game, a few of the numbers it starts with, and things that can be held still, and saves the result as a cartridge. The first game is *Last Spur*. A player can make its ride sepia or moonlit, or start with more money. The page changes only bytes on a list made from the game's own assembler listing, and only if they still hold what the list says, so a list made for one version of a game cannot damage another. Each hack has a link, and a button that suggests it to the game on GitHub. <!-- CHECK: from hack-kit/README.md, 2026-12-18 -->
+
+Title Cart has to learn a game it has never seen by playing it (@sec-your-own-copy). Hack Kit works on our own games, so it can read the source and know which bytes are colours. Owning the source is what makes a safe kit easy.
+
 *Cartridge Worlds* asks for no new cartridge at all. Each world takes three to six existing 2600 cartridges and frames them as chapters of one story, with hand-off rules that carry a result from one cart to the next. It ships no ROMs and no box art, only the order and the rules. Twelve worlds are live, and visitors suggest more through a form on the repo. <!-- CHECK: drafted 2026-12-15 from cartridge-world/README.md -->
 
 ## Extras and the fluency fallacy
 
 Extras are the plainest case of work that was hard for one person and is now easy. On one day, 2026-12-15, I asked for *County Seat*'s manual, box, label, board game, reference card, poster of the lands, wallpapers and comic. Before these tools, each of those was a separate skill or a separate bill, and a hobby cartridge got a ROM and a forum post. <!-- CHECK: the second sentence is the draft's gloss on Michael's note of 2026-12-15 that the downloads show what is easy now and was hard before. Put it in his words. -->
+
+Since then there are songs, a hint book, a kit for changing colours and the start of a radio station. Some of it needed a tool that did not exist, so I made one. Panelwright was made for the comics. The songs are made with [Canturía](https://github.com/michael-borck/canturia), which turns words into a song, and the pictures with [limn](https://limn.borck.dev), which turns a description into a picture. Both are general tools of mine, and Panelwright asks limn for its pictures. The games, the tools and the extras have fed each other, as the books and the games did. <!-- CHECK: Michael confirmed 2026-12-18 that he made Canturía and limn. They are general tools, not made only for the games. -->
 
 Easy is also the trouble. @sec-new-filters is right that polish no longer signals care. Four habits keep the extras honest.
 
@@ -122,16 +154,18 @@ Put the provenance card above the lore. The page should answer "who has played t
 
 Spend the human hours on fit. A model can produce a poster in an afternoon. It cannot decide that the poster should be the chart the missing diver left behind. The choice a player notices came from knowing what the game is about.
 
-**Using it with a model.** Ask for the plan before any picture or page, and make the model sort every proposed extra against the four rules.
+**Using it with a model.** Ask for the plan before any picture or page, and make the model sort every proposed extra against the five rules.
 
 ```
 Here are the brief, the manual and the decision log. Propose extras
 for this game: page, manual, box, label, poster, printable objects,
-anything else that fits its world. For each one say:
+songs, comics, hints, anything else that fits its world. For each
+one say:
 1. what part of the fiction it carries that the cartridge cannot;
 2. whether it can be generated from the ROM or the model, and how;
 3. anything it would reveal that the game hides;
-4. what a person must write or choose, and what you would draft.
+4. what a person must write or choose, and what you would draft;
+5. how it will be checked, and what only a person can judge.
 Leave out any extra that explains a rule the cartridge should teach.
 Do not make anything yet.
 ```
@@ -147,6 +181,8 @@ Do not make anything yet.
 | Lettering on the box is garbled | The image model was asked to spell | Prompt for no text. Set all type with a script |
 | The page looks finished and the game does not | Extras were made before the game was played | Move them to the last milestone. Put the provenance card first |
 | The extras could belong to any game | They were generated from a genre and not from this game | Start from an object inside the fiction: a chart, a relic, a ship |
+| The words sung are not the lyrics | A take was chosen on one listen | Transcribe every take and compare it with the lyrics before choosing |
+| A player's hack breaks the game | The kit could change any byte | Change only bytes listed from the source, and only if they still hold what the list says |
 | A 3D model will not print | It came from an image model, or the mesh is open | Have a coding model write a script, and check the mesh in the build |
 
 : Extras that hurt a game, and the fix for each.

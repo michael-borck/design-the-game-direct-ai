@@ -66,6 +66,7 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 | 58 | How to contribute: what would help most, where to send it, how it is credited | New page `contribute.qmd`, before the acknowledgments | Drafted 2026-12-17 |
 | 59 | Why *Combat* and *Berzerk* were chosen, in Michael's words; the patches and the open worlds treated as separate things, as the project pages now do; how *Dot & Dash*'s arcade game came about | Chapter 13, "Opening an arena"; "Your Own Copy"; "The Empty Shelf" | Drafted 2026-12-17 |
 | 60 | Title Cart: a title for a game it has never seen, the check that never looked at the screen, and what a tool cannot know about a game | "Your Own Copy", new section, a diagnosis row; Appendix E | Drafted 2026-12-17 |
+| 61 | What a team used to make and one person can now: Atari's comics and records, a fifth rule (check each extra its own way), hint books and maps, comics and Panelwright, songs (Third Voice, Cartridge Classics) and Switchbox Radio, Hack Kit | "The World Outside the Cartridge" | Drafted 2026-12-18 |
 
 ## Still to do
 
