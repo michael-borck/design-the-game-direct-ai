@@ -522,7 +522,7 @@ See @sec-design-theory, @sec-checking-the-work, @sec-life-as-an-engine and @sec-
 
 **Classics.** The book names no classic cartridge of this kind. The engine is ELIZA, Joseph Weizenbaum's 1966 program, and the suspicious witness is credited to Kenneth Colby's PARRY. *Swordquest* and *Raiders of the Lost Ark* are the warnings for a lock with no clue.
 
-**RetroVerse.** *Please Go On*, a detective game with four books on one cartridge. It plays in Stella and in a terminal. One playtest is recorded, on *The Dark Light*, and the log does not say who played. Nobody outside has reported on it. The librarian and the workings screen, the two features that put ELIZA itself on show, are not built. Speech is planned and not built. *Earlier You Said*, where you play ELIZA's part, is a note in an ideas file.
+**RetroVerse.** *Please Go On*, a detective game with four books on one cartridge. It plays in Stella and in a terminal. One playtest is recorded, on *The Dark Light*, and the log does not say who played. The librarian and the workings screen, the two features that put ELIZA itself on show, are not built. Speech is planned and not built. *Earlier You Said*, where you play ELIZA's part, is a note in an ideas file.
 
 **Minimum tier.** The book gives no small version. A book of *Please Go On* takes about 20K, so the cartridge grew from 32K to 128K, plain 3E with no ARM chip.
 

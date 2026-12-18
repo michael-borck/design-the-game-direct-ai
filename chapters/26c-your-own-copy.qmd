@@ -198,7 +198,7 @@ Write down what will not fit. It may be the best idea you have, waiting for a ca
 
 Ship only your own part, and put the credits where people will see them.
 
-Apart from my own first look at *Combat*, nobody has judged either patch by playing it. <!-- CHECK: Michael has played the 4K Combat patch ("keeping it in 4K is awesome"). How the three levels feel, and how Berzerk feels with its doors open, are listed as open in the two journals. Replace this paragraph when he reports. --> The checks say the tanks still drive and the rooms stay put. Whether the easy opponent is fun to beat, and whether *Berzerk* is better or only safer with a way back, are still open.
+My own verdict on the 4K *Combat* patch, after playing it, was "keeping it in 4K is awesome". <!-- CHECK: how the three levels feel, and how Berzerk feels with its doors open, are listed as open in the two journals. Add what Michael finds when he plays them. --> The checks say the tanks still drive and the rooms stay put. Whether the easy opponent is fun to beat, and whether *Berzerk* is better or only safer with a way back, are for players to say.
 
 ## Diagnosis
 

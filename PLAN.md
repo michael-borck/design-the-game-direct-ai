@@ -148,6 +148,8 @@ The audit asked if the book lives up to its title, and if it is a case study of 
 
 ## Decisions made while drafting
 
+- Say once, in the preface, that the games' players have yet to judge them, and that releasing a world for feedback takes some nerve. The case files give their own status in a line and point to the playtest kit, without repeating that only Michael has played (Michael, 2026-12-18: "Are we too hard?"). "The Method on Trial", "A Studio of One" and the playtest chapter keep their fuller account.
+
 - "Hack" and "patch" are both fine (Michael, 2026-12-17, who had first worried that "hack" was loaded). The book says "patch" for our own work and explains "hack" once. The project pages may say "hack".
 
 - Persistence is the ground the seven pillars stand on, and not an eighth pillar (Michael, 2026-12-17). It cannot be asked for alone, and no other pillar can cover for it. Goals, gates, discovery and systems depend on it; readable space and traversal are better for it. The test in chapter 13 keeps its three parts, with "go back and look" as the follow-up.

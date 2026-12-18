@@ -30,7 +30,7 @@ By 2026-12-02 the model had built most of the game, in four days of decisions.
 
 **The rival.** Sable's moves go through the player's own code, so Sable cannot cheat (decision 2). The first Sable only took jobs, and the model showed it changed nothing: in a later run, the careful captain paid in 76.8% of games with Sable and 77% without. Decision 29 had Sable race the player to pay its own loan.
 
-By the spec's milestone table, M0 to M6 are done, and of M7 only the real console is left, which "needs a person". Collateral was tested by simulation. The only play the logs record is my own, in the browser player, and no outside player has reported on it. The spec says what its own tests cannot check: "how it looks on a real television, how the sound sounds, and whether it is fun."
+By the spec's milestone table, M0 to M6 are done, and of M7 only the real console is left, which "needs a person". Collateral was tested by simulation. I have played it in the browser player, and the next test is other players (@sec-playtest-kit). The spec says what its own tests cannot check: "how it looks on a real television, how the sound sounds, and whether it is fun."
 
 ## What the theory said was wrong
 

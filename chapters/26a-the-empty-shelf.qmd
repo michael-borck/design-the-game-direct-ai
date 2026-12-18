@@ -116,7 +116,7 @@ Each *Keepers* game also has a shape over its forty minutes: "good years, lean y
 
 **An open world is still the aim.** *Dot & Dash* set out to be an open world, and its first prototype grew into an arcade game: four rooms, parcels, a clock that speeds up. That was already fun as it was, so I kept it, and the open-world game of sixty rooms came second. That order fits @sec-design-theory, which says to make the moment loop stand alone before adding a map. The risk is the usual one for open worlds, a town that is large and the same everywhere, and the brief's defence is districts that differ by colour and by the shapes of their blocks.
 
-**The honest unknown.** Nobody outside has played most of these. Every sentence above about how a player will feel is a prediction, as it was for the labs (@sec-worlds-that-teach).
+**What players will say.** Every sentence above about how a player will feel is my prediction until players tell me otherwise, as it was for the labs (@sec-worlds-that-teach).
 
 ## What changed
 

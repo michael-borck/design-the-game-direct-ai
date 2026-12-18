@@ -14,9 +14,9 @@ So this book puts theory to work. Each idea is tied to a step in making a game: 
 
 ## What this version cannot show yet
 
-The subtitle promises a way to tell whether a game is any good. This version, from December 2026, shows how to tell if a game is correct and if its choices are balanced. It does not show a game being judged good by anyone but me. No outside playtest of my games is on record yet, and I made them, so my opinion should count for least.
+The subtitle promises a way to tell whether a game is any good. This version, from December 2026, shows how to tell if a game is correct and if its choices are balanced. Whether a game is good is for its players to say, and most of these games have only just gone out to them.
 
-I would sooner say that here than leave you to find it in Part V. I hope later versions will carry other people's verdicts, the bad ones included, and case files by other authors. If you play one of the games, the kit in @sec-playtest-kit takes about twenty minutes and says where to send what you found. [How to Contribute](contribute.qmd) has the other ways to help, and how you would be credited.
+I play each one until I am happy to let it go. Being happy with it is a reason to release it, and it is not proof that it is good. A world has to be put out before anyone can tell you what it is like to be in it, and that takes some nerve. I would sooner say this once, here, than in every chapter. The case files in Part V say what each game has been through so far. I hope later versions will carry other people's verdicts, the bad ones included, and case files by other authors. If you play one of the games, the kit in @sec-playtest-kit takes about twenty minutes and says where to send what you found. [How to Contribute](contribute.qmd) has the other ways to help, and how you would be credited.
 
 ## Vibe coding, without the surrender
 

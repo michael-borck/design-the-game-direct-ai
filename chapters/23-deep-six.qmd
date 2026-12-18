@@ -138,7 +138,7 @@ First comes a page on the site that reads the mark at `$80` and opens the next g
 
 The table near the start gives each game's state, with two things to add. *Rail Ghost*'s latest build, decision 70, is recorded as not yet played by me. *Cloudbase*'s model review is set to ask "whether turning back and forth through a column you cannot see is fun, or only fiddly."
 
-The log records no run on a real console yet. *Undercut*'s kernel depends on a store that must land on cycle 48 exactly, which has been checked in two emulators and not on hardware (decision 35). No outside player has reported on any of the six through the kit in @sec-playtest-kit.
+The log records no run on a real console yet. *Undercut*'s kernel depends on a store that must land on cycle 48 exactly, which has been checked in two emulators and not on hardware (decision 35). The next test is other players, through the kit in @sec-playtest-kit.
 
 ## What to carry forward
 
