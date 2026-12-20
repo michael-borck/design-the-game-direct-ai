@@ -107,6 +107,8 @@ Play means sitting with the cartridge after every change. Wake Diver's log opens
 
 Added up, the two are most of the work. The RetroVerse games have taken me hundreds of hours, nearly all of it spent deciding, testing and telling a model that something was not right yet. The model saved the typing and none of the rest.
 
+What has fallen furthest is the price of trying. A test cartridge, a prototype page or a small tool can be made, played and thrown away in a session or two. So I try far more ideas than I used to, and drop most of them. The ones that survive still take the hundreds of hours.
+
 Content is the third cost, and it grows with the cartridge. One of the research notes behind this book warns that "256K is far more than a solo developer can fill with hand-made screens. Budget content production, not ROM." That is a large studio's problem too, at a different scale. The RetroVerse pattern answers it by seeding the sea and hand-writing only the islands (@sec-the-retroverse-pattern).
 
 A new repo can start with all of this in place. One way to open the first session:

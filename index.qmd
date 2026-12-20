@@ -12,6 +12,16 @@ If the words are new to you, @sec-glossary has them all in one place, and @sec-g
 
 So this book puts theory to work. Each idea is tied to a step in making a game: writing the brief, directing the model, checking its work, and playing and diagnosing what you get. It spends most of its time on one question: how do you make a world feel open on a machine with 128 bytes of RAM?
 
+## More people, more ideas
+
+Some people in the scene feel that a craft is being lost, and they are right that something is. Fewer people will need to count cycles to get a game on the screen. Nobody is stopped from counting them, and the people who love doing it will carry on. The [afterword](chapters/32-afterword.qmd) comes back to this.
+
+Something else is happening at the same time. A person with an idea for a game no longer needs years at the machine before they can try it. More people get to make things and to say something with them, and I think that is good. Some of what they make will be ordinary, but ordinary has moved. A first game now arrives with a title screen, music and a world that scrolls, which not long ago would have been above average (@sec-new-filters). There will be more games than anyone can play, and a good one may take a while to be found. I would still sooner have the volume. How else would we find out what people can make?
+
+Cheap attempts change how I work too. An idea used to cost weeks before I could tell whether it was any good, so I tried few. Now I can try one, play it, throw it away and try the next. "Fail early, fail often" is old advice from programming, and a model makes it cheap enough to follow. *Dot & Dash* had three small test cartridges and a whole smaller game before its open world. [*Binary to Atari*](https://binary-to-atari.retroverse.studio/) began as a question: is there anything that shows what a program looks and sounds like? Plenty of tools turned files into pictures, and a few into sound, but none used one machine as the lens. So it became a page that draws any file in the 2600's colours and plays it through the console's sound chip. It is not a game. It is one more thing to make, and it came about quickly. <!-- CHECK: binary-to-atari's JOURNAL.md, session 1: the model found binvis.io and arbvis for pictures and Audacity's raw import and Executable Animator for sound. -->
+
+None of this makes judgement matter less. It makes it matter more. When anyone can make a game that runs, what sets one apart is that somebody knew what they wanted, noticed what was wrong, and played it until it was right. With more to choose from, the people who play, review and recommend games matter more as well. The good work will rise if people help it up, and this book is about the judgement on both sides: making a game, and telling whether it is any good.
+
 ## What this version cannot show yet
 
 The subtitle promises a way to tell whether a game is any good. This version, from December 2026, shows how to tell if a game is correct and if its choices are balanced. Whether a game is good is for its players to say, and most of these games have only just gone out to them.
