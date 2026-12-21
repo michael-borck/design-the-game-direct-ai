@@ -1,6 +1,6 @@
 # Design the Game, Direct the AI {.unnumbered}
 
-> A model will build whatever you ask for. This book is about what to ask for, and how to tell if it is any good.
+> A model will build whatever you ask for. This book is about what to ask for, and how to judge what comes back.
 
 ## Why this book
 
@@ -22,11 +22,13 @@ Cheap attempts change how I work too. An idea used to cost weeks before I could 
 
 None of this makes judgement matter less. It makes it matter more. When anyone can make a game that runs, what sets one apart is that somebody knew what they wanted, noticed what was wrong, and played it until it was right. With more to choose from, the people who play, review and recommend games matter more as well. The good work will rise if people help it up, and this book is about the judgement on both sides: making a game, and telling whether it is any good.
 
-## What this version cannot show yet
+## What this book can and cannot do
 
-The subtitle promises a way to tell whether a game is any good. This version, from December 2026, shows how to tell if a game is correct and if its choices are balanced. Whether a game is good is for its players to say, and most of these games have only just gone out to them.
+No book can tell you whether your game is good, and this one does not try. Nobody can write rules for taste. A game is judged by the people who play it, and their verdict changes. Plenty of games, on every kind of machine, were panned when they came out and loved years later.
 
-I play each one until I am happy to let it go. Being happy with it is a reason to release it, and it is not proof that it is good. A world has to be put out before anyone can tell you what it is like to be in it, and that takes some nerve. I would sooner say this once, here, than in every chapter. The case files in Part V say what each game has been through so far. I hope later versions will carry other people's verdicts, the bad ones included, and case files by other authors. If you play one of the games, the kit in @sec-playtest-kit takes about twenty minutes and says where to send what you found. [How to Contribute](contribute.qmd) has the other ways to help, and how you would be credited.
+What a book can do is help you judge what comes back from a model. This one gives you theory to say what is wrong, checks to show whether the cartridge does what you asked, playtests to show what someone else makes of it, and a loop for taking all of that back to the model. That can get a game over the bar every game has to clear, a bar AI has raised, and with luck some way past it. The rest is experience. Make a game, put it out, listen, and make the next one better. AI has lowered the barrier to all of this, so step through it.
+
+My own games are in the same position. I play each one until I am happy to let it go. Being happy with it is a reason to release it, and it is not proof that it is good. A world has to be put out before anyone can tell you what it is like to be in it, and that takes some nerve. The case files in Part V say what each game has been through so far, and most have only just gone out to players. I hope later versions will carry other people's verdicts, the bad ones included, and case files by other authors. If you play one of the games, the kit in @sec-playtest-kit takes about twenty minutes and says where to send what you found. [How to Contribute](contribute.qmd) has the other ways to help, and how you would be credited.
 
 ## Vibe coding, without the surrender
 

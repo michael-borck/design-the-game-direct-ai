@@ -1,6 +1,6 @@
 # How to Contribute {.unnumbered #sec-contribute}
 
-This book has one author, and nearly everything it says about whether its games are any good rests on that author's play. You can help change that.
+This book has one author, and nearly all the play behind its case files is that author's own. You can help change that.
 
 ## What would help most
 

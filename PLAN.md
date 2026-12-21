@@ -150,6 +150,8 @@ The audit asked if the book lives up to its title, and if it is a case study of 
 
 ## Decisions made while drafting
 
+- Subtitle: "Making Atari 2600 Games with AI, and Judging What Comes Back" (Michael, 2026-12-21). The book gives heuristics, checks, playtests and a feedback loop to get a game over the bar; whether it is good is for players and time. The lack of outside verdicts is a limit of the case files, not a hole in the method. The preface section is now "What this book can and cannot do".
+
 - Say once, in the preface, that the games' players have yet to judge them, and that releasing a world for feedback takes some nerve. The case files give their own status in a line and point to the playtest kit, without repeating that only Michael has played (Michael, 2026-12-18: "Are we too hard?"). "The Method on Trial", "A Studio of One" and the playtest chapter keep their fuller account.
 
 - "Hack" and "patch" are both fine (Michael, 2026-12-17, who had first worried that "hack" was loaded). The book says "patch" for our own work and explains "hack" once. The project pages may say "hack".

@@ -1,6 +1,6 @@
 # Copyright {.unnumbered}
 
-**Design the Game, Direct the AI: Making Atari 2600 Games with AI, and Telling Whether They Are Any Good**
+**Design the Game, Direct the AI: Making Atari 2600 Games with AI, and Judging What Comes Back**
 
 © 2026 Michael Borck.
 

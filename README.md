@@ -1,6 +1,6 @@
 # Design the Game, Direct the AI
 
-*Making Atari 2600 Games with AI, and Telling Whether They Are Any Good.*
+*Making Atari 2600 Games with AI, and Judging What Comes Back.*
 
 Status, 2026-12-10: complete first draft. All 31 chapters, preface and seven appendices, about 118,000 words. About 120 `<!-- CHECK -->` comments mark facts to verify before release, most in chapters 9 to 12 and 31, which draw on the AI-drafted research notes. Registered with books-hq and book-publisher (key `game`, web-only). Repository: <https://github.com/michael-borck/design-the-game-direct-ai>.
 
@@ -32,6 +32,7 @@ A web-first book for the Atari 2600 homebrew community about making games by dir
 - Line edit for AI sentence tics, 2026-12-09: humanizer and unslop to `../STYLE.md`, chiefly verdict tails joined with ", and it is". The preface gained "How this book was made". ASD-STE100 was considered and not used: it suits procedures, not a book with a voice. (Michael, 2026-12-09)
 - Be open about AI and lead with design. The last part takes the scene's concerns seriously and argues for new quality filters, drawing on the AI slop research. (Michael, 2026-12-06)
 - Title and subtitle settled: "Design the Game, Direct the AI: Making Atari 2600 Games with AI, and Telling Whether They Are Any Good". Game theory proper is one chapter, so it left the subtitle. (Michael, 2026-12-07)
+- Subtitle changed to "Making Atari 2600 Games with AI, and Judging What Comes Back". The old one promised a verdict on whether a game is good, which no book can give. (Michael, 2026-12-21)
 - Cover: series layout with a wall of nine frames from our own cartridges, built by `tools/make_cover_art.py`. No commercial game art. (2026-12-07)
 - Chapter 4, Four Ways In, is the on-ramp: Cartwright and 8bitworkshop for the simplest start, a coding agent with dasm and Stella and then the lab kit for going deeper. Appendix E holds the dated tool list and install steps. The preface now names newcomers as readers. (Michael, 2026-12-07)
 - The preface says the RetroVerse games are used because the author owns the rights and knows their faults, not to advertise them, and says why the book stays on the 2600 and not a later machine or engine. (Michael, 2026-12-07)
