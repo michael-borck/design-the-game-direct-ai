@@ -1,0 +1,68 @@
+# One World, Many Media {#sec-one-world-many-media}
+
+> A world told in comics, songs and a radio station is still entered through the cartridge.
+
+The world went further than the box. DC Comics wrote *Atari Force*, five small comics packed in 1982 with *Defender*, *Berzerk*, *Star Raiders*, *Phoenix* and *Galaxian*. Kid Stuff Records sold story albums of *Missile Command*, *Asteroids* and *Yars' Revenge*. "Pac-Man Fever", a song about the arcade games, reached number 9 in the American charts that year and became an album. <!-- CHECK: from Wikipedia's articles on Atari Force, Kid Stuff Records and Pac-Man Fever (song), and AtariAge's Kid Stuff page, read 2026-12-18. Sources differ on whether every Berzerk box had its comic, and on the year of Asteroids. --> Each of those took a publisher, a record label or a band. A big studio still works this way. A game comes out with a soundtrack album, a collector's edition with a figure and a book of its art, and more to download for months afterwards.
+
+A model now does much of that work for one person. Around these games I have added songs, comics, trailers, figures to print, hint books, maps and a kit for changing a game's colours, and I am building a radio station to play the songs. I could have made none of it before without a team of artists and musicians. A model helps me make the game, and it also lets me make a world around it.
+
+Henry Jenkins calls this transmedia storytelling: one world told across many media, each doing the part it does best (@sec-outside-the-cartridge). That chapter gave the reason it matters, which is imaginative immersion, and five rules for anything outside the ROM. They all hold here. The fifth matters most, because a song, a voice or a video is the hardest kind of extra to check by eye. This chapter covers the trailer, comics, songs and a radio station, and then the medium nobody else can supply: the player.
+
+## The trailer
+
+A big game is announced with a trailer. Trailerwright makes one for a 2600 game. Give its page a ROM and it plays the cartridge by itself, picks the moments worth showing, plays a score it makes itself and saves a video, all in the browser. For *Last Spur* I wrote the script by hand instead: what to play, where to cut, and what the narrator says. "In the Cinder Basin, word travels only as fast as a rider. Or a copper wire." Most of the other games have one now. It can call on the same tools as the rest of this chapter, all of them optional: limn for the paintings, Canturía for the score and a voice model for the narrator. <!-- CHECK: from trailerwright/README.md and trailers/, 2026-12-21 -->
+
+```{=html}
+<video controls preload="none" crossorigin="anonymous" poster="https://last-spur.retroverse.studio/assets/trailer/poster.jpg" style="width:100%;height:auto">
+  <source src="https://last-spur.retroverse.studio/assets/trailer/last-spur-trailer.mp4" type="video/mp4">
+  <track kind="captions" src="https://last-spur.retroverse.studio/assets/trailer/captions.vtt" srclang="en" label="English">
+  <a href="https://last-spur.retroverse.studio/assets/trailer/last-spur-trailer.mp4">The Last Spur trailer</a>, 54 seconds.
+</video>
+```
+
+A trailer is the extra most likely to promise more than the game holds. Trailerwright's paintings set the mood, and every shot of play is the cartridge itself, as on a box back with real screens. The music and the voice can be as grand as you like, and the play shown is the play you get. That is the second rule of @sec-outside-the-cartridge, made from the game, doing the work of honesty. The last card keeps the fourth rule. In small print it says the play was recorded from the cartridge, and the paintings, music and voice were made with generative AI models.
+
+## Comics
+
+*County Seat* was the first of these games with a comic. It is called *The Count*: eight pages to go in the box, each showing one rule of the game, with the words kept in a text file and set over the paintings by a script. The pictures took sixteen paintings for twelve places. The first "surveyor's instrument" was a saxophone on a tripod, one prairie was a canyon, and the image model writes nonsense on any shop sign it paints. No face in it is close, because the model cannot keep a face the same from picture to picture. The words are still a draft. <!-- CHECK: drafted 2026-12-15 from county-seat/COMIC.md and MAKING-OF.md -->
+
+The comics led me to make Panelwright, a tool for making a comic one panel at a time. The script is a text file. Each panel's picture is asked for with pictures of the character to copy, and the tool lays out the pages and sets the captions and balloons. It was made for pack-in comics like Atari's, and so far it has finished one comic, a four-page example. *Wake Diver* has the first script of a comic for each wreck, and a character sheet for Ruth Calder whose rule is that "her kit carries her identity, and her face is rare." *Last Spur* has a plan for four issues. All of these are drafts. <!-- CHECK: from panelwright/README.md, wake-diver/docs/comics/ and last-spur/COMICS.md, 2026-12-18 --> Deep Six's faceless hero is partly a response to what image models are bad at. A character with no face is easier to keep the same across thirty panels.
+
+## Songs, and a station
+
+The 2600 has two sound channels, and *Third Voice* is named as the third. It is a song for each game, to listen to and download with its lyrics, and never in the cartridge. Thirty-five are planned and all have been sung. Four are out, on the pages of *Last Spur*, *Wake Diver*, *County Seat* and *Lot & Block*. The models wrote the words and did the singing and the playing, and I choose which take is released by listening to it. <!-- CHECK: from third-voice/README.md and songs.json, 2026-12-18: 4 songs "in album", 31 "sung" -->
+
+A song can be checked the way a cartridge can, in part. A script transcribes each take and compares it with the lyrics, because a singing model drops words and invents others. Nothing but a listener can say whether the song is any good.
+
+The songs feed two more projects, both only begun. *Cartridge Classics* will be tribute songs about twenty of the classic games this book studies, about the games and copying nothing from them. *Switchbox Radio* is an internet radio station, named after the switch box on the back of a TV that chose between the aerial and the Atari. It will play the songs day and night, with hosts between them who talk about the games and the 2600's history. Its brief has rules for being open about what it is. A host never claims to be a real person, one station ID says the station is made with AI models, and the only ads are parodies for businesses from the games' worlds.
+
+Between the songs it is a radio from inside the games. The ads sell things that exist only there. The Redwater Livery & Store in *Last Spur* has a horse that "outruns an ambush" and "does not outrun your conscience." The only traffic report comes from Keywick, the town in *Dot & Dash*, at the same times each day, as a local station would do it. The news is *Lot & Block*'s town report, read by the town clerk and made from the game's own rules: the year's report card, floods on the way, fires and good news. A listener who has played these games hears the places they know going on without them. So far the station runs on my own computer, with stand-in voices. <!-- CHECK: from cartridge-classics/README.md and BRIEF.md, and switchbox-radio/README.md, BRIEF.md (decisions 8 to 11) and docs/ads.md, 2026-12-21 -->
+
+Kid Stuff needed a studio, actors and a pressing plant to put *Yars' Revenge* on a record. These songs needed a model and a person to listen to every take.
+
+## Letting players add to the world
+
+The last kind of extra is one the player makes. *Many Worlds* is built for it. A deck is a folder with one text file and some small pictures. "Add a folder, run `make`, and the cartridge has another world on its carousel. No assembly changes." The repo's guide to adding a deck starts by telling the reader to copy an existing one.
+
+This is the strongest form of everything above. A manual tells the player about the world and a deck lets them write part of it. It also needs the most care in the cartridge. The build has to accept a stranger's content, still fit the ROM and still keep every frame at 262 lines, so the checks in @sec-checking-the-work matter more here than anywhere.
+
+*Hack Kit* is a smaller step the same way. Its page changes the colours of a RetroVerse game, a few of the numbers it starts with, and things that can be held still, and saves the result as a cartridge. The first game is *Last Spur*. A player can make its ride sepia or moonlit, or start with more money. The page changes only bytes on a list made from the game's own assembler listing, and only if they still hold what the list says, so a list made for one version of a game cannot damage another. Each hack has a link, and a button that suggests it to the game on GitHub. <!-- CHECK: from hack-kit/README.md, 2026-12-18 -->
+
+Title Cart has to learn a game it has never seen by playing it (@sec-your-own-copy). Hack Kit works on our own games, so it can read the source and know which bytes are colours. Owning the source is what makes a safe kit easy.
+
+*Cartridge Worlds* asks for no new cartridge at all. Each world takes three to six existing 2600 cartridges and frames them as chapters of one story, with hand-off rules that carry a result from one cart to the next. It ships no ROMs and no box art, only the order and the rules. Twelve worlds are live, and visitors suggest more through a form on the repo. <!-- CHECK: drafted 2026-12-15 from cartridge-world/README.md -->
+
+## Tools that fed the world
+
+Some of this came the other way round, from a tool to the games. I have been trying to run the newest kinds of AI on ordinary hardware at home, so that my family can use them without relying on the largest models in the cloud. [limn](https://limn.borck.dev) turns a description into a picture, and [Canturía](https://github.com/michael-borck/canturia) turns words into a song. When Canturía was finished I thought of a song for each game, and remembered that games had once had albums of their own. The songs led to the radio station. The comics went the other way, and led me to make Panelwright, which asks limn for its pictures. The games, the tools and the extras have fed each other, as the books and the games did. <!-- CHECK: Michael's account, 2026-12-18. limn came first and Canturía was made alongside other work, for running AI at home on ordinary hardware. The songs, then the station, came after Canturía. -->
+
+## Diagnosis
+
+| Symptom | Likely cause | What to change |
+|---|---|---|
+| The words sung are not the lyrics | A take was chosen on one listen | Transcribe every take and compare it with the lyrics before choosing |
+| A player's hack breaks the game | The kit could change any byte | Change only bytes listed from the source, and only if they still hold what the list says |
+| The trailer promises a game the cartridge is not | It was cut from paintings and words, not play | Show only the cartridge running. Let the music and the narrator carry the scale |
+| The hero's face changes from panel to panel | The image model does not remember the last picture | Give it pictures of the character to copy, or design a hero whose face is never shown |
+
+: Extras in other media that hurt a game, and the fix for each.

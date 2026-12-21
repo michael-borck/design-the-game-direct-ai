@@ -97,7 +97,7 @@ While a part of the screen is being drawn its colour is black, so a card appears
 
 ### Decks as text
 
-A deck is a folder with one text file and some pictures of 96 by 25. Adding one changes no assembly (@sec-outside-the-cartridge). The rules of the game exist twice: in the cartridge, and in a Python class the compiler shares. A test drives the ROM with the joystick beside that class and compares two runs of every deck card by card, down to the dots of the picture (@sec-checking-the-work).
+A deck is a folder with one text file and some pictures of 96 by 25. Adding one changes no assembly (@sec-one-world-many-media). The rules of the game exist twice: in the cartridge, and in a Python class the compiler shares. A test drives the ROM with the joystick beside that class and compares two runs of every deck card by card, down to the dots of the picture (@sec-checking-the-work).
 
 That arrangement paid for itself when the decks were written. Five of the six were grown to their present size by separate sessions with a model, each given one deck and the checks it had to pass. A session could not break the game, because it never touched the game. It could only write cards that the compiler would accept and the simulator would call fair.
 

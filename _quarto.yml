@@ -68,6 +68,7 @@ book:
       chapters:
         - chapters/28-a-studio-of-one.qmd
         - chapters/29-the-world-outside-the-cartridge.qmd
+        - chapters/29a-one-world-many-media.qmd
         - chapters/30-after-the-awards.qmd
         - chapters/31-new-filters.qmd
     - chapters/32-afterword.qmd
