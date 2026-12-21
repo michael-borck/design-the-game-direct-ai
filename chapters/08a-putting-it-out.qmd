@@ -1,0 +1,90 @@
+# Putting It Out {#sec-putting-it-out}
+
+> Nobody can write the rules for taste. You can still ask, and listen.
+
+Your own play runs out after a few sessions, and a playtest is the next step (@sec-play-and-diagnose). After the playtest comes release, and with it the feedback this book cannot give you. Whether a game is good is decided by the people who play it, over time. Games have been panned when they came out and loved years later, on every kind of machine, and the reverse has happened too.
+
+This chapter does not try to predict that verdict. It is about the part you control: asking a clear question, making it easy to answer, and taking the answers back into the loop from Part II. It is the same work as directing a model, pointed the other way. With a model, you judge what comes back. With players, they judge, and your job is to hear them.
+
+## A release is a question
+
+A build you put out should be there to find something out. Say what.
+
+The test cartridges in this book do this. *Mind the Walls*' first cartridge is nine rooms with no story, made "to answer questions that only playing can answer", above all whether the idea is any fun. *Twenty-Seven Fields* began with nine places and one rival, and playing it showed what to build next: something worth arriving for (@sec-open-is-a-feeling). *Dot & Dash* had test cartridges before its open world, each with one question: how the town should look, whether a line of text would fit under it, and whether sixty rooms would fit in 32K (@sec-the-empty-shelf). Each was a release with a question attached, even when the only player was me.
+
+A question changes what comes back. "What do you think?" gets politeness. "Could you tell what to do in the first minute without the manual?" gets an answer. Put the question on the page beside the play button, and put a date on the build, so that an answer can be matched to the cartridge it was about.
+
+Release small and early. A model makes a test cartridge cheap, so a question can go out while the answer still changes what you build. A finished game with a box and a song is a poor place to learn that the first room is confusing.
+
+## Make it easy to answer
+
+Most people who play a game say nothing. Every step between playing and telling you loses some of the rest.
+
+**Let them play from a link.** A game that runs in a web page beside its manual reaches more people than one that needs a particular emulator (@sec-where-it-plays). The RetroVerse pages play their cartridges in the browser.
+
+**Give them a form.** The playtest kit's form (@sec-playtest-kit) asks for the first ninety seconds, the "what do I do?" moments, the exact words and the top three things to fix. It is filed as an issue on the game's repository, where it can be found again.
+
+**Give them a button.** Hack Kit's page has a button that opens an issue on the game's GitHub page to suggest a hack (@sec-one-world-many-media). The player does the interesting part and the page does the typing.
+
+**Ask for corrections by name.** *Mind the Walls* and Title Cart each say where they looked for earlier work like theirs, and ask anyone who knows of some to say so, so that it can be credited. An invitation that specific gets answers that "feedback welcome" does not.
+
+**Say what counts.** The book's own page on contributing says that "I got bored and stopped" is a useful result. Players hold back what they think is unhelpful, and what they hold back is often the most useful thing they have.
+
+## What each kind of feedback can tell you
+
+| Source | What it tells you | What it cannot |
+|---|---|---|
+| A playtester you watch | Where a stranger gets lost, in their own words | Whether many people would like it |
+| Issues and comments | What people cared about enough to write | What the people who said nothing thought |
+| Requests for changes | What a player wanted more of | Whether it fits the game you set out to make |
+| Tools: Cartographer, a second emulator, a real console | Facts about the cartridge that a person would miss (@sec-the-bench) | Anything about how it feels |
+| Other makers in the scene | What is new, and what has been done before | What a player who is not a maker will think |
+| Time | Which games last | Anything quickly |
+
+: Kinds of outside feedback, and their limits.
+
+No row is enough on its own. A tool that says every room can be finished and a player who gave up in the second room are both right, about different things (@sec-checking-the-work). Trust the tool on facts and the player on feel.
+
+## From what they said to what you ask for
+
+Feedback goes into the same loop as your own play. A player's exact words go in the left column of the diagnosis table (@sec-play-and-diagnose), and the theory turns them into a named problem. Then it is Part II again: one change, a check, and a play.
+
+*Please Go On*'s first playtest shows the whole path. A player could not ask WHO ARE YOU, and a witness went cold with no sign on screen. Each became a named problem and one small change, and each change went into the decision log marked "from playtest" (@sec-play-and-diagnose). The log is the record that the feedback was heard. Telling the player what changed closes the loop, and gives them a reason to play the next build.
+
+Three habits help with what comes in.
+
+**Look for patterns before acting.** One player who got lost is a note. Three who got lost in the same place are a problem. Keep the single notes in the log, and act on the patterns.
+
+**Take the problem and weigh the fix.** Players are good at finding where something is wrong and less reliable about how to fix it. "Give me a map" may mean the places all look alike, and a map is only one answer to that.
+
+**Hold the brief.** Some requests ask for a different game. Log them as open items and decide them against the brief, not against the request. A game that takes every suggestion ends up as nobody's game, including yours.
+
+A model can do the sorting, and it is good at it. It should not do the deciding.
+
+```
+Here are the notes from four playtests and the open issues on the
+repo. Group them by symptom, using the diagnosis table. For each
+group, quote the players' exact words, say how many players it came
+from, and name the problem in design terms. Put requests that would
+change the brief in a separate list. Do not propose any change yet,
+and do not count my own play.
+```
+
+## What the players decide
+
+After all of this, the verdict is still theirs, and it can take a long time to arrive. A game may be found years after it came out, by players its maker never met. You cannot control that. You can keep the game playable and easy to find, say honestly how much outside play it has had (@sec-provenance-card), and make the next one better with what you learned from this one.
+
+That is the reason to put a game out before you are sure of it. You will not be sure until other people have played it, and they cannot play it until it is out. A model has made the making cheap. The asking costs little more.
+
+## Diagnosis
+
+| What you notice | The likely cause | What to change |
+|---|---|---|
+| "Nobody has said anything." | No question was asked, or there was nowhere easy to answer | Put one question beside the play button, with a link that opens the form |
+| "Everyone says they like it." | Only friends were asked, or only polite answers came back | Watch a stranger play with the manual held back, and ask what they were trying to do |
+| "Every player wants something different." | Each note was treated as a request | Group the notes by symptom. Act on patterns and log the rest |
+| "A player asked for a whole new feature." | A request that would change the brief | Log it as an open item and decide it against the brief |
+| "The tools say it's fine, and players are stuck." | Tools measure the cartridge, not the person | Trust the tools on facts and the players on feel |
+| "I changed what they asked for, and nobody noticed." | The loop was not closed | Say what changed, and why, on the page and in the log |
+
+: Feedback that is not getting through, and what to change.
