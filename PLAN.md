@@ -68,6 +68,7 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 | 60 | Title Cart: a title for a game it has never seen, the check that never looked at the screen, and what a tool cannot know about a game | "Your Own Copy", new section, a diagnosis row; Appendix E | Drafted 2026-12-17 |
 | 61 | What a team used to make and one person can now: Atari's comics and records, a fifth rule (check each extra its own way), hint books and maps, comics and Panelwright, songs (Third Voice, Cartridge Classics) and Switchbox Radio, Hack Kit | "The World Outside the Cartridge" | Drafted 2026-12-18 |
 | 62 | More people, more ideas: the craft that is lost and the expression that is gained, a higher average, volume as how new things are found, failing early and often, judgement mattering more; *Binary to Atari* as an example | Preface, new section; "New Filters", "Raising the bar"; "A Studio of One", "Where the time goes" | Drafted 2026-12-20 |
+| 63 | Entering a world: the extras serve imaginative immersion (Ermi and Mäyrä), work as a threshold (Genette, Consalvo) and tell one world across media (Jenkins); extras from inside the world and about it; the trailer (Trailerwright); the radio's ads, traffic and town report | "The World Outside the Cartridge"; a pointer in "Design Theory" | Drafted 2026-12-21 |
 
 ## Still to do
 

@@ -6,11 +6,23 @@ A 2600 game was never only a ROM. It came in a box with a painting on the front,
 
 The world went further than the box. DC Comics wrote *Atari Force*, five small comics packed in 1982 with *Defender*, *Berzerk*, *Star Raiders*, *Phoenix* and *Galaxian*. Kid Stuff Records sold story albums of *Missile Command*, *Asteroids* and *Yars' Revenge*. "Pac-Man Fever", a song about the arcade games, reached number 9 in the American charts that year and became an album. <!-- CHECK: from Wikipedia's articles on Atari Force, Kid Stuff Records and Pac-Man Fever (song), and AtariAge's Kid Stuff page, read 2026-12-18. Sources differ on whether every Berzerk box had its comic, and on the year of Asteroids. --> Each of those took a publisher, a record label or a band. A big studio still works this way. A game comes out with a soundtrack album, a collector's edition with a figure and a book of its art, and more to download for months afterwards.
 
-A model now does much of that work for one person. Around these games I have added songs, comics, figures to print, hint books, maps and a kit for changing a game's colours, and I am building a radio station to play the songs. I could have made none of it before without a team of artists and musicians. A model helps me make the game, and it also lets me make a world around it.
+A model now does much of that work for one person. Around these games I have added songs, comics, trailers, figures to print, hint books, maps and a kit for changing a game's colours, and I am building a radio station to play the songs. I could have made none of it before without a team of artists and musicians. A model helps me make the game, and it also lets me make a world around it.
 
 That has a cost as well, and @sec-new-filters names it. A manual with a backstory, a box in the old catalogue style and a landing page with a map each once took weeks, so each was a fair sign of care. A model now produces all three in an afternoon, so they tell a judge nothing about the game.
 
 This chapter accepts that and asks what the extras are still good for. The answer it works from is that they serve the player who already has the game. A judge deciding whether the game is worth playing should look at the playtest record. A player who has decided, and likes it, wants more of the world, and the extras are where that goes. The chapter covers the rules those pieces follow, what RetroVerse has made, and what is still missing.
+
+## Entering a world
+
+Every extra in this chapter does the same job. It makes the player feel that there is a world beyond the screen, and that the cartridge is the way in. None of it changes the game. A good game is good without a box, and a poor one stays poor with a song. What the extras change is how far the player goes in.
+
+Game researchers have names for this. Laura Ermi and Frans Mäyrä split immersion into three kinds. Sensory immersion comes from the picture and the sound. Challenge-based immersion comes from the play, when skill and difficulty are matched. Imaginative immersion comes from the story and the world, when the player starts to believe in them. <!-- CHECK: Ermi and Mäyrä, "Fundamental Components of the Gameplay Experience: Analysing Immersion", DiGRA 2005, and their three kinds --> The first two are the cartridge's job, and most of this book is about the second. The extras work on the third. That is why they cannot make a game better, and why they still matter on this console. A 2600 has little to give the senses, so the imagination does most of the work, as @sec-design-theory says of the manual and the box.
+
+Gérard Genette called everything around a book, its cover, title and preface, its paratext. He described it as a threshold, neither inside the text nor outside it. <!-- CHECK: Genette, Seuils (1987), in English Paratexts: Thresholds of Interpretation (1997) --> Mia Consalvo took the word to games, for the guides, magazines and hint lines that grow up around them. <!-- CHECK: Consalvo, Cheating: Gaining Advantage in Videogames, MIT Press, 2007 --> A threshold is a good picture of a 2600 box. You held it on the way in. Switchbox Radio is named for a threshold too: the switch on the back of the TV that chose between the aerial and the Atari.
+
+Henry Jenkins, whose narrative architecture is in @sec-design-theory, later called a world told across many media transmedia storytelling. Each medium does the part it does best. <!-- CHECK: Jenkins, Convergence Culture, 2006, on transmedia storytelling --> The cartridge does the doing. A song can carry the mood, a comic the people, a chart the lie of the land, and a radio station the everyday life of a place.
+
+That gives two kinds of extra. Some speak from inside the world: Calder's chart, the relics, an ad for a shop in *Last Spur*, a traffic report from the town in *Dot & Dash*. They are things the people in the game would have. Others speak about the world from outside it: the reference half of the manual, the box, the trailer. Both have a place. The inside kind does more for immersion, because the player holds what a character held. It also needs the most care with the third rule below, because a thing from inside the world can know too much.
 
 ## Five rules for anything outside the ROM
 
@@ -35,6 +47,20 @@ A landing page has four jobs, in this order. It says what the game is in a parag
 Two smaller rules have held up. The hub shows a frame from the game on every card and never the box painting, so a visitor sees what they will play. A series page also says where each cartridge sits. Every Deep Six manual and game page has a section called "Where this cartridge fits", with the six in order and what comes before and after (@sec-deep-six).
 
 The provenance card belongs on this page too, near the download and above the lore. A visitor who wants to know how much of the game was played by other people should not have to hunt for it.
+
+## The trailer
+
+A big game is announced with a trailer. Trailerwright makes one for a 2600 game. Give its page a ROM and it plays the cartridge by itself, picks the moments worth showing, plays a score it makes itself and saves a video, all in the browser. For *Last Spur* I wrote the script by hand instead: what to play, where to cut, and what the narrator says. "In the Cinder Basin, word travels only as fast as a rider. Or a copper wire." Most of the other games have one now. It can call on the same tools as the rest of this chapter, all of them optional: limn for the paintings, Canturía for the score and a voice model for the narrator. <!-- CHECK: from trailerwright/README.md and trailers/, 2026-12-21 -->
+
+```{=html}
+<video controls preload="none" crossorigin="anonymous" poster="https://last-spur.retroverse.studio/assets/trailer/poster.jpg" style="width:100%;height:auto">
+  <source src="https://last-spur.retroverse.studio/assets/trailer/last-spur-trailer.mp4" type="video/mp4">
+  <track kind="captions" src="https://last-spur.retroverse.studio/assets/trailer/captions.vtt" srclang="en" label="English">
+  <a href="https://last-spur.retroverse.studio/assets/trailer/last-spur-trailer.mp4">The Last Spur trailer</a>, 54 seconds.
+</video>
+```
+
+A trailer is the extra most likely to promise more than the game holds. Trailerwright's paintings set the mood, and every shot of play is the cartridge itself, as on a box back with real screens. The music and the voice can be as grand as you like, and the play shown is the play you get. That is the second rule, made from the game, doing the work of honesty. The last card keeps the fourth rule. In small print it says the play was recorded from the cartridge, and the paintings, music and voice were made with generative AI models.
 
 ## The booklet
 
@@ -112,7 +138,9 @@ The 2600 has two sound channels, and *Third Voice* is named as the third. It is 
 
 A song can be checked the way a cartridge can, in part. A script transcribes each take and compares it with the lyrics, because a singing model drops words and invents others. Nothing but a listener can say whether the song is any good.
 
-The songs feed two more projects, both only begun. *Cartridge Classics* will be tribute songs about twenty of the classic games this book studies, about the games and copying nothing from them. *Switchbox Radio* is an internet radio station, named after the switch box on the back of a TV that chose between the aerial and the Atari. It will play the songs day and night, with hosts between them who talk about the games and the 2600's history. Its brief has rules for being open about what it is. A host never claims to be a real person, one station ID says the station is made with AI models, and the only ads are parodies for businesses from the games' worlds. Nothing is on air yet. <!-- CHECK: from cartridge-classics/README.md and BRIEF.md, and switchbox-radio/README.md and BRIEF.md, 2026-12-18 -->
+The songs feed two more projects, both only begun. *Cartridge Classics* will be tribute songs about twenty of the classic games this book studies, about the games and copying nothing from them. *Switchbox Radio* is an internet radio station, named after the switch box on the back of a TV that chose between the aerial and the Atari. It will play the songs day and night, with hosts between them who talk about the games and the 2600's history. Its brief has rules for being open about what it is. A host never claims to be a real person, one station ID says the station is made with AI models, and the only ads are parodies for businesses from the games' worlds.
+
+Between the songs it is a radio from inside the games. The ads sell things that exist only there. The Redwater Livery & Store in *Last Spur* has a horse that "outruns an ambush" and "does not outrun your conscience." The only traffic report comes from Keywick, the town in *Dot & Dash*, at the same times each day, as a local station would do it. The news is *Lot & Block*'s town report, read by the town clerk and made from the game's own rules: the year's report card, floods on the way, fires and good news. A listener who has played these games hears the places they know going on without them. So far the station runs on my own computer, with stand-in voices. <!-- CHECK: from cartridge-classics/README.md and BRIEF.md, and switchbox-radio/README.md, BRIEF.md (decisions 8 to 11) and docs/ads.md, 2026-12-21 -->
 
 Kid Stuff needed a studio, actors and a pressing plant to put *Yars' Revenge* on a record. These songs needed a model and a person to listen to every take.
 
@@ -161,7 +189,8 @@ Here are the brief, the manual and the decision log. Propose extras
 for this game: page, manual, box, label, poster, printable objects,
 songs, comics, hints, anything else that fits its world. For each
 one say:
-1. what part of the fiction it carries that the cartridge cannot;
+1. what part of the fiction it carries that the cartridge cannot, and
+   whether it speaks from inside the world or about it;
 2. whether it can be generated from the ROM or the model, and how;
 3. anything it would reveal that the game hides;
 4. what a person must write or choose, and what you would draft;
@@ -183,6 +212,7 @@ Do not make anything yet.
 | The extras could belong to any game | They were generated from a genre and not from this game | Start from an object inside the fiction: a chart, a relic, a ship |
 | The words sung are not the lyrics | A take was chosen on one listen | Transcribe every take and compare it with the lyrics before choosing |
 | A player's hack breaks the game | The kit could change any byte | Change only bytes listed from the source, and only if they still hold what the list says |
+| The trailer promises a game the cartridge is not | It was cut from paintings and words, not play | Show only the cartridge running. Let the music and the narrator carry the scale |
 | A 3D model will not print | It came from an image model, or the mesh is open | Have a coding model write a script, and check the mesh in the build |
 
 : Extras that hurt a game, and the fix for each.
