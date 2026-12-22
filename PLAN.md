@@ -73,6 +73,7 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 | 65 | "Putting It Out" (new, `08a-`): a release is a question, making it easy to answer, what each kind of outside feedback can and cannot tell you, from feedback to a brief, and that the verdict belongs to players and time | Part "The loop", after "Play and Diagnose" | Drafted 2026-12-21 |
 | 66 | Where to draw the line is personal: no format step is truer to the 2600 than another; the ARM as a screen driver is a feeling, not a rule; what counts is whether the game is good and you can lose yourself in its world; the model is a line of the same shape (more hands, judgement kept) | "The RetroVerse Pattern", "Where you draw your own line" | Done 2026-12-22 |
 | 67 | The preface says which parts of the book are theory (checkable), judgement (settled by play) and preference (the author's, with reasons), and points to drawing your own lines | Preface, "What this book can and cannot do" | Done 2026-12-22 |
+| 68 | Pushing against the line: *Film to Atari* as the 6507 line used to explore, against MovieCart (step 6); the looks and colour cells (once Mini MovieCart, renamed, MovieCart credited); three limits the model stated as fact; encoding as an artistic choice, so MovieCart files are offered too. A diagnosis row for "the console cannot do it" | "The RetroVerse Pattern", new section after "Where you draw your own line" | Drafted 2026-12-22 |
 
 ## Still to do
 
