@@ -71,6 +71,7 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 | 63 | Entering a world: the extras serve imaginative immersion (Ermi and Mäyrä), work as a threshold (Genette, Consalvo) and tell one world across media (Jenkins); extras from inside the world and about it; the trailer (Trailerwright); the radio's ads, traffic and town report | "The World Outside the Cartridge"; a pointer in "Design Theory" | Drafted 2026-12-21 |
 | 64 | Chapter 29 split in two along the theory: "The World Outside the Cartridge" keeps immersion, the threshold, the five rules and what goes with a cartridge (page, manual, box, maps, hint books, things to hold, the board game); "One World, Many Media" (new, `29a-`) has the transmedia extras (trailer, comics, songs, radio), what players add, and the tools that fed them | Part "The scene" | Done 2026-12-21 |
 | 65 | "Putting It Out" (new, `08a-`): a release is a question, making it easy to answer, what each kind of outside feedback can and cannot tell you, from feedback to a brief, and that the verdict belongs to players and time | Part "The loop", after "Play and Diagnose" | Drafted 2026-12-21 |
+| 66 | Where to draw the line is personal: no format step is truer to the 2600 than another; the ARM as a screen driver is a feeling, not a rule; what counts is whether the game is good and you can lose yourself in its world; the model is a line of the same shape (more hands, judgement kept) | "The RetroVerse Pattern", "Where you draw your own line" | Done 2026-12-22 |
 
 ## Still to do
 

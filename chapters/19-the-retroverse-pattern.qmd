@@ -47,6 +47,8 @@ Each step has a case for it, made by people who know the machine far better than
 
 None of these is the correct line. A maker who stays at 4K is working on a different problem from one who writes C for an ARM, and both are making 2600 games that play on a 2600. What matters is to choose the step on purpose, say which one it is, and then push as hard as you like inside it.
 
+Where I draw mine is personal, and no step on that table is truer to the 2600 than another. What an ARM cartridge gets out of the TIA impresses me, and I love what Champ Games makes with one. Even so, I can't shake the feeling that the ARM turns the Atari into a driver for the screen while another chip does the thinking. That is my feeling and not a rule, and it says nothing about whether those games are good. For a player that is the question that counts: is the game good, and can you lose yourself in its world (@sec-outside-the-cartridge)? Both answers are judgements too, and every player makes their own.
+
 Three questions settle most cases.
 
 - **Who must be able to play it?** Reach falls with every step (@sec-a-world-at-every-size).
@@ -54,6 +56,8 @@ Three questions settle most cases.
 - **What do you want to be able to say about it?** "It fits in 4K" and "it runs on the 6507 alone" are claims players care about. Each holds only if you stopped at that step.
 
 Put the answer in the brief (@sec-the-brief). A model that is not told the line will reach for whatever makes the task easiest, and that is usually the next step up.
+
+The model is a line of its own, and people draw it in different places: every byte by hand, batari Basic, or a model writing the code. No place is more right than another here either. My two lines have the same shape. Bank switching gives the console more room and leaves the 6507 doing every sum. A model gives me more hands and leaves the judging to me: what the game is, whether a build plays well, what to change next. Help was always part of making these games. *Pitfall II* carried a chip of its own, and the flash cartridge that plays my games runs on an ARM. What I ask of myself is what this chapter asks of a format: choose the line on purpose, and say where it is. The label names the format, and the provenance card (@sec-provenance-card) says how a model was used.
 
 ### The window
 
