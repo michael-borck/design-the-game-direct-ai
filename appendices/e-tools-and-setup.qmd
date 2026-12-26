@@ -101,6 +101,28 @@ Three points apply to every tool on the list. The model remembers the 2600 rough
 
 If the cost is too much, the book still works. Cartwright with its AI helper off costs nothing. Routes 1 and 2 need no paid plan. A free chat model or a local one can brainstorm, list options and read a brief, which is where most of the design happens. A smaller model changes the size of each step. Ask for less at a time, and check more.
 
+## Where to find the projects
+
+The book links few of the RetroVerse projects in its text. Every game has a page on the hub, <https://2600.retroverse.studio/>, and all the code is at <https://github.com/retroverse-studios>. The projects that are not games are here.
+
+| Project | What it does | Address |
+|---|---|---|
+| 2600 Goggles | The front page for the tools below that convert what you have | <https://2600-goggles.retroverse.studio/> |
+| Binary to Atari | Any file, as the 2600 would show and play it | <https://binary-to-atari.retroverse.studio/> |
+| Picture Cart | Photos as a cartridge, from one picture to an album | <https://picture-cart.retroverse.studio/> |
+| Song to Atari | A song, a recording or a hum on the console's two channels | <https://song-to-atari.retroverse.studio/> |
+| Film to Atari | Films as ordinary cartridges, and a page for your own clip | <https://film-to-atari.retroverse.studio/> |
+| Two Voices | Public-domain songs on cartridges | <https://two-voices.retroverse.studio/> |
+| Third Voice | A song for each game | <https://third-voice.retroverse.studio/> |
+| Switchbox Radio | The station | <https://switchbox-radio.retroverse.studio/> |
+| The All-Day Picture House | Films round the clock, in a browser or a terminal | <https://picture-house.retroverse.studio/> |
+| Switchbox | The 1977 room that holds the radio, the films and the games | <https://switchbox.retroverse.studio/> |
+| Hack Kit | Safe changes to a RetroVerse game, saved as a cartridge | <https://hack-kit.retroverse.studio/> |
+| Trailerwright | Trailers made from a game's own play | <https://trailerwright.retroverse.studio/> |
+| Cartridge Worlds | Stories that join existing cartridges | <https://worlds.retroverse.studio/> |
+
+: Where the projects that are not games live.
+
 ## A real console
 
 None of the four routes needs one to start. When the game is ready, the ROM goes onto a flash cartridge. @sec-the-retroverse-pattern has the table of which cartridges run which formats, and @sec-a-studio-of-one says how little hardware testing one person can do.

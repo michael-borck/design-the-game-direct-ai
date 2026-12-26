@@ -8,15 +8,19 @@ The case files that follow read more easily if you know why the games exist. Non
 
 ## Two rules I set myself
 
-The first rule was to fill a gap. I did not want to make another *Pitfall!*. I wanted the kinds of game the console never had, or the ones I had never seen on it. @sec-choosing-the-game has the method.
+The first rule was to fill a gap. I did not want to make another *Pitfall!*. I wanted the kinds of game the console never had, or the ones I had never seen on it, and worlds a player could step into. @sec-choosing-the-game has the method.
+
+That is why there are so few shoot-'em-ups here. It is not that they are lesser games. The 2600's catalogue is full of them, many of them great, and homebrew makers add more every year. I went looking for what was missing. Even so, with a catalogue that size my games borrow from others, and where one does I name the game it came from. I hope the games in this book are different, and with luck one or two are new. Your goals may not be mine, and a good shoot-'em-up is as worth making as anything here.
 
 The second was to leave the sums to the 6507. The cartridge could carry as much ROM and RAM as the game needed, but no processor. That is a taste and I do not claim more for it. The best ARM cartridges are impressive, and what Champ Games does with them is the proof. I wanted to finish a game and feel that the machine from 1977 had done the work, even though a model helped me write the program it runs.
 
-I broke the second rule once, on purpose. *Stella's Evolution* is a tribute to the console's hardware, and the last of its four games runs on an ARM chip because that is where the history goes (@sec-stellas-evolution).
+Pushing the 6507 has a cost. The largest cartridges use bank switching made long after the console was sold, and some of them may only ever play in an emulator or on one or two flash cartridges (@sec-format-compatibility). I accept that, because the 6507 is what I am pushing.
+
+I broke the second rule once, on purpose. I sketched *Stella's Evolution* before I used AI for any of this. It is four cartridges in homage to the platform, from a bare 4K cartridge to the ARM ones of today, and to *Thomas Was Alone*, a modern puzzle-platformer whose blocks suit the way the 2600 draws. The last game runs on an ARM chip because that is where the history goes (@sec-stellas-evolution). It has been in development longer than any other series here, mostly because understanding the ARM chip took time, even with a model's help. <!-- CHECK: Michael's account, 2026-12-23: sketched before AI; the longest in development, mainly from learning the ARM chip -->
 
 ## The questions
 
-**How big a world fits in 4K?** *The Deep Six* was six attempts at an answer. Each game had to stand alone, and together they had to feel like one journey (@sec-deep-six). The answer changed what I thought a world was. If six cartridges that share no data can make one story, then the story is in the order and the framing. So I tried it with cartridges I had not made. *Cartridge Worlds* takes old games as they are and puts them in an order that tells a new story (@sec-outside-the-cartridge).
+**How big a world fits in 4K?** *The Deep Six* was six attempts at an answer. Each game had to stand alone, and together they had to feel like one journey (@sec-deep-six). The answer changed what I thought a world was. If six cartridges that share no data can make one story, then the story is in the order and the framing. So I tried it with cartridges I had not made. *Cartridge Worlds* takes old games as they are and puts them in an order that tells a new story (@sec-one-world-many-media).
 
 **What did each step in the hardware buy?** *Stella's Evolution* climbs from a bare 4K cartridge to one with its own processor, one game to a step. The characters understand more of their world as the cartridge grows. The spark was *Thomas Was Alone*, where a few rectangles have more character than most heroes, which is good news for a machine that draws rectangles.
 

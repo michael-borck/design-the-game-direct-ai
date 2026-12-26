@@ -97,6 +97,16 @@ A large studio's tools team builds for its own designers. RetroVerse puts its to
 
 **Cartographer** is the QA tool. It plays any ROM by itself, saving and reloading the machine's state, to map what can be reached, find where a player gets stuck, and report any frame that is not 262 lines (@sec-the-bench). It grew out of *Stella's Evolution*, whose solver could not do everything Game 3 needed. Its spec also links the tools to each other: a voice input model would allow only the words in a Hey Stella profile, delivered half a second late, to ask whether a room can be finished by voice. Its first version was built in December 2026, and @sec-the-workbench sets it beside Cartwright and Lockstep.
 
+## Cartridges for one person
+
+Not everything made for the 2600 with a model has to be a game, or be for everyone. Some of the tools beside the games take something a person already has and give it back as the console would show it. *Picture Cart* turns photos into a cartridge, and *Song to Atari* plays a song, a recording or a hum on the console's two sound channels.
+
+*Picture Cart* began with a question to the model: did anything already show a photo on a 2600, and was it possible? Something did. Chris Martin's Atari 2600 Image Optimizer had a mode exactly 96 pixels wide, so the model said so instead of starting a project. What it did not do was run in a web page, show several pictures, or hand a picture to another game. Its repository had no licence, so building a page on top of it was out. I wanted to be, in my words, "a good open source citizen". So the tool is our own code under MIT, it credits the Optimizer first, and the one program whose workings the model had read closely was written again by a separate session that was told not to look at that source.
+
+The idea I started with came last. I had asked for "a memory one, like one for 21s, or marriage anniversary". It became a set of occasions, each one an ordinary group of settings put in with one press: a birthday with a box for the age, anniversaries in the colours that go with their years, frames, captions, and curtains that close between up to 16 pages. The cartridge program did not change at all for it. Seeing the six frame colours in a row showed that the one called Gold was olive green, and only looking could have caught that. Photos and a hummed tune on one cartridge are still to come. <!-- CHECK: from picture-cart/JOURNAL.md and song-to-atari/README.md, 2026-12-23. Song to Atari lists "a cartridge of your own songs" as still to come -->
+
+*Song to Atari* shows a model measuring before it offers a choice. I asked whether visitors should choose what happens to a note that falls between two the console can play: always flat, always sharp, random, or by the shape of the tune. The model tried each rule on the tunes of 73 songs. Rounding to the nearest note was 11 cents out on average, and every other rule was 38 or worse, so none of them became an option. The key mattered more, so the visitor can choose the key, and a button tries the other note when one sounds sour. Which version of a recording sounds best is, as its journal says, "for Michael's ears".
+
 ## Where the time goes
 
 With art cut to the 2600's sprites and code handed to a model, the time goes to two things: design and play.

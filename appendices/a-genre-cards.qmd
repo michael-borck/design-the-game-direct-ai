@@ -117,7 +117,7 @@ See @sec-open-is-a-feeling to @sec-the-retroverse-pattern for the reasoning behi
 
 **Classics.** *Combat* (27 variations on one symmetric arena, in the box with the console), *Outlaw* (six bullets drawn on screen and a shared reload), *Warlords* (four castles, one winner).
 
-**RetroVerse.** *B3/S23*'s Red v Blue and *Still Life*'s duel. Neither is proven. Red v Blue has been tried only by me and never as a contest between two people. *Still Life*'s duel was tested with a computer player that topped out in about 30 pieces whatever it did, and its plan asks for people next. *Last Spur*'s showdown is built and plays in its 64K cartridge, and no two people have yet sat down to it. <!-- CHECK: Last Spur's showdown is against the console; reword if it has no two-player form -->
+**RetroVerse.** *B3/S23*'s Red v Blue and *Still Life*'s duel. Neither is proven. Red v Blue has been tried only by me and never as a contest between two people. *Still Life*'s duel was tested with a computer player that topped out in about 30 pieces whatever it did, and its plan asks for people next. *Last Spur*'s showdown is built and plays in its 64K cartridge, and no two people have yet sat down to it. <!-- CHECK: Last Spur's showdown is against the console; reword if it has no two-player form --> *Pick & Mix* takes the contest to a party: two to four people, a bag of games of about 20 seconds each, and a podium after every one. Its test cartridge has two of them, for two players, from joining in to the medal table. <!-- CHECK: pick-and-mix/README.md, 2026-12-23 -->
 
 **Minimum tier.** 2K can do it (*Combat*). The two RetroVerse duels sit on 16K and 32K cartridges.
 
@@ -1168,7 +1168,7 @@ See @sec-why-the-hits-hit for *Enduro* and the world as the interface, and @sec-
 
 **Classics.** None on the 2600's original shelf. The family grew up on home computers: *Lemonade Stand*, *M.U.L.E.*, *SimCity*. *Utopia* on the Intellivision showed it could work on a console with a controller.
 
-**RetroVerse.** *Keepers*, six games in early builds (@sec-the-empty-shelf). *Lot & Block*, a city builder, as test cartridges. *Collateral* and *Long Haul* share the economy and its problems (@sec-collateral-to-long-haul).
+**RetroVerse.** *Keepers*, six games in early builds (@sec-the-empty-shelf). *Lot & Block*, a city builder, as test cartridges. *Collateral* and *Long Haul* share the economy and its problems (@sec-collateral-to-long-haul). *Cut & Fill*, a goatherd's game of digging and placing cubes across 64 screens, is at the look-test stage and is now trying a new direction, with tides to hold back. <!-- CHECK: cut-and-fill/README.md, 2026-12-22 -->
 
 **Minimum tier.** More RAM than the console has. *Keepers* uses a 32K Superchip cartridge for 256 bytes in all. A world with a byte for every lot needs a cartridge with RAM in banks.
 
