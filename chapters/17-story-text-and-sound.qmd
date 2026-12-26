@@ -97,7 +97,9 @@ This follows the sizes in @sec-a-world-at-every-size.
 
 The console has two sound channels. Each has a volume, a kind of tone, and a pitch chosen from 32 steps. The steps do not fall on a musical scale, so most notes are a little sharp or flat, and a melody has to be written around the few that sound right together (@sec-the-machine). The Deep Six's engine notes put the consequence in one line: a pure tone on this chip cannot be moved to another key and stay in tune.
 
-The limit also helps. A tune made from five or six notes is easy to remember, and there is no room to write a bad long one.
+The limit also helps. A tune made from five or six notes is easy to remember, and in a game there is little room for a long one.
+
+The limit is also softer than it sounds, if something searches for the way round it. *Two Voices* is a set of thirteen singalong cartridges of public-domain songs, with the tune on one channel and a bass line on the other. You can sing along to words on the screen, play the tune by pressing the button as each note lands, or only listen. These are tunes everyone knows, so a wrong note is heard at once, and nobody could write round the bad ones. A program tries each song in every key, with the whole song tuned a little sharp or flat, and keeps the version with the smallest errors. What matters to the ear is that the notes agree with each other and not with a piano. Over 93 tunes the average note is 5 to 22 hundredths of a semitone out, and no note of a tune is more than half a semitone out, though a few bass notes are. <!-- CHECK: from two-voices/FITTING.md, 2026-12-26 --> When a model tells you the chip cannot play something, ask it to try every way and report the best.
 
 ### What sound is for
 
@@ -129,8 +131,8 @@ Say which job each sound does. "A pickup sound" gets you a generic blip. "A risi
 Sound plan for this game. Channel 0 is effects, channel 1 is the
 region pattern. List every sound, the job it does (confirm, warn,
 place, guide or reward), its length in frames and its bytes. Use only
-pitches that are in tune with each other on the TIA, and say which
-ones you chose. Write a script that renders each sound to a WAV file
+pitches that are in tune with each other on the TIA. Try every key,
+keep the best, and say how far out its worst note is. Write a script that renders each sound to a WAV file
 so I can listen before anything goes in the ROM.
 ```
 

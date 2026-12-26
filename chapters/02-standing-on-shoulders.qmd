@@ -115,6 +115,8 @@ The working line is between an idea and one telling of it. Broadly, the rules an
 
 : Borrowing from a game without copying it.
 
+Songs show how careful this has to be. A song has a tune and words, and each can belong to somebody. An old tune in a modern arrangement may be protected even when the tune is not. A song can also be free in one country and not in another. The *Two Voices* cartridges carry only songs that are free in both parts, plus a few of our own. The tunes were read from old printed copies, and a file names the source of each one. The same file lists the songs left out and why, and some of those are songs most people would assume were free. If you ask a model for "a well-known folk song", ask for the printed source and its date too, and look at it yourself. <!-- CHECK: from two-voices/SOURCES.md and FITTING.md, 2026-12-26. Include in the qualified reading asked for above -->
+
 Four habits keep a project on the right side.
 
 **Start from the family.** Brief the model on a kind of game and your own rule for it (@sec-genre-cards). A brief that says "make it like" a named game invites a copy, and a model will supply one fluently. If the result could be mistaken for the original in a screenshot, it is too close, whatever it is called.
