@@ -61,13 +61,29 @@ A flash cartridge plugs into a real console and plays files from a memory card. 
 | Cartridge | Largest plain ROM | Note |
 |---|---|---|
 | Harmony | 32K | The oldest and most widely owned. Runs the ARM formats |
-| Harmony Encore | 512K or so | Adds the large formats. 3E was tested only to 32K of ROM with 16K of RAM |
+| Harmony Encore | 512K | Adds the large formats. 3E was tested only to 32K of ROM with 16K of RAM |
 | UnoCart 2600 | 512K in some formats | Two firmwares exist, and they differ on large 3E |
 | PlusCart | 512K in some formats, 64K for 3E | An UnoCart with network access to an online library |
 
 : Flash cartridges, from RetroVerse's review of 6 December 2026. <!-- CHECK: each row against current firmware before print -->
 
-The four agree on everything up to 32K and disagree about the large formats. @sec-format-compatibility lists the disagreements.
+The four agree on everything up to 32K and disagree about the large formats. The size on the box is not a promise about every format of that size. @sec-format-compatibility lists the disagreements. I mostly use a Harmony Encore.
+
+### A copy to hold {#sec-a-copy-to-hold}
+
+A flash cartridge plays every game you put on its card. A cartridge with one game on it, and its own label, is a different thing, and it is what a shop sold. I give my ROMs away and have no plan to sell cartridges, but somebody may want one for a shelf.
+
+Test on a flash cartridge, and make one of these when the game has stopped changing. The old way was an EPROM, a chip that has to be wiped under ultraviolet light before it can be written again. Newer boards use flash chips that a programmer can erase in seconds, but you still lift the chip out each time.
+
+There are two ways to get there.
+
+**Have it made.** A few small sellers will put a ROM you send them on a cartridge, with your label or a plain one. This needs no tools.
+
+**Build it.** People in the scene share designs for boards, and a circuit board service will make one from the files. You solder a few parts, program two chips and print a shell or reuse one. @sec-build-your-own-cartridge goes through one such board.
+
+Check the format before you pay for either. The seller I looked at stops at 32K. The board goes to 256K, but it has no RAM of its own, so a 3E game cannot use it, and most of my larger games are 3E. If you hope for a physical copy one day, a plain format of 32K or less keeps every route open (@sec-a-world-at-every-size).
+
+Then say what you allow. A careful seller will ask whether you own the game or have permission to copy it. If you give a ROM away and are happy for people to have a cartridge made, write that on the game's page, and say whether they may sell it. The box and the label are in @sec-outside-the-cartridge, and @sec-tools-and-setup lists where to look.
 
 ### Emulators
 

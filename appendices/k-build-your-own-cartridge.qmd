@@ -1,0 +1,85 @@
+# Build Your Own Cartridge {#sec-build-your-own-cartridge}
+
+> One game, on a board you soldered, in a shell with its own label.
+
+This appendix is dated **26 December 2026**. It describes one way to put a finished game on a real cartridge at the time of writing. Boards, chips and prices change, so check the project's own page before you order. @sec-a-copy-to-hold has the easier routes.
+
+**I have not built one yet.** The board's author has, and lists the tests below. Treat this as a plan I mean to follow, and trust the author's instructions over mine where they differ. <!-- CHECK: replace this paragraph once Michael has built a cartridge, with what went wrong -->
+
+The board is **bankswitch-256k** by Newbroo Games, at <https://github.com/Newbroo-Games/bankswitch-256k>. It is free to copy and make. You order the board, solder two sockets and four small parts, program two chips, and put it in a shell.
+
+## Will your game fit?
+
+One chip holds the game. A second, called a **GAL**, is a small chip you program to do the bank switching. The program you give it decides the format, so one board covers every size here.
+
+| Game | Format | GAL program | Tested by the author on |
+|---|---|---|---|
+| 2K or 4K | 4K | `4k.jed` | Atari 2600+ |
+| 8K | F8 | `f8.jed` | Atari 2600+ |
+| 16K | F6 | `f6.jed` | Atari 2600+ |
+| 32K | F4 | `f4.jed` | Atari 2600+ |
+| 64K | EF | `ef.jed` | Atari 2600+ |
+| 128K | DF | `df.jed` | 2600 Jr. and 2600+, with a test ROM |
+| 256K | BF | `bf.jed` | 2600 Jr. and 2600+ |
+
+: What the board runs, from its README. No test on a 7800 or a PAL console is listed.
+
+The board has no RAM of its own. That rules out the Superchip formats, whose names end in SC, and the same author has another board for those, [Beefy Sara](https://github.com/Newbroo-Games/beefy-sara). It also rules out 3E, E7 and the ARM formats. Most of my open worlds are 3E, so they cannot go on this board. A *Two Voices* cartridge, at 32K F4, can. If you want a cartridge at the end, choose the format with that in mind at the start (@sec-a-world-at-every-size).
+
+If you are not sure what your game is, ask the model, and then check its answer in Stella, which shows the format in the game's properties.
+
+```
+I want to put this game on a cartridge board that supports 4K, F8, F6,
+F4, EF, DF and BF, with no cartridge RAM. Read the source and tell me
+which format it uses and whether it uses any RAM on the cartridge.
+Quote the lines that show it. If it will not fit, say what would have
+to change, and do not change anything yet.
+```
+
+## What to buy
+
+| Part | Which one |
+|---|---|
+| Board | 2 layers, 1.6 mm, with a gold (ENIG) finish. Send the project's Gerber zip to a board maker |
+| Game chip | SST39SF020A-70-4C-NHE. The ending must be NHE |
+| Its socket | PLCC-32, through-hole |
+| GAL | ATF22V10C-15PU. Not the one marked EXT |
+| Its socket | 24-pin DIP, narrow |
+| Resistor | One, 2.2 kOhm |
+| Capacitors | One of 100 pF, marked 101. Two of 100 nF, marked 104 |
+
+: Parts for one cartridge.
+
+The author's boards came from OSH Park at $15 for three. PCBWay and other makers take the same kind of file. You also need a soldering iron, a multimeter, and a programmer that writes both chips, such as an XGecu T48 with its PLCC-32 adapter. The programmer costs more than everything else together, at about $80, so borrow one if you can. Buy the chips from a distributor, because some sold on marketplaces are fakes.
+
+The game chip is flash memory. You can lift it out, erase it and write the next version, with no ultraviolet lamp.
+
+## Build it
+
+1. **Solder the small parts, then the sockets.** The board's outlines show where each goes. The three capacitors look alike, so read the markings. The [author's assembly guide](https://github.com/Newbroo-Games/bankswitch-256k/blob/main/ASSEMBLY.md) goes through it joint by joint.
+2. **Check for a short before you fit a chip.** Hold the board with the parts towards you and the gold fingers down. Finger 11 from the left is power and finger 12 is ground. If the meter beeps between them, stop and find the solder bridge.
+3. **Program the GAL** with the file for your format.
+4. **Program the test ROM first, not your game.** The project has one for each format. A test ROM tells you whether the cartridge works. Your game cannot, because if the screen is black you will not know which of the two is at fault.
+5. **Fill the chip.** The file must be exactly the size of the chip, so a smaller game is repeated until it fits. The project's `fill256k.py` does that.
+6. **Plug it in the right way round, with the console off.** The side with the chips faces the back of the console. Backwards, it puts five volts where they should not be, and a bare board has no shell to stop you.
+
+| On the screen | What it means |
+|---|---|
+| Dark blue, with white digits counting | It works |
+| Orange, with the digits blinking slowly on one number | One connection is bad. The project's README says which one each number points to |
+| Orange, with the digits blinking fast at 00 | The GAL has the wrong program |
+| Black, or garbage | Turn it off and touch the chips. A hot one is in backwards or shorted. If both are cold, check the programming and the joints |
+
+: What the test ROM tells you.
+
+When the test ROM counts, write your own game to the chip and play it. Then add the result to the game's record, with the console and the date (@sec-where-it-plays).
+
+## The shell and the label
+
+The board is the size of an original Atari one, so it should fit an old shell or a printed one. *Atari 2600 Cartridge Shell - Easy Print*, by norm8332, is on [Thingiverse](https://www.thingiverse.com/thing:1790785). I have found no report of it being tried with this board and its sockets, so print one and close it gently before you print more. If you reuse a shell, take it from a common or broken cartridge, and never a rare one.
+
+Put the game's name, its version and the television system on the label. NTSC and PAL need different files, and in a year you will not remember which one is inside.
+
+## Licence and credit
+
+The board, its README and its assembly guide are copyright 2026 Newbroo Games, LLC, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The GAL programs, test ROMs and tools are under GPL 3.0 or later. This appendix is adapted from those documents, shortened and rewritten, so it is shared under CC BY-SA 4.0 and not under the licence of the rest of the book. You build at your own risk.

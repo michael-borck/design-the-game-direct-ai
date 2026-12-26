@@ -9,5 +9,6 @@ This book stands on the work of people who learned the 2600 the hard way and wro
 - Christopher Lampton, for *6502 Assembly-Language Programming*.
 - The Stella and Gopher2600 emulator teams, and the makers of batari Basic, DASM, Harmony, Melody, UnoCart and PlusCart.
 - Lodef Mode, for MovieCart, which inspired the colour cells look in *Film to Atari* (@sec-pushing-the-line).
+- Newbroo Games, for sharing the bankswitch-256k cartridge board and its instructions (@sec-build-your-own-cartridge).
 - AtariAge and its forums, and ZeroPage Homebrew for streaming new games and running the Atari Homebrew Awards for most of a decade.
 - Warren Robinett, David Crane and the other original designers whose games are the examples in every chapter.

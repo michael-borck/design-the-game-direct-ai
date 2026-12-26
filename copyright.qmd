@@ -4,6 +4,6 @@
 
 © 2026 Michael Borck.
 
-Book text is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Each cartridge keeps its own licence, stated in its repository.
+Book text is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The appendix [Build Your Own Cartridge](appendices/k-build-your-own-cartridge.qmd) is adapted from work by Newbroo Games and is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) instead. Each cartridge keeps its own licence, stated in its repository.
 
 Atari and Atari 2600 are trademarks of their owners. This book is not affiliated with or endorsed by them.

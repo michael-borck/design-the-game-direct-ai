@@ -127,6 +127,18 @@ The book links few of the RetroVerse projects in its text. Every game has a page
 
 None of the four routes needs one to start. When the game is ready, the ROM goes onto a flash cartridge. @sec-the-retroverse-pattern has the table of which cartridges run which formats, and @sec-a-studio-of-one says how little hardware testing one person can do.
 
+@sec-a-copy-to-hold covers a cartridge with one game on it. These are places to start. I have not used any of them, so treat the table as a list of leads.
+
+| What | Where | Notes, December 2026 |
+|---|---|---|
+| A cartridge made from your ROM | [8 Bit Milli Games](https://www.8bitmilligames.com/product/custom-atari-2600-cartridge) | Lists 2K, 4K, F8, F6 and F4, so up to 32K. From $15 to $20. Your label or a generic one. May ask for proof of permission |
+| A cartridge made from your ROM | [AtariAge store](https://store.atariage.com/products/custom-atari-2600-cartridge) | The scene's own shop. <!-- CHECK: the page refused automated reading on 2026-12-26; confirm by hand that the service is open, its price, and which formats its boards take --> See the page for formats and price |
+| A board to build | [bankswitch-256k](https://github.com/Newbroo-Games/bankswitch-256k) by Newbroo Games | 4K to 256K, no cartridge RAM. @sec-build-your-own-cartridge goes through it |
+| Someone to make the board | [OSH Park](https://oshpark.com/), [PCBWay](https://www.pcbway.com/) | Upload the project's Gerber files |
+| A shell to print | [Easy Print shell](https://www.thingiverse.com/thing:1790785) by norm8332 | Check its licence, and print one before you print more |
+
+: Leads for a physical cartridge.
+
 ## Check your setup
 
 For routes 3 and 4, these four commands should all work before the first session:
