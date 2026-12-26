@@ -74,7 +74,7 @@ The cost is more work, since three categories need three rounds of judging, and 
 
 ### Entry requirements that show care
 
-Effort is no longer visible. Care still is, if you ask for the right things. Four requirements fit the 2600 well. The first is a decision log, the `docs/decisions.md` every RetroVerse game keeps, which records what was asked for, what changed and why (@sec-the-brief). The second is outside playtests, filed with the playtest kit's form, with the count stated even when it is zero. The third is a run on real hardware: a Harmony, UnoCart or PlusCart cartridge in a real console, with a photo or a short video. The fourth is a provenance card (@sec-provenance-card) that says who or what made each part.
+Effort is no longer visible. Care still is, if you ask for the right things. Four requirements fit the 2600 well. The first is a decision log, such as the `docs/decisions.md` or journal in the RetroVerse projects, which records what was asked for, what changed and why (@sec-the-brief). The second is outside playtests, filed with the playtest kit's form, with the count stated even when it is zero. The third is a run on real hardware: a Harmony, UnoCart or PlusCart cartridge in a real console, with a photo or a short video. The fourth is a provenance card (@sec-provenance-card) that says who or what made each part.
 
 Any one of these can be faked. Faking all four is more work than doing them. A made-up decision log has to be consistent with the game. Made-up playtests have to name players who exist. Real hardware either runs the ROM or shows the fault that Stella forgave. Four records that agree with each other and with the game are good evidence that someone cared, whatever wrote the code.
 

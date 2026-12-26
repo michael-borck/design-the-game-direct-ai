@@ -28,9 +28,9 @@ No book can tell you whether your game is good, and this one does not try. Nobod
 
 What a book can do is help you judge what comes back from a model. This one gives you theory to say what is wrong, checks to show whether the cartridge does what you asked, playtests to show what someone else makes of it, and a loop for taking all of that back to the model. That can get a game over the bar every game has to clear, a bar AI has raised, and with luck some way past it. The rest is experience. Make a game, put it out, listen, and make the next one better. AI has lowered the barrier to all of this, so step through it.
 
-Some of this book is theory, which others worked out long before me and which you can check. Some of it is judgement, which only playing can settle. The rest is my preference: a pure 6507, a 3E cartridge, a model doing the typing while I do the judging. I say which is which, and I give my reasons for the preferences. Where yours differ, keep the theory and the habit of judging, and draw your own lines (@sec-your-own-line).
-
 My own games are in the same position. I play each one until I am happy to let it go. Being happy with it is a reason to release it, and it is not proof that it is good. A world has to be put out before anyone can tell you what it is like to be in it, and that takes some nerve. The case files in Part V say what each game has been through so far, and most have only just gone out to players. I hope later versions will carry other people's verdicts, the bad ones included, and case files by other authors. If you play one of the games, the kit in @sec-playtest-kit takes about twenty minutes and says where to send what you found. [How to Contribute](contribute.qmd) has the other ways to help, and how you would be credited.
+
+Some of this book is theory, which others worked out long before me and which you can check. Some of it is judgement, which only playing can settle. The rest is my preference: a pure 6507, a 3E cartridge, a model doing the typing while I do the judging. I say which is which, and I give my reasons for the preferences. Where yours differ, keep the theory and the habit of judging, and draw your own lines (@sec-your-own-line).
 
 ## Vibe coding, without the surrender
 

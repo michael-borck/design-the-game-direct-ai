@@ -104,6 +104,8 @@ A racing game with forks, towns, and upgrades bought between them would be an op
 
 *Last Spur* is that idea in a Western. Its main screen, the Ride, is in *Enduro*'s line: a forward view across a colour horizon, with the sky shifting from dawn through noon and dusk to night. Left alone, it would be an endless game. The spec opens it with all three additions. The forks are landmarks on the horizon (a mesa, a water tower, a thin column of camp smoke) and the player can steer toward any of them, so seeing smoke off the trail and veering toward it turns riding into exploring. The destinations are the 24 written places of the Cinder Basin, from rail towns to dry wells and outlaw canyons. Persistence is the telegraph: a wire the player cuts stays cut until linemen repair it, and a pole the player mends restores a town's circuit and shifts who trusts them. The day and night cycle stays, doing for *Last Spur* what it did for *Enduro*.
 
+All of that is now in a cartridge that plays from start to finish, and the three additions were not enough. An audit of the finished game found that the world could be crossed in seconds. The spec asked for about 20 seconds a sector and the cartridge took about half a second, so nobody had time to look at the horizon the ride was built to show. A slower ride, where a tap walks and a hold gallops, is built and waiting for me to play it. A world needs time in it as well as places. <!-- CHECK: from last-spur/AUDIT.md, 2026-12-22: the slow-ride branch was waiting to be played -->
+
 When a model hands you an endless game and you wanted an open one, these three words are the brief. Ask for one of them at a time and play each before adding the next.
 
 ## Opening an arena

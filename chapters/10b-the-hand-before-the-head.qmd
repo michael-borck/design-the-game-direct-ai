@@ -33,7 +33,7 @@ The 2600 draws 60 frames a second on NTSC and 50 on PAL. A game reads the stick 
 
 Two things take that away.
 
-The first is in the program. A model asked for tidy code may read the stick in one frame, update the figure in the next and draw it in the one after. Each step is reasonable and together they add two frames of delay. Some games move the figure only every second or third frame to slow it down, and then a press can wait three frames for its turn. Slow a figure with a fraction of a pixel per frame, as the next section shows, and it still answers at once.
+The first is in the program. A model asked for tidy code may read the stick in one frame, update the figure in the next and draw it in the one after. Each step is reasonable and together they add two frames of delay. Some games move the figure only every second or third frame to slow it down, and then a press can wait three frames for its turn. Keeping a fraction of a pixel, as the next section shows, gives smoother control of speed, but at a third of a pixel a frame the figure can still take three frames to be seen to move. Start the fraction almost full whenever the figure is at rest. The first frame of a press then always moves it one pixel, and the slow speed begins after that.
 
 The second is outside the cartridge. A modern television may hold each frame while it scales the picture, and an emulator adds its own delay. @sec-where-it-plays covers the machines. The point here is that you cannot fix their lag, so you cannot afford any of your own.
 
