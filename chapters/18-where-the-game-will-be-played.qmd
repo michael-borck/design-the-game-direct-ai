@@ -4,7 +4,7 @@
 
 In 1982 a 2600 game was played on a 2600 with a joystick. Today the same file may be played on a console from 1977, on a new console that copies the cartridge and runs it in an emulator, on a flash cartridge, in a desktop emulator, or in a web page on a telephone. It may be played with a joystick, a pair of paddles, a keypad, a modern game pad or a touch screen.
 
-These are not the same machine. Each supports a different set of cartridge formats and controllers, and the sets change with every firmware release. This chapter gives the map and one rule for using it. The table of what runs where is in @sec-format-compatibility, with a date on it, because it will be out of date before the rest of the book is.
+These are not the same machine. Each supports a different set of cartridge formats and controllers, and the sets change with every firmware release. This chapter gives the map and one rule for using it. The table of what runs where is in @sec-format-compatibility, with a date on it, because it will be out of date before the rest of the book is. @sec-where-to-play lists the machines and programs a player might use.
 
 ## The rule
 
@@ -48,7 +48,7 @@ Three things follow from that.
 
 **A cartridge that does work of its own may not copy.** Flash cartridges with a menu do not work in a 2600+, because the console reads the cartridge once and the menu never gets to run. A Harmony works only when it has been loaded with a single game beforehand. Cartridges with an ARM processor work when the firmware knows the particular title.
 
-**Add-ons may not be there.** The review found paddles working on the 2600+, the keypad reported as not working in 2024, and saved scores through a SaveKey working on recent firmware. Whether an AtariVox speaks through it is unconfirmed.
+**Add-ons may not be there.** The review found paddles working on the 2600+, the keypad reported as not working in 2024, and saved scores through a SaveKey working on recent firmware. Firmware 2.0.1.7, from December 2026, imitates the SaveKey and the AtariVox's speech inside the console. Both are off until the player turns them on.
 
 The RetroN 77 shipped with an old version of Stella, and reports say homebrew cartridges often fail on the stock unit. Community firmware brings a newer Stella, and games load more reliably from its memory card than from the slot. <!-- CHECK: RetroN 77 stock and community firmware, from AtariAge threads dated 2018 to 2022 --> Treat it as unconfirmed for anything but the classic formats.
 
@@ -61,7 +61,7 @@ A flash cartridge plugs into a real console and plays files from a memory card. 
 | Cartridge | Largest plain ROM | Note |
 |---|---|---|
 | Harmony | 32K | The oldest and most widely owned. Runs the ARM formats |
-| Harmony Encore | 512K | Adds the large formats. 3E was tested only to 32K of ROM with 16K of RAM |
+| Harmony Encore | 512K | Adds the large formats. The review found 3E tested only to 32K of ROM with 16K of RAM. Mine plays larger ones (@sec-format-compatibility) |
 | UnoCart 2600 | 512K in some formats | Two firmwares exist, and they differ on large 3E |
 | PlusCart | 512K in some formats, 64K for 3E | An UnoCart with network access to an online library |
 
@@ -122,15 +122,15 @@ Atari never made a four-joystick adapter for the 2600. Four-player games of the 
 
 ## Saving and speech
 
-The 2600 forgets everything when it is switched off. An open world can live with that in three ways.
+The 2600 never had a way to save a game. It forgets everything when it is switched off. An open world can live with that in three ways.
 
 **Play in one sitting.** Most classics did. A world that takes forty minutes needs no save.
 
-**A password.** The game shows a short code and takes it back later. It costs no hardware and works on every device in this chapter. The RetroVerse pattern uses a password log for this reason (@sec-the-retroverse-pattern).
+**A password.** The game shows a short code and takes it back later. It costs no hardware and works on every device in this chapter. The RetroVerse pattern uses a password log for this reason (@sec-the-retroverse-pattern). *Phosphor Deep*'s password is eight letters and digits.
 
-**A SaveKey or AtariVox.** These plug into the right-hand port and hold saved data. The AtariVox also speaks (@sec-story-text-and-sound). They work on real consoles with any cartridge, since they connect to the console and not the cartridge. Emulators imitate them. Support on the 2600+ is partial.
+**A SaveKey or AtariVox.** These plug into the right-hand port and hold saved data. The AtariVox also speaks (@sec-story-text-and-sound). They work on real consoles with any cartridge, since they connect to the console and not the cartridge. Emulators imitate them. So does recent 2600+ firmware, though each firmware update wipes what was saved.
 
-Prefer the password, and add the SaveKey as a convenience for those who have one.
+Prefer the password, and add the SaveKey as a convenience for those who have one. *Last Spur* does both. You can write down 25 digits, or keep all 128 bytes of the saved game on a SaveKey.
 
 ## Testing across devices
 
@@ -138,7 +138,7 @@ No one tests on everything. Choose a ladder and climb it at each milestone, chea
 
 1. **Stella**, on every build.
 2. **A second emulator**, Gopher2600 or the browser player your page uses, before each release.
-3. **A real console through a flash cartridge**, on a tube television if you can find one. This is where rolling pictures and wrong colours show.
+3. **A real console through a flash cartridge.** This is where rolling pictures and wrong colours show. Any television will do. A tube forgives a wobble in the line count that an HDMI adapter may not.
 4. **An Atari 2600+**, if you claim it.
 
 *The Deep Six* keeps an order of trust for when these disagree: a real console first, then Stella, then Gopher2600 (@sec-checking-the-work).

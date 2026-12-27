@@ -1,0 +1,90 @@
+# Where to Play, and Where to Find Games {#sec-where-to-play}
+
+> Play a lot of 2600 games before you judge your own.
+
+This appendix is dated **27 December 2026**. It lists the machines and programs that play 2600 games, and the places to get games that their owners are happy for you to have. Products come and go, so check a maker's own page before you buy.
+
+"Your own ROMs" in the tables means you can load a file you made. If you are making a game, that is the column to read first. @sec-format-compatibility says which cartridge formats each device can run.
+
+## If you want one answer
+
+| You want | Use |
+|---|---|
+| To try a ROM in the next minute | [Javatari](https://javatari.org/), in a web browser |
+| The most accurate free player | [Stella](https://stella-emu.github.io/), on a computer |
+| A phone or tablet | [Provenance](https://provenance-emu.com/systems/atari2600/) on Apple devices, RetroArch with a Stella core on Android |
+| The original machine | A 2600 or 7800 with a flash cartridge |
+| Your old cartridges on a new television | An Atari 2600+ or 7800+ |
+| The old Atari games, licensed, in one box | *Atari 50*, on current consoles and computers |
+
+: Quick picks.
+
+## Machines
+
+| Machine | What is inside | Your own ROMs | Picture |
+|---|---|---|---|
+| Atari 2600, all models, and the Sears Video Arcade | The original chips | Yes, with a flash cartridge | Aerial lead. Composite or S-Video if modified |
+| Atari 7800 | The original chips | Yes, with a flash cartridge | Aerial lead. Composite if modified |
+| ColecoVision, Intellivision or Atari 5200 with a 2600 adapter | 2600 hardware in the adapter | Yes. Players report a Harmony working in all three | The host console's |
+| Flashback 2 with a cartridge slot added | A 2600 on one chip | Yes, with a flash cartridge, but not games with extra RAM | Composite |
+| Atari 2600+ and 7800+ | An emulator that copies the cartridge | Some, by cartridge | HDMI |
+| RetroN 77 | An emulator, Stella | Yes, from a memory card | HDMI |
+| Gamestation Pro and Gamestation Go | An emulator | Yes, from a memory card | HDMI. The Go has its own screen |
+| Flashback 9 and 9 Gold | An emulator | Yes, from a memory card. Older units may need a firmware update | HDMI |
+| MiSTer and Analogue Pocket | The chips rebuilt in programmable logic | Yes | HDMI, or the Pocket's own screen |
+
+: Machines that play 2600 games. <!-- CHECK: video outputs of modified consoles and of the Flashback 2 are from general knowledge -->
+
+Other Flashback models, and the joysticks with ten or so games built in that plug straight into a television, mostly play only what they came with. Many of those joysticks hold remakes of the games and not the original ROMs, so they are a poor guide to how the 2600 played.
+
+Be careful with boxes that promise thousands of games. The games are usually copied without permission, and the quality varies.
+
+## Programs
+
+| Program | Runs on | Good for |
+|---|---|---|
+| Stella | Windows, macOS, Linux | Everything. It has a debugger |
+| Gopher2600 | Windows, macOS, Linux | A second opinion, and new ARM formats |
+| RetroArch | Almost anything | One program for many old consoles |
+| Javatari | Any web browser | Drag a ROM in and play. It can go in your own web page |
+| [8bitworkshop](https://8bitworkshop.com/) | Any web browser | Building a game and playing it beside the code |
+| [Batocera](https://wiki.batocera.org/systems:atari2600), Recalbox, Lakka or RetroPie | A Raspberry Pi or a spare computer | Turning the computer into a console |
+
+: Programs that play 2600 games. The 2600 needs no BIOS file in any of them.
+
+[RetroVerse 2600](https://2600.retroverse.studio/) plays my own games in the browser, and [Switchbox](https://switchbox.retroverse.studio/) puts them in a living room (@sec-one-world-many-media).
+
+## Official collections
+
+*Atari 50* is the main one still on sale. *Atari Flashback Classics* came out for the consoles before these. *Atari Anthology* and *Activision Anthology* are discs from the early 2000s, and you can still find them second hand. The Evercade sells 2600 games on its own cartridges. Atari Vault, on Steam, is no longer sold.
+
+These are the easiest legal way to play the classics in @sec-why-the-hits-hit. None is meant to load a game of yours.
+
+## Where to find games
+
+| Place | What is there |
+|---|---|
+| [itch.io, Atari 2600 tag](https://itch.io/games/free/tag-atari-2600) | Free and cheap homebrew. The tag also catches games that only look like the 2600, so check that the download is a `.bin` or `.a26` file |
+| [AtariAge forums](https://forums.atariage.com/) | Developers post free ROMs and demos in their own threads. The best place to watch a game being made |
+| [AtariAge store](https://store.atariage.com/collections/homebrews) | Homebrew on cartridge, with boxes and manuals |
+| [Champ Games](https://champ.games/store) | Some of the most polished new games, as ROMs or cartridges, with free demos of many |
+| [Audacity Games](https://adgm.us/) | New cartridges from former Activision designers, David Crane among them |
+| [Phantom Logic Studios](https://phantomlogicstudios.com/) | Makers of the PXE kernel for batari Basic |
+| [Internet Archive](https://internetarchive.archiveteam.org/index.php/Console_Living_Room) | Old games to play in a browser, and some homebrew its makers uploaded |
+| GitHub | Games with their source code |
+
+: Places to find 2600 games. A PlusCart also has a store of its own, which it reaches over WiFi.
+
+I have left out the sites that offer every game ever made as one download. They mostly share commercial games without the owners' permission.
+
+## What you may do with them
+
+I am not a lawyer, and the law differs from country to country.
+
+An old game is still under copyright. Being out of print does not make it free, and being on the Internet Archive does not either. In Australia, the exceptions for private copying do not cover computer games, even a cartridge you own. <!-- CHECK: the Australian Copyright Council's fact sheet on games, read directly; this comes from a news article that quotes the Council -->
+
+Homebrew belongs to whoever made it. Free to download does not mean free to pass on, change or sell on a cartridge, unless the licence says so. @sec-standing-on-shoulders covers what you may take from other people's games when you make your own.
+
+## If you are putting out a game
+
+Players will arrive by all of these routes, so make it easy for them. Offer a version that plays in the browser and a file that runs in Stella. Put the file on itch.io or your own page, the source on GitHub, and a thread on AtariAge if you want to hear from people who know the machine. On the page, say the version, the size and format, the television standard, the controllers and the licence. @sec-putting-it-out covers how to ask for opinions once it is there.

@@ -84,6 +84,7 @@ book:
     - appendices/i-glossary.qmd
     - appendices/j-further-reading.qmd
     - appendices/k-build-your-own-cartridge.qmd
+    - appendices/l-where-to-play.qmd
     - contribute.qmd
     - acknowledgments.qmd
     - about-author.qmd

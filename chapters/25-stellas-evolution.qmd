@@ -144,7 +144,7 @@ The house rule's emulation argument comes back as a cost. 6502.ts, the browser p
 
 ### Where it stands
 
-Games 1 and 2 are at v1.0-rc3, and both play in the browser. Decision 98 records what Game 2's rc3 still lacks: "a hand check on hardware or by a second person". Game 1's README lists flash-cart testing on hardware as owed again after rc3. Decision 99 says Games 1 to 3 are "feature complete and with playtesters", and decision 109 fixed a Game 3 bug "while it is with playtesters". No playtest results are in the log yet. <!-- CHECK: whether playtest reports for Games 1 to 3 have been logged since 2026-12-03 --> Game 4 has prototypes and no finished room. Bithell Games has not yet been contacted, and the boxed set waits for all four.
+Games 1 and 2 are at v1.0-rc3. Decision 99 says Games 1 to 3 are "feature complete and with playtesters", and decision 109 fixed a Game 3 bug "while it is with playtesters". No playtest results are in the log yet. <!-- CHECK: whether playtest reports for Games 1 to 3 have been logged since 2026-12-03 --> Game 4 has prototypes and no finished room. Bithell Games has not yet been contacted, and the boxed set waits for all four.
 
 ## What to carry forward
 

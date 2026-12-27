@@ -166,7 +166,7 @@ An emulator is kinder than a console in several ways.
 
 **Saving.** Emulators save state for you and consoles do not. A long open-world game that relies on save states has no save on a real 2600, which is why the RetroVerse pattern uses a password or a SaveKey.
 
-**The picture.** A sharp emulator shows every pixel hard-edged. A television blurs and blends. The lab kit's scanline text has a slight wave in a sharp emulator that hardly shows on a television. Colour differs too. In *Undercut*, white was tried for the diamond, but the emulator drew it the same as a nearby grey.
+**The picture.** A sharp emulator shows every pixel hard-edged. An old tube television blurs and blends them, and a console on a flat screen falls somewhere between. The lab kit's scanline text has a slight wave in a sharp emulator that hardly shows on a tube. Colour differs too. In *Undercut*, white was tried for the diamond, but the emulator drew it the same as a nearby grey.
 
 **Each other.** Emulators disagree. *The Deep Six*'s first scaffold raised VSYNC late in a line. A review counted 262 lines a frame, the harness 261 and Gopher2600 260. Gate 4 now fails any frame whose VSYNC lands after cycle 10 of its line, so every tool counts the same frame.
 

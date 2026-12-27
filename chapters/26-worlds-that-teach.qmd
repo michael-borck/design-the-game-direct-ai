@@ -133,7 +133,7 @@ The kit's manual now carries the rules every lab follows, under "Designing a lab
 
 ### Where the labs stand
 
-As of their READMEs in December 2026, Hands-on AI Lab is at build 1.0, with every room its plan had. Hands-on Algorithms Lab has all fifteen rooms built, with sound, and each has been seen running in at least one emulator. Hands-on Security Lab has five rooms, with Defence in Depth built to the first of its three levels. None of the three has been played on a real console or by an outside player. My tests on my own flash cartridges are still to come, and the AI lab's decision 53 notes forum reports that the Harmony has trouble with 3E past 32K. Until the playtest kit in @sec-playtest-kit has been run, every claim here about how a player will feel is a prediction.
+As of their READMEs in December 2026, Hands-on AI Lab is at build 1.0, with every room its plan had. Hands-on Algorithms Lab has all fifteen rooms built, with sound. Hands-on Security Lab has five rooms, with Defence in Depth built to the first of its three levels. I have played all three, and no outside player has. Until the playtest kit in @sec-playtest-kit has been run, every claim here about how a player will feel is a prediction.
 
 ## What to carry forward
 

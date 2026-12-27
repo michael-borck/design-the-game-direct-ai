@@ -19,7 +19,7 @@ This appendix lists the tools @sec-four-ways-in refers to and how to get them. T
 
 ## The emulator: Stella
 
-Stella is the reference emulator for the 2600, free under the GPL, for Windows, macOS and Linux. Download it from <https://stella-emu.github.io/>. The release current when this was checked is 7.0, from October 2024. <!-- CHECK: latest Stella release -->
+Stella is the reference emulator for the 2600, free under the GPL, for Windows, macOS and Linux. Download it from <https://stella-emu.github.io/>. The release current when this was checked is 7.0, from October 2024. <!-- CHECK: latest Stella release --> @sec-where-to-play lists other ways to play, on other devices.
 
 On a Mac, take the download from the Stella site. Homebrew's cask for Stella was disabled on 1 September 2026 because the app does not pass Apple's Gatekeeper check. On Debian and Ubuntu, `sudo apt install stella` installs the distribution's package, which may be older. <!-- CHECK: package name and version in current Debian and Ubuntu --> Flathub carries a community build.
 

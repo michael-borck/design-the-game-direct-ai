@@ -60,10 +60,12 @@ These use only the 6507. All run in Stella, Gopher2600 and both browser players.
 
 : 3E support by image size.
 
+My own cartridges get further on the Encore than the review does. I have played *Wake Diver* and *Hands-on AI Lab*, both 256K, from a Harmony on a real 2600, and the original Harmony cannot hold that much. *Wake Diver* uses 4K of cartridge RAM, a long way under the 16K where the reports stop. That may be why it works. I have not tested to find the limit. <!-- CHECK: from the AI-USE.md files of wake-diver and hands-on-ai-lab, which say "a Harmony cartridge". Michael to confirm it was the Encore, and its firmware -->
+
 Two practical points come out of this.
 
 - Name the file with the `.3e` extension. Each device recognises 3E by a different pattern in the ROM, and some only look when the file is exactly 8K, 16K, 32K or 64K. The extension forces the format in Stella, Gopher2600, Harmony, UnoCart and PlusCart.
-- If PlusCart owners matter, the real limit is 64K of ROM with 32K of RAM. If Harmony owners matter, it is about 32K of ROM with 16K of RAM, on the Encore only.
+- If PlusCart owners matter, the real limit is 64K of ROM with 32K of RAM. If Harmony owners matter, the size with reports behind it is 32K of ROM with 16K of RAM, on the Encore only.
 
 ## The ARM formats
 
@@ -85,12 +87,12 @@ The 2600+ reads a cartridge once, when it starts. A flash cartridge's menu there
 
 | Add-on | Real console | Atari 2600+ | Stella | Gopher2600 |
 |---|---|---|---|---|
-| SaveKey, AtariVox memory | Yes, in the right-hand port | Partial. Saved scores are reported on firmware 2.0.1.6 and later | Yes | Yes |
-| AtariVox speech | Yes | Unconfirmed | Coming in 8.0 | Yes, through a desktop speech program |
+| SaveKey, AtariVox memory | Yes, in the right-hand port | Yes, imitated by firmware 2.0.1.7. Off by default, and each firmware update wipes the saves | Yes | Yes |
+| AtariVox speech | Yes | Yes, imitated by firmware 2.0.1.7. Off by default | Coming in 8.0 | Yes, through a desktop speech program |
 | Paddles | Yes | Yes, with fixes in firmware 2.0.1.4 | Yes | Yes |
 | Keypad | Yes | Reported not working in 2024. Current state unconfirmed | Yes | Yes |
 
-: Add-ons by device.
+: Add-ons by device. The two 2600+ entries for saving and speech were updated on 27 December 2026.
 
 ## Safe choices
 

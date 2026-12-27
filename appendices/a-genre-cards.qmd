@@ -321,7 +321,7 @@ See @sec-why-the-hits-hit and @sec-game-theory-on-the-2600 for the reasoning beh
 
 **Classics.** *Pac-Man* is the warning: four ghosts shared one sprite, and each was drawn on one frame in four. *Ms. Pac-Man* cut the flicker on a larger cartridge. *Adventure* gives each maze its own shape. *Entombed* builds an endless maze from a small rule table. *Escape from the Mindmaster* draws its maze in first person, so a small maze feels large.
 
-**RetroVerse.** *Wake Diver*, a first-person maze on a grid across six wrecks. All six play in Stella and in a browser. The only play on record is mine, and nobody has checked its 30 Hz picture on a television or a real console. RetroVerse has no maze seen from above.
+**RetroVerse.** *Wake Diver*, a first-person maze on a grid across six wrecks. All six play. The only play on record is mine. RetroVerse has no maze seen from above.
 
 **Minimum tier.** *Pac-Man* was 4K and paid in flicker. *Wake Diver* is a 3E cartridge that grew from 32K to 128K.
 
@@ -629,9 +629,9 @@ See @sec-eliza-as-an-engine, @sec-story-text-and-sound and @sec-design-theory fo
 
 **Classics.** None. The book names no classic cartridge of this kind. The house rules come from my AI Toys, a set of one-page web toys each built to break one misconception about AI.
 
-**RetroVerse.** *Hands-on AI Lab* (36 rooms), *Hands-on Algorithms Lab* (15 rooms) and *Hands-on Security Lab* (five rooms, still opening on the kit's menu). They are not great games and were never meant to be. None has been played on a real console or by an outside player, so every claim about how a player will feel is a prediction.
+**RetroVerse.** *Hands-on AI Lab* (36 rooms), *Hands-on Algorithms Lab* (15 rooms) and *Hands-on Security Lab* (five rooms, still opening on the kit's menu). They are not great games and were never meant to be. None has been played by an outside player, so every claim about how a player will feel is a prediction.
 
-**Minimum tier.** 3E with cartridge RAM and no ARM. The lab kit draws its picture from 1K of cartridge RAM. The three labs are 128K and 256K, and at those sizes a 3E cartridge does not run on a Harmony or a PlusCart.
+**Minimum tier.** 3E with cartridge RAM and no ARM. The lab kit draws its picture from 1K of cartridge RAM. The three labs are 128K and 256K, and at those sizes a 3E cartridge does not run on an original Harmony or a PlusCart (@sec-format-compatibility).
 
 ### Checklist
 
@@ -723,7 +723,7 @@ See @sec-worlds-that-teach for the reasoning behind each line, and @sec-a-studio
 
 **Classics.** The book names no classic series of linked cartridges. For 4K itself: *Pitfall!* and *River Raid* ("never store a level") and *Adventure* (about thirty rooms by hand).
 
-**RetroVerse.** *The Deep Six*, which is unfinished. In early December 2026 four of the six play from start to finish, *Rail Ghost* can be ridden but is not done, and *Cloudbase* is a spec. None has run on a real console or been played by an outsider. My own view is that none of the six is unlike everything else, and the story through them is what makes them.
+**RetroVerse.** *The Deep Six*, which is unfinished. In early December 2026 four of the six play from start to finish, *Rail Ghost* can be ridden but is not done, and *Cloudbase* is a spec. None has been played by an outsider. My own view is that none of the six is unlike everything else, and the story through them is what makes them.
 
 **Minimum tier.** Plain 4K: 4,096 bytes of ROM, 128 bytes of RAM, no bank switching, no extra chip. It runs everywhere. A collection of all six on one 32K cartridge is planned.
 

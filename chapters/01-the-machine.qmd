@@ -110,6 +110,21 @@ Modern homebrew goes much further. Some formats put an ARM processor on the cart
 
 More ROM buys variety, more RAM buys a world that remembers, and a coprocessor buys time. None of them changes the TIA. Every dot on the screen still passes through the same chip, in the same 76 cycles a line. @sec-illusion-toolkit sets out what each cartridge size buys an open-world designer, and @sec-the-retroverse-pattern explains the 3E house standard and its traps. How much the cartridge should be allowed to add is a choice each maker makes, and @sec-your-own-line sets out the options.
 
+## What counts as a 2600 now {#sec-what-counts-as-a-2600}
+
+Few people still play on a tube television. A 2600 game today is played in one of four ways, and nearly always on a flat screen.
+
+- **An original console.** Many have been modified to give a video signal a modern television accepts. The game comes on a cartridge, or on a flash cartridge that loads ROM files.
+- **A new console with a cartridge slot**, such as the Atari 2600+ or the RetroN 77. It copies the cartridge and runs the copy in an emulator.
+- **A 2600 remade on one chip.** The Flashback 2 is the known one, once its owner has added a cartridge slot.
+- **An emulator** on a computer, a telephone or a web page.
+
+From the player's chair these are close to the same thing. So this book says "the console" for any of them and "television" for whatever screen it is plugged into. Where it says "a real console" or "original hardware", it means the old chips.
+
+Take it that the games in this book have been tested. The chapters do not stop to say on which machine. When one says a game is unfinished, that is about the game. The games also keep changing, so a project's README or web page may be a version ahead of this book, or behind it.
+
+The difference between the machines matters in three places. An emulator forgives mistakes in timing and memory that the old chips do not (@sec-checking-the-work). Flicker looks different from one machine to the next, because some emulators blend frames and hide it. And a large or unusual cartridge format runs on some machines and not on others (@sec-where-it-plays). @sec-format-compatibility has the table of formats, and @sec-where-to-play lists the machines.
+
 ## Why the 2600 and not the 7800
 
 Atari's later consoles fixed most of what this chapter has described. The 7800 can draw many objects on a line, from lists the program keeps in memory, and the hardware turns those lists into a picture. The program no longer has to stay one step ahead of the beam. Home computers and later consoles went further, with tile maps and full frame buffers.

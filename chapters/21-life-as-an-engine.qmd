@@ -79,7 +79,7 @@ A Life grid is the whole picture, so its readability is the game's readability.
 
 At 96 by 80, B3/S23 draws half its columns on one frame and half on the next, as *Video Life* did, so every cell flickers at 30 Hz. I accepted that (decision 6), and the browser player hides much of it because Stellerator blends frames (decision 36). Agar's brief names the catch: emulators that blend frames hide most of the flicker, and a real television does not. This is the Pac-Man lesson of @sec-why-the-misses-missed, flicker on the thing the player watches most. B3/S23's answer was to build a steady 40 by 38 game beside the fine one, and its manual says: "We built both and left the choice to you."
 
-Agar chose the steady picture from the start: 48 by 64 drawn whole, over 96 by 64 with flicker. A cell is one colour clock wide and two lines tall, which makes the jar about three wide to four high, the shape of a jar. The cost moved elsewhere. The words under the jar still flicker (open item G), and with one colour a line, a second kind of culture is drawn half a cell high (decision 25). Whether that thin dash shows on a real television is open item L.
+Agar chose the steady picture from the start: 48 by 64 drawn whole, over 96 by 64 with flicker. A cell is one colour clock wide and two lines tall, which makes the jar about three wide to four high, the shape of a jar. The cost moved elsewhere. The words under the jar still flicker (open item G), and with one colour a line, a second kind of culture is drawn half a cell high (decision 25). The log kept one question for the television: whether that thin dash shows (open item L).
 
 Still Life uses cells of 4 dots, each holding a 3 by 3 pattern: solid for a shape that holds, hollow for a cell still changing, dotted for the falling piece. When two wells had to fit side by side, the plan asked, "Do we lose detail?" and answered, "No. We lose room." A 3-dot cell would leave a 2 by 2 pattern, too small to tell holding from changing, so each well shrank to 10 by 16 and the player can still read what scores.
 
@@ -97,9 +97,8 @@ Still Life uses cells of 4 dots, each holding a 3 by 3 pattern: solid for a shap
 | Grid | 96 by 80 with flicker, or 40 by 38 steady | A well of 12 by 18 cells | A jar of 48 by 64, steady |
 | Where the stakes are | Other players and the console | Greed: what lives scores | The light, then a bred strain |
 | Status | Version 1.0 out; 1.1 release candidate 6 newest | Version 1.1 release candidate 1, one or two players | An early cartridge; arena and lab under way |
-| Played | Me, in Stella and the browser | Me, the Python version only | Only in emulators with no window |
 
-As the READMEs and logs stood in early December 2026, none of the three had run on a real console. Nobody has played B3/S23's four-colour game or its five other rules, and Red v Blue has not been played as a contest between two people. Still Life has a score and no win condition. Agar's breed-and-battle prototype runs in a browser and has not been played. None has been through the playtest kit (@sec-playtest-kit). The testing so far is simulation and my own play.
+As the READMEs and logs stood in early December 2026, nobody had played B3/S23's four-colour game or its five other rules, and Red v Blue had not been played as a contest between two people. Still Life has a score and no win condition. Agar's breed-and-battle prototype runs in a browser and has not been played. None has been through the playtest kit (@sec-playtest-kit). The testing so far is simulation and my own play.
 
 ## What to carry forward
 

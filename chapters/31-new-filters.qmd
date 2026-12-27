@@ -78,7 +78,7 @@ Effort is no longer visible. Care still is, if you ask for the right things. Fou
 
 Any one of these can be faked. Faking all four is more work than doing them. A made-up decision log has to be consistent with the game. Made-up playtests have to name players who exist. Real hardware either runs the ROM or shows the fault that Stella forgave. Four records that agree with each other and with the game are good evidence that someone cared, whatever wrote the code.
 
-The cards are also honest about gaps. The three lab cartridges in @sec-worlds-that-teach had, at last report, never been played on a real console or by an outside player. Their provenance cards would say "not yet" on both lines. That answer is more useful to a judge than a polished page and tells the maker what to do next.
+The cards are also honest about gaps. The three lab cartridges in @sec-worlds-that-teach had, at last report, never been played by an outside player. Their provenance cards would say "none yet" on that line. That answer is more useful to a judge than a polished page and tells the maker what to do next.
 
 A model can do the clerical part. The facts have to come from the log.
 
