@@ -60,7 +60,7 @@ These use only the 6507. All run in Stella, Gopher2600 and both browser players.
 
 : 3E support by image size.
 
-My own cartridges get further on the Encore than the review does. I have played *Wake Diver* and *Hands-on AI Lab*, both 256K, from a Harmony on a real 2600, and the original Harmony cannot hold that much. *Wake Diver* uses 4K of cartridge RAM, a long way under the 16K where the reports stop. That may be why it works. I have not tested to find the limit. <!-- CHECK: from the AI-USE.md files of wake-diver and hands-on-ai-lab, which say "a Harmony cartridge". Michael to confirm it was the Encore, and its firmware -->
+The Encore's column rests on old reports, and how much cartridge RAM a game uses may matter as much as its size. If your 3E game is larger than 32K, try it on the cartridge itself before you say it runs there.
 
 Two practical points come out of this.
 

@@ -61,7 +61,7 @@ A flash cartridge plugs into a real console and plays files from a memory card. 
 | Cartridge | Largest plain ROM | Note |
 |---|---|---|
 | Harmony | 32K | The oldest and most widely owned. Runs the ARM formats |
-| Harmony Encore | 512K | Adds the large formats. The review found 3E tested only to 32K of ROM with 16K of RAM. Mine plays larger ones (@sec-format-compatibility) |
+| Harmony Encore | 512K | Adds the large formats. The review found 3E tested only to 32K of ROM with 16K of RAM, so try a larger one before you promise it |
 | UnoCart 2600 | 512K in some formats | Two firmwares exist, and they differ on large 3E |
 | PlusCart | 512K in some formats, 64K for 3E | An UnoCart with network access to an online library |
 
