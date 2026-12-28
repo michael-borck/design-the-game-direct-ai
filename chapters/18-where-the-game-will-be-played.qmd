@@ -144,9 +144,20 @@ Fire steps through four codes, and up and down make the white brighter or dimmer
 
 Then try it on a friend's screen. The one you make games on is only one of them. <!-- From lot-and-block/qr-test, commit b5d0acf, 2026-12-28. qrtest.asm is main.asm with codes.inc joined in, and it builds the same 4,096 bytes -->
 
-### Small dots or big blocks
+### Small dots or big blocks {#sec-blocks-or-dots}
 
 I call the fine picture my high-res mode. The console has no such mode. It has blocks and it has sprites, and the fine picture is made by repeating the two sprites across the screen and changing what they show as the beam goes by.
+
+::: {layout-ncol=2}
+![Big blocks: the playfield, with two sprites that move](../images/harbour-blocks.png){fig-alt="A harbour at dusk in large coloured blocks: a yellow moon, a white lighthouse on a green cliff, a small boat, and the words LOW TIDE in big letters."}
+
+![Small dots, steady: the same harbour](../images/harbour-dots.png){fig-alt="The same harbour drawn in fine striped dots on black, with a lamp's beam, a rigged boat, a keeper's house and the words LOW TIDE 05:40 in small letters."}
+:::
+
+Both are the same harbour from the same 4K cartridge, made for this page. Fire steps through the blocks, the steady dots and the flickering dots. The dots have room for the time as well as the words. They also show the price: the boat's sail turns from white to green partway down, because the cliff beside it is green on those rows.
+
+- [blocks-or-dots.bin](../downloads/blocks-or-dots.bin), the cartridge.
+- [blocks-or-dots.asm](../downloads/blocks-or-dots.asm), the source in one file, under the MIT licence. Assemble it as you did the last one.
 
 | | Big blocks | Small dots |
 |---|---|---|
@@ -155,7 +166,7 @@ I call the fine picture my high-res mode. The console has no such mode. It has b
 | Width used | All of it | 60% |
 | Colour | One colour of block on a line, and sprites in colours of their own | One colour on a row, all the way across |
 | Things that move | The sprites are free | The sprites are used up |
-| Extra memory | None | 1K of RAM in the cartridge |
+| Extra memory | None | None if the picture never changes. 1K of RAM in the cartridge if it does |
 | Good for | Worlds you move through | Maps, boards, words and faces |
 
 : The playfield against the lab kit's fine picture of 96 by 80 dots.
@@ -164,10 +175,10 @@ In the width the fine picture uses, the playfield has room for 24 blocks. The fi
 
 Choose by what the player is doing. If they are moving through a place, colour and speed matter more. If they are reading, comparing or planning, detail does. *Dot & Dash* went one way and *Lot & Block* the other (@sec-the-empty-shelf), and *Last Spur* does both: you ride in colour and read the map in small dots (@sec-the-retroverse-pattern). I like detail more than colour, and that is a preference.
 
-Ask to see both before you choose.
+Ask to see both before you choose. This works for any choice you make with your eyes, ears or hands: ask for one small cartridge where fire swaps between the two and nothing else changes.
 
 ```
-Draw this screen two ways and give me a cartridge that shows each:
+Draw this screen two ways on one cartridge, and let fire swap them:
 once with the playfield in colour, and once with small dots in one
 colour a row. For the small dots, show me the steady picture first.
 Then show me what one frame of the flickering picture looks like on

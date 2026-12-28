@@ -5,6 +5,8 @@ project:
     - LICENSE
     - downloads/qrtest.bin
     - downloads/qrtest.asm
+    - downloads/blocks-or-dots.bin
+    - downloads/blocks-or-dots.asm
 
 book:
   title: "Design the Game, Direct the AI"
