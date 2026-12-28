@@ -75,6 +75,7 @@ Use this on a build that plays from start to end. Answer from play, yours and ot
 ### The first two minutes
 
 - [ ] A new player knows what to do without the manual.
+- [ ] The settings and a word of help can be reached with the joystick, if the cartridge has room (@sec-before-the-game-starts).
 - [ ] The main verb is clear at a glance and feels good to repeat (@sec-why-the-hits-hit).
 - [ ] The first thing the player tries pays off, in information if nothing else.
 - [ ] Every rule the player needs is taught in play, in the first room or two.

@@ -9,6 +9,7 @@ When you play a build, write down what you feel in plain words. Then find the cl
 | What you notice | The theory behind it | What to tell the model |
 |---|---|---|
 | "I don't know what I'm meant to do." | No horizon goal (@sec-pillars-and-gates) | State the goal on the title screen or the first screen, in one line or one picture. |
+| "How do I change the difficulty on my phone?" | A setting that lives only on a console switch (@sec-before-the-game-starts) | Add it to a menu, with the switch as the default. |
 | "I did the main thing and stopped." | No local or self-set goals | Add three small aims visible early, and count self-set goals on the ending screen. |
 | "It's the same all the way through." | Flat difficulty curve; no flow (@sec-design-theory) | Raise one variable at a time: speed, then count, then a new hazard. |
 | "There's never a hard choice." | Choice without cost (@sec-why-the-hits-hit) | Put one resource under pressure, such as fuel, air or time, so speed trades against safety. |

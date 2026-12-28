@@ -49,7 +49,7 @@ The fourth kind is the one to reach for first. The game already knows how to dra
 
 ### Rules for scenes
 
-**Let the player skip.** A button press ends any scene. The second time through a game, a scene that cannot be skipped is a delay.
+**Let the player skip.** A button press ends any scene. @sec-before-the-game-starts covers the opening story, along with the title, settings and help. The second time through a game, a scene that cannot be skipped is a delay.
 
 **Keep them short.** Ten seconds is long on this machine. A text card can stay until the button is pressed, so a slow reader is not rushed.
 

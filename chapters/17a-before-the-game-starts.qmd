@@ -1,0 +1,154 @@
+# Before the Game Starts {#sec-before-the-game-starts}
+
+> A player should be able to start your game, set it up and find out what to press without leaving the sofa.
+
+Turn on most early 2600 games and you are looking at the game. There is no title, no menu and no help. The manual told you which numbered game you wanted, SELECT stepped to it, RESET started it, and the switches on the console did the rest.
+
+That was reasonable. A cartridge of 2K or 4K had no room for anything else. Every game came in a box with a manual, and the console sat on the carpet an arm's length away.
+
+None of that holds now. A homebrew game often arrives as a file with no box, and many players never open the manual. In a browser or on a telephone the switches are small buttons under the picture. In Stella they are keys you have to look up. Even on an original console, the later models put the difficulty switches round the back.
+
+So I think a modern 2600 game owes its player four small things: a title, a way to change the settings with the joystick, a page of help, and the story if the game needs one. This is my preference and not a rule. A 4K game that opens straight on the play is keeping an old tradition, and there are good reasons to keep it.
+
+## The title
+
+A title has one job, which is to say what this is and how to begin. The name, one picture and one line will do it: PRESS FIRE.
+
+It can do a second job for nothing. PRESS FIRE is also a test of the controller. If nothing happens, the player knows at once that the joystick is in the wrong port, before the game has had a chance to kill them for it. *Pick & Mix* goes further. Each player has a sweet on the title screen, and pressing your button lights yours. Two people can see who is who before the party starts, and if nobody lights the second sweet in about five seconds, the computer takes that seat.
+
+Start on FIRE as well as on RESET. RESET is the old custom and some players will reach for it. FIRE is the button already under everybody's thumb.
+
+Put the shortest path first. When the title is a menu, the first line is the one that plays the game, and it is already chosen. A player who presses the button twice without reading should be playing.
+
+## Settings you can reach from the sofa
+
+The console has two difficulty switches and a switch for colour or black and white. A program can read where they are. It cannot move them. That is the whole problem with offering the same choice on the screen: the menu can say EASY while the switch says hard, and one of them has to win.
+
+*Phosphor Deep* has the answer I would copy. Its options page has a line called MONSTERS with three choices: LEFT SWITCH, NORMAL and HARD. It starts on LEFT SWITCH, so the console's own switch decides, as it would have in 1980. Choose either of the other two and the switch is ignored. Healing works the same way with the right switch. The old way still works, the new way is there for anyone who wants it, and the screen always says which one is in charge.
+
+Four habits make a settings page work.
+
+**Keep it to what a player would change.** Difficulty, sound, the display and speed cover most games. *County Seat* fits its settings on a second page behind the title, with a line for fog, a line for sound, a line for the picture and a way back. If you cannot say who would change a setting and why, leave it out and pick the better value yourself.
+
+**Show the change at once.** *Last Spur* lets you swap a steady picture for a flickering one from its options page, and the page itself changes in front of you. The player does not have to know what SCANLINES means. They can see it.
+
+**Let the player come back to it.** *Last Spur*'s options open from the title and also from a camp in the middle of a journey, and the line that said BACK TO TITLE then says RESUME GAME. A player finds out that the game is too loud or too fast while playing it.
+
+**Remember the choices until the power goes off.** RESET should start the game again and leave the settings alone. A program that clears all its memory on RESET will lose them, so tell the model which bytes to spare. Four on-or-off settings fit in half a byte.
+
+Settings are also where a game opens up to more people: a slower speed, a picture with no flicker, colours that still work in grey (@sec-who-can-play). Those are the ones to put in first.
+
+## A page of help
+
+Help on the cartridge is not the manual. It answers the questions that stop a person playing, and there are only four of them.
+
+- What am I trying to do?
+- What does the stick do, and what does the button do?
+- What should I try first?
+- Where is the rest?
+
+The Hands-on labs do this in every room. A room opens on a page that says what it is and how to drive it, FIRE starts it, and the aim is that something happens within ninety seconds. The page is seven lines of 24 letters, about thirty words (@sec-story-text-and-sound). Thirty words is enough if you leave out everything else. This is a made-up page for a made-up game:
+
+```
+FIND THE THREE LAMPS
+BEFORE THE TIDE COMES IN
+
+STICK   WALK AND CLIMB
+BUTTON  PICK UP OR DROP
+SELECT  MAP
+MORE IN THE MANUAL.
+```
+
+**Put it one press away.** Give it a line on the title, HOW TO PLAY, under the line that starts the game. If the game has a pause or a map, put it there too. Opening help must stop the game, and closing it must put the player back exactly where they were. That costs memory, because a page of text needs bytes the game is using. The simplest way round it is to offer help only at moments when the game can spare them, such as a camp, a shop or the gap between levels.
+
+**Name the controls as the player holds them.** Say which controller and which port when it is anything but one joystick. PADDLES IN LEFT PORT is a line of help that saves a letter to the author. A small drawing of a stick with the button lit says it with no words.
+
+**Or let the game show itself.** After a few seconds on the title, the game can play a few moves on its own, as arcade machines did. A list of which way the stick was pushed and for how long takes two bytes a move, and the game already has everything else it needs. It shows the verb better than a page describes it.
+
+**Point to the manual.** The page can end with an address. It could also show a QR code, which a player scans to open the manual on their phone. My fortune-telling cartridges work out a new code for each reading (@sec-out-through-the-screen). A code for a manual never changes, so it can be stored as a picture: a short address fits in about 80 bytes, plus the routine that draws it. I have not tried this one yet.
+
+Help does not excuse a game that has to be explained. The first room should still teach the first rule, and the playtest still withholds the manual (@sec-playtest-kit). Watch where a new player opens the help page. Whatever they went there to find is what the game failed to show them.
+
+## The story so far
+
+Some games need a backstory. A Western needs a reason to ride out. A detective needs a body. The usual place for it is the manual, and that is still right for the long telling (@sec-outside-the-cartridge). When a line or two would change how the first minute feels, put it on the cartridge.
+
+The famous way is the opening of *Star Wars*: yellow words rising through space. The 2600 can do a version of it, and a cheap one, because moving text up or down costs little. The program draws the same letters and starts one line later or earlier each time. Moving text sideways is the dear direction, for the same reason that sideways worlds are (@sec-the-machine).
+
+I first thought the words should fall, because the beam draws from the top of the screen to the bottom. The beam does not mind. Each frame is drawn fresh, so rising and falling cost the same. The reader does mind. When text falls, the last line comes in first and the story arrives backwards. Let it rise.
+
+The slant into the distance is the part to give up. Letters that shrink as they climb need a drawing for every size. Colour is the cheap way to get the same feeling. The colour of the text can change on every line, so let the words darken as they near the top, and they seem to go away.
+
+Whichever way it moves, a crawl has rules.
+
+- **FIRE ends it**, at once, every time.
+- **It plays once**, or only when the player asks for it. A line on the title that says THE STORY keeps it out of the way of someone who has seen it.
+- **Keep it to about forty words.** At 24 letters to a line that is ten or twelve lines. At twelve letters to a line it is twice as many, and the player is waiting.
+- **Move at reading speed.** Test it on somebody who has not read the words before. You know them already and will set it too fast.
+- **Put no rule in it.** A player who skips the story must lose only the story.
+
+A crawl is the grand way. A still picture with two lines under it is often better, and one line on the title is better than either if one line is enough. *STELLA WAS ALONE.* is a whole backstory in three words.
+
+## What fits at each size
+
+| Size | What to offer |
+|---|---|
+| 4K | A name and PRESS FIRE if they fit. The console's switches for settings. The rest in the manual and on the page |
+| 8K | A real title, two or three settings on it, and a demonstration in place of help |
+| 16K | A title menu, a settings page and one page of help |
+| 32K and up | All of that, help from inside the game, and a story if it needs one |
+
+: Title, settings and help by cartridge size. These are starting points, to be measured in your own build.
+
+At 4K the choice is a real one. *Stella Was Alone* has no menu by decision, and spent the bytes on levels (@sec-stellas-evolution). If you have an old 4K game, or have made one, @sec-your-own-copy describes Title Cart, which adds the title and the menu in a second 4K and leaves the game as it was. It works by answering for the switches. When the game asks where a switch is, the menu replies.
+
+## Directing a model on the front of the game
+
+A model asked for a title screen will spend your cartridge on it, because a title is easy to picture and easy to finish. Leave it until the game is worth starting (@sec-four-ways-in). Then give it a budget and ask for all of the front at once, since the parts share a font and a routine.
+
+```
+Add a front to the game, in no more than 1,500 bytes altogether.
+Tell me the count before you write any of it.
+
+Title: the name, one picture, and a menu. The first line starts
+the game and is already chosen. FIRE and RESET both start it.
+Settings: difficulty, sound, display. Difficulty has three values:
+LEFT SWITCH (the default), EASY and HARD. With LEFT SWITCH, read
+the console's switch. With the others, ignore it.
+Help: one page. The goal, the stick, the button, what to try first.
+Give me the words to edit before you store them.
+
+RESET must keep the settings. Power-on sets the defaults.
+Every screen holds 262 lines, and so does the frame between
+two screens.
+Test: every setting changes what it says it changes, with each
+switch in both positions.
+```
+
+The last test matters most. A menu line that does nothing is an easy fault for a model to make and a hard one to notice, because the screen looks right.
+
+Write the help page yourself, or at least cut it yourself. A model will explain everything. You have thirty words, and you are the one who has watched somebody get stuck.
+
+## Checklist
+
+- [ ] Two presses of the button from power-on, and the player is playing.
+- [ ] FIRE starts the game, and so does RESET.
+- [ ] Every choice a console switch makes can also be made with the joystick.
+- [ ] The screen says whether the switch or the menu is in charge.
+- [ ] RESET keeps the settings.
+- [ ] The goal, the stick and the button are explained somewhere on the cartridge, or shown.
+- [ ] A game that needs anything but one joystick says so on the title.
+- [ ] The story can be skipped, and holds no rules.
+
+## Diagnosis
+
+| What you notice | The cause | What to tell the model |
+|---|---|---|
+| "I turned it on and I was already dead." | No title, or a title that starts by itself | Wait for FIRE. Nothing moves against the player until they have pressed it. |
+| "How do I change the difficulty on my phone?" | The setting lives only on a console switch | Add it to the menu, with the switch as the default. |
+| "It says EASY and it isn't." | The menu and the switch disagree | One of them decides. Show LEFT SWITCH as a choice so the screen tells the truth. |
+| "I have to turn the sound off every time I die." | RESET clears all of memory | List the bytes that hold settings and leave them out of the clear. |
+| "I didn't know the button did that." | A control explained only in the manual | Put it on the help page, and teach it in the first room. |
+| "Nothing happens when I press anything." | The wrong controller, or the wrong port | Make the title answer the button, and name the controller and the port. |
+| "I looked at the help and lost my place." | The help page used the game's memory | Open help only where the game can spare the bytes, or save what it overwrites. |
+| "I just want to play." | The story stands between the power switch and the game | FIRE skips it. Move it behind a line on the title. |

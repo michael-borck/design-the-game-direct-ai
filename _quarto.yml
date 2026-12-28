@@ -47,6 +47,7 @@ book:
         - chapters/15-illusion-toolkit.qmd
         - chapters/16-a-world-at-every-size.qmd
         - chapters/17-story-text-and-sound.qmd
+        - chapters/17a-before-the-game-starts.qmd
         - chapters/18-where-the-game-will-be-played.qmd
         - chapters/19-the-retroverse-pattern.qmd
     - part: "Case files"

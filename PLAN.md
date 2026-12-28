@@ -86,6 +86,7 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 | 78 | Say once what counts as a 2600 now, and take the games as tested (Michael, 2026-12-27). The notes about which machine each game had or had not run on are gone from the case files; facts about unfinished games and outside players stay. Status can drift between ROM, README and landing page, and a separate project is working through that | "The Machine", new section; chapters 7, 16, 18 to 21, 23 to 26, 28 and 31; appendices a and f | Drafted 2026-12-27 |
 | 79 | Saving as a way out and back: the password through the picture and the joystick, the SaveKey through the port | Chapters 18 and 29a | Drafted 2026-12-27 |
 | 80 | Ways to play and places to find games, shortened from Michael's two lists of 27 December 2026. This changes the decision of 2026-12-07 that the book would not list every way to play | New appendix l | Drafted 2026-12-27 |
+| 81 | Title, settings, help and backstory on the cartridge (Michael, 2026-12-28): the old games left these to the manual and the switches; a modern player should reach them with the joystick. A preference, not a rule. Text rises, because falling text is read backwards and costs the same | New chapter, "Before the Game Starts"; pointers in chapters 1, 10 and 17, appendices b and g | Drafted 2026-12-28 |
 
 ## Still to do
 

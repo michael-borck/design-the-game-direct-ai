@@ -98,7 +98,7 @@ One button means a game has to choose its verbs with care. A designer cannot add
 
 The paddles, a knob and a button per player, give fast and fine control along one direction, and *Kaboom!*, *Breakout* and *Warlords* are built on them. This book stays mostly with the joystick.
 
-The console itself has switches the program can read: two difficulty switches, a colour and black-and-white switch, Game Select and Game Reset. Classic games used them as rule changes: in *Combat* a difficulty switch handicaps the stronger player, and Select steps through the variations. Homebrew uses them for options a menu would otherwise need. Several RetroVerse cartridges put their choice between flicker and scanlines on a difficulty switch.
+The console itself has switches the program can read: two difficulty switches, a colour and black-and-white switch, Game Select and Game Reset. Classic games used them as rule changes: in *Combat* a difficulty switch handicaps the stronger player, and Select steps through the variations. Homebrew uses them for options a menu would otherwise need (@sec-before-the-game-starts). Several RetroVerse cartridges put their choice between flicker and scanlines on a difficulty switch.
 
 ## Cartridges, briefly
 
