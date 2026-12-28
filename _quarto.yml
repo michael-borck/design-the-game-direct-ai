@@ -3,6 +3,8 @@ project:
   output-dir: _book
   resources:
     - LICENSE
+    - downloads/qrtest.bin
+    - downloads/qrtest.asm
 
 book:
   title: "Design the Game, Direct the AI"

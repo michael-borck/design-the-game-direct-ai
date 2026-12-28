@@ -105,9 +105,17 @@ Some of my games can draw a picture that flickers. Each frame draws half of its 
 
 - **On an old tube television it flickers.** The beam flashes each dot, and the dot goes dark well before its next turn.
 - **On my MacBook it looks solid.** A flat screen holds a dot until the next frame arrives, and its dots are slow to change, so the two halves run together.
-- **On an HP monitor I saw vertical bars.** It was the same laptop and the same emulator. Nothing flickered, and part of the picture was missing. That is what a screen running at 30 pictures a second would show. The Atari draws 60, so the screen skips every second one and always lands on the same half. <!-- Michael's three screens, 2026-12-28. The 30 Hz cause for the HP fits the bars (the kit draws even 8-dot strips on one frame and odd strips on the next) but has not been confirmed on that monitor. -->
+- **On a Dell monitor I saw vertical bars.** It was the same laptop and the same emulator. Nothing flickered, and part of the picture was missing. The Atari draws 60 pictures a second and the monitor was being sent 30, so it skipped every second one and always landed on the same half. <!-- Michael's three screens, 2026-12-28. The Dell is an S2721QS. The kit draws even 8-dot strips on one frame and odd strips on the next, which gives the bars. Michael accepted 30 Hz as the cause; the setting has not been read off that monitor. -->
+
+::: {layout-ncol=2}
+![Both halves together, as the eye sees them on a screen that blends](../images/flicker-both.png){fig-alt="A large square QR code in grey on white, complete."}
+
+![One frame alone, which is all a screen at 30 pictures a second shows](../images/flicker-half.png){fig-alt="The same QR code with every second vertical strip missing, leaving five separate bars of black and white dots."}
+:::
 
 The bars are the worst of the three. Flicker tires the eyes, but the player can see what you meant. A player who gets the bars sees half of every word and thinks the game is broken.
+
+The monitor was not to blame. It is a 4K one that can show 60. The weak link is usually the cable or the adapter between a computer and a screen. An HDMI 1.4 connection carries 4K at only 30 pictures a second, and many USB-C hubs have the same limit. For 4K at 60, every part of the chain has to manage it: HDMI 2.0 or later, or DisplayPort 1.2 or later. The refresh rate is in the computer's display settings. If 60 is not on offer there, drop the screen to 1080p or change the cable or adapter. Most players will never know to look, which is why the game should not depend on it. <!-- CHECK: HDMI 1.4 at 4K30, HDMI 2.0 and DisplayPort 1.2 at 4K60, from general knowledge of the standards -->
 
 ### Start steady, and offer solid
 
@@ -116,6 +124,25 @@ So most of my games start with a steady picture and offer the flickering one as 
 The flickering picture fills both lines. On a screen that blends the frames it is solid and brighter, and it looks better. The default should be the one that works everywhere. A player whose screen can cope then gets the better picture by asking for it.
 
 Put the choice on a menu, where the picture changes as the player picks (@sec-before-the-game-starts). The steady picture has to come first for another reason too: a player who can see only half of the menu cannot read the setting that would fix it. Name the setting for what the player sees. *County Seat* says STRIPED or FILLED. In the lab kit, having both costs about 160 bytes. <!-- From county-seat/MANUAL.md, atari-lab-kit/KIT.md and the manuals of Last Spur and Phosphor Deep, 2026-12-28 -->
+
+### Test your own screen {#sec-test-your-screen}
+
+The cartridge I had made to choose a QR code (@sec-choosing-a-code) also shows what a screen does with flicker. It is a plain 4K cartridge, and both files are yours to keep and change under the MIT licence.
+
+- [qrtest.bin](../downloads/qrtest.bin), the cartridge, ready to play.
+- [qrtest.asm](../downloads/qrtest.asm), the source in one file. Assemble it with dasm, which comes with the `vcs.h` it asks for. The command is at the top of the file.
+
+Fire steps through four codes, and up and down make the white brighter or dimmer. The first three are steady. The fourth is half the width of the screen, and it flickers. Look at that one.
+
+| What you see | What your screen is doing |
+|---|---|
+| A code that shimmers | Showing every frame, with little blending |
+| A still, grey code | Blending the two frames, or your emulator is |
+| Five upright bars | Showing every second frame. Check the refresh rate and the cable |
+
+: What the fourth code tells you about a screen.
+
+Then try it on a friend's screen. The one you make games on is only one of them. <!-- From lot-and-block/qr-test, commit b5d0acf, 2026-12-28. qrtest.asm is main.asm with codes.inc joined in, and it builds the same 4,096 bytes -->
 
 ### Small dots or big blocks
 
