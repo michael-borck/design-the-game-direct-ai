@@ -116,6 +116,7 @@ For an open world, the genre card's checklist is the full version (@sec-genre-ca
 
 - [ ] The picture is steady on a real television.
 - [ ] Nothing the player watches most flickers (@sec-why-the-misses-missed).
+- [ ] The picture is steady when the game starts, and flicker is a choice (@sec-the-screen).
 - [ ] The game plays the same on every device the box names.
 - [ ] One joystick is enough.
 

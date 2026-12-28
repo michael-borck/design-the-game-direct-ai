@@ -87,6 +87,8 @@ Started 2026-12-14, after an audit of the first draft. The audit found that the 
 | 79 | Saving as a way out and back: the password through the picture and the joystick, the SaveKey through the port | Chapters 18 and 29a | Drafted 2026-12-27 |
 | 80 | Ways to play and places to find games, shortened from Michael's two lists of 27 December 2026. This changes the decision of 2026-12-07 that the book would not list every way to play | New appendix l | Drafted 2026-12-27 |
 | 81 | Title, settings, help and backstory on the cartridge (Michael, 2026-12-28): the old games left these to the manual and the switches; a modern player should reach them with the joystick. A preference, not a rule. Text rises, because falling text is read backwards and costs the same | New chapter, "Before the Game Starts"; pointers in chapters 1, 10 and 17, appendices b and g | Drafted 2026-12-28 |
+| 82 | Which QR code to draw, for a designer choosing one: three sizes tested with a phone, what each holds, what each costs, and when to leave it out (Michael, 2026-12-28). The manual code in the fortune cartridges replaces "I have not tried this one yet" | "One World, Many Media", new section; "Before the Game Starts" | Drafted 2026-12-28 |
+| 83 | The player's screen: one flickering picture on a tube, a MacBook and an HP monitor; start steady and offer flicker; small dots against big blocks, at 60% of the width and one colour a row (Michael, 2026-12-28) | "Where the Game Will Be Played", new section; "One World, Many Media"; appendices b, g and i | Drafted 2026-12-28. To confirm: whether the HP monitor runs at 30 Hz |
 
 ## Still to do
 

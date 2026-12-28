@@ -200,6 +200,8 @@ Design theory asks why a game holds a person (@sec-design-theory).
 
 **Difficulty switches.** Two switches on the console, one for each player, each with positions A and B. A game can read them for anything.
 
+**Fine picture.** A picture of small dots, 96 across, made by repeating the two sprites. It has more detail than the playfield, one colour to a row, and uses about 60% of the width. I also call it high-res mode.
+
 **Flash cartridge.** A cartridge that loads ROM files from a memory card, such as the Harmony. It is how a homebrew game reaches a real console (@sec-where-it-plays).
 
 **Flicker.** Drawing an object on some frames and not others, so that more objects can share a line. The eye sees it shimmer.

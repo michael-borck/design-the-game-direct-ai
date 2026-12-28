@@ -95,6 +95,58 @@ Then say what you allow. A careful seller will ask whether you own the game or h
 
 Hardware re-creations such as the MiSTer rebuild the console's chips in programmable logic. They are accurate for the classic formats. Support for the modern ones depends on which version of the core a player has installed.
 
+## The screen it is played on {#sec-the-screen}
+
+The player's screen changes the picture as much as the machine does, and a game cannot tell which screen it is on.
+
+### One picture on three screens
+
+Some of my games can draw a picture that flickers. Each frame draws half of its columns and the next frame draws the other half. I have seen that picture on three screens, and it was a different picture on each.
+
+- **On an old tube television it flickers.** The beam flashes each dot, and the dot goes dark well before its next turn.
+- **On my MacBook it looks solid.** A flat screen holds a dot until the next frame arrives, and its dots are slow to change, so the two halves run together.
+- **On an HP monitor I saw vertical bars.** It was the same laptop and the same emulator. Nothing flickered, and part of the picture was missing. That is what a screen running at 30 pictures a second would show. The Atari draws 60, so the screen skips every second one and always lands on the same half. <!-- Michael's three screens, 2026-12-28. The 30 Hz cause for the HP fits the bars (the kit draws even 8-dot strips on one frame and odd strips on the next) but has not been confirmed on that monitor. -->
+
+The bars are the worst of the three. Flicker tires the eyes, but the player can see what you meant. A player who gets the bars sees half of every word and thinks the game is broken.
+
+### Start steady, and offer solid
+
+So most of my games start with a steady picture and offer the flickering one as a setting. The steady picture gives each row two lines of the television, with half of the columns on the top line and the other half on the line below. Every frame is complete, so it holds up on all three screens. The price is a fine dark line through each row, like an old terminal, and a dimmer picture.
+
+The flickering picture fills both lines. On a screen that blends the frames it is solid and brighter, and it looks better. The default should be the one that works everywhere. A player whose screen can cope then gets the better picture by asking for it.
+
+Put the choice on a menu, where the picture changes as the player picks (@sec-before-the-game-starts). The steady picture has to come first for another reason too: a player who can see only half of the menu cannot read the setting that would fix it. Name the setting for what the player sees. *County Seat* says STRIPED or FILLED. In the lab kit, having both costs about 160 bytes. <!-- From county-seat/MANUAL.md, atari-lab-kit/KIT.md and the manuals of Last Spur and Phosphor Deep, 2026-12-28 -->
+
+### Small dots or big blocks
+
+I call the fine picture my high-res mode. The console has no such mode. It has blocks and it has sprites, and the fine picture is made by repeating the two sprites across the screen and changing what they show as the beam goes by.
+
+| | Big blocks | Small dots |
+|---|---|---|
+| Drawn with | The playfield | The two sprites, repeated |
+| Across the screen | 40 blocks, each 4 dots wide | 96 dots |
+| Width used | All of it | 60% |
+| Colour | One colour of block on a line, and sprites in colours of their own | One colour on a row, all the way across |
+| Things that move | The sprites are free | The sprites are used up |
+| Extra memory | None | 1K of RAM in the cartridge |
+| Good for | Worlds you move through | Maps, boards, words and faces |
+
+: The playfield against the lab kit's fine picture of 96 by 80 dots.
+
+In the width the fine picture uses, the playfield has room for 24 blocks. The fine picture has 96 dots there, four times the detail across. What you pay is the space at the sides, the free use of colour, and the sprites. Each row can have a colour of its own, so a picture can change colour as it goes down the screen, but two things side by side must be told apart by shape.
+
+Choose by what the player is doing. If they are moving through a place, colour and speed matter more. If they are reading, comparing or planning, detail does. *Dot & Dash* went one way and *Lot & Block* the other (@sec-the-empty-shelf), and *Last Spur* does both: you ride in colour and read the map in small dots (@sec-the-retroverse-pattern). I like detail more than colour, and that is a preference.
+
+Ask to see both before you choose.
+
+```
+Draw this screen two ways and give me a cartridge that shows each:
+once with the playfield in colour, and once with small dots in one
+colour a row. For the small dots, show me the steady picture first.
+Then show me what one frame of the flickering picture looks like on
+its own, because some screens show only that.
+```
+
 ## Controllers
 
 The controller is a design decision before it is a hardware one, because it sets the verbs the player has.
@@ -200,6 +252,7 @@ That line is an example and not a record of any RetroVerse game. A line like it 
 |---|---|---|
 | "It works in Stella but my flash cartridge shows a black screen." | A format or size the cartridge does not support, or one it failed to recognise | Check the format against the table. Name the file with the format's extension so nothing has to guess. |
 | "The colours are wrong and it runs slow." | An NTSC game on a PAL console, or the reverse | Build a version for each standard, with its own colour table and frame length. |
+| "All I see is vertical bars." | A flickering picture on a screen that skips every second frame | Make the steady picture the default. Offer flicker as a setting. |
 | "It fails on the 2600+." | The console could not copy the cartridge, or does not know the format | Stay at 32K or below with a classic format. Test on current firmware and print the version. |
 | "I need two joysticks and a SaveKey and have two ports." | Add-ons competing for the right-hand port | Decide which is required. Offer a password in place of the SaveKey. |
 | "I can't tell the enemies from the pick-ups." | Meaning carried by hue alone | Make them differ in shape or by two levels of brightness. Play it on the black-and-white switch. |

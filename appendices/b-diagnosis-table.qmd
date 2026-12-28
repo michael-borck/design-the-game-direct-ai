@@ -35,6 +35,7 @@ When you play a build, write down what you feel in plain words. Then find the cl
 | "I died and don't know why." | Unreadable hazard (E.T.'s pits, @sec-why-the-misses-missed) | Show every hazard a moment before it can hurt. Make the cause visible after a death. |
 | "I pressed it and nothing happened." | Input too strict | Accept presses a few frames early or late. Keep movement weighty but responsive. |
 | "The flicker is tiring." | A cost the player must forgive (Pac-Man) | Cut objects per line, or move flicker to things that matter less. |
+| "All I see is vertical bars." | A flickering picture on a screen that skips every second frame (@sec-the-screen) | Make the steady picture the default, and offer flicker as a setting. |
 | "It feels sluggish." | A frame or more between the press and the picture (@sec-game-feel) | Count the frames from press to first changed pixel. Read, move and draw in one frame. |
 | "It feels like ice." | Stopping takes as long as starting (@sec-game-feel) | Take speed off faster than it goes on, and faster still when the stick is reversed. |
 | "That didn't touch me." | Pixel-exact collision on the whole picture (@sec-game-feel) | Test the player against hazards with a box smaller than the figure. |

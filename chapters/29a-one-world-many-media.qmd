@@ -77,6 +77,42 @@ It would be easy to add a code to everything. Four questions sort the useful one
 
 The question was mine and the answer was the model's. I knew what I wanted, which was to take the reading away with me, and I did not know a 2600 could draw its own way out. Ask for what the player should be able to do, and leave the means open.
 
+## Choosing a code {#sec-choosing-a-code}
+
+If a game passes those four questions, the next one is how much the code has to carry. A birth date is a few letters. *Lot & Block* wanted to send twenty-five years of a town. Before it had a code of its own, I had a 4K cartridge made with three codes in it and nothing else, and pointed my phone at Stella on two screens. The phone read all three.
+
+| Code | Drawn with | Squares across | Room for the game | Damage it can take | Good for |
+|---|---|---|---|---|---|
+| Coarse | Playfield, big blocks | 33 | 24 bytes, sent as 32 letters | About 15% | A date, a name, a few cards |
+| Tougher | Sprites, fine dots | 45 | 69 bytes, sent as 92 letters | About 15% | More data on a poor screen |
+| Fine | Sprites, fine dots | 45 | 93 bytes, sent as 124 letters | About 7% | A whole game's report |
+
+: Three QR codes a 2600 can draw. The squares and the room are from our own test codes, after a web address of 30 letters. A shorter address leaves more. The damage figures are the QR standard's approximate ones, and we did not measure them.
+
+<!-- From lot-and-block/qr-test/README.md and Michael's summary, 2026-12-28. Read by his phone from Stella on 2026-12-27; the test cartridge has not been tried on a console and television. -->
+
+::: {layout-ncol=2}
+![The coarse code, drawn with the playfield](../images/qr-coarse.png){fig-alt="A television picture almost filled by a QR code of large black squares on white."}
+
+![The fine code, drawn with the sprites](../images/qr-fine.png){fig-alt="The same television picture with a small, dense QR code in the middle, a little over a quarter of the width, and one black bar under it."}
+:::
+
+These are two of the test screens, at the same scale. The tougher code looks like the fine one, with two bars under it. They open *Lot & Block*'s page, and what they carry is made up. <!-- Pictures from lot-and-block/qr-test/shots, made by the emulator -->
+
+**How far away is the phone?** The coarse code fills most of the screen. The other two are a little over a quarter of its width, so the player holds the phone closer or owns a bigger television.
+
+**Do you want more data, or a tougher code?** The fine and the tougher codes look the same size. The tougher one gives up 24 bytes to error correction. These are extra numbers worked out from the data, and they let the phone rebuild squares it cannot read, such as those under a smudge or a patch of glare.
+
+**How much work can the console spare?** The playfield is simple to draw. The fine dots need both sprites, repeated three times each, with exact timing on every line.
+
+**Will one code do?** A game can show several in turn, and that holds as much as you like, but the player has to scan each one. *Lot & Block* fits its report in one fine code, and the town's map takes one or two more. I scanned the report, and it opened my town.
+
+There is a fourth type, promising but untested on a real screen: a code that flickers. The Atari draws half of it in one frame and the other half in the next. That makes room for 77 squares and about 280 bytes, three times as much as the fine code, in about half the width of the screen. I ruled it out as too risky. The same flickering picture flickers on an old television, looks solid on my MacBook, and showed only vertical bars on an HP monitor (@sec-the-screen). On a screen that shows one half, there is no whole code to read. On a screen where it looks solid, the camera may still not see what your eye does. A bright screen makes the phone take a quicker photograph, which can catch only one half. In drawn pictures of the screen, half a code never read. Some emulators blend the frames themselves, as Stella can with its phosphor setting, but a game cannot tell what screen it is on. Three fine codes hold about the same amount with no flicker, for the price of two more scans.
+
+Drawing the code on alternate lines failed outright. It leaves gaps all through the code, and even the drawn pictures never read. <!-- Flickering and alternate lines were tried only as drawn pictures, never on a cartridge or with a phone. Michael, 2026-12-28; lot-and-block's notes -->
+
+*NUMERON* uses the coarse code, and *ASTRON* one a size smaller, at 29 squares. Choosing none is also a design decision. *Mawkin* is a frightening game, and I left the code out because it would break the mood. <!-- From ideas/reports-and-qr-codes.md, 2026-12-27, and lot-and-block/AI-USE.md, 2026-12-28 -->
+
 ## Tools that fed the world
 
 Some of this came the other way round, from a tool to the games. I have been trying to run the newest kinds of AI on ordinary hardware at home, so that my family can use them without relying on the largest models in the cloud. [limn](https://limn.borck.dev) turns a description into a picture, and [Canturía](https://github.com/michael-borck/canturia) turns words into a song. When Canturía was finished I thought of a song for each game, and remembered that games had once had albums of their own. The songs led to the radio station. The comics went the other way, and led me to make Panelwright, which asks limn for its pictures. The games, the tools and the extras have fed each other, as the books and the games did. <!-- CHECK: Michael's account, 2026-12-18. limn came first and Canturía was made alongside other work, for running AI at home on ordinary hardware. The songs, then the station, came after Canturía. -->
@@ -89,5 +125,6 @@ Some of this came the other way round, from a tool to the games. I have been try
 | A player's hack breaks the game | The kit could change any byte | Change only bytes listed from the source, and only if they still hold what the list says |
 | The trailer promises a game the cartridge is not | It was cut from paintings and words, not play | Show only the cartridge running. Let the music and the narrator carry the scale |
 | The hero's face changes from panel to panel | The image model does not remember the last picture | Give it pictures of the character to copy, or design a hero whose face is never shown |
+| A phone will not read the code on the screen | The squares are too small, the picture flickers, or the white glares | Hold the picture steady, use the tougher or the coarse code, and try a dimmer white |
 
 : Extras in other media that hurt a game, and the fix for each.
