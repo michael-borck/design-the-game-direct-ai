@@ -6,7 +6,7 @@ A 2600 game was never only a ROM. It came in a box with a painting on the front,
 
 A homebrew can do the same, and a model makes it cheap. That has a cost, and @sec-new-filters names it. A manual with a backstory, a box in the old catalogue style and a landing page with a map each once took weeks, so each was a fair sign of care. A model now produces all three in an afternoon, so they tell a judge nothing about the game.
 
-This chapter accepts that and asks what the extras are still good for. The answer it works from is that they serve the player who already has the game. A judge deciding whether the game is worth playing should look at the playtest record. A player who has decided, and likes it, wants more of the world, and the extras are where that goes. The chapter covers why the extras matter, the rules they follow, the things that go with a cartridge, and what is still missing. @sec-one-world-many-media follows the same world into other media: trailers, comics, songs and a radio station, and the things players add themselves.
+This chapter accepts that and asks what the extras are still good for. The answer it works from is that they serve the player who already has the game. A judge deciding whether the game is worth playing should look at the playtest record. A player who has decided, and likes it, wants more of the world, and the extras are where that goes. Another player likes it just as much and is stuck, and an extra can be the way back in. The chapter covers why the extras matter, the rules they follow, the things that go with a cartridge, and what is still missing. @sec-one-world-many-media follows the same world into other media: trailers, comics, songs and a radio station, and the things players add themselves.
 
 
 ## Entering a world
@@ -83,11 +83,50 @@ The spec is firm that there is no printed chart, because "the sea changes with t
 
 Deep Six's hub does a smaller version of the same job. Its map is one circle, the world cut in half and drawn in the 2600's palette, with the path of all six games running through it. A place whose cartridge is not released yet is dark. Six separate ROMs share no memory, and the map is the one place where a player sees them as a single journey.
 
-## Hint books and maps
+## A way back in {#sec-a-way-back-in}
 
-Players in the 1980s bought hint books, or wrote to the maker when they were stuck. *Last Spur* has one, as a web page and a PDF, with hints that get stronger one at a time and a walkthrough behind a warning. *Lot & Block* has a page of strategy, and survey maps of its five lands with a planning pad to print. <!-- CHECK: last-spur/HINT-BOOK.md and site/hint-book.pdf; lot-and-block/site/strategy.html and site/maps/, 2026-12-18 -->
+Many older games were about finding things out. *Adventure* hides a room behind a dot you can hardly see. Some of those games had more in them than most players ever found, because nothing showed the way. Players bought hint books, or wrote to the maker when they were stuck.
 
-A hint book is the one extra that is meant to spoil, so the third rule bends. It has to say so on its cover and let the reader stop. The first page of *Last Spur*'s tells anyone who has not yet ridden into its first town to close the book and go and play.
+You can argue that a good game should need none of this. I agree that nobody should need a book to start. After that, people differ. What is obvious to one player is invisible to another, and the designer is the worst person to ask, because the designer already knows the answer. A hint book lets a secret stay hard without shutting out the person who missed it. The game is as hard as it was. Each player chooses how much help to take, and someone who would have given up goes on.
+
+The title, the settings and the help page get a player into the game (@sec-before-the-game-starts). These extras get a player back in.
+
+| Extra | The player who wants it | What it gives |
+|---|---|---|
+| Manual | Has not started | The premise and the controls |
+| Map | Is lost, or likes to plan | The lie of the land |
+| Hints | Is stuck in one place | One push, then a stronger one |
+| Strategy guide | Can play, and wants to play better | What each habit earns and costs |
+| Walkthrough | Wants to see the end | Every step |
+
+: What each kind of help is for.
+
+**Hidden, or only unclear?** Ask this before writing any hint. A secret room is hidden on purpose, and a hint for it is fair. A button nobody can work out is a fault, and a hint only covers it up. Tell a stuck player the answer and listen. "Oh, that's clever" means the secret is a good one. "How was I meant to know that?" means the cartridge needs the work. The places where playtesters stop are the list to start from (@sec-playtest-kit). Fix the unclear ones and write hints for the rest.
+
+**Give the answer in steps.** *Last Spur*'s hint book has three for every question: a nudge, a clear clue and the full answer, each folded away until you open it. When the story stops at a buried wire, the nudge says it "won't give up its secrets to bare hands or naked eyes. Check a town Livery!" The clue names the two tools that will do, and their prices. The full answer says what to buy, where to ride and what you will find. Most players will want only the first. <!-- From last-spur/HINT-BOOK.md, Waypoint 4, 2026-12-29 -->
+
+**Say that it spoils.** Help like this is meant to give things away, so the third rule bends. It has to say so at the front and let the reader stop. The first page of *Last Spur*'s tells anyone who has not yet ridden into its first town to close the book and go and play. *Lot & Block*'s strategy guide opens with "This page gives answers away."
+
+**Make it from the game.** *Lot & Block*'s guide does not guess at what works. The game's rules also exist as a program, and simulated players, each with one fixed habit, played it thousands of times. The guide reports what the habits came to. The hasty builder makes a city in ten games of sixteen. The one who builds nothing but houses goes bankrupt. It has survey maps of the five lands as well, and a planning pad to print. <!-- From lot-and-block/site/strategy.html and site/maps/, 2026-12-29 -->
+
+A strategy guide cannot put depth into a game. It helps a player reach the depth that is there. If you try to write one and it comes to a single line, the game may have only one good way to play it, and that is worth knowing before you print anything.
+
+**Using it with a model.** A model that has read the source knows every answer, so it is a poor judge of what is hard. Give it the places where real players stopped.
+
+```
+Here are the places where playtesters got stuck, and the source.
+For each one:
+1. say whether the game hides this on purpose or fails to show it.
+   If it fails to show it, suggest a change to the game and write
+   no hint;
+2. for the rest, write three hints: a nudge that says where to look,
+   a clue that says what is needed, and the full answer;
+3. make sure no hint gives away anything later in the game.
+Then play the full answers in order in the emulator, from power-on
+to the ending. List any that do not work as written.
+```
+
+Then give the nudges to someone who is stuck. If they always need the full answer, the nudge is too faint.
 
 ## Things to hold
 
@@ -159,6 +198,8 @@ Do not make anything yet.
 | The poster or map gives away the ending | It was drawn from the full world data | Print only what is true of every play, and mark spoilers on the page |
 | The hero looks different on each box | No written look, and the image model has no memory | Fix the look in the log before the second painting |
 | Lettering on the box is garbled | The image model was asked to spell | Prompt for no text. Set all type with a script |
+| Players read the hint and say "how was I meant to know that?" | The game is unclear there, and the hint covers it up | Show it in the game, and drop the hint |
+| One look at the hint book spoiled the rest | The answers are all in the open, or one gives away a later one | Fold each answer away in steps, and keep later places out of it |
 | The page looks finished and the game does not | Extras were made before the game was played | Move them to the last milestone. Put the provenance card first |
 | The extras could belong to any game | They were generated from a genre and not from this game | Start from an object inside the fiction: a chart, a relic, a ship |
 | A 3D model will not print | It came from an image model, or the mesh is open | Have a coding model write a script, and check the mesh in the build |

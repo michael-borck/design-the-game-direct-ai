@@ -67,7 +67,7 @@ MORE IN THE MANUAL.
 
 **Point to the manual.** The page can end with an address. It can also show a QR code, which a player scans to open the manual on their phone. My fortune-telling cartridges do both. Down on the title opens one page on how the machine works, with what you do in yellow, what it does in blue and what it is for in green. Down again draws the code for the manual. The address never changes, so the finished squares are stored in the cartridge, in under 200 bytes, and the console works nothing out. A code that carries something from the game is more work, and there are several kinds to pick from (@sec-choosing-a-code). <!-- From numeron-2600 and astron-2600 JOURNAL.md, 2026-12-28; size from numeron-2600/tools/how.py: 29 squares, six strips of playfield -->
 
-Help does not excuse a game that has to be explained. The first room should still teach the first rule, and the playtest still withholds the manual (@sec-playtest-kit). Watch where a new player opens the help page. Whatever they went there to find is what the game failed to show them.
+Help does not excuse a game that has to be explained. The first room should still teach the first rule, and the playtest still withholds the manual (@sec-playtest-kit). Watch where a new player opens the help page. Whatever they went there to find is what the game failed to show them. A player who gets stuck an hour later needs a different kind of help, which belongs outside the cartridge (@sec-a-way-back-in).
 
 ## The story so far
 
