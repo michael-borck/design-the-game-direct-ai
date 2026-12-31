@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Making Atari 2600 homebrew games by directing an AI model, with game theory and design theory as the language for judging and fixing them. Open worlds are the focus; the RetroVerse cartridges are the case files.">
+
+<title>41&nbsp; One World, Many Media – Design the Game, Direct the AI</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/30-after-the-awards.html" rel="next">
+<link href="../chapters/29-the-world-outside-the-cartridge.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-37a0ccb6f5b9899fcb884e11bb6f7458.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../book-design.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/28-a-studio-of-one.html">The scene</a></li><li class="breadcrumb-item"><a href="../chapters/29a-one-world-many-media.html"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">One World, Many Media</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Design the Game, Direct the AI</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/michael-borck/design-the-game-direct-ai" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Design the Game, Direct the AI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../copyright.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Copyright</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Why the 2600</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-the-machine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The Machine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-standing-on-shoulders.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Standing on Shoulders</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-why-the-2600-suits-ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Why the 2600 Suits Directing a Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-four-ways-in.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Four Ways In</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">The loop</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-the-brief.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Brief</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-directing-the-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Directing the Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-checking-the-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Checking the Model’s Work</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07a-the-bench.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Bench</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-play-and-diagnose.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Play and Diagnose</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08a-putting-it-out.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Putting It Out</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Theory as diagnosis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-game-theory-on-the-2600.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Game Theory on the 2600</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-design-theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Design Theory That Fits in 4K</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10a-what-board-games-know.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">What Board Games Know</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10b-the-hand-before-the-head.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">The Hand Before the Head</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10c-dice-in-the-cartridge.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Dice in the Cartridge</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-why-the-hits-hit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Why the Hits Hit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-why-the-misses-missed.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Why the Misses Missed</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Open worlds</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-open-is-a-feeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Open Is a Feeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-pillars-and-gates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Seven Pillars and a Gate Graph</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-illusion-toolkit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">The Illusion Toolkit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-a-world-at-every-size.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">A World at Every Size</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-story-text-and-sound.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Story, Text and Sound</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17a-before-the-game-starts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Before the Game Starts</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-where-the-game-will-be-played.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Where the Game Will Be Played</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19-the-retroverse-pattern.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">The RetroVerse Pattern</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Case files</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/19a-what-i-wanted-to-find-out.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">What I Wanted to Find Out</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/20-collateral-to-long-haul.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Collateral to Long Haul</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/21-life-as-an-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Life as an Engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/22-eliza-as-an-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">ELIZA as an Engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/23-deep-six.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Six Cartridges, One Journey</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/24-wake-diver.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Wake Diver</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/25-stellas-evolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Stella’s Evolution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26-worlds-that-teach.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Worlds That Teach</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26a-the-empty-shelf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">The Empty Shelf</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26b-two-answers-four-bars.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Two Answers, Four Bars</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/26c-your-own-copy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Your Own Copy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27-the-workbench.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">The Workbench</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/27a-the-method-on-trial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">The Method on Trial</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">The scene</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/28-a-studio-of-one.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">A Studio of One</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/29-the-world-outside-the-cartridge.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">The World Outside the Cartridge</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/29a-one-world-many-media.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">One World, Many Media</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/30-after-the-awards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">After the Awards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/31-new-filters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">New Filters for Quality</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/32-afterword.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Afterword</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-genre-cards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Genre Cards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-diagnosis-table.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Diagnosis Table</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-playtest-kit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Playtest Kit</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-provenance-card.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Provenance Card</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-tools-and-setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Tools and Setup</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/f-where-each-format-runs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Where Each Format Runs</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/g-two-checklists.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Two Checklists</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/h-genre-field-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">H</span>&nbsp; <span class="chapter-title">A Field Guide to Genres</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/i-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">I</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/j-further-reading.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">J</span>&nbsp; <span class="chapter-title">Further Reading</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/k-build-your-own-cartridge.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">K</span>&nbsp; <span class="chapter-title">Build Your Own Cartridge</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/l-where-to-play.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">L</span>&nbsp; <span class="chapter-title">Where to Play, and Where to Find Games</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../contribute.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to Contribute</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../acknowledgments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Acknowledgments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about-author.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About the Author</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-trailer" id="toc-the-trailer" class="nav-link active" data-scroll-target="#the-trailer"><span class="header-section-number">41.1</span> The trailer</a></li>
+  <li><a href="#comics" id="toc-comics" class="nav-link" data-scroll-target="#comics"><span class="header-section-number">41.2</span> Comics</a></li>
+  <li><a href="#songs-and-a-station" id="toc-songs-and-a-station" class="nav-link" data-scroll-target="#songs-and-a-station"><span class="header-section-number">41.3</span> Songs, and a station</a></li>
+  <li><a href="#letting-players-add-to-the-world" id="toc-letting-players-add-to-the-world" class="nav-link" data-scroll-target="#letting-players-add-to-the-world"><span class="header-section-number">41.4</span> Letting players add to the world</a></li>
+  <li><a href="#a-room-to-enter-from" id="toc-a-room-to-enter-from" class="nav-link" data-scroll-target="#a-room-to-enter-from"><span class="header-section-number">41.5</span> A room to enter from</a></li>
+  <li><a href="#sec-out-through-the-screen" id="toc-sec-out-through-the-screen" class="nav-link" data-scroll-target="#sec-out-through-the-screen"><span class="header-section-number">41.6</span> A way out through the screen</a></li>
+  <li><a href="#sec-choosing-a-code" id="toc-sec-choosing-a-code" class="nav-link" data-scroll-target="#sec-choosing-a-code"><span class="header-section-number">41.7</span> Choosing a code</a></li>
+  <li><a href="#tools-that-fed-the-world" id="toc-tools-that-fed-the-world" class="nav-link" data-scroll-target="#tools-that-fed-the-world"><span class="header-section-number">41.8</span> Tools that fed the world</a></li>
+  <li><a href="#diagnosis" id="toc-diagnosis" class="nav-link" data-scroll-target="#diagnosis"><span class="header-section-number">41.9</span> Diagnosis</a></li>
+  </ul>
+<div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="https://2600.retroverse.studio/"><i class="bi bi-globe2"></i>RetroVerse 2600</a></li><li><a href="https://books.borck.education"><i class="bi bi-collection"></i>All Books</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/28-a-studio-of-one.html">The scene</a></li><li class="breadcrumb-item"><a href="../chapters/29a-one-world-many-media.html"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">One World, Many Media</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-one-world-many-media" class="quarto-section-identifier"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">One World, Many Media</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>A world told in comics, songs and a radio station is still entered through the cartridge.</p>
+</blockquote>
+<p>The world went further than the box. DC Comics wrote <em>Atari Force</em>, five small comics packed in 1982 with <em>Defender</em>, <em>Berzerk</em>, <em>Star Raiders</em>, <em>Phoenix</em> and <em>Galaxian</em>. Kid Stuff Records sold story albums of <em>Missile Command</em>, <em>Asteroids</em> and <em>Yars’ Revenge</em>. “Pac-Man Fever”, a song about the arcade games, reached number 9 in the American charts that year and became an album. <!-- CHECK: from Wikipedia's articles on Atari Force, Kid Stuff Records and Pac-Man Fever (song), and AtariAge's Kid Stuff page, read 2026-12-18. Sources differ on whether every Berzerk box had its comic, and on the year of Asteroids. --> Each of those took a publisher, a record label or a band. A big studio still works this way. A game comes out with a soundtrack album, a collector’s edition with a figure and a book of its art, and more to download for months afterwards.</p>
+<p>A model now does much of that work for one person. Around these games I have added songs, comics, trailers, figures to print, hint books, maps and a kit for changing a game’s colours, and I am building a radio station to play the songs. I could have made none of it before without a team of artists and musicians. A model helps me make the game, and it also lets me make a world around it.</p>
+<p>Henry Jenkins calls this transmedia storytelling: one world told across many media, each doing the part it does best (<a href="29-the-world-outside-the-cartridge.html" class="quarto-xref"><span>Chapter 40</span></a>). That chapter gave the reason it matters, which is imaginative immersion, and five rules for anything outside the ROM. They all hold here. The fifth matters most, because a song, a voice or a video is the hardest kind of extra to check by eye. This chapter covers the trailer, comics, songs and a radio station, and then the medium nobody else can supply: the player.</p>
+<section id="the-trailer" class="level2" data-number="41.1">
+<h2 data-number="41.1" class="anchored" data-anchor-id="the-trailer"><span class="header-section-number">41.1</span> The trailer</h2>
+<p>A big game is announced with a trailer. Trailerwright makes one for a 2600 game. Give its page a ROM and it plays the cartridge by itself, picks the moments worth showing, plays a score it makes itself and saves a video, all in the browser. For <em>Last Spur</em> I wrote the script by hand instead: what to play, where to cut, and what the narrator says. “In the Cinder Basin, word travels only as fast as a rider. Or a copper wire.” Most of the other games have one now. It can call on the same tools as the rest of this chapter, all of them optional: limn for the paintings, Canturía for the score and a voice model for the narrator. <!-- CHECK: from trailerwright/README.md and trailers/, 2026-12-21 --></p>
+<video controls="" preload="none" crossorigin="anonymous" poster="https://last-spur.retroverse.studio/assets/trailer/poster.jpg" style="width:100%;height:auto">
+  <source src="https://last-spur.retroverse.studio/assets/trailer/last-spur-trailer.mp4" type="video/mp4">
+  <track kind="captions" src="https://last-spur.retroverse.studio/assets/trailer/captions.vtt" srclang="en" label="English">
+  <a href="https://last-spur.retroverse.studio/assets/trailer/last-spur-trailer.mp4">The Last Spur trailer</a>, 54 seconds.
+</video>
+<p>A trailer is the extra most likely to promise more than the game holds. Trailerwright’s paintings set the mood, and every shot of play is the cartridge itself, as on a box back with real screens. The music and the voice can be as grand as you like, and the play shown is the play you get. That is the second rule of <a href="29-the-world-outside-the-cartridge.html" class="quarto-xref"><span>Chapter 40</span></a>, made from the game, doing the work of honesty. The last card keeps the fourth rule. In small print it says the play was recorded from the cartridge, and the paintings, music and voice were made with generative AI models.</p>
+</section>
+<section id="comics" class="level2" data-number="41.2">
+<h2 data-number="41.2" class="anchored" data-anchor-id="comics"><span class="header-section-number">41.2</span> Comics</h2>
+<p><em>County Seat</em> was the first of these games with a comic. It is called <em>The Count</em>: eight pages to go in the box, each showing one rule of the game, with the words kept in a text file and set over the paintings by a script. The pictures took sixteen paintings for twelve places. The first “surveyor’s instrument” was a saxophone on a tripod, one prairie was a canyon, and the image model writes nonsense on any shop sign it paints. No face in it is close, because the model cannot keep a face the same from picture to picture. The words are still a draft. <!-- CHECK: drafted 2026-12-15 from county-seat/COMIC.md and MAKING-OF.md --></p>
+<p>The comics led me to make Panelwright, a tool for making a comic one panel at a time. The script is a text file. Each panel’s picture is asked for with pictures of the character to copy, and the tool lays out the pages and sets the captions and balloons. It was made for pack-in comics like Atari’s, and so far it has finished one comic, a four-page example. <em>Wake Diver</em> has the first script of a comic for each wreck, and a character sheet for Ruth Calder whose rule is that “her kit carries her identity, and her face is rare.” <em>Last Spur</em> has a plan for four issues. All of these are drafts. <!-- CHECK: from panelwright/README.md, wake-diver/docs/comics/ and last-spur/COMICS.md, 2026-12-18 --> Deep Six’s faceless hero is partly a response to what image models are bad at. A character with no face is easier to keep the same across thirty panels.</p>
+</section>
+<section id="songs-and-a-station" class="level2" data-number="41.3">
+<h2 data-number="41.3" class="anchored" data-anchor-id="songs-and-a-station"><span class="header-section-number">41.3</span> Songs, and a station</h2>
+<p>The 2600 has two sound channels, and <em>Third Voice</em> is named as the third. It is a song for each game, to listen to and download with its lyrics, and never in the cartridge. Eighty-eight songs are out in six albums. Forty are for our own games, and the rest are for other things around the console. The models wrote the words and did the singing and the playing, and I choose which take is released by listening to it. <!-- CHECK: from third-voice/README.md and songs.json, 2026-12-25: 88 songs, all "in album" --></p>
+<p>A song can be checked the way a cartridge can, in part. A script transcribes each take and compares it with the lyrics, because a singing model drops words and invents others. Nothing but a listener can say whether the song is any good.</p>
+<p>The songs feed two more projects. <em>Cartridge Classics</em> is twenty tribute songs about the classic games this book studies, about the games and copying nothing from them. <!-- CHECK: twenty are in the Third Voice album; Cartridge Classics' own README still said "no songs yet" on 2026-12-26 --> <em>Switchbox Radio</em> is an internet radio station, named after the switch box on the back of a TV that chose between the aerial and the Atari. It is on air day and night, so far with songs only. They are the <em>Third Voice</em> songs, now and then the same song played Through the Atari, the way the console plays a recording, and public-domain tunes from the <em>Two Voices</em> cartridges on the console’s own sound chip. Hosts are to talk between them about the games and the 2600’s history. Its brief has rules for being open about what it is. A host never claims to be a real person, one station ID says the station is made with AI models, and the only ads are parodies for businesses from the games’ worlds.</p>
+<p>Between the songs it is a radio from inside the games. The ads sell things that exist only there. The Redwater Livery &amp; Store in <em>Last Spur</em> has a horse that “outruns an ambush” and “does not outrun your conscience.” The only traffic report comes from Keywick, the town in <em>Dot &amp; Dash</em>, at the same times each day, as a local station would do it. The news is <em>Lot &amp; Block</em>’s town report, read by the town clerk and made from the game’s own rules: the year’s report card, floods on the way, fires and good news. A listener who has played these games hears the places they know going on without them. The ads and reports are written and voiced, and wait for me to hear them. One of the station IDs says on air that a person hears every clip before it goes out, so nothing joins the songs until I have. <!-- CHECK: from cartridge-classics/README.md and BRIEF.md, and switchbox-radio/README.md, BRIEF.md (decisions 8 to 11), docs/ads.md and JOURNAL.md (on air 2026-12-22, songs only), 2026-12-23 --></p>
+<p>Kid Stuff needed a studio, actors and a pressing plant to put <em>Yars’ Revenge</em> on a record. These songs needed a model and a person to listen to every take.</p>
+</section>
+<section id="letting-players-add-to-the-world" class="level2" data-number="41.4">
+<h2 data-number="41.4" class="anchored" data-anchor-id="letting-players-add-to-the-world"><span class="header-section-number">41.4</span> Letting players add to the world</h2>
+<p>The last kind of extra is one the player makes. <em>Many Worlds</em> is built for it. A deck is a folder with one text file and some small pictures. “Add a folder, run <code>make</code>, and the cartridge has another world on its carousel. No assembly changes.” The repo’s guide to adding a deck starts by telling the reader to copy an existing one.</p>
+<p>This is the strongest form of everything above. A manual tells the player about the world and a deck lets them write part of it. It also needs the most care in the cartridge. The build has to accept a stranger’s content, still fit the ROM and still keep every frame at 262 lines, so the checks in <a href="07-checking-the-work.html" class="quarto-xref"><span>Chapter 7</span></a> matter more here than anywhere.</p>
+<p><em>Hack Kit</em> is a smaller step the same way. Its page changes the colours of a RetroVerse game, a few of the numbers it starts with, and things that can be held still, and saves the result as a cartridge. The first game is <em>Last Spur</em>. A player can make its ride sepia or moonlit, or start with more money. The page changes only bytes on a list made from the game’s own assembler listing, and only if they still hold what the list says, so a list made for one version of a game cannot damage another. Each hack has a link, and a button that suggests it to the game on GitHub. <!-- CHECK: from hack-kit/README.md, 2026-12-18 --></p>
+<p>Title Cart has to learn a game it has never seen by playing it (<a href="26c-your-own-copy.html" class="quarto-xref"><span>Chapter 36</span></a>). Hack Kit works on our own games, so it can read the source and know which bytes are colours. Owning the source is what makes a safe kit easy.</p>
+<p>The simplest version asks the player only to choose. The <em>Two Voices</em> singalong cartridges have a page where you pick up to nine songs from the whole catalogue, put a name of your own on the title, and get a cartridge built in the browser. That is enough for a birthday or a street party, and nobody has to write a word or draw a dot.</p>
+<p><em>Cartridge Worlds</em> asks for no new cartridge at all. Each world takes three to six existing 2600 cartridges and frames them as chapters of one story, with hand-off rules that carry a result from one cart to the next. It ships no ROMs and no box art, only the order and the rules. Twelve worlds are live, and visitors suggest more through a form on the repo. <!-- CHECK: drafted 2026-12-15 from cartridge-world/README.md --></p>
+</section>
+<section id="a-room-to-enter-from" class="level2" data-number="41.5">
+<h2 data-number="41.5" class="anchored" data-anchor-id="a-room-to-enter-from"><span class="header-section-number">41.5</span> A room to enter from</h2>
+<p>Switchbox Radio’s name points at a threshold, and <em>Switchbox</em> builds the room behind it. It is a living room from about 1977, in the browser, with a radio, a television and a console, and a switch box that lets only one of them be on at a time. The radio plays the station. The television shows The All-Day Picture House, old films round the clock in the looks from <em>Film to Atari</em> (<a href="19-the-retroverse-pattern.html#sec-pushing-the-line" class="quarto-xref"><span>Section 25.1.2</span></a>). The console plays the games, with each one’s manual open beside it. Two papers lean against the set. <em>The Daily Switch</em> has news and ads from the towns in the games, so it speaks from inside the world. <em>Fire Button</em> is about the tools for making your own, so it speaks about it.</p>
+<p>Two choices in it are worth copying. The room holds no copies. Each game’s site lets other pages read its ROM, and the station and the picture house publish what is on, so the room reads them as they are and nothing in it is kept up to date by hand. And the projects stayed separate. When I asked whether there was some way to tie the radio, the films and the games together, I kept them as projects of their own and made Switchbox a fourth, a front door. Each extra in this chapter adds to a world from the side. The room puts them back where they would have been in 1977, on one table and through one switch. <!-- CHECK: from switchbox/README.md, JOURNAL.md and AI-USE.md, 2026-12-23 --></p>
+</section>
+<section id="sec-out-through-the-screen" class="level2" data-number="41.6">
+<h2 data-number="41.6" class="anchored" data-anchor-id="sec-out-through-the-screen"><span class="header-section-number">41.6</span> A way out through the screen</h2>
+<p>The radio, the picture house and the room are new things built around the console. None of them is joined to it. A 2600 can be joined to something modern, but it has only two places to do it: the controller ports and the picture. <em>Hey Stella</em> uses the first. It listens to a player and turns the words into moves of a joystick, so the console never knows. The adapter for the port is designed and not yet built. <!-- CHECK: from hey-stella/README.md, 2026-12-26 --></p>
+<p>The second is a way out. <em>NUMERON</em>, <em>ASTRON</em>, <em>ARCANON</em> and <em>HEXON</em> are fortune-telling cartridges, for numbers, stars, cards and coins. While <em>ASTRON</em> was being made I asked the model whether a report could be got out of a cartridge. One of its answers was a QR code. The 6507 works out the code and draws it with the playfield. You point a phone at the television, and the same reading opens as a page you can name, keep and print. The console still does everything it did before, and the camera in your pocket does the rest. I have scanned one off the television, and it works. <!-- From numeron-2600, astron-2600, arcanon-2600 and hexon-2600 READMEs and journals, 2026-12-26; the scan confirmed by Michael, 2026-12-27 --></p>
+<p>Saving a game uses the same two places. The console has no memory of its own to save to, so the game has to be kept somewhere outside it. A password goes out through the picture, onto paper, and comes back in through the joystick. A SaveKey goes out and back through the right-hand port (<a href="18-where-the-game-will-be-played.html" class="quarto-xref"><span>Chapter 24</span></a>). A QR code could carry a saved game out as well, but the console has no camera, so the way back is still the joystick and the player’s patience.</p>
+<p>It would be easy to add a code to everything. Four questions sort the useful ones from the gimmicks.</p>
+<ul>
+<li><strong>Does the game stand without it?</strong> The whole reading is on the television first. If the web page goes away one day, the cartridge still tells fortunes.</li>
+<li><strong>Does it do something the console cannot?</strong> The 2600 cannot save, print or share a page of words.</li>
+<li><strong>What does it send?</strong> <em>ASTRON</em>’s link carries a date of birth. The date sits after a <code>#</code>, a part of the address that a browser keeps to itself, so the web site never receives it. The model should be asked this about anything that leaves the console.</li>
+<li><strong>Can it be checked before it is built?</strong> Before any of the code was written for the console, the model made 216 pretend photographs of a television, blurred, tilted and grainy, and gave them to three programs that read QR codes. One read them all and one read only the clear ones. That settled that the idea would work, for the price of a script.</li>
+</ul>
+<p>The question was mine and the answer was the model’s. I knew what I wanted, which was to take the reading away with me, and I did not know a 2600 could draw its own way out. Ask for what the player should be able to do, and leave the means open.</p>
+</section>
+<section id="sec-choosing-a-code" class="level2" data-number="41.7">
+<h2 data-number="41.7" class="anchored" data-anchor-id="sec-choosing-a-code"><span class="header-section-number">41.7</span> Choosing a code</h2>
+<p>If a game passes those four questions, the next one is how much the code has to carry. A birth date is a few letters. <em>Lot &amp; Block</em> wanted to send twenty-five years of a town. Before it had a code of its own, I had a 4K cartridge made with three codes in it and nothing else, and pointed my phone at Stella on two screens. The phone read all three.</p>
+<table class="caption-top table">
+<caption>Three QR codes a 2600 can draw. The squares and the room are from our own test codes, after a web address of 30 letters. A shorter address leaves more. The damage figures are the QR standard’s approximate ones, and we did not measure them.</caption>
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>Drawn with</th>
+<th>Squares across</th>
+<th>Room for the game</th>
+<th>Damage it can take</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Coarse</td>
+<td>Playfield, big blocks</td>
+<td>33</td>
+<td>24 bytes, sent as 32 letters</td>
+<td>About 15%</td>
+<td>A date, a name, a few cards</td>
+</tr>
+<tr class="even">
+<td>Tougher</td>
+<td>Sprites, fine dots</td>
+<td>45</td>
+<td>69 bytes, sent as 92 letters</td>
+<td>About 15%</td>
+<td>More data on a poor screen</td>
+</tr>
+<tr class="odd">
+<td>Fine</td>
+<td>Sprites, fine dots</td>
+<td>45</td>
+<td>93 bytes, sent as 124 letters</td>
+<td>About 7%</td>
+<td>A whole game’s report</td>
+</tr>
+</tbody>
+</table>
+<!-- From lot-and-block/qr-test/README.md and Michael's summary, 2026-12-28. Read by his phone from Stella on 2026-12-27; the test cartridge has not been tried on a console and television. -->
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/qr-coarse.png" class="img-fluid figure-img" alt="A television picture almost filled by a QR code of large black squares on white."></p>
+<figcaption>The coarse code, drawn with the playfield</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/qr-fine.png" class="img-fluid figure-img" alt="The same television picture with a small, dense QR code in the middle, a little over a quarter of the width, and one black bar under it."></p>
+<figcaption>The fine code, drawn with the sprites</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>These are two of the test screens, at the same scale. The tougher code looks like the fine one, with two bars under it. They open <em>Lot &amp; Block</em>’s page, and what they carry is made up. <!-- Pictures from lot-and-block/qr-test/shots, made by the emulator --></p>
+<p><strong>How far away is the phone?</strong> The coarse code fills most of the screen. The other two are a little over a quarter of its width, so the player holds the phone closer or owns a bigger television.</p>
+<p><strong>Do you want more data, or a tougher code?</strong> The fine and the tougher codes look the same size. The tougher one gives up 24 bytes to error correction. These are extra numbers worked out from the data, and they let the phone rebuild squares it cannot read, such as those under a smudge or a patch of glare.</p>
+<p><strong>How much work can the console spare?</strong> The playfield is simple to draw. The fine dots need both sprites, repeated three times each, with exact timing on every line.</p>
+<p><strong>Will one code do?</strong> A game can show several in turn, and that holds as much as you like, but the player has to scan each one. <em>Lot &amp; Block</em> fits its report in one fine code, and the town’s map takes one or two more. I scanned the report, and it opened my town.</p>
+<p>There is a fourth type, which works on some screens and cannot work on others: a code that flickers. The Atari draws half of it in one frame and the other half in the next. That makes room for 77 squares and 286 bytes, three times as much as the fine code, in about half the width of the screen. My phone read it from Stella on my MacBook. I still left it out of the games as too risky. The same flickering picture flickers on an old television, looks solid on my MacBook, and showed only vertical bars on a Dell monitor (<a href="18-where-the-game-will-be-played.html#sec-the-screen" class="quarto-xref"><span>Section 24.3</span></a>). On a screen that shows one half, there is no whole code to read. Even on a screen where it looks solid, a camera may not see what your eye does. A bright screen makes the phone take a quicker photograph, which can catch one frame and little of the other. In a test with blended pictures, two programs that read QR codes did well when the weaker frame gave about a third of the light, and read nothing when it gave a fifth. A game cannot tell what screen it is on. Three fine codes hold about the same amount with no flicker, for the price of two more scans.</p>
+<p>All four codes are on the test cartridge, which you can download and point your own phone at (<a href="18-where-the-game-will-be-played.html#sec-test-your-screen" class="quarto-xref"><span>Section 24.3.3</span></a>). If the fourth one reads, that is good news about your screen and your phone, and not about every player’s.</p>
+<p>Drawing the code on alternate lines failed outright. It leaves gaps all through the code, and even the drawn pictures never read. <!-- Alternate lines were tried only as drawn pictures. The flickering code was added to the test cartridge on 2026-12-28. Michael's phone read it from the MacBook's screen the same day. No other screen has been reported --></p>
+<p><em>NUMERON</em> uses the coarse code, and <em>ASTRON</em> one a size smaller, at 29 squares. Choosing none is also a design decision. <em>Mawkin</em> is a frightening game, and I left the code out because it would break the mood. <!-- From ideas/reports-and-qr-codes.md, 2026-12-27, and lot-and-block/AI-USE.md, 2026-12-28 --></p>
+</section>
+<section id="tools-that-fed-the-world" class="level2" data-number="41.8">
+<h2 data-number="41.8" class="anchored" data-anchor-id="tools-that-fed-the-world"><span class="header-section-number">41.8</span> Tools that fed the world</h2>
+<p>Some of this came the other way round, from a tool to the games. I have been trying to run the newest kinds of AI on ordinary hardware at home, so that my family can use them without relying on the largest models in the cloud. <a href="https://limn.borck.dev">limn</a> turns a description into a picture, and <a href="https://github.com/michael-borck/canturia">Canturía</a> turns words into a song. When Canturía was finished I thought of a song for each game, and remembered that games had once had albums of their own. The songs led to the radio station. The comics went the other way, and led me to make Panelwright, which asks limn for its pictures. The games, the tools and the extras have fed each other, as the books and the games did. <!-- CHECK: Michael's account, 2026-12-18. limn came first and Canturía was made alongside other work, for running AI at home on ordinary hardware. The songs, then the station, came after Canturía. --></p>
+</section>
+<section id="diagnosis" class="level2" data-number="41.9">
+<h2 data-number="41.9" class="anchored" data-anchor-id="diagnosis"><span class="header-section-number">41.9</span> Diagnosis</h2>
+<table class="caption-top table">
+<caption>Extras in other media that hurt a game, and the fix for each.</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>What to change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The words sung are not the lyrics</td>
+<td>A take was chosen on one listen</td>
+<td>Transcribe every take and compare it with the lyrics before choosing</td>
+</tr>
+<tr class="even">
+<td>A player’s hack breaks the game</td>
+<td>The kit could change any byte</td>
+<td>Change only bytes listed from the source, and only if they still hold what the list says</td>
+</tr>
+<tr class="odd">
+<td>The trailer promises a game the cartridge is not</td>
+<td>It was cut from paintings and words, not play</td>
+<td>Show only the cartridge running. Let the music and the narrator carry the scale</td>
+</tr>
+<tr class="even">
+<td>The hero’s face changes from panel to panel</td>
+<td>The image model does not remember the last picture</td>
+<td>Give it pictures of the character to copy, or design a hero whose face is never shown</td>
+</tr>
+<tr class="odd">
+<td>A phone will not read the code on the screen</td>
+<td>The squares are too small, the picture flickers, or the white glares</td>
+<td>Hold the picture steady, use the tougher or the coarse code, and try a dimmer white</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/michael-borck\.github\.io\/design-the-game-direct-ai");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/29-the-world-outside-the-cartridge.html" class="pagination-link" aria-label="The World Outside the Cartridge">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">The World Outside the Cartridge</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/30-after-the-awards.html" class="pagination-link" aria-label="After the Awards">
+        <span class="nav-page-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">After the Awards</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
